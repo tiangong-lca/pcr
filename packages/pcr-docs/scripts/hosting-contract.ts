@@ -69,6 +69,12 @@ export function verifyHostingContract(config: unknown, downloads: readonly {url:
       assert.equal(headers["cache-control"],rawCacheControl("application/octet-stream"),"Generated asset revalidation: "+name);
       assert.equal(headers["x-robots-tag"],"noindex","Generated asset indexing: "+name);
     }
+    const searchBinary=headersFor(config,'/generated/search/en-US/'+'a'.repeat(64)+'.bin',{firstMatch});
+    assert.equal(searchBinary['content-type'],'application/octet-stream');
+    assert.equal(searchBinary['cache-control'],'public, max-age=0, must-revalidate, no-transform');
+    assert.equal(searchBinary['x-content-type-options'],'nosniff');
+    assert.equal(searchBinary['x-robots-tag'],'noindex');
+    assert.equal(searchBinary['content-encoding'],undefined,'Gzip search files are explicit binary representations');
     const aliasHeaders = headersFor(config, '/generated/static-route-aliases.json', {firstMatch});
     assert.equal(aliasHeaders['cache-control'], 'public, max-age=0, must-revalidate');
     assert.equal(aliasHeaders['x-content-type-options'], 'nosniff');
@@ -106,6 +112,7 @@ export function verifyHostingContract(config: unknown, downloads: readonly {url:
     }
     for (const file of [
       "search-worker.mjs",
+      "search-budget.mjs", "search-demand.mjs", "search-demand-client.mjs", "search-roots.mjs",
       "search-engine.mjs",
       "search-terms.mjs",
       "search-wire.mjs",

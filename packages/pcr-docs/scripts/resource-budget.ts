@@ -1,3 +1,5 @@
+// Browser search limits are query-scoped; total static bytes remain export-size evidence.
+export {SEARCH_DEMAND_LIMITS} from "../lib/search-budget.ts";
 import {unknownField} from "../../pcr-core/src/types.ts";
 export interface ProcessMeasureOptions {pid?:number;platform?:string;run?:(file:string,args:readonly string[],options:{encoding:"utf8";maxBuffer:number;timeout:number})=>string}
 import { execFileSync, spawn } from "node:child_process";

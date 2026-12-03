@@ -27,7 +27,7 @@ type State =
   | { kind: 'idle' }
   | { kind: 'loading' }
   | { kind: 'ready'; items: SearchItemType[] }
-  | { kind: 'error' };
+  | { kind: 'error'; queryLimit: boolean };
 
 type SearchOptions = {
   libraryUrl?: string;
@@ -42,6 +42,7 @@ const messages = {
     placeholder: '搜索 PCR、领域或关键词…',
     hint: '输入关键词开始搜索。索引在浏览器中加载，不经过服务器。',
     loading: '正在加载搜索索引…',
+    queryLimit: '查询范围过大或关键词过多。请使用更具体、更简短的关键词。',
     error: '搜索索引加载失败。请刷新页面重试。',
     empty: '没有匹配的 PCR。可尝试产品名称、领域或分类编码。',
     count: (n: number) => `共 ${n} 条结果`,
@@ -55,6 +56,7 @@ const messages = {
     placeholder: 'Search PCRs, domains, or keywords…',
     hint: 'Type a keyword to search. The index loads in your browser and never leaves it.',
     loading: 'Loading the search index…',
+    queryLimit: 'This query is too broad or too long. Try fewer, more specific keywords.',
     error: 'The search index could not be loaded. Reload the page to retry.',
     empty: 'No PCR matches. Try a product name, a domain, or a classification code.',
     count: (n: number) => `${n} results`,
@@ -121,7 +123,7 @@ export default function SearchDialog({
         })
         .catch((error: unknown) => {
           if ((error as Error)?.name === 'AbortError' || current.signal.aborted) return;
-          setState({ kind: 'error' });
+          setState({ kind: 'error', queryLimit: error instanceof Error && 'code' in error && error.code === 'SEARCH_QUERY_LIMIT' });
         });
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
@@ -179,7 +181,7 @@ export default function SearchDialog({
           </div>
         ) : state.kind === 'error' ? (
           <p className="pcr-search-empty pcr-search-error" role="alert">
-            {text.error}
+            {state.queryLimit ? text.queryLimit : text.error}
           </p>
         ) : (
           <SearchDialogList

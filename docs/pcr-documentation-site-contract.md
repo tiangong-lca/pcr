@@ -222,11 +222,28 @@ complete list and renders the same native download anchors on each reading page.
 Module and guide page metadata keeps its existing download fields. This removes
 redundant worker input without changing source bytes, reading routes or downloads.
 
-After a complete export, `node packages/pcr-docs/scripts/search-v5-corpus-audit.ts`
-checks shipped bytes, exact native/record restoration, same-corpus v4/v5/v6/v7 sizes and
-ordered query comparisons. An explicit assets-root argument permits the same
-search-only audit after generation, without claiming complete static-export or
-browser qualification. Historical audits do not qualify a new corpus or commit.
+After a complete v15 export, run
+`node packages/pcr-docs/scripts/search-demand-browser.ts <export> <reference-root> <new-report.json>`.
+Generation retains gzip-compressed original logical wires under
+`.generated/search-reference/` for independent full-record and ordered-result
+comparisons. Generation and final export verification both compare **every** term,
+logical bucket, score-slot/posting ID order and complete record with these original
+wires; missing, extra, reordered or changed content fails the full CI web build even
+when all derived hashes have been recomputed. Final verification requires a matching
+source/language reference and fails if it is absent. These audit inputs are never public assets and a relocated build may
+discard them with its scratch checkout. The audit exercises actual emitted Workers
+in Chromium, Firefox and WebKit, including cold/warm byte counts and elapsed times.
+`search-demand-baseline.ts <reference-root> <export> <new-output-root>` runs the
+retained old planner on those exact same wires for comparison. Baseline evidence is
+diagnostic and does not qualify an over-budget legacy transport. The historical
+`search-v5-corpus-audit.ts [assets-root]` continues to audit captured v5–12 artifacts;
+it is not the v15 audit entry point. No historical audit qualifies a new source.
+`node packages/pcr-docs/scripts/search-release-browser.ts <export> <report.json>`
+also exercises the actual built dialog/client and emitted Worker in all three
+browsers: keep the page open, switch synthetic search releases, remove old shards,
+and require recovery without navigation or reload. CI regression tests use fresh
+Worker realms and the emitted modules for stalled headers/bodies, concurrent
+release recovery, bounded retry and legacy directory compatibility.
 
 ### Page summaries
 
@@ -559,11 +576,95 @@ previous output. Provider output is excluded from source copying and Git. The
 actual provider still owns packaging, configured routing/headers and final publish;
 live checks are required after its processing.
 
-Search is loaded only on reader intent, in a dedicated Worker. Per-language raw
-indexes must stay under 20 MB and the gzip transfer for each language under 4 MB. The
-Worker and tokenization module are compiled TypeScript browser modules shipped with the pinned
-FlexSearch browser bundle, preserving its license header. Static exports must
-not ship an uncompiled TypeScript Worker. No search backend is needed at this size.
+Search is loaded only on reader intent, in a dedicated Worker. New generation uses
+**query-scoped manifest v15**, described below. Historical v1–12 readers and their
+whole-language budgets remain available for compatibility tests and captured
+artifacts; they are no longer selected by production generation. Version 15 is a
+separate contract, not a larger allowance for the old all-at-once loader.
+
+### Query-scoped inverted shards (v15)
+
+The generator retains `searchTerms`, NFKC normalization, Han word/single-character/
+bigram tokens, complete machine identifiers, strict FlexSearch nine-slot scores,
+2 MB source-text logical buckets, thirty candidates per logical bucket, original
+bucket order, first-record URL deduplication, title ranking and final thirty hits.
+The dialog still displays twenty-four results. Classification is never a routing
+filter: a term locates postings across every logical bucket.
+
+Lexicographically ordered term ranges point to content-addressed gzip `.bin`
+files. Ranges may share a boundary when a frequent term spans files; the planner
+selects **all** matching ranges. Complete posting vectors retain their logical
+bucket and numeric IDs. Only queried terms are imported into a fresh engine for
+each relevant bucket. Unrelated terms cannot affect strict query scores. Native
+export shapes other than the reviewed `1.reg`/`1.map` pair fail generation.
+`1.reg` is mutation bookkeeping; query imports require only the original map.
+Records are separately partitioned by `(logical bucket, ID)`, preserving all fields.
+All candidate records needed for the existing deduplication/ranking are retrieved
+before final ranking; no posting, description or result is silently truncated.
+
+The source-owned `search-roots.mjs` binds each language's exact manifest SHA-256,
+byte length and source commit. The manifest binds both compressed and expanded
+lengths and SHA-256 for every shard. Filenames are compressed SHA-256 addresses
+under the exact language namespace. The Worker checks the compressed bytes before
+streaming gzip decompression, bounds each decompressed chunk stream before JSON
+parsing, then verifies the expanded hash and shape before caching/import. Export
+verification independently uses Node gzip decoding and checks posting ownership,
+record references, complete record counts, roots, source/report identities and
+actual static byte totals. A mixed release fails closed and remains retryable.
+A directory/root mismatch has a distinct version-conflict code. The client replaces
+the Worker (including its module cache) and retries each active query at most once.
+Concurrent callers share the replacement; canceled queries do not retry. A removed
+content-addressed shard (404/410) triggers a fresh directory check before classifying
+a release conflict. Ordinary network, query-budget and shard-integrity errors do
+not bypass validation or cause unbounded retries.
+
+`lib/search-budget.ts` is shared with `scripts/resource-budget.ts` and defines:
+
+| Metric | Limit |
+| --- | ---: |
+| Initial language directory, raw / level-9 gzip | 512,000 / 96,000 B |
+| One gzip shard / expanded JSON | 192,000 / 768,000 B |
+| One query, unique data files | 128 |
+| One query, gzip shard bytes / expanded JSON | 4,000,000 / 20,000,000 B |
+| Query input / distinct token count | 1,024 UTF-16 units / 48 |
+| Session LRU, retained expanded JSON bytes | 24,000,000 B |
+
+The query budget counts both posting and result-record files, even on cache hits.
+The initial directory and small executable modules are reported separately.
+Gzip is an explicit file representation, so the query-byte bound does not depend
+on provider HTTP compression. The browser fetches the gzip bytes without an HTTP
+`Content-Encoding` contract, then decompresses explicitly. Fetches are bounded in
+time: the shared directory request has its own 15-second deadline through response
+body consumption, independent of individual query cancellation. A rejected shared
+load clears itself so subsequent queries can retry. Before format identification,
+reads retain the legacy 20 MB raw ceiling; v15 directories then enforce their
+512 KB raw limit before root validation, while legacy v1–12 retain their existing
+format-specific budgets (including the v5 global dictionary). Queries are serialized in each language session and cancellation stops
+queued/active query work. A broad/long query exceeding a bound returns an explicit
+localized refinement prompt, never a partial success. Frequent terms are retained,
+not stop-word filtered; ordinary common-term queries must pass the corpus probes.
+
+`rawBytes`/`gzipBytes` in generation reports remain complete static-asset accounting
+(including the manifest; gzipBytes means HTTP level-9 gzip of each artifact, including
+already compressed blobs). They are monitored independently of the query contract.
+The site-wide physical file, total export and build-memory gates remain unchanged.
+There is no all-language or per-language 4 MB total ceiling for v15. Additional
+methodologies can add cold shards without increasing an unrelated query's downloads.
+A single indivisible posting or record exceeding the safe file bound fails the
+build rather than losing scientific context.
+
+Pagefind was considered because it provides static on-demand indexing. Its
+[language segmentation](https://pagefind.app/docs/multilingual/) and
+[ranking](https://pagefind.app/docs/ranking/) are different contracts; adopting it
+would require a separate retrieval-quality migration. This change retains the
+existing tokenizer and engine to permit exact old/new query comparisons, and uses
+ordinary gzip plus native browser decompression without another WASM dependency.
+Old codecs remain for compatibility; the v15 query path does not fetch their
+Brotli WASM assets. No backend, provider mutation or production publication is added.
+
+The following sections describe **historical whole-language transports**. The
+upstream v1–12 readers and planner retain their existing limits; those limits do
+not apply to v15 generation.
 
 Search manifest version 2 uses `schemaVersion: 2`: each shard's `entries` object stores
 the pinned FlexSearch export as native JSON arrays. Generation requires every

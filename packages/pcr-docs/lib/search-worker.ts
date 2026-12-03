@@ -1,3 +1,5 @@
+import {DemandSearchSession} from "./search-demand-client.ts";
+import {SearchAssetUnavailableError, SearchQueryLimitError, SEARCH_DEMAND_LIMITS, boundedSearchBytes, demandDigest, readDemandManifest} from "./search-demand.ts";
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import { readSearchManifest, unpackSearchFile, searchUtf8, SEARCH_RAW_LIMIT } from "./search-pack.ts";
 import { searchTerms } from "./search-terms.ts";
@@ -35,12 +37,23 @@ async function importShard(data:unknown,version:1|2|3|4,language:string):Promise
   }
   return {index,records:new Map(data.records.map(record=>[record.id,record]))};
 }
-let loaded:Promise<SearchShard[]>|undefined;
-async function load(language:string):Promise<SearchShard[]> {
- const response=await fetch(`/generated/search/${encodeURIComponent(language)}/manifest.json`);
+class SearchVersionMismatchError extends Error { readonly code = "SEARCH_VERSION_MISMATCH"; }
+let loaded:Promise<SearchShard[] | DemandSearchSession>|undefined;
+async function load(language:string):Promise<SearchShard[] | DemandSearchSession> {
+ // This shared initialization has its own deadline, independent of any one query cancellation.
+ const response=await fetch(`/generated/search/${encodeURIComponent(language)}/manifest.json`, {signal:AbortSignal.timeout(15_000)});
  if(!response.ok)throw new Error("Search index is unavailable.");
- const manifestText=await response.text();
+ const manifestBytes=await boundedSearchBytes(response.body, SEARCH_RAW_LIMIT);
+ const manifestText=new TextDecoder("utf-8", {fatal:true}).decode(manifestBytes);
  const manifest:unknown=JSON.parse(manifestText);
+ if(record(manifest)&&manifest.schemaVersion===15){
+  if(manifestBytes.length>SEARCH_DEMAND_LIMITS.manifestBytes)throw Error("Search response exceeds its byte limit.");
+  const rootsUrl="./search-roots.mjs", roots:unknown=await import(rootsUrl);
+  if(!record(roots)||!record(roots.default)||!record(roots.default[language]))throw Error("Search root is unavailable.");
+  const root=roots.default[language];
+  if(root.sha256!==await demandDigest(searchUtf8(manifestText))||root.bytes!==searchUtf8(manifestText).length||root.sourceCommit!==manifest.sourceCommit)throw new SearchVersionMismatchError("Search manifest integrity mismatch.");
+  return new DemandSearchSession(readDemandManifest(manifest,language),()=>createIndex(language));
+ }
  if(record(manifest)&&(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12)&&Object.hasOwn(manifest,"files")){
   if(Object.hasOwn(manifest,"shards")||Object.hasOwn(manifest,"termDictionary"))throw new Error("Invalid search manifest.");
   const parsed=readSearchManifest(manifest,language);
@@ -94,17 +107,37 @@ async function load(language:string):Promise<SearchShard[]> {
  }
  return shards;
 }
+function startLoad(language:string):Promise<SearchShard[] | DemandSearchSession> {
+ const attempt=load(language).catch(error=>{if(loaded===attempt)loaded=undefined;throw error;});
+ loaded=attempt;return attempt;
+}
+const activeRequests=new Map<unknown,AbortController>();
 scope.onmessage=async ({data}:MessageEvent<unknown>)=>{
+ if(record(data)&&Object.hasOwn(data,"cancel")){activeRequests.get(data.cancel)?.abort();return;}
  const id=record(data)?data.id:undefined;
+ const controller=new AbortController();
+ let attempt:typeof loaded;
  try {
   if(!record(data)||typeof data.query!=="string"||typeof data.language!=="string")throw new Error("Invalid search request.");
   const {query,language}=data;
-  loaded??=load(language);
-  const shards=await loaded,results:SearchResult[]=[],seen=new Set<string>();
+  activeRequests.set(id,controller);
+  attempt=loaded??startLoad(language);
+  const shards=await attempt;
+  controller.signal.throwIfAborted();
+  if(shards instanceof DemandSearchSession){scope.postMessage({id,results:await shards.query(query,controller.signal)});return;}
+  const results:SearchResult[]=[],seen=new Set<string>();
   for(const shard of shards)for(const hit of shard.index.search(query,{limit:30})){const record=shard.records.get(String(hit));if(record&&!seen.has(record.url)){seen.add(record.url);results.push(record);}}
   const normalized=query.trim().toLowerCase();
   const rank=(title:string)=>{const value=title.toLowerCase();return(value===normalized?100:value.startsWith(normalized)?50:value.includes(normalized)?20:0)-value.length/10000;};
   results.sort((a,b)=>rank(b.content)-rank(a.content)||a.content.localeCompare(b.content,language));
   scope.postMessage({id,results:results.slice(0,30)});
- }catch(error){loaded=undefined;scope.postMessage({id,error:error instanceof Error?error.message:"Search failed."});}
+ }catch(error){
+  // Removed content-addressed shards may indicate a release switch. Only a proven
+  // directory/root conflict asks the client to recreate its module realm.
+  if(error instanceof SearchAssetUnavailableError&&!controller.signal.aborted&&record(data)&&typeof data.language==="string"){
+   try{await load(data.language);}catch(refreshError){if(refreshError instanceof SearchVersionMismatchError)error=refreshError;}
+  }
+  if(!(error instanceof SearchQueryLimitError)&&!controller.signal.aborted&&loaded===attempt)loaded=undefined;
+  scope.postMessage({id,error:error instanceof Error?error.message:"Search failed.",...(error instanceof SearchQueryLimitError||error instanceof SearchVersionMismatchError?{errorCode:error.code}:{})});
+ }finally{activeRequests.delete(id);}
 };

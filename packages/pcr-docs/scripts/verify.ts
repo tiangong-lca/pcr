@@ -45,7 +45,7 @@ if(rawManifest){
  const bytes=fs.readFileSync(path.join(out,RAW_MANIFEST_FILE)),binding=createRawBinding(rawManifest,bytes);
  if(fs.readFileSync(path.join(app,'.generated/raw-binding.json'),'utf8')!==JSON.stringify(binding)+'\n')throw new Error('Raw binding differs from the canonical manifest');
 }else if(fs.existsSync(path.join(out,RAW_MANIFEST_FILE)))throw new Error('Undeclared raw manifest');
-await verifySearchAssets(out, manifest.sourceCommit, report.search);
+await verifySearchAssets(out, manifest.sourceCommit, report.search, path.join(app, '.generated/search-reference'));
 verifyStaticRouteAliases(out, manifest.sourceCommit);
 const providerRuntime = verifyProviderRuntimeExport(out, manifest.sourceCommit, createProviderRuntime(root, manifest.sourceCommit));
 verifyPublishedChapterAnchors(root, out, providerRuntime);

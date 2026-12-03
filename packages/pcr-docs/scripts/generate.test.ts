@@ -1,10 +1,9 @@
 import {boundInspectorSources} from '../lib/inspector-sources.ts';
 import {readOriginalInspector} from './inspector-originals.ts';
-import {decodeBrotliSearchPack} from "./search-brotli.ts";
-import {readSearchManifest,unpackSearchFile} from "../lib/search-pack.ts";
+import {readDemandManifest} from "../lib/search-demand.ts";
+import {DemandSearchSession} from "../lib/search-demand-client.ts";
 import {parseGenerationReport} from "./generation-report.ts";
 import {verifySearchAssets} from "./search-assets.ts";
-import {decodeSearchEntries} from "../lib/search-wire.ts";
 import {Index} from "flexsearch";
 import {searchTerms} from "../lib/search-terms.ts";
 import {parseSiteManifest} from "../lib/site-contracts.ts";
@@ -232,18 +231,15 @@ test("real generator preserves multilingual released snapshots and excludes open
     for (const language of ["en-US", "zh-CN", "de-DE"]) {
       const search: unknown = JSON.parse(fs.readFileSync(path.join(output, "public/generated/search", language, "manifest.json"), "utf8"));
       assert.ok(isUnknownRecord(search));
-      assert.ok(search.schemaVersion===7||search.schemaVersion===8||search.schemaVersion===9||search.schemaVersion===10||search.schemaVersion===11||search.schemaVersion===12, "physical packs preserve independent v4 logical indexes");
-      assert.equal(search.language, language);
-      const packed=readSearchManifest(search,language);
-      assert.ok(packed.files.length > 0);
-      for(const file of packed.files){
-       const members=await unpackSearchFile(packed,file,fs.readFileSync(path.join(output,"public",file.url)),hash,decodeBrotliSearchPack);
-       for(const data of members){
-        const index = new Index({tokenize: "strict", encode: (value: unknown) => searchTerms(value, language)});
-        for (const [key, payload] of Object.entries(decodeSearchEntries(data.entries, data.sparseMaps, 4, data.scoreMasks, data.postingDeltas, data.columnarMaps))) index.import(key, JSON.stringify(payload));
-        assert.ok(index.search("wheat", {limit: 30}).length > 0, "Restored logical exports remain readable by the pinned engine");
-       }
-      }
+      assert.equal(search.schemaVersion,15,"query-scoped inverted shards");
+      const packed=readDemandManifest(search,language);
+      assert.ok(packed.files.length>0);
+      const originalFetch=globalThis.fetch;
+      globalThis.fetch=async input=>new Response(new Uint8Array(fs.readFileSync(path.join(output,"public",String(input)))));
+      try {
+       const session=new DemandSearchSession(packed,async()=>new Index({tokenize:"strict",resolution:9,encode:(value:unknown)=>searchTerms(value,language)}));
+       assert.ok((await session.query("wheat")).length>0,"On-demand index preserves released search content");
+      } finally {globalThis.fetch=originalFetch;}
       const currentPages = recordPages(site, site.records[0]!, language);
       assert.equal(currentPages.length, language === "de-DE" ? 0 : 1);
       assert.ok(currentPages.every((page) => page.recordVersion === undefined));
@@ -294,7 +290,7 @@ test("real generator preserves multilingual released snapshots and excludes open
         .every((page) => !page.indexable),
     );
     const searchReport=parseGenerationReport(fs.readFileSync(path.join(output,".generated/report.json"),"utf8"));
-    await verifySearchAssets(path.join(output,"public"),searchReport.sourceCommit,searchReport.search);
+    await verifySearchAssets(path.join(output,"public"),searchReport.sourceCommit,searchReport.search,path.join(output,".generated/search-reference"));
     const report = parseReport(
       fs.readFileSync(path.join(output, ".generated/report.json")),
     );
