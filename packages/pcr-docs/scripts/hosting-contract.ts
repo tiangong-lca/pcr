@@ -66,7 +66,7 @@ export function verifyHostingContract(config: unknown, downloads: readonly {url:
     assert.equal(json["content-disposition"],"attachment","Raw JSON attachment");
     for(const name of ["version.json","raw-manifest.json","data/example.json","search/en-US/example.json","navigation/example.json"]){
       const headers=headersFor(config,"/generated/"+name,{firstMatch});
-      assert.equal(headers["cache-control"],rawCacheControl("application/octet-stream"),"Generated asset revalidation: "+name);
+      assert.equal(headers["cache-control"],(name.startsWith("search/")?"public, max-age=0, must-revalidate, no-transform":rawCacheControl("application/octet-stream")),"Generated asset revalidation: "+name);
       assert.equal(headers["x-robots-tag"],"noindex","Generated asset indexing: "+name);
     }
     const aliasHeaders = headersFor(config, '/generated/static-route-aliases.json', {firstMatch});
@@ -112,6 +112,8 @@ export function verifyHostingContract(config: unknown, downloads: readonly {url:
       "search-pack.mjs",
       "search-arithmetic.mjs",
       "search-brotli.mjs",
+      "search-sorted.mjs",
+      "search-binary.mjs",
       "brotli-dec.mjs",
     ]) {
       const headers = headersFor(config, "/generated/" + file, { firstMatch });

@@ -1,5 +1,6 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "retail-trade-services": "零售贸易服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",
   "supporting-transport-services": "运输支持服务",

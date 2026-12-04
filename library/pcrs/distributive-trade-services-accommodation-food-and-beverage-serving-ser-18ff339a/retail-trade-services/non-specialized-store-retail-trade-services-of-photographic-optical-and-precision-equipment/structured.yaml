@@ -1,10 +1,943 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62152"
-  title: "Non-specialized store retail trade services, of photographic, optical and precision equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-photographic-optical-and-precision-equipment"
+  classification_refs: "CPC 3.0 62152; narrower; goods group 483"
+  covered_products: "New factory-sealed complete passive nitrogen-filled roof-prism binocular kits with coated glass lenses/prisms, polycarbonate housing, rubber armouring and mechanical focus, without cells/electronics/stabilization. Keep each actual binocular, original accessories and full original retail packaging together; manufacturers and optical configurations meeting these conditions are admitted as separate documented strata."
+  excluded_products: "Porro-prism or non-polycarbonate-body routes; unfilled or other-gas optics; powered/stabilized/digital/night-vision optics; cameras; separately sold lenses/components; used/opened/incomplete kits; optical testing, calibration, fitting, nitrogen filling, repair, demonstration, merchandise cleaning, delivery and online fulfilment. Optical magnification/diameter alone does not exclude an otherwise eligible kit."
+  representative_product: "Examples only: Nikon PROSTAFF P3 8×42/10×42 and independently manufactured Celestron Nature DX 8×42 show coated glass roof-prism/polycarbonate/rubber/nitrogen construction. Coating type, glass composition, reinforcement, focus arrangement, accessories and device mass differ; neither example supplies a class default, full kit BOM or supplier/site conformity."
+  production_route: "Upstream actual supplier evidence must cover glass optical-element manufacture/coating, prism and body/accessory production, mechanical assembly, nitrogen sealing and original kit packing; no invented process recipe or mass fraction. Foreground: supplier receipt → dry ambient storage → exterior seal/model check and paperless point-of-sale → physical counter handover → final acceptance/return reconciliation. No opening, powered test or added bag."
+  market_state: "New original sealed complete kit; actual regional accessory list, body/caps/strap/case/manual and package body/closure/liners/labels/adhesives are established from supplier BOM, not inferred from a device specification."
+functional_unit:
+  what: "Counter retail handling of one unopened complete binocular kit."
+  how_much: "One finally accepted service for one distinct original kit ID."
+  how_well: "Exact selected SKU/version, intact seal, correct complete-kit handover and final valid acceptance under declared policy. No optical or calibration test is claimed."
+  how_long_or_cycle: "One declared pool P from receipt/storage/counter handling through acceptance horizon, with later-event original-pool corrections."
+  reference_flow_link: "retail_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_class
+      applies_to: "all processes"
+      rule: "Admit only new factory-sealed complete passive nitrogen-filled roof-prism binocular kits with coated glass optical elements, a rubber-armoured polycarbonate housing and mechanical focus, no cells/electronics/stabilization. Fix manufacturer/model, magnification, objective diameter, glass/coating composition, body reinforcement and rubber formulation, focus mechanism, contained-gas inventory, accessories and complete package BOM separately for each stratum; collect actual original configuration and no-cell proof from its own supplier. Unknown composition is a declared completion gap, not permission to assume Nikon or Celestron values. Different brands/models may reuse this same receipt/storage/exterior-check/paperless-counter/final-acceptance method because it treats intact whole kits without optical transformation; they require their own quantities, source vectors and treatment admission. No Porro/non-polycarbonate/other-gas/powered/digital/used/opened route, optical test/calibration/filling/repair/demo/cleaning, delivery or online fulfilment is admitted. Supplier evidence must cover optical glass manufacture/coating, prism and housing/accessory production, mechanical assembly, nitrogen sealing and original complete-kit packing; no invented process recipe or mass fraction. The retail function is correct complete-kit physical handover with final-valid acceptance under actual policy; optical performance and duration remain declared actual configuration, not guaranteed by this service."
+      source_ids:
+        - nikon-p3-spec
+        - celestron-nature-dx-spec
+    - rule_id: boundary_route
+      applies_to: "all processes"
+      rule: "Apply only after supplier specification/BOM and full-store plus landlord survey confirm passive non-stabilized optics without cell/electronics, sealed contained nitrogen, no optical bench/calibration lamp/target, no demonstrator, no lens-cleaning media, no printed receipt/label or retailer packaging. This route admits only all-electric unconditioned dry premises: no combustion fuel, refrigerant equipment, refrigerated stock, heat network or gas service anywhere in the allocated site/landlord boundary. Record equipment register, utility contracts and dated walkthrough; an unknown or present excluded source blocks this route, never establishes zero. Nitrogen sealed inside the device is not an elementary emission."
+      source_ids:
+        - nikon-p3-spec
+    - rule_id: boundary_gate
+      applies_to: "failed_kit; gross_handover; continuing_transfer; kit_waste"
+      rule: "Keep each original kit ID and supplier lot through every receipt, handover and return. Original complete manufacturing and supplier-to-store inbound transport belong together at first store receipt and are conserved once per original ID as S/F/O/T responsibility: S finally valid customer product, F retailer loss/condemnation or externally retained nonaccepted product, O open stock, T signed continuing supplier/other-system responsibility. A resale changes that SAME original owner, never creates manufacture again. The failed_kit input is the actual F supply share, including original accessories/package and inbound transport once; it is not excluded as a custody satellite. S background stays in the downstream customer product system, O stays deferred with the original source, and T carries its signed background onward; a supplier return cannot erase it. Retain the full original source vector by source ID; component splits require verified supplier vectors conserving that boundary, never arbitrary mass fractions."
+      source_ids: []
+    - rule_id: boundary_physical
+      applies_to: "gross_handover; continuing_transfer; kit_waste"
+      rule: "Use a goods-only custody count balance: C_close = C_open + R_supplier + R_customer - H_gross - X_continue - D_condemn - L_missing. All terms are actual event counts; supplier receipt and customer return are separate gross inflows. H_gross includes every physical customer handover including unaccepted and repeat handovers, so never subtract external_nonaccepted again. X_continue contains mutually exclusive actual supplier/internal-system outward events, not background-only owner changes. Condemnation moves goods to held waste internally; held-waste close = held-waste open + D_condemn - W_dispatch_count, with actual waste dispatch not deducted twice from goods. Reconcile original IDs, counts and measured whole-kit kg independently. Only gross_handover and continuing_transfer physical product outputs are custody satellites excluded from co-product characterization; service and failed_kit input remain characterized. Lost goods and external nonacceptance have named final recipient/state and responsibility; neither automatically creates waste dispatch."
+      source_ids: []
+    - rule_id: boundary_native
+      applies_to: "all inventory rows"
+      rule: "Keep original factual source object/configuration g separate from final beneficiary h and final Q. For every exchange r preserve native A_gr, original positive denominator D_g, property/unit, stage, version and complete source boundary. If source q_gr=A_gr/D_g, multiply by the actual evidenced native activity n_gh once to obtain attributable raw A_ghr; source denominator/activity units must match. For an already raw shared pool A_gr instead allocate A_ghr=A_gr*d_gh/sum_h(d_gh), using the fixed causal driver and ALL beneficiaries including unused operational responsibility; do not multiply an already attributed provider vector again. X denotes an evidenced component source, not an assumed fraction of a kit: complete supplier-kit adoption and supplier-verified component reconstruction are exclusive; sum component X vectors must conserve the original boundary, with explicit nonoverlap of manufacture, original packaging, inbound, operations, maintenance and treatment. Raw source restoration and g-to-h attribution precede one final division by Q; unknown or zero native denominators with positive sources block normalization. Returns, stock carryover, re-entry, revocation and resale preserve original source identity and replace responsibility versions; they never erase already occurred retail handling, storage, transport or treatment. Processing on each actual event remains in its original operational pool, with cross-pool responsibility reconciliation rather than avoided-production credits."
+      source_ids: []
+    - rule_id: boundary_complete
+      applies_to: "all processes"
+      rule: "This is a partial incremental counter-service dataset. Before a complete retail claim, mandatory completion modules are whole-premises lighting/fan/IT utility remainder, building/fixtures/shelves/security/checkout/network capital, cleaning and sanitary activity, actual return/transfer/waste transport, and waste treatment. All necessary actual devices, cleaners, media, carriers and maintenance enter named atomic bilingual cards/protocols and synced projection before completeness. No generic other-input row is allowed. Fixed calculation rules completion_energy, completion_assets, completion_cleaning, completion_transport and completion_sum govern those modules; absence must be evidenced and signed across site/landlord/provider boundaries. Unknown modules remain incomplete. The measured POS electricity is disjoint from the utility remainder; exclude it from a parent only when wiring/meter evidence shows that parent includes it. No subtraction from an independent disjoint meter."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Original sealed actual supplier kit received at store; no rework before acceptance."
+  starting_condition_role: "foreground service gate"
+  product_classification_scope: "Narrower group483 optical complete kits only; group482 precision/control goods are outside this route."
+  recursive_input_rule: "Do not recurse through another retail service; retain its evidenced actual source boundary and exclude overlap in completion_sum."
+  upstream_dataset_requirement: "Actual complete supplier kit supply including original inbound, partitioned by S/F/O/T; verified electricity and treatment providers."
+  disclosure: "Partial incremental boundary, actual source/recipient states, zero-output pools and all mandatory completion gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Factory-sealed passive nitrogen-filled roof-prism binocular kit counter retail service in a non-specialized store"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "store and non-specialized channel"
+    - "supplier SKU and kit version"
+    - "original ID and seal"
+    - "passive no-cell confirmation"
+    - "actual complete kit/package BOM"
+    - "manufacturer/model"
+    - "magnification and objective diameter"
+    - "glass/coating/body/rubber/gas composition and focus mechanism"
+    - "native g/h/A/D/X source ledger"
+    - "P dates and acceptance horizon"
+    - "final-valid Q set"
+    - "S/F/O/T source ownership"
+    - "actual meter boundary"
+    - "partial modules and source versions"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "retail_service; failed_kit; gross_handover; continuing_transfer"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count complete original kit objects or service as stated on each exact row; no kg/device-mass conversion. Q is distinct final-valid original IDs, not transaction count."
+  - id: electricity_unit
+    applies_to: "pos_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Measured kWh × 3.6 gives MJ; source identity is point-of-use AC with supply/voltage unspecified."
+  - id: whole_carrier_mass
+    applies_to: "kit_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Actual net whole unopened-kit carrier kg; no device catalog mass default and no double component subtraction."
+process_map:
+  - id: counter_retail
+    name: "Sealed-kit custody and paperless checkout"
+    inclusion: "required"
+    inclusion_condition: "Eligible route and all P events"
+    role: "service"
+    quantitative_reference: "Q finally valid original IDs"
+  - id: residual
+    name: "Whole unopened-kit waste dispatch"
+    inclusion: "conditional"
+    inclusion_condition: "Actual dispatch to evidenced treatment; unknown is incomplete"
+    role: "residual"
+    quantitative_reference: "actual W_kit kg"
+  - id: support_completion
+    name: "Mandatory fixed downstream modules"
+    inclusion: "excluded_by_default"
+    inclusion_condition: "Required before complete retail claim; excluded from partial core until actual cards added"
+    role: "completion"
+    quantitative_reference: "same Q after compatible raw aggregation"
+process_inventory:
+  - id: counter_retail
+    label: "Sealed-kit custody and paperless checkout"
+    inputs:
+      product:
+        - row_id: pos_electricity
+          role: "Alternating current 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual AC supplied to the metered POS circuit including standby; merchandise has no powered test on this route. Provider/voltage/geography remain dataset evidence."
+          amount:
+            expression: "3.6 * E_POS / Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids: []
+            ranges: []
+        - row_id: failed_kit
+          role: "Factory-sealed passive nitrogen-filled roof-prism binocular complete retail kit"
+          name: "Factory-sealed passive nitrogen-filled roof-prism binocular complete retail kit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Actual manufactured complete-kit input attributable to F; do not omit manufacturing/packaging/inbound for loss, condemnation or final external nonacceptance. This burden input is not a second physical supplier receipt and is not a characterization-excluded satellite. Require complete original kit supply evidence; unknown BOM/background prevents completion."
+          amount:
+            expression: "N_F/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - nikon-p3-spec
+                - celestron-nature-dx-spec
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_service
+          role: "Factory-sealed passive nitrogen-filled roof-prism binocular kit counter retail service in a non-specialized store"
+          name: "Factory-sealed passive nitrogen-filled roof-prism binocular kit counter retail service in a non-specialized store"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "One finally valid service per distinct original sealed kit ID. Service identity remains unbound; no merchandise flow UUID is substituted."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: gross_handover
+          role: "Factory-sealed passive nitrogen-filled roof-prism binocular complete retail kit"
+          name: "Factory-sealed passive nitrogen-filled roof-prism binocular complete retail kit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Custody satellite output of the real complete original kit; all accepted, unaccepted and repeated outward events included. Its count does not determine Q and is not co-product production."
+          amount:
+            expression: "H_gross/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+        - row_id: continuing_transfer
+          role: "Factory-sealed passive nitrogen-filled roof-prism binocular complete retail kit"
+          name: "Factory-sealed passive nitrogen-filled roof-prism binocular complete retail kit"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Custody satellite physical output with signed recipient; background-only reassignment has no quantity here. The same original kit source continues with T."
+          amount:
+            expression: "X_continue/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: residual
+    label: "Whole unopened-kit waste dispatch"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: kit_waste
+          role: "Discarded unopened passive nitrogen-filled roof-prism binocular complete retail kit"
+          name: "Discarded unopened passive nitrogen-filled roof-prism binocular complete retail kit"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One whole actual article carrier including original device/accessories/package, admitted only when receiving treatment contract accepts that full unopened state. Do not split out glass, body resin or contained nitrogen again. Lost goods have no fictitious carrier. Actual opened content requires state-specific extension before completion."
+          amount:
+            expression: "W_kit/Q"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - nikon-p3-spec
+                - celestron-nature-dx-spec
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_pool
+    applies_to: "all processes"
+    rule: "Declare pool P prospectively by store, same SKU/kit version, sealed route, calendar interval and acceptance horizon. Retain closed, idle, refused, reversed, failed and zero-sale periods in the same configuration pool. No successful-period selection. Q is the count of DISTINCT original kit IDs with final-valid acceptance in P at the stated cut-off; revoke acceptance even without a physical return, but retain acceptance for purely financial refunds/discounts. Do not subtract revocations again from that distinct final-valid set. One original resold kit yields at most one final service. Late events replace original-pool Q, numerator and S/F/O/T history with actual dates, not a new charge in the resale pool. Q=0 leaves the entire raw pool unnormalizable and reportable."
+    source_ids: []
+  - rule_id: allocation_direct
+    applies_to: "pos_electricity; all completion modules"
+    rule: "Subdivide and directly meter before allocation. For shared sources, separate measured active, idle and fixed-component numerator pools first and reconcile their same-unit sum to the parent. Allocate each pool using its own causal same-unit driver over ALL actual beneficiaries: active checkout seconds, reserved idle seconds, occupied floor-area×hours for premises, or device-reservation hours for IT. Record causality and positive/known total driver; never add unlike drivers or discard zero-driver periods. Allocate a fixed/idle pool by observed reservation duration including closed periods; if no beneficiary/reservation evidence exists, completeness is blocked. Sum only compatible attributed exchange amounts, then divide by Q once. No turnover/revenue allocation or avoided-production credit."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "counter_retail"
+      flow_role: "retail_service; failed_kit; gross_handover; continuing_transfer"
+      record_type: "event ledger"
+      raw_fields: "pool_ID; store; SKU; kit_version; supplier_BOM; manufacturer; model; optical_magnification; objective_diameter_mm; glass_coating_composition; body_reinforcement; rubber_formulation; focus_mechanism; gas_inventory; accessory_package_BOM; passive_no_cell_confirmation; original_ID; serial_or_seal_ID; original_receipt_date; event_ID; event_type; event_date; physical_recipient; state; acceptance_cutoff; final_valid_original_ID; acceptance_revocation_date; financial_only_flag; C_open; R_supplier; R_customer; H_gross; X_continue; D_condemn; L_missing; C_close; held_waste_open; held_waste_close; W_dispatch_count; responsibility_S_F_O_T; source_vector_ID; original_inbound_ID; original_owner_version; N_F; Q; original_object_g; beneficiary_h; native_A_gr; native_D_g; native_activity_n_gh; native_property_unit; source_stage; source_version; component_X; attribution_status; all_beneficiaries; prior_processing_event_ID;"
+      collection_method: "At store receiving door and counter, scan each actual supplier kit/seal ID and separately every customer return and physical outward event; signed acceptance and revocation records with original-ID links. Exterior check only; supplier BOM/specification confirms actual intact kit, no cell/electronics and no split contents. Every event including refusal/no-return revocation/failure/loss remains. Inventory counts independently checked by two-person stocktake. Calibration is not applicable to ID scans; test scanner/readability against retained labels. Retain packing lists, signed supplier/recipient ownership, source vectors, actual inbound scope and loss investigation. Preserve and verify the complete native source/denominator/activity, original object g, beneficiary h and any component X against boundary_native; retain all processing events after stock/return/re-entry and evidence all-beneficiary closure."
+      unit: "Item(s)"
+      frequency: "every event and opening/closing stocktake"
+      temporal_coverage: "entire declared P plus all later corrections linked to P"
+      site_scope: "single declared manufacturer/model/configuration/kit-version stratum and store; all original IDs and final recipients"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier BOM; scan audit; signed acceptance/ownership; source-ID conservation"
+    - protocol_id: cp_energy
+      process_id: "counter_retail"
+      flow_role: "pos_electricity"
+      record_type: "meter record"
+      raw_fields: "meter_ID; meter_boundary; meter_open; meter_close; meter_multiplier; source_pool_ID; source_pool_kWh; beneficiary_ID; active_seconds; reserved_seconds; all_beneficiary_driver_seconds; interval_dates; calibration_certificate; Q; original_object_g; beneficiary_h; native_A_gr; native_D_g; native_activity_n_gh; native_property_unit; source_stage; source_version; component_X; attribution_status; all_beneficiaries; prior_processing_event_ID;"
+      collection_method: "Dedicated plug/submeter at POS power supply, read at interval start/end including standby, refused transactions and closed periods. Record actual kWh and meter multiplier, mains interruptions, UTC timestamps, calibrated meter trace and circuit diagram. For shared POS, collect all beneficiaries active/reserved seconds and reconcile allocated kWh to measured full pool; measure rather than use nominal power. No optical battery/test energy exists only after boundary_route evidence. Preserve and verify the complete native source/denominator/activity, original object g, beneficiary h and any component X against boundary_native; retain all processing events after stock/return/re-entry and evidence all-beneficiary closure."
+      unit: "kWh"
+      frequency: "interval readings with event/time logs"
+      temporal_coverage: "all P including idle/closed/failed periods"
+      site_scope: "actual POS circuit and every shared beneficiary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration certificate; circuit inclusion proof; parent reconciliation"
+    - protocol_id: cp_waste
+      process_id: "residual"
+      flow_role: "kit_waste"
+      record_type: "consignment weighing"
+      raw_fields: "consignment_ID; original_ID; dispatch_date; gross_kg; external_container_tare_kg; W_kit; W_dispatch_count; held_waste_open; held_waste_close; D_condemn; destination; carrier_state; provider_scope; scale_ID; calibration_certificate; Q; original_object_g; beneficiary_h; native_A_gr; native_D_g; native_activity_n_gh; native_property_unit; source_stage; source_version; component_X; attribution_status; all_beneficiaries; prior_processing_event_ID;"
+      collection_method: "At actual outgoing waste consignment, weigh whole unopened same-model kit(s), original accessories and packaging on calibrated scale and tare only external reusable collection container. Link each original ID and waste stock; recipient confirms no contents separation and actual treatment acceptance. Lost or externally held goods are not this stream. Open/dismantled kits require new state-specific cards before a complete result. Retain gross/tare slips, scale check weights, date and treatment/transport contract; generation and held stock are independently reconciled. Preserve and verify the complete native source/denominator/activity, original object g, beneficiary h and any component X against boundary_native; retain all processing events after stock/return/re-entry and evidence all-beneficiary closure."
+      unit: "kg"
+      frequency: "each actual consignment"
+      temporal_coverage: "P dispatch dates plus original source/history"
+      site_scope: "store waste dispatch and actual receiving treatment boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "traceable scales; gross/tare; carrier-state and destination receipts"
+    - protocol_id: cp_completion
+      process_id: "support_completion"
+      flow_role: "mandatory partial-boundary completion"
+      record_type: "module ledger"
+      raw_fields: "parent_meter_kWh; wiring_boundary; included_submeters_kWh; disjoint_meter_kWh; source_pool_ID; E_k; d_bk; all_beneficiaries; reserved_idle_seconds; occupied_m2_hours; device_reserved_hours; asset_ID; model; complete_BOM; provider_scope; source_vector_ID; B_j; installation_ID; e_jbt; L_j_v; lifetime_version; all_prior_allocations; retirement_date; terminal_net_kg; final_beneficiaries; maintenance_event_ID; formulation_source_ID; formulation_kg; concentration; source_origin_kg_by_final_destination; original_container_closing_residual_source_kg; dispatched_container_residual_source_kg; container_plus_residual_net_kg; imported_water_kg; imported_water_m3; actual_density_kg_m3; water_temperature; internal_reuse_record; retained_stock_open_close; liquid_gross_kg; liquid_external_tare_kg; wet_wipe_net_kg; cleaner_container_net_kg; consignment_ID; cleaned_m2; scale_calibration; trip_ID; segment_ID; provider_attribution_scope; actual_loaded_km; actual_empty_km; actual_active_h; actual_empty_h; actual_idle_h; full_vehicle_payload_capacity_kg; reserved_payload_kg_bi; actual_reserved_h_bi; d_bi; A_i; A_bi; all_beneficiaries; unused_operational_responsibility_ID; fuel_or_electricity_amount; source_pool_split; q_mr; D_m; original_pool_ID; original_version; raw_A_mr; source_exchange_ID; source_overlap_register; A_core_r; Q; absence_register; site_landlord_equipment_register; original_object_g; beneficiary_h; native_A_gr; native_D_g; native_activity_n_gh; native_property_unit; source_stage; source_version; component_X; attribution_status; all_beneficiaries; prior_processing_event_ID;"
+      collection_method: "At site/landlord utilities, asset locations, cleaning stores/drain dispatch and actual route/provider boundary, collect original meter/scale/time/route/provider source records and all driver units. Survey presence/absence before P and verify changes each interval. Collect entire operational P and all asset historical beneficiaries; retain official/supplier source documents and independent meter/stock checks. Calibrate each relevant meter/scale, time synchronization and capacity measure with dated certificates/checks. Fixed module calculations are in completion_energy; completion_assets; completion_cleaning; completion_transport; completion_sum; raw fields retain original source IDs and replacement versions. Add actual bilingual atomic cards before aggregation; unknown presence/identity/quantity/source coverage blocks completeness. Preserve and verify the complete native source/denominator/activity, original object g, beneficiary h and any component X against boundary_native; retain all processing events after stock/return/re-entry and evidence all-beneficiary closure."
+      unit: "original unit per separate source pool"
+      frequency: "each source interval/event and each lifetime revision"
+      temporal_coverage: "all P and complete asset/source allocation history"
+      site_scope: "all beneficiaries, site, landlord and provider included boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration; original boundaries/BOM; signed absence; all-beneficiary reconciliation; prior-version correction"
+  calculation_rules:
+    - id: service_q
+      applies_to: "retail_service"
+      rule: "Q = count(distinct final_valid_original_ID); service amount = Q/Q = 1 Item(s) per reference flow; if Q=0 no normalized result."
+      inputs:
+        - final_valid_original_ID
+        - acceptance_cutoff
+        - pool_ID
+        - cp_custody
+      output: "Q; retail_service"
+      source_ids: []
+    - id: energy_mj
+      applies_to: "pos_electricity"
+      rule: "E_POS = sum(attributed measured kWh for P); amount = 3.6 * E_POS / Q MJ per reference flow. Attribution follows allocation_direct; no device rated power or optical magnification substitutes for electricity."
+      inputs:
+        - meter_open
+        - meter_close
+        - meter_multiplier
+        - source_pool_kWh
+        - active_seconds
+        - reserved_seconds
+        - all_beneficiary_driver_seconds
+        - Q
+        - cp_energy
+      output: "pos_electricity MJ per reference flow"
+      source_ids: []
+    - id: failure_supply
+      applies_to: "failed_kit"
+      rule: "N_F = count(distinct original IDs with F responsibility); amount = N_F/Q Item(s) per reference flow. Expand each original F supply vector once at first receiving gate; actual loss does not require physical waste. S/F/O/T partitions all original supplies including opening stock."
+      inputs:
+        - original_ID
+        - source_vector_ID
+        - original_inbound_ID
+        - responsibility_S_F_O_T
+        - original_owner_version
+        - N_F
+        - Q
+        - cp_custody
+      output: "failed_kit Item(s) per reference flow"
+      source_ids: []
+    - id: physical_outputs
+      applies_to: "gross_handover; continuing_transfer"
+      rule: "H_gross/Q and X_continue/Q Item(s) per reference flow are separate actual outward event totals; cp_custody maintains both goods and held-waste balances. Responsibility-only T is absent from X_continue."
+      inputs:
+        - event_ID
+        - event_type
+        - original_ID
+        - H_gross
+        - X_continue
+        - C_open
+        - R_supplier
+        - R_customer
+        - D_condemn
+        - L_missing
+        - C_close
+        - held_waste_open
+        - held_waste_close
+        - W_dispatch_count
+        - Q
+        - cp_custody
+      output: "gross_handover; continuing_transfer"
+      source_ids: []
+    - id: waste_dispatch
+      applies_to: "kit_waste"
+      rule: "W_kit = sum(actual consignment gross kg - actual external reusable container tare kg); amount = W_kit/Q kg per reference flow. Net weighing retains the entire unopened device/accessories/original packaging carrier. Do not subtract parts already absent; do not substitute a manufacturer device specification or apply a composition fraction. Waste generation/stock is a separate check, not a correction of dispatched kg."
+      inputs:
+        - consignment_ID
+        - original_ID
+        - gross_kg
+        - external_container_tare_kg
+        - dispatch_date
+        - destination
+        - W_kit
+        - Q
+        - cp_waste
+      output: "kit_waste kg per reference flow"
+      source_ids:
+        - nikon-p3-spec
+    - id: completion_energy
+      applies_to: "all completion modules"
+      rule: "For every electricity numerator pool k and beneficiary b, E_bk = E_k*d_bk/sum_b(d_bk); use only one same-unit causal driver per k per allocation_direct. Meter coverage fixes whether E_k is a disjoint reading or parent less proven included POS submeter. Preserve idle/closed periods and full parent reconciliation. E_bk is kWh; raw utility MJ = 3.6*sum_k(E_bk), with no division by Q before completion_sum. Electricity source mix, voltage, geography and upstream delivery losses require actual provider evidence; point-of-use flow identity supplies none."
+      inputs:
+        - parent_meter_kWh
+        - wiring_boundary
+        - included_submeters_kWh
+        - disjoint_meter_kWh
+        - source_pool_ID
+        - E_k
+        - d_bk
+        - all_beneficiaries
+        - reserved_idle_seconds
+        - occupied_m2_hours
+        - device_reserved_hours
+        - cp_completion
+      output: "attributed raw utility MJ by source pool before division by Q"
+      source_ids:
+        - ghg-product-2011
+    - id: completion_assets
+      applies_to: "all completion modules"
+      rule: "Maintain one persistent ledger per real complete asset j and all historical beneficiaries b,t. For each version v, a_jbt(v)=e_jbt/L_j(v), with sum_b,t(e_jbt)<=L_j(v); use device h, building occupied m2*h, shelf occupied m3*h, and reusable-cloth cleaned m2 as separate same-unit ledgers. L is positive evidenced expected total lifetime exposure, never a new lifetime each pool; unknown L blocks completion, and exposure exceeding L requires a replacement lifetime version before allocation. Source vector B_j times a_jbt is manufacturing/installation responsibility; every revision REPLACES all old historical allocations and posts differences. At retirement set L to actual total exposure, replace all versions, and assign any rounding/residual to documented final beneficiaries so total=1. Terminal whole-asset carrier kg is actual net kg times that SAME a_jbt once, not times another manufacturing fraction. Whole-net weighing and verified component reconstruction are exclusive; removed components cannot be subtracted twice. Operation and actual event maintenance/replacement are separate vectors unless a signed complete lifecycle package explicitly contains them; then remove duplicates. Included capital must name building shell, lighting/fan fixtures, shelf, security, POS and network hardware, foundations/installations and terminal scope. A stock kit made demonstrator transfers its SAME original source to T and this ledger rather than charging F and new acquisition. Such a changed route requires revised cards first."
+      inputs:
+        - asset_ID
+        - model
+        - complete_BOM
+        - provider_scope
+        - source_vector_ID
+        - B_j
+        - installation_ID
+        - e_jbt
+        - L_j_v
+        - lifetime_version
+        - all_prior_allocations
+        - retirement_date
+        - terminal_net_kg
+        - final_beneficiaries
+        - maintenance_event_ID
+        - cp_completion
+      output: "raw asset manufacturing/installation/terminal and actual maintenance responsibility before division by Q"
+      source_ids:
+        - ghg-product-2011
+    - id: completion_cleaning
+      applies_to: "all completion modules"
+      rule: "For each actual formulation source lot s collect kg introduced and final mutually exclusive source-origin kg in unused return, retained stock, dry residue, wet wipe, free liquid and dispatched original-container residual. Original-container closing residual belongs to retained stock; residual actually dispatched is a separate final source-origin destination assigned ONLY to the container source share, never also to free liquid or wet wipe. The complete original container plus dispatched residual is another directly measured terminal carrier net kg and is NOT multiplied by its source-origin fraction. Used-to-rinsed is a replacement state, not another destination; sum final source-origin kg = source kg. Added water/dirt/container is excluded from source-origin kg. Imported water kg uses actual weighing or mass meter; volume readings convert only by imported_water_kg=imported_water_m3*actual_density_kg_m3 at recorded temperature. The import meter already excludes internal reuse; do not subtract reuse again. Whole liquid terminal carrier uses DIRECT net kg weighing only (gross less actual external container tare), not water-volume balance or source kg. Wet wipe and original cleaner container each use separate actual whole-carrier net kg and disjoint consignments; no double export with liquid. Record exact formulation/concentration, state, source, mass scales/calibration, water-meter boundary, dates, retained opening/closing stocks and destination. Reusable cloth manufacturing uses its own cleaned-m2 e/L asset ledger; its measured retirement carrier follows the same fraction once. Add each real cleaner, water, wipe, container and terminal stream as separately named cards before completion; unknown composition/destination is incomplete, never zero."
+      inputs:
+        - formulation_source_ID
+        - formulation_kg
+        - concentration
+        - source_origin_kg_by_final_destination
+        - original_container_closing_residual_source_kg
+        - dispatched_container_residual_source_kg
+        - container_plus_residual_net_kg
+        - imported_water_kg
+        - imported_water_m3
+        - actual_density_kg_m3
+        - water_temperature
+        - internal_reuse_record
+        - retained_stock_open_close
+        - liquid_gross_kg
+        - liquid_external_tare_kg
+        - wet_wipe_net_kg
+        - cleaner_container_net_kg
+        - consignment_ID
+        - cleaned_m2
+        - scale_calibration
+        - cp_completion
+      output: "raw atomic cleaning inputs and disjoint complete terminal carrier kg before division by Q"
+      source_ids: []
+    - id: completion_transport
+      applies_to: "all completion modules"
+      rule: "Keep first-store inbound in the original S/F/O/T supply source once. For each actual separate return/transfer/waste segment i and beneficiary b, measure reserved_payload_kg_bi and actual_reserved_h_bi and fix d_bi=reserved_payload_kg_bi*actual_reserved_h_bi in kg*h for ALL beneficiaries. Split measured loaded, empty and stationary-idle source numerator pools; for each pool allocate A_bi=A_i*d_bi/sum_b(d_bi). Include unused operational responsibility as an identified beneficiary with evidenced payload-capacity kg and actual reserved hours; empty payload0 does not make reserved capacity0, and idle hours never use distance0. Record full vehicle payload capacity, dated reservations, actual loaded/empty km and active/empty/idle hours; no default capacity and no selection of another capacity unit. Every pool requires positive known same-unit total driver, full beneficiary and source reconciliation; unknown reservations/capacity/coverage block completion. A provider-already-attributed consignment vector is adopted once; segment and kg*h evidence is QA only and never multiplies it again. Verify empty/idle coverage in the actual provider scope; missing coverage requires a separately measured vehicle-km or vehicle-h service source with overlap removed before the SAME kg*h attribution."
+      inputs:
+        - trip_ID
+        - segment_ID
+        - consignment_ID
+        - source_vector_ID
+        - provider_attribution_scope
+        - actual_loaded_km
+        - actual_empty_km
+        - actual_active_h
+        - actual_empty_h
+        - actual_idle_h
+        - full_vehicle_payload_capacity_kg
+        - reserved_payload_kg_bi
+        - actual_reserved_h_bi
+        - d_bi
+        - A_i
+        - A_bi
+        - all_beneficiaries
+        - unused_operational_responsibility_ID
+        - fuel_or_electricity_amount
+        - source_pool_split
+        - cp_completion
+      output: "raw source-specific attributed transport exchange quantities before division by Q"
+      source_ids:
+        - ghg-product-2011
+    - id: completion_sum
+      applies_to: "all inventory rows"
+      rule: "For each external module m restore its normalized exchange q_mr to raw numerator A_mr=q_mr*D_m using its evidenced original denominator D_m, original pool/version and source/exchange identity. A provider-already-raw A_mr is not multiplied again. Reconcile all beneficiaries first; replace superseded lifetime/late-return versions. Merge only identical exchange identity+property+unit+boundary numerators, excluding exact source-ID overlaps; never add kg to MJ, custody outputs to manufacturing burden, or raw to normalized values. For each compatible row r final q_r=(A_core_r+sum_m A_mr)/Q. The failed_kit F source including original inbound is already in A_core_r; never add it again as a missing completion module. The customer product system adds sum(original S supply vectors)/Q with actual original source/inbound IDs, separately from this service, with no overlap of F/O/T; do not apply the service denominator to source vectors twice. Full retail completeness requires every named module, binding, source boundary and reconciliation evidence."
+      inputs:
+        - q_mr
+        - D_m
+        - original_pool_ID
+        - original_version
+        - raw_A_mr
+        - source_exchange_ID
+        - source_overlap_register
+        - A_core_r
+        - Q
+        - cp_completion
+      output: "complete compatible row quantities per reference flow; explicit unresolved-module list"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_identity
+      applies_to: "all inventory rows"
+      requirement: "Verify each bound flow from official original response plus matching hash receipt, observed state, bilingual name, flow type, qualifiers, property/unit chain and carrier state. Unbound reference service, kit and waste identities remain unverified; before dataset completion obtain row-specific binding plus complete actual BOM, quantities and supply/treatment boundaries. Generic count property does not identify a service."
+      evidence: "official responses and receipts; supplier BOM; source/destination scope"
+    - id: quality_pool
+      applies_to: "all processes"
+      requirement: "Keep raw records, actual event dates and all later replacement versions; record uncertainty, exclusions and closure delay. Every Q has an auditable distinct-ID final-valid set; every pool and source numerator reconciles including Q=0. No numerical loss, package mass, allocation factor, useful life or compliance threshold is supplied by this PCR."
+      evidence: "event/stock reconciliation; version log; uncertainty register"
+    - id: quality_scope
+      applies_to: "support_completion"
+      requirement: "Disclose partial coverage until all fixed completion modules and corresponding bilingual cards are evidenced. Presence surveys cover the actual entire store/landlord boundary, not just selected merchandise. Battery absence requires supplier confirmation and actual model/BOM check, not silence in a public specification. Actual sealed nitrogen is contained product inventory, not inferred air discharge."
+      evidence: "signed site/landlord survey; supplier confirmation; complete module/source audit"
+validation_rules:
+  - rule_id: validate_class_native
+    applies_to: "all inventory rows"
+    rule: "Enforce boundary_class and boundary_native using each actual configuration/BOM/source and native units; reject cross-brand factor copying, a generic count as product identity, duplicate whole-kit/component X, mismatched D_g, incomplete all-beneficiary allocation or cancellation of previously occurred processing. Every selected card must be instantiated as one exact kit/service/carrier; no single specimen UUID extends across unlike class members."
+    source_ids:
+      - nikon-p3-spec
+      - celestron-nature-dx-spec
+  - rule_id: validate_reference
+    applies_to: "retail_service"
+    rule: "Require exact same SKU/kit version and sealed state, Q final-valid original-ID set, dates/horizon and evidence of supplier passive/no-cell configuration. Require a declared value with traceable evidence for EVERY required reference qualifier: store/non-specialized channel, supplier and original kit/seal ID, actual complete kit/package BOM, manufacturer/model and optical/material/focus configuration, native g/h/A/D/X ledger, P dates/acceptance horizon, final-valid Q set, S/F/O/T ownership, actual meter boundary, partial modules and source versions. A missing or unknown qualifier makes the reference incomplete; an example specification cannot fill that gap. Reference display must equal retail_service selected name; it is a service identity, not binocular manufacture."
+    source_ids:
+      - nikon-p3-spec
+  - rule_id: validate_responsibility
+    applies_to: "all processes"
+    rule: "Require goods and held-waste balances, signed continuing recipients, conserved original source S/F/O/T, original F input and original inbound once. Nonaccepted external retention does not count as accepted service or automatic retailer waste. Late revocation corrects original numerator and Q even without return. Gross customer handovers are never reduced again by already included nonacceptance."
+    source_ids: []
+  - rule_id: validate_modules
+    applies_to: "all inventory rows"
+    rule: "Check each final basis.kind is reference_flow, amounts use common Q, process/protocol scope is one existing ID and sources resolve. Complete claims require compatible source restoration, no duplicate source IDs, full historical asset correction, empty/idle transport and cleaning source/whole-carrier reconciliation. Unknowns or opened/damaged-content state require specific atomic bilingual extension and recheck, not an assumed zero or a silently broader kit card."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Partial incremental retail service unit process, with explicit F supply responsibility."
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Same evidenced passive sealed-kit route with fixed mandatory completion and separate customer-product S supply."
+  excluded_use: "Whole-leaf coverage; opened/electronic/calibrated merchandise; complete retailer footprint while modules remain missing; product manufacturing identity; unsupported comparative or compliance claim."
+  required_metadata: "All qualifiers, original source/recipient boundaries, P/Q version, gross custody balances, S/F/O/T, provider scope and module completeness."
+  required_quality_disclosure: "Unbound identities; missing actual BOM/quantity/background; partial boundary, unknown presence and zero-Q pools; calibration and all historical replacement corrections."
+  update_trigger: "SKU/BOM/seal/route/source changes, added powered test or cell, new module evidence, late acceptance/return or asset-lifetime revision."
+data_sources:
+  - id: "un-cpc3-62152"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0, code62152 explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62152"
+    used_for: "Classification includes group482 and group483; this scope selects only a group483 subset."
+  - id: "un-cpc3-48314"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0, goods subclass48314 and group483 hierarchy. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/48314"
+    used_for: "Binoculars are optical instruments within group483; classification only, not proof of kit material, process or retail channel."
+  - id: "celestron-nature-dx-spec"
+    type: "handbook"
+    reference: "Celestron, Nature DX 8x42mm Roof Binoculars 71332, official description/specifications. https://www.celestron.com/products/nature-dx-8x42mm-roof-binoculars"
+    used_for: "Independent manufacturer example: coated BaK-4 glass optics, rubber-armoured polycarbonate body, nitrogen and distinct accessories. No class-default BOM/mass, no-cell proof, original packaging or supplier/site conformity inferred."
+  - id: "nikon-p3-spec"
+    type: "handbook"
+    reference: "Nikon, PROSTAFF P3 8x42/10x42 official specification. https://imaging.nikon.com/sport-optics/lineup/binoculars/prostaff/prostaff_p3_x42/index.html"
+    used_for: "8×42/10×42 example roof-prism configurations, coated glass, reinforced polycarbonate/rubber construction and contained nitrogen distinction; no full-kit mass, BOM, no-cell proof, retail factor or treatment capability inferred."
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapter9, printed p63 / PDF p65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General subdivision and physical allocation principles only; fixed service/asset/transport/cleaning formulae are explicit PCR design requirements, not claimed standard quotations or full-standard conformity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:763a1592211a081882ea0d4d7c2e5cd606777737433432c6b31e84102b1be1cf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6041"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6041
+          line: 55
+          column: 1
+        end:
+          offset: 14177
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original sealed actual supplier kit received at store; no rework before acceptance. |\n| starting_condition_role | foreground service gate |\n| product_classification_scope | Narrower group483 optical complete kits only; group482 precision/control goods are outside this route. |\n| recursive_input_rule | Do not recurse through another retail service; retain its evidenced actual source boundary and exclude overlap in completion_sum. |\n| upstream_dataset_requirement | Actual complete supplier kit supply including original inbound, partitioned by S/F/O/T; verified electricity and treatment providers. |\n| disclosure | Partial incremental boundary, actual source/recipient states, zero-output pools and all mandatory completion gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_class | all processes | Admit only new factory-sealed complete passive nitrogen-filled roof-prism binocular kits with coated glass optical elements, a rubber-armoured polycarbonate housing and mechanical focus, no cells/electronics/stabilization. Fix manufacturer/model, magnification, objective diameter, glass/coating composition, body reinforcement and rubber formulation, focus mechanism, contained-gas inventory, accessories and complete package BOM separately for each stratum; collect actual original configuration and no-cell proof from its own supplier. Unknown composition is a declared completion gap, not permission to assume Nikon or Celestron values. Different brands/models may reuse this same receipt/storage/exterior-check/paperless-counter/final-acceptance method because it treats intact whole kits without optical transformation; they require their own quantities, source vectors and treatment admission. No Porro/non-polycarbonate/other-gas/powered/digital/used/opened route, optical test/calibration/filling/repair/demo/cleaning, delivery or online fulfilment is admitted. Supplier evidence must cover optical glass manufacture/coating, prism and housing/accessory production, mechanical assembly, nitrogen sealing and original complete-kit packing; no invented process recipe or mass fraction. The retail function is correct complete-kit physical handover with final-valid acceptance under actual policy; optical performance and duration remain declared actual configuration, not guaranteed by this service. | nikon-p3-spec; celestron-nature-dx-spec |\n| boundary_route | all processes | Apply only after supplier specification/BOM and full-store plus landlord survey confirm passive non-stabilized optics without cell/electronics, sealed contained nitrogen, no optical bench/calibration lamp/target, no demonstrator, no lens-cleaning media, no printed receipt/label or retailer packaging. This route admits only all-electric unconditioned dry premises: no combustion fuel, refrigerant equipment, refrigerated stock, heat network or gas service anywhere in the allocated site/landlord boundary. Record equipment register, utility contracts and dated walkthrough; an unknown or present excluded source blocks this route, never establishes zero. Nitrogen sealed inside the device is not an elementary emission. | nikon-p3-spec |\n| boundary_gate | failed_kit; gross_handover; continuing_transfer; kit_waste | Keep each original kit ID and supplier lot through every receipt, handover and return. Original complete manufacturing and supplier-to-store inbound transport belong together at first store receipt and are conserved once per original ID as S/F/O/T responsibility: S finally valid customer product, F retailer loss/condemnation or externally retained nonaccepted product, O open stock, T signed continuing supplier/other-system responsibility. A resale changes that SAME original owner, never creates manufacture again. The failed_kit input is the actual F supply share, including original accessories/package and inbound transport once; it is not excluded as a custody satellite. S background stays in the downstream customer product system, O stays deferred with the original source, and T carries its signed background onward; a supplier return cannot erase it. Retain the full original source vector by source ID; component splits require verified supplier vectors conserving that boundary, never arbitrary mass fractions. |  |\n| boundary_physical | gross_handover; continuing_transfer; kit_waste | Use a goods-only custody count balance: C_close = C_open + R_supplier + R_customer - H_gross - X_continue - D_condemn - L_missing. All terms are actual event counts; supplier receipt and customer return are separate gross inflows. H_gross includes every physical customer handover including unaccepted and repeat handovers, so never subtract external_nonaccepted again. X_continue contains mutually exclusive actual supplier/internal-system outward events, not background-only owner changes. Condemnation moves goods to held waste internally; held-waste close = held-waste open + D_condemn - W_dispatch_count, with actual waste dispatch not deducted twice from goods. Reconcile original IDs, counts and measured whole-kit kg independently. Only gross_handover and continuing_transfer physical product outputs are custody satellites excluded from co-product characterization; service and failed_kit input remain characterized. Lost goods and external nonacceptance have named final recipient/state and responsibility; neither automatically creates waste dispatch. |  |\n| boundary_native | all inventory rows | Keep original factual source object/configuration g separate from final beneficiary h and final Q. For every exchange r preserve native A_gr, original positive denominator D_g, property/unit, stage, version and complete source boundary. If source q_gr=A_gr/D_g, multiply by the actual evidenced native activity n_gh once to obtain attributable raw A_ghr; source denominator/activity units must match. For an already raw shared pool A_gr instead allocate A_ghr=A_gr*d_gh/sum_h(d_gh), using the fixed causal driver and ALL beneficiaries including unused operational responsibility; do not multiply an already attributed provider vector again. X denotes an evidenced component source, not an assumed fraction of a kit: complete supplier-kit adoption and supplier-verified component reconstruction are exclusive; sum component X vectors must conserve the original boundary, with explicit nonoverlap of manufacture, original packaging, inbound, operations, maintenance and treatment. Raw source restoration and g-to-h attribution precede one final division by Q; unknown or zero native denominators with positive sources block normalization. Returns, stock carryover, re-entry, revocation and resale preserve original source identity and replace responsibility versions; they never erase already occurred retail handling, storage, transport or treatment. Processing on each actual event remains in its original operational pool, with cross-pool responsibility reconciliation rather than avoided-production credits. |  |\n| boundary_complete | all processes | This is a partial incremental counter-service dataset. Before a complete retail claim, mandatory completion modules are whole-premises lighting/fan/IT utility remainder, building/fixtures/shelves/security/checkout/network capital, cleaning and sanitary activity, actual return/transfer/waste transport, and waste treatment. All necessary actual devices, cleaners, media, carriers and maintenance enter named atomic bilingual cards/protocols and synced projection before completeness. No generic other-input row is allowed. Fixed calculation rules completion_energy, completion_assets, completion_cleaning, completion_transport and completion_sum govern those modules; absence must be evidenced and signed across site/landlord/provider boundaries. Unknown modules remain incomplete. The measured POS electricity is disjoint from the utility remainder; exclude it from a parent only when wiring/meter evidence shows that parent includes it. No subtraction from an independent disjoint meter. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 8
+              column: 1
+            end:
+              offset: 389
+              line: 8
+              column: 116
+          text: "# Factory-sealed passive nitrogen-filled roof-prism binocular kit counter retail service in a non-specialized store"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6041
+              line: 55
+              column: 1
+            end:
+              offset: 6062
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20222"
+      family: "allocation"
+      span:
+        start:
+          offset: 20222
+          line: 189
+          column: 1
+        end:
+          offset: 22037
+          line: 196
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_pool | all processes | Declare pool P prospectively by store, same SKU/kit version, sealed route, calendar interval and acceptance horizon. Retain closed, idle, refused, reversed, failed and zero-sale periods in the same configuration pool. No successful-period selection. Q is the count of DISTINCT original kit IDs with final-valid acceptance in P at the stated cut-off; revoke acceptance even without a physical return, but retain acceptance for purely financial refunds/discounts. Do not subtract revocations again from that distinct final-valid set. One original resold kit yields at most one final service. Late events replace original-pool Q, numerator and S/F/O/T history with actual dates, not a new charge in the resale pool. Q=0 leaves the entire raw pool unnormalizable and reportable. |  |\n| allocation_direct | pos_electricity; all completion modules | Subdivide and directly meter before allocation. For shared sources, separate measured active, idle and fixed-component numerator pools first and reconcile their same-unit sum to the parent. Allocate each pool using its own causal same-unit driver over ALL actual beneficiaries: active checkout seconds, reserved idle seconds, occupied floor-area×hours for premises, or device-reservation hours for IT. Record causality and positive/known total driver; never add unlike drivers or discard zero-driver periods. Allocate a fixed/idle pool by observed reservation duration including closed periods; if no beneficiary/reservation evidence exists, completeness is blocked. Sum only compatible attributed exchange amounts, then divide by Q once. No turnover/revenue allocation or avoided-production credit. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 8
+              column: 1
+            end:
+              offset: 389
+              line: 8
+              column: 116
+          text: "# Factory-sealed passive nitrogen-filled roof-prism binocular kit counter retail service in a non-specialized store"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20222
+              line: 189
+              column: 1
+            end:
+              offset: 20262
+              line: 189
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43247"
+      family: "validation"
+      span:
+        start:
+          offset: 43247
+          line: 230
+          column: 1
+        end:
+          offset: 45679
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_class_native | all inventory rows | Enforce boundary_class and boundary_native using each actual configuration/BOM/source and native units; reject cross-brand factor copying, a generic count as product identity, duplicate whole-kit/component X, mismatched D_g, incomplete all-beneficiary allocation or cancellation of previously occurred processing. Every selected card must be instantiated as one exact kit/service/carrier; no single specimen UUID extends across unlike class members. | nikon-p3-spec; celestron-nature-dx-spec |\n| validate_reference | retail_service | Require exact same SKU/kit version and sealed state, Q final-valid original-ID set, dates/horizon and evidence of supplier passive/no-cell configuration. Require a declared value with traceable evidence for EVERY required reference qualifier: store/non-specialized channel, supplier and original kit/seal ID, actual complete kit/package BOM, manufacturer/model and optical/material/focus configuration, native g/h/A/D/X ledger, P dates/acceptance horizon, final-valid Q set, S/F/O/T ownership, actual meter boundary, partial modules and source versions. A missing or unknown qualifier makes the reference incomplete; an example specification cannot fill that gap. Reference display must equal retail_service selected name; it is a service identity, not binocular manufacture. | nikon-p3-spec |\n| validate_responsibility | all processes | Require goods and held-waste balances, signed continuing recipients, conserved original source S/F/O/T, original F input and original inbound once. Nonaccepted external retention does not count as accepted service or automatic retailer waste. Late revocation corrects original numerator and Q even without return. Gross customer handovers are never reduced again by already included nonacceptance. |  |\n| validate_modules | all inventory rows | Check each final basis.kind is reference_flow, amounts use common Q, process/protocol scope is one existing ID and sources resolve. Complete claims require compatible source restoration, no duplicate source IDs, full historical asset correction, empty/idle transport and cleaning source/whole-carrier reconciliation. Unknowns or opened/damaged-content state require specific atomic bilingual extension and recheck, not an assumed zero or a silently broader kit card. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 8
+              column: 1
+            end:
+              offset: 389
+              line: 8
+              column: 116
+          text: "# Factory-sealed passive nitrogen-filled roof-prism binocular kit counter retail service in a non-specialized store"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43247
+              line: 230
+              column: 1
+            end:
+              offset: 43269
+              line: 230
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_class"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 6962
+          line: 70
+          column: 1
+        end:
+          offset: 8547
+          line: 70
+          column: 1586
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 8548
+          line: 71
+          column: 1
+        end:
+          offset: 9321
+          line: 71
+          column: 774
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 9322
+          line: 72
+          column: 1
+        end:
+          offset: 10431
+          line: 72
+          column: 1110
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_physical"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 10432
+          line: 73
+          column: 1
+        end:
+          offset: 11570
+          line: 73
+          column: 1139
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_native"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 11571
+          line: 74
+          column: 1
+        end:
+          offset: 13126
+          line: 74
+          column: 1556
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "boundary_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 13127
+          line: 75
+          column: 1
+        end:
+          offset: 14175
+          line: 75
+          column: 1049
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_20222"
+      source_span:
+        start:
+          offset: 20335
+          line: 193
+          column: 1
+        end:
+          offset: 21150
+          line: 193
+          column: 816
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_20222"
+      source_span:
+        start:
+          offset: 21151
+          line: 194
+          column: 1
+        end:
+          offset: 22035
+          line: 194
+          column: 885
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_class_native"
+      identity_kind: "explicit"
+      unit_id: "normative_43247"
+      source_span:
+        start:
+          offset: 43342
+          line: 234
+          column: 1
+        end:
+          offset: 43882
+          line: 234
+          column: 541
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_43247"
+      source_span:
+        start:
+          offset: 43883
+          line: 235
+          column: 1
+        end:
+          offset: 44716
+          line: 235
+          column: 834
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_43247"
+      source_span:
+        start:
+          offset: 44717
+          line: 236
+          column: 1
+        end:
+          offset: 45163
+          line: 236
+          column: 447
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_modules"
+      identity_kind: "explicit"
+      unit_id: "normative_43247"
+      source_span:
+        start:
+          offset: 45164
+          line: 237
+          column: 1
+        end:
+          offset: 45677
+          line: 237
+          column: 514
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 6041
+          line: 55
+          column: 1
+        end:
+          offset: 6062
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6041"
+      source_span:
+        start:
+          offset: 6090
+          line: 59
+          column: 1
+        end:
+          offset: 6889
+          line: 66
+          column: 132
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20222"
+      source_span:
+        start:
+          offset: 20222
+          line: 189
+          column: 1
+        end:
+          offset: 20262
+          line: 189
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43247"
+      source_span:
+        start:
+          offset: 43247
+          line: 230
+          column: 1
+        end:
+          offset: 43269
+          line: 230
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:763a1592211a081882ea0d4d7c2e5cd606777737433432c6b31e84102b1be1cf"
+  generated_content_sha256: "sha256:8fcb67c16f806be1744719914010220a1d58da43ada3c7df8167f31290523a9d"

@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-paper-and-paperboard
 title:
-  en-US: "Non-specialized store retail trade services, of paper and paperboard"
-  zh-CN: null
-status: scaffold
+  en-US: Mixed-store retail services for original sealed 500-sheet A4 80 gsm white copier-paper reams
+  zh-CN: 原封500张A4 80克每平方米白色复印纸令包混合店零售服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,116 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62194"
-    title: "Non-specialized store retail trade services, of paper and paperboard"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of paper and paperboard
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending_independent_review
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: failed_ream
+      selected_flow: Original sealed 500-sheet A4 80 gsm white copier-paper ream at supplier dispatch
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify actual same-SKU complete paper/inner-wrapper dispatch BOM/vector excluding outer carton/inbound and source-parent F count; no manufacturing dataset exists in catalogue.
+    - row_id: carton_input
+      selected_flow: Complete corrugated shipping carton for copier-paper reams at supplier dispatch
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify full actual carton construction/BOM and first-open source kg with separate inbound.
+    - row_id: paper_retail_service
+      selected_flow: Mixed-store retail of sealed 500-sheet A4 80 gsm white copier-paper reams
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify actual homogeneous original-SKU physical mixed-store route/acceptance and final Q count.
+    - row_id: supplier_return_ream
+      selected_flow: Intact unopened original copier-paper ream handed back to supplier
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify actual intact unopened custody state and named recipient; custody quantity never proves background ownership.
+    - row_id: external_retained_ream
+      selected_flow: Intact unopened original copier-paper ream retained externally without final valid acceptance
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify actual intact unopened custody state and named recipient; custody quantity never proves background ownership.
+    - row_id: damaged_ream_waste
+      selected_flow: Discarded copier-paper ream with original inner wrapper, as collected
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify receiver acceptance of actual constituents/state, net scale evidence and matching finally completed full treatment; retain all failed attempts.
+    - row_id: carton_waste
+      selected_flow: Discarded flattened corrugated copier-paper shipping carton
+      status: unverified
+      completion_condition: Obtain retained original public flow response and exact-hash receipt; verify official EN/ZH name, direction/type, actual object/state/medium and property/unit chain; bind only a matching real UUID. Verify receiver acceptance of actual constituents/state, net scale evidence and matching finally completed full treatment; retain all failed attempts.
+  source_gaps:
+    - Actual local lot fibre/filler/sizing/coating, complete inner wrapper and outer-carton BOM, measured moisture/mass and original supplier LCI vectors remain unverified. Corporate FolioSheet/Reels coated/uncoated descriptions do not prove this CutSize SKU coating.
+    - Fairmart is only a parsed product/channel lead; raw response is an application shell. Actual on-site mixed assortment, shelf selection, cashier route and no-plant/no-print/no-bag exclusions require dated foreground proof.
+    - Mandatory support and atomic extensions require cp_support/c_complete before a complete RETAIL dataset. Selected rows and their direct public observations are enumerated in verified_flow_identities_current; reference property and unit support is recorded in current_reference_support. Identity does not establish actual occurrence, quantities, supplier backgrounds or independent scientific/translation approval. Unbound rows remain explicit.
+  verified_flow_identities_current:
+    - row_id: site_ac
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      inventory_unit: MJ
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      localized_name_status: official_zh_baseName
+      limitation: Explicitly adopt the existing single NCV energy property for the actual point-of-use AC card; preserve measured inventory unit and raw quantity. Actual quantity, source state, collection protocol and provider/LCIA boundary evidence remain required.
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 8
+    selected_rows: 1
+    unbound_rows: 7
+    unbound_row_ids:
+      - failed_ream
+      - carton_input
+      - paper_retail_service
+      - supplier_return_ream
+      - external_retained_ream
+      - damaged_ream_waste
+      - carton_waste
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  product_family_scope:
+    status: authored_candidate_pending_independent_review
+    brand_eligibility: brand_independent
+    rule_id: b_product_family
+    evidence_limit: Commercial examples are not class-wide defaults or complete BOM/LCI; actual homogeneous supplier/configuration strata and independent substantive review remain required
+updated_at_utc: 2026-10-30T10:47:23.417Z

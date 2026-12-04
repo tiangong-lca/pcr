@@ -1,23 +1,8 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-sports-goods-incl-bicycles
-title:
-  en-US: "Non-specialized store retail trade services, of sports goods (incl. bicycles)"
-  zh-CN: null
-status: scaffold
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +13,156 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62155"
-    title: "Non-specialized store retail trade services, of sports goods (incl. bicycles)"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of sports goods (incl. bicycles)
+    mapping_type: narrower
+title:
+  en-US: Counter retail service for original matched pairs of fixed-weight rubber-coated cast-iron hex dumbbells in non-specialized stores
+  zh-CN: 非专营店原始配对定重橡胶包覆铸铁六角哑铃的柜台零售服务
+status: candidate
+content_maturity: authored_methodology
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: failed_original
+      process_id: retail
+      direction: input
+      flow_type: product
+      selected_flow: Original matched fixed-weight rubber-coated cast-iron hex dumbbell pair with full supplier packaging at store receiving gate
+      selected_flow_zh: 到店收货门带完整供应包装的原始配对定重橡胶包覆铸铁六角哑铃
+      unit: Item(s)
+      completion_protocol: cp_ownership
+      completion_calculation: native_source
+      completion_condition: Actual complete original matched-pair source for this manufacturer/weight/head-handle-rubber/package/lot and receiving gate; manufacturing, full original packaging and inbound stage inventory with native A_g/D_g, component X_g_c and conserved S/F/O/T responsibility. A catalogue specification or generic steel flow cannot substitute. Before binding personally read official original direct response, actual public state, exact bilingual names/type/material/state/medium/property/unit and matching hash receipt; collect actual quantity/provider boundary. Unresolved until exact per-instance verification; no shared case UUID.
+    - row_id: service_output
+      process_id: retail
+      direction: output
+      flow_type: product
+      selected_flow: Counter retail service for one original matched fixed-weight rubber-coated cast-iron hex dumbbell pair
+      selected_flow_zh: 一个原始配对定重橡胶包覆铸铁六角哑铃的柜台零售服务
+      unit: Item(s)
+      completion_protocol: cp_service
+      completion_calculation: calc_core
+      completion_condition: Actual service Product Flow matching one final-valid two-member original-pair counter handover under this incremental service gate, Number of items / Item(s); a dumbbell goods flow does not identify the service. Before binding personally read official original direct response, actual public state, exact bilingual names/type/material/state/medium/property/unit and matching hash receipt; collect actual quantity/provider boundary. Unresolved until exact per-instance verification; no shared case UUID.
+    - row_id: customer_pair
+      process_id: custody
+      direction: output
+      flow_type: product
+      selected_flow: Complete unused original matched rubber-coated cast-iron hex dumbbell pair handed to customer
+      selected_flow_zh: 交给顾客的完整未使用原始配对橡胶包覆铸铁六角哑铃
+      unit: Item(s)
+      completion_protocol: cp_custody
+      completion_calculation: calc_core
+      completion_condition: Actual Product Flow for the same complete unused original pair at intact customer handover; verify two members, head/rubber/handle materials, gate and actual package state; physical satellite only without duplicate manufacture. Before binding personally read official original direct response, actual public state, exact bilingual names/type/material/state/medium/property/unit and matching hash receipt; collect actual quantity/provider boundary. Unresolved until exact per-instance verification; no shared case UUID.
+    - row_id: supplier_pair
+      process_id: custody
+      direction: output
+      flow_type: product
+      selected_flow: Complete unused original matched rubber-coated cast-iron hex dumbbell pair in intact original supplier package returned to supplier
+      selected_flow_zh: 完整原供应包装内退给供应商的完整未使用原始配对橡胶包覆铸铁六角哑铃
+      unit: Item(s)
+      completion_protocol: cp_custody
+      completion_calculation: calc_core
+      completion_condition: Actual Product Flow for the complete unused original pair inside intact original supplier packaging at actual supplier return; exact package BOM and recipient/gate required. Opened/damaged return needs separate-state extension; physical return alone does not prove T responsibility. Before binding personally read official original direct response, actual public state, exact bilingual names/type/material/state/medium/property/unit and matching hash receipt; collect actual quantity/provider boundary. Unresolved until exact per-instance verification; no shared case UUID.
+    - row_id: external_damaged
+      process_id: custody
+      direction: output
+      flow_type: product
+      selected_flow: Complete original matched rubber-coated cast-iron hex dumbbell pair with cracked rubber coating retained by external customer
+      selected_flow_zh: 外部顾客留置橡胶包覆开裂的完整原始配对橡胶包覆铸铁六角哑铃
+      unit: Item(s)
+      completion_protocol: cp_custody
+      completion_calculation: calc_core
+      completion_condition: Actual Product Flow for same complete original pair whose rubber coating is cracked at the actual outward event, all heads/handles remain attached with no shedding; recipient/final state/F-or-written-T owner required; not a waste flow. Before binding personally read official original direct response, actual public state, exact bilingual names/type/material/state/medium/property/unit and matching hash receipt; collect actual quantity/provider boundary. Unresolved until exact per-instance verification; no shared case UUID.
+    - row_id: damaged_pair_waste
+      process_id: custody
+      direction: output
+      flow_type: waste
+      selected_flow: Complete original matched rubber-coated cast-iron hex dumbbell pair waste with documented metal handles
+      selected_flow_zh: 完整原始配对橡胶包覆铸铁六角哑铃废物，金属手柄有据
+      unit: kg
+      completion_protocol: cp_waste
+      completion_calculation: calc_core
+      completion_condition: Actual Waste Flow matching two complete damaged cast-iron/rubber/chrome-finished-metal dumbbells of this stratum, net kg excluding every package/container, actual formulation/handle substrate, receiver and nonoverlapping transport/treatment source. No nominal weight, material fraction or generic metal-waste proxy. Before binding personally read official original direct response, actual public state, exact bilingual names/type/material/state/medium/property/unit and matching hash receipt; collect actual quantity/provider boundary. Unresolved until exact per-instance verification; no shared case UUID.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_evidence:
+    - Actual supplier original pair/BOM/full-package/inbound source vectors and all site quantities require first-dataset collection; no original LCI inferred from product specification.
+    - Mandatory completion modules and forbidden-support absence evidence remain required before complete-service use.
+  scientific_review: pending
+  identity_observation_note: AC original personally reread with its 2026-11-24T09:24:04.375Z response and matching exact hash witness; historical state100 identity only, not a fresh remote state or supplier LCI. Historical Count/Mass/Energy property and unit-group originals and archive integrity independently reread.
+  verified_flow_identities_current:
+    - row_id: ac_input
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 7
+    selected_rows: 1
+    unbound_rows: 6
+    unbound_row_ids:
+      - failed_original
+      - service_output
+      - customer_pair
+      - supplier_pair
+      - external_damaged
+      - damaged_pair_waste
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  class_boundary_repair:
+    author_id: /root/cpc62155_scope_author
+    class: Original supplier-matched pairs of fixed-weight rubber-coated cast-iron hex dumbbells with permanent chrome-finished metal handles; one homogeneous stratum per dataset
+    status: independently_repaired_candidate_pending_shared_integration
+    independent_reviewer: /root/cpc62155_scope_reviewer
+    evidence_limits: XPRT pair specification, independent Body-Solid construction and partial REP pair example do not establish full actual class admission, site channel, source inventory or measured masses; singles/multi-pair sets excluded
+    mapping_relation: narrower; shared ADR/catalog serial update pending coordinator
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62155-20261126.md; candidate state does not establish scientific or publication approval.
+updated_at_utc: 2026-10-28T05:13:00.238020Z

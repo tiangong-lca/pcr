@@ -1,3 +1,6 @@
+import {tryBuildBinarySearch} from './search-binary-build.ts';
+import {readBinaryManifest,readBinaryDependencies,unpackBinaryFile} from '../lib/search-binary.ts';
+import {normalizeSearchWire} from "../lib/search-sorted.ts";
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
 import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
@@ -914,9 +917,26 @@ async function generate() {
     }
   }
   for (const { language, recordCount, logicalWires, layout } of plannedSearches) {
+    if(layout.gzipBytes>4_000_000||layout.manifest.schemaVersion===14){
+      const binary=tryBuildBinarySearch(logicalWires,commit,language);
+      if(binary&&binary.gzipBytes<layout.gzipBytes){
+        const fetchAsset=async(asset:{url:string})=>{const file=binary.files.find(f=>f.descriptor.url===asset.url);if(!file)throw Error('Missing binary search artifact.');return file.payload;};
+        const dependencies=await readBinaryDependencies(binary.manifest,fetchAsset,sha256,decodeBrotliSearchPack);
+        for(const file of binary.manifest.files){const restored=await unpackBinaryFile(binary.manifest,file,await fetchAsset(file),dependencies,sha256,decodeBrotliSearchPack);const expected=logicalWires.slice(file.firstLogicalShard,file.firstLogicalShard+file.logicalShardCount).map(normalizeSearchWire);if(JSON.stringify(restored.map(v=>JSON.stringify(v)))!==JSON.stringify(expected))throw Error('Binary search source equivalence failed.');}
+        for(const f of binary.files)write('public'+f.descriptor.url.slice('/generated'.length),Buffer.from(f.payload));
+        write('public/search/'+language+'/manifest.json',binary.manifestText);
+        const asset={url:`/generated/search/${language}/manifest.json`,bytes:Buffer.byteLength(binary.manifestText),gzipBytes:gzipSync(binary.manifestText,{level:9}).length,records:0,sha256:sha256(binary.manifestText)};
+        readBinaryManifest(binary.manifest,language);
+        const shards=binary.files.map(f=>({...f.descriptor,records:binary.manifest.files.find(p=>p.url===f.descriptor.url)?.records??0}));
+        report.search.push({language,records:recordCount,rawBytes:binary.rawBytes,gzipBytes:binary.gzipBytes,shards,manifest:asset,logicalShardCount:logicalWires.length});
+        console.log(JSON.stringify({event:'search-index-size',language,rawBytes:binary.rawBytes,gzipBytes:binary.gzipBytes,shards:logicalWires.length,physicalFiles:shards.length,records:recordCount,schemaVersion:16}));
+        continue;
+      }
+    }
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
     for (const {descriptor, payload} of layout.files) {
-      const expected = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
+      const sourceWires = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
+      const expected = layout.manifest.schemaVersion === 14 ? sourceWires.map(normalizeSearchWire) : sourceWires;
       const restored = await unpackSearchFile(layout.manifest, descriptor, Buffer.from(payload), sha256, decodeBrotliSearchPack);
       if (restored.length !== expected.length || restored.some((data, index) => JSON.stringify(data) !== expected[index]))
         throw new Error("Search transport does not restore exact logical bytes");

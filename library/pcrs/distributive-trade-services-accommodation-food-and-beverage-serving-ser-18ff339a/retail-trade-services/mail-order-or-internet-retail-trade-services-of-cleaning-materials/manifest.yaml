@@ -1,23 +1,14 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.mail-order-or-internet-retail-trade-services-of-cleaning-materials
 title:
-  en-US: "Mail order or Internet retail trade services, of cleaning materials"
-  zh-CN: null
-status: scaffold
+  en-US: Goods-inclusive online retail fulfilment of factory-closed aqueous
+    mineral-abrasive scouring cream bottles
+  zh-CN: 原厂闭合瓶装水性矿物研磨去污乳的含商品网络零售履约
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +19,438 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62376"
-    title: "Mail order or Internet retail trade services, of cleaning materials"
-    mapping_type: exact
+    title: Mail order or Internet retail trade services, of cleaning materials
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: original_goods
+      selected_flow: Complete factory-closed bottle of aqueous mineral-abrasive
+        scouring cream at supplier finished-goods gate
+      selected_flow_zh: 供应商成品边界的完整原厂闭合瓶装水性矿物研磨去污乳
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Number of items
+      unit: Item(s)
+      collection_protocol_id: cp_goods
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_goods: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: online_endpoint
+      selected_flow: Reserved online retail endpoint availability service
+      selected_flow_zh: 预留网络零售端点可用服务
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Time
+      unit: h
+      collection_protocol_id: cp_services
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_services: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: payment_account
+      selected_flow: Retail payment-processing account availability service
+      selected_flow_zh: 零售支付处理账户可用服务
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Time
+      unit: h
+      collection_protocol_id: cp_services
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_services: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: warehouse_cell
+      selected_flow: Reserved warehouse fulfilment capacity-cell service
+      selected_flow_zh: 预留仓储履约容量单元服务
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Time
+      unit: h
+      collection_protocol_id: cp_services
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_services: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: merchant_admin
+      selected_flow: Merchant order-and-claim administration work service
+      selected_flow_zh: 商家订单及申诉行政工作服务
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Person time
+      unit: person*h
+      collection_protocol_id: cp_services
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_services: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: customer_order
+      selected_flow: Household online ordering and responsible return-preparation work service
+      selected_flow_zh: 家庭网络下单及责任退货准备工作服务
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Person time
+      unit: person*h
+      collection_protocol_id: cp_services
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_services: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: road_freight
+      selected_flow: Road parcel freight transport
+      selected_flow_zh: 公路包裹货运
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Transport work
+      unit: t*km
+      collection_protocol_id: cp_freight
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_freight: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: rail_freight
+      selected_flow: Rail parcel freight transport
+      selected_flow_zh: 铁路包裹货运
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Transport work
+      unit: t*km
+      collection_protocol_id: cp_freight
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_freight: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: sea_freight
+      selected_flow: Sea parcel freight transport
+      selected_flow_zh: 海运包裹货运
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Transport work
+      unit: t*km
+      collection_protocol_id: cp_freight
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_freight: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: air_freight
+      selected_flow: Air parcel freight transport
+      selected_flow_zh: 航空包裹货运
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Transport work
+      unit: t*km
+      collection_protocol_id: cp_freight
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_freight: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: customer_vehicle
+      selected_flow: Passenger-car collection or responsible return transport
+      selected_flow_zh: 乘用车提货或责任退货运输
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Vehicle distance
+      unit: km
+      collection_protocol_id: cp_freight
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_freight: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: carton
+      selected_flow: Corrugated fibreboard shipping carton
+      selected_flow_zh: 瓦楞纤维纸板运输箱
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_pack
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_pack: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: paper_fill
+      selected_flow: Crumpled recycled-paper void fill
+      selected_flow_zh: 皱化再生纸填充物
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_pack
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_pack: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: pp_tape
+      selected_flow: Pressure-sensitive polypropylene-film carton-sealing tape
+      selected_flow_zh: 压敏聚丙烯薄膜封箱胶带
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_pack
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_pack: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: label
+      selected_flow: Finished pressure-sensitive paper shipping-label assembly with
+        release liner
+      selected_flow_zh: 带离型底纸的成品压敏纸质运输标签组合
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Number of items
+      unit: Item(s)
+      collection_protocol_id: cp_pack
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_pack: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: containment_bag
+      selected_flow: Heat-sealable polyethylene secondary-containment bag
+      selected_flow_zh: 可热封聚乙烯二次围护袋
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_pack
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_pack: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: absorbent_pad
+      selected_flow: Cotton woven spill-wiping cloth
+      selected_flow_zh: 棉质机织泄漏擦拭布
+      process_id: retail_scouring
+      direction: input
+      flow_type: product
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_pack
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_pack: official direct-response plus receipt/hash
+        and exact EN/ZH type/property-unit/state/compartment; independently
+        verified full native source profile and collected quantities. No
+        concrete flow UUID is verified."
+    - row_id: whole_bottle_waste
+      selected_flow: Bag-contained damaged scouring-cream bottle with retained cream
+        suspension
+      selected_flow_zh: 袋内围护的含残留膏乳悬浮物破损研磨去污乳瓶
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: liquid_waste
+      selected_flow: Separated aqueous mineral-abrasive scouring-cream waste
+      selected_flow_zh: 已分离水性矿物研磨去污乳废物
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: empty_bottle_waste
+      selected_flow: Emptied original scouring-cream-bottle assembly with attached cap
+        and label
+      selected_flow_zh: 附瓶盖标签的已倒空研磨去污乳原瓶组合废物
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: pad_waste
+      selected_flow: Scouring-cream-contaminated cotton woven wiping cloth
+      selected_flow_zh: 受研磨去污乳污染的棉质机织擦拭布废物
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: board_waste
+      selected_flow: Discarded corrugated shipping carton with actually attached label
+        and tape
+      selected_flow_zh: 附实际标签胶带的弃置瓦楞运输纸箱
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: paper_waste
+      selected_flow: Discarded recycled-paper void fill
+      selected_flow_zh: 弃置再生纸填充物
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: liner_waste
+      selected_flow: Peeled silicone-coated paper label release liner
+      selected_flow_zh: 已剥离硅涂层纸质标签离型底纸
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: bag_waste
+      selected_flow: Separated scouring-cream-contaminated polyethylene containment bag
+      selected_flow_zh: 已分离受研磨去污乳污染的聚乙烯围护袋
+      process_id: retail_scouring
+      direction: output
+      flow_type: waste
+      property: Mass
+      unit: kg
+      collection_protocol_id: cp_residual
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_residual: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."
+    - row_id: retail_output
+      selected_flow: Goods-inclusive online retail fulfilment for one finally retained
+        conforming factory-closed bottle of aqueous mineral-abrasive scouring
+        cream
+      selected_flow_zh: 含商品负荷的水性矿物研磨去污乳原厂闭合瓶装商品最终合格保留网络零售履约
+      process_id: retail_scouring
+      direction: output
+      flow_type: product
+      property: Number of items
+      unit: Item(s)
+      collection_protocol_id: cp_entitlement
+      status: unbound_candidate
+      completion_condition: "Apply identity_completion to each actual
+        original/formulation/mineral-grade/particle-size/configuration/state/re\
+        ceiver instance and cp_entitlement: official direct-response plus
+        receipt/hash and exact EN/ZH type/property-unit/state/compartment;
+        independently verified full native source profile and collected
+        quantities. No concrete flow UUID is verified."

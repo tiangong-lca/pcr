@@ -1,3 +1,4 @@
+import {readBinaryManifest,readBinaryDependencies,unpackBinaryFile,type BinaryAsset} from './search-binary.ts';
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import { readSearchManifest, unpackSearchFile, searchUtf8, SEARCH_RAW_LIMIT } from "./search-pack.ts";
 import { searchTerms } from "./search-terms.ts";
@@ -41,7 +42,15 @@ async function load(language:string):Promise<SearchShard[]> {
  if(!response.ok)throw new Error("Search index is unavailable.");
  const manifestText=await response.text();
  const manifest:unknown=JSON.parse(manifestText);
- if(record(manifest)&&(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12)&&Object.hasOwn(manifest,"files")){
+ if(record(manifest)&&manifest.schemaVersion===16){
+  const parsed=readBinaryManifest(manifest,language);
+  const digest=async(bytes:Uint8Array)=>"sha256:"+Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes.slice().buffer)),byte=>byte.toString(16).padStart(2,"0")).join("");
+  const fetchAsset=async(file:BinaryAsset)=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch(file.url,{signal:controller.signal});if(!response.ok)throw Error('Search binary asset is unavailable.');const chunks:Uint8Array[]=[];let total=0;const reader=response.body?.getReader();if(!reader)throw Error('Search binary body is unavailable.');try{while(true){const next=await reader.read();if(next.done)break;total+=next.value.length;if(total>file.bytes){await reader.cancel();throw Error('Search binary asset exceeds its bound.');}chunks.push(next.value);}}finally{reader.releaseLock();}if(total!==file.bytes)throw Error('Search binary asset length mismatch.');const bytes=new Uint8Array(total);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}return bytes;}finally{clearTimeout(timer);}};
+  const dependencies=await readBinaryDependencies(parsed,fetchAsset,digest,decodeBrotliSearchPack),shards:SearchShard[]=[];
+  for(const file of parsed.files){const members=await unpackBinaryFile(parsed,file,await fetchAsset(file),dependencies,digest,decodeBrotliSearchPack);for(const data of members)shards.push(await importShard(data,4,language));}
+  return shards;
+ }
+ if(record(manifest)&&(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12||manifest.schemaVersion===13||manifest.schemaVersion===14)&&Object.hasOwn(manifest,"files")){
   if(Object.hasOwn(manifest,"shards")||Object.hasOwn(manifest,"termDictionary"))throw new Error("Invalid search manifest.");
   const parsed=readSearchManifest(manifest,language);
   if(searchUtf8(manifestText).byteLength+parsed.files.reduce((sum,file)=>sum+file.bytes,0)>SEARCH_RAW_LIMIT)throw new Error("Invalid search transport.");

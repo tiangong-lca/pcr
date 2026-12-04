@@ -1091,7 +1091,7 @@ without queries, including the actual default chapter anchor. This stays within 
 live-request deadline and size bounds. A compile-only or locally emulated result cannot replace
 that future live acceptance.
 
-## Scoped upstream intake: search transports v8 through v12
+## Scoped upstream intake: search transports v8 through v14
 
 Search manifest version 8 uses envelope `schemaVersion: 4` and
 `encoding: "v4-columnar-new-reuse-ranked-split-vlq"`. It retains the original
@@ -1232,3 +1232,112 @@ previous generated artifact set. The v10 corpus audit additionally verifies the 
 exact inner v7/v8/v9 bytes before the same export and query comparisons.
 Final combined-source generation, complete
 export/browser verification and product resource gates remain mandatory.
+
+### Disjoint posting tails (v13)
+
+V13 preserves the v12 first-appearance dictionary and exact logical wire order.
+It may encode supported posting tails as bounded combinatorial ranks. Disjoint
+ascending lists over canonical numeric record IDs can share the bounded subset
+space after reserving each list's first ID. Unsupported lists retain their
+original v12 representation. Ranks are exact BigInt values for up to 256
+records. The reader verifies the original lengths, record identity, rank range,
+channel ownership and hashes before import. V13 retains the v12 cap of 56
+logical members per pack and the same raw and gzip budgets.
+
+### Sorted-key search transport (v14)
+
+When the retained v7–13 layouts exceed a language budget, the planner may compare
+v14 over the same logical source-text buckets and bounded physical groups. This
+is a versioned normalization exception to the original-export-order guarantees
+of v1–13, not permission to weaken their readers or rewrite historical artifacts.
+The generator decodes each v4 wire and sorts only the outer `[term, slots]` pairs
+of each supported FlexSearch `*.map` by deterministic UTF-16 lexicographic order.
+Every unique term keeps its complete score vector, null slots and posting IDs in
+their original order. Export-key order, non-map exports, complete records,
+logical bucket membership/order, tokenizer, per-bucket thirty-candidate cutoff,
+URL deduplication and final result ranking remain unchanged. Changing posting
+order or merging logical indexes is outside this exception.
+
+The normalization step checks the complete term-to-ordered-slots mapping against
+the original export. Old unsorted export/wire bytes and hashes are **not** claimed
+to be recoverable without their permutation; v14 receipts instead authenticate
+the canonical normalized wire. Exact compression roundtrip of that normalized
+wire and equivalence to the original search semantics are separate requirements.
+The tests compare old native-engine and decoded-normalized query results,
+including ordered common/multiword, CJK, identifier and absent-term queries.
+A replacement golden or newly computed hash alone does not establish equivalence.
+
+The schema-10 `v8-sorted-disjoint-brotli-base64` physical envelope uses the existing
+v13 score/posting channels and a per-pack sorted dictionary. Its front coding
+stores each term's longest common prefix length and remaining suffix. Lengths
+use UTF-16 code units; JSON preserves suffix surrogate code units exactly. The
+reader rejects malformed/noncanonical VLQs, invalid prefix lengths, duplicates,
+out-of-order terms, invalid references and inconsistent channel ownership before
+accepting restoration. Each map uses increasing sorted dictionary IDs, encoded
+as nonnegative gaps with an initial previous ID of minus one. Native column
+fallbacks participate in the same numbering and restoration rules. No old-order
+permutation table is stored. Restoration reconstructs the canonical first-appearance
+v8 representation and then reuses the existing authenticated score/posting and
+logical-wire verifier before engine import.
+
+V14 retains quality 11 / LGWIN 22 Brotli and at most 256 logical members per physical
+pack. For two-pack layouts, the planner also samples five evenly spaced positions
+in the feasible cut interval, retaining every previous layout candidate. A cut
+must satisfy both packs' member and summed restored-wire byte limits. Selection
+compares the complete manifest plus all files; logical shard membership and order
+are unchanged. The complete manifest plus all physical files remain subject to the existing
+20,000,000-byte raw and 4,000,000-byte gzip per-language budgets. Each pack also
+retains all physical, coded, canonical-inner, summed restored-wire and numeric
+expansion limits. It does not introduce a per-query budget, single unbounded
+physical pack, on-demand query routing or a search backend. Existing formats remain
+readable; the source-bound Worker, codec closure and selected artifacts must be
+delivered together. Local size experiments do not establish full browser, build,
+performance or publication qualification; the exact-source CI checks remain required.
+
+The capacity audit enforces the same 256-member limit as the v14 planner and
+readers. V12 and v13 retain their 56-member limit.
+
+### Whole-language binary fallback (v16)
+
+Manifest v16 is a lossless whole-language fallback alongside retained readers v1–14;
+v15 remains reserved for the separate demand-shard proposal. It changes neither
+logical source-text bucket membership/order nor query limits, scoring, posting
+order, result records, tokenization, URL deduplication or ranking. Complete manifest,
+shared dictionary, optional posting-alias table and every binary pack count toward
+the unchanged 20,000,000-byte raw / 4,000,000-byte gzip language limits. Each pack
+retains both reduced and final summed restored-wire bounds and exact final wire
+SHA-256/length identities. There is no per-query budget substitution.
+
+Only exactly equal ordered score/posting vectors with at least eight total posting
+IDs may share a representative term. The alias table restores every original term
+before importing any engine. Missing targets, duplicate terms, wrong identities or
+unbounded restoration fail; no vocabulary is truncated. Dictionary terms common to
+all packs are stored once; private terms remain per pack. Both sets restore the
+canonical sorted dictionary before the existing v14/v13/v8 verification chain.
+
+Record fields are stored by column, with an optional description prefix referring
+to its own complete title. Field names/order, strings and records restore exactly.
+Arithmetic columns explicitly select original/count-rescaling/integer-context/
+record-count models and one-/two-symbol order; selected models are shared by Node
+and the emitted Worker. Existing transports retain their original model defaults.
+Node-only bounded Brotli candidates choose complete-frame gzip size; the browser
+always uses the existing authenticated, bounded Brotli WASM decoder.
+
+A binary response starts with `PCRB`, an unsigned big-endian 32-bit JSON header
+length (1–65,535), that UTF-8 header and one complete Brotli stream. The manifest
+binds physical SHA-256 and byte lengths; each header binds source commit, language,
+kind, decoded SHA-256 and a positive decoded size no greater than 20,000,000. Pack
+headers additionally bind the canonical inner bytes and reduced logical identities.
+Trailing/truncated compressed bytes, invalid headers, cross-source/language assets
+and mismatched restored identities are rejected. Search files require revalidation
+and `no-transform`; binary bytes are read via fetch rather than navigation or JSON
+parsing. Manifest and dependencies are not private authoring state.
+
+Generation compares every restored final wire to the current normalized source
+wire. Export verification independently authenticates all dependency bytes, imports
+every final index, and rechecks complete manifest-inclusive accounting. The Worker
+imports all restored original buckets in order before returning results. Failed
+initialization clears its promise; binary asset reads have a 15-second bound and
+reject excess streamed bytes before concatenation. Tests must retain old-reader,
+corruption/retry and ordered-query equivalence coverage. Local prototypes or size
+measurements alone do not qualify the actual browser/export product.

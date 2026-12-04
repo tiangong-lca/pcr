@@ -1,23 +1,14 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.mail-order-or-internet-retail-trade-services-of-pharmaceutical-products
 title:
-  en-US: "Mail order or Internet retail trade services, of pharmaceutical products"
-  zh-CN: null
-status: scaffold
+  en-US: Mail-order retail of sealed single-ingredient immediate-release
+    paracetamol tablets
+  zh-CN: 原封单方普通速释对乙酰氨基酚片邮送零售
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +19,286 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62373"
-    title: "Mail order or Internet retail trade services, of pharmaceutical products"
-    mapping_type: exact
+    title: Mail order or Internet retail trade services, of pharmaceutical products
+    mapping_type: narrower
+updated_at_utc: 2026-11-26T06:18:04.695013Z
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  author_review:
+    by: /root/cpc62373_shared_author
+    scope: Author self-check only; independent methodology review pending.
+  unresolved_flow_identities:
+    - row_id: goods_pack
+      selected_flow: Complete sealed blister-and-carton pack of single-ingredient
+        immediate-release paracetamol tablets
+      selected_flow_zh: 单方普通速释对乙酰氨基酚片完整原封泡罩纸盒包装
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: Item(s)
+      collection_protocol_id: cp_goods
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Complete sealed blister-and-carton
+        pack of single-ingredient immediate-release paracetamol tablets; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_goods source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: mailer
+      selected_flow: Corrugated paper shipping mailer with integral paper-lock closure
+      selected_flow_zh: 带纸质自锁闭合结构的瓦楞纸邮寄盒
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: kg
+      collection_protocol_id: cp_pack
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Corrugated paper shipping mailer with
+        integral paper-lock closure; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_pack source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: label
+      selected_flow: Printed pressure-sensitive paper shipping-label assembly with
+        silicone-coated paper release liner
+      selected_flow_zh: 带硅涂层纸质离型底纸的已印刷纸质压敏运输标签组件
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: kg
+      collection_protocol_id: cp_pack
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Printed pressure-sensitive paper
+        shipping-label assembly with silicone-coated paper release liner; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_pack source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: electricity
+      selected_flow: Electricity at pharmaceutical retail premises meter
+      selected_flow_zh: 药品零售场所计量表处电力
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: kWh
+      collection_protocol_id: cp_site
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Electricity at pharmaceutical retail
+        premises meter; match status/type/state/compartment/property/unit and
+        official EN/ZH names, actual cp_site source model/hash/native
+        denominator and configuration. Retain candidate/unbound until all
+        conditions close; no generic UUID substitution."
+    - row_id: water
+      selected_flow: Mains water supplied to pharmaceutical retail premises
+      selected_flow_zh: 供应药品零售场所的自来水
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: kg
+      collection_protocol_id: cp_site
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Mains water supplied to pharmaceutical
+        retail premises; match status/type/state/compartment/property/unit and
+        official EN/ZH names, actual cp_site source model/hash/native
+        denominator and configuration. Retain candidate/unbound until all
+        conditions close; no generic UUID substitution."
+    - row_id: building
+      selected_flow: Complete pharmaceutical retail fulfilment building capital asset
+      selected_flow_zh: 完整药品零售履约建筑资本资产
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: Item(s)
+      collection_protocol_id: cp_site
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Complete pharmaceutical retail
+        fulfilment building capital asset; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_site source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: workstation
+      selected_flow: Complete manual order-packing workstation capital asset
+      selected_flow_zh: 完整人工订单包装工作站资本资产
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: Item(s)
+      collection_protocol_id: cp_site
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Complete manual order-packing
+        workstation capital asset; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_site source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: cloud_compute
+      selected_flow: Reserved virtual CPU-core provision service
+      selected_flow_zh: 预留虚拟CPU核心提供服务
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: core*h
+      collection_protocol_id: cp_provider
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Reserved virtual CPU-core provision
+        service; match status/type/state/compartment/property/unit and official
+        EN/ZH names, actual cp_provider source model/hash/native denominator and
+        configuration. Retain candidate/unbound until all conditions close; no
+        generic UUID substitution."
+    - row_id: cloud_storage
+      selected_flow: Reserved digital byte-storage provision service
+      selected_flow_zh: 预留数字字节存储提供服务
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: byte*h
+      collection_protocol_id: cp_provider
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Reserved digital byte-storage
+        provision service; match status/type/state/compartment/property/unit and
+        official EN/ZH names, actual cp_provider source model/hash/native
+        denominator and configuration. Retain candidate/unbound until all
+        conditions close; no generic UUID substitution."
+    - row_id: network_active
+      selected_flow: Active digital data-transfer provision service
+      selected_flow_zh: 活动数字数据传输提供服务
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: GB
+      collection_protocol_id: cp_provider
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Active digital data-transfer provision
+        service; match status/type/state/compartment/property/unit and official
+        EN/ZH names, actual cp_provider source model/hash/native denominator and
+        configuration. Retain candidate/unbound until all conditions close; no
+        generic UUID substitution."
+    - row_id: network_reserved
+      selected_flow: Reserved digital network-bandwidth provision service
+      selected_flow_zh: 预留数字网络带宽提供服务
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: Mbit/s*h
+      collection_protocol_id: cp_provider
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Reserved digital network-bandwidth
+        provision service; match status/type/state/compartment/property/unit and
+        official EN/ZH names, actual cp_provider source model/hash/native
+        denominator and configuration. Retain candidate/unbound until all
+        conditions close; no generic UUID substitution."
+    - row_id: carriage
+      selected_flow: Ambient road parcel-carriage service
+      selected_flow_zh: 常温公路包裹运输服务
+      process_id: retail_tablets
+      direction: input
+      flow_type: product
+      unit: tkm
+      collection_protocol_id: cp_carriage
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Ambient road parcel-carriage service;
+        match status/type/state/compartment/property/unit and official EN/ZH
+        names, actual cp_carriage source model/hash/native denominator and
+        configuration. Retain candidate/unbound until all conditions close; no
+        generic UUID substitution."
+    - row_id: retail_service
+      selected_flow: Mail-order retail of sealed single-ingredient immediate-release
+        paracetamol tablets
+      selected_flow_zh: 原封单方普通速释对乙酰氨基酚片邮送零售
+      process_id: retail_tablets
+      direction: output
+      flow_type: product
+      unit: Item(s)
+      collection_protocol_id: cp_orders
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Mail-order retail of sealed
+        single-ingredient immediate-release paracetamol tablets; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_orders source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: waste_medicine
+      selected_flow: Intact rejected sealed paracetamol blister-and-carton pack for treatment
+      selected_flow_zh: 送处理的完整拒收原封对乙酰氨基酚泡罩纸盒包装
+      process_id: retail_tablets
+      direction: output
+      flow_type: waste
+      unit: kg
+      collection_protocol_id: cp_waste
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Intact rejected sealed paracetamol
+        blister-and-carton pack for treatment; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_waste source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: waste_carton
+      selected_flow: Waste corrugated shipping mailer with actually attached
+        paper-label face and adhesive
+      selected_flow_zh: 带实际附着纸标签面材及胶黏剂的废瓦楞纸邮寄盒
+      process_id: retail_tablets
+      direction: output
+      flow_type: waste
+      unit: kg
+      collection_protocol_id: cp_waste
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Waste corrugated shipping mailer with
+        actually attached paper-label face and adhesive; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_waste source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: waste_liner
+      selected_flow: Peeled silicone-coated paper shipping-label release liner for treatment
+      selected_flow_zh: 送处理的已剥离硅涂层纸质运输标签离型底纸
+      process_id: retail_tablets
+      direction: output
+      flow_type: waste
+      unit: kg
+      collection_protocol_id: cp_waste
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Peeled silicone-coated paper
+        shipping-label release liner for treatment; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_waste source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: waste_label
+      selected_flow: Unused rejected complete printed paper shipping-label assembly
+        for treatment
+      selected_flow_zh: 送处理的未使用完整已印刷纸质运输标签组件不合格品
+      process_id: retail_tablets
+      direction: output
+      flow_type: waste
+      unit: kg
+      collection_protocol_id: cp_waste
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Unused rejected complete printed paper
+        shipping-label assembly for treatment; match
+        status/type/state/compartment/property/unit and official EN/ZH names,
+        actual cp_waste source model/hash/native denominator and configuration.
+        Retain candidate/unbound until all conditions close; no generic UUID
+        substitution."
+    - row_id: wastewater
+      selected_flow: Pharmaceutical retail premises cleaning wastewater
+      selected_flow_zh: 药品零售场所清洁废水
+      process_id: retail_tablets
+      direction: output
+      flow_type: waste
+      unit: kg
+      collection_protocol_id: cp_waste
+      completion_condition: "identity_completion: read an official direct record and
+        hash-bound receipt for this exact Pharmaceutical retail premises
+        cleaning wastewater; match status/type/state/compartment/property/unit
+        and official EN/ZH names, actual cp_waste source model/hash/native
+        denominator and configuration. Retain candidate/unbound until all
+        conditions close; no generic UUID substitution."

@@ -18,3 +18,13 @@ test('arithmetic channels reject invalid alphabets, padding, truncation and expa
  const budget={remaining:100};decodeSearchChannel(valid,budget);assert.equal(budget.remaining,100-19-2);
  assert.throws(()=>decode({...valid,data:valid.data.replace(/^./,c=>c==='A'?'B':'A')}),/Invalid/);
 });
+
+test('versioned numeric models preserve VLQ rows and retain strict canonical validation',()=>{
+ const rows=['AABBCDEFGHIAAAA','ggBggCggDggE','AAAAABBBBBCCCCCDDDDD',''];
+ for(const model of ['original','counts','semantic','record']as const)for(const order of [1,2]as const){
+  const records=[12,65,127,1];const encoded=encodeSearchChannel(rows,order,model,records);
+  assert.deepEqual(decodeSearchChannel(encoded,{remaining:20_000_000},order,model,records),rows);
+  assert.throws(()=>decodeSearchChannel({...encoded,bits:0},{remaining:20_000_000},order,model,records));
+ }
+ assert.throws(()=>encodeSearchChannel(rows,1,'record',[0,65,127,1]));
+});

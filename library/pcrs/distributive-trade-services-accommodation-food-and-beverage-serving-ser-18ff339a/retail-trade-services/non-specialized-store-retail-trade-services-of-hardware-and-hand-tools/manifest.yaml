@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-hardware-and-hand-tools
 title:
-  en-US: "Non-specialized store retail trade services, of hardware and hand tools"
-  zh-CN: null
-status: scaffold
+  en-US: Mixed-assortment store counter retail service for factory-packed steel-body manual side cutters with polymer grips
+  zh-CN: 混合商品门店柜台交付原厂包装钢制本体聚合物握柄手动侧切钳的零售服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,99 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62165"
-    title: "Non-specialized store retail trade services, of hardware and hand tools"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of hardware and hand tools
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - failed_original
+    - retail_service
+    - rejected_external
+    - supplier_handoff
+    - failed_pack_waste
+  unresolved_evidence:
+    - Bind each unresolved row to a direct official flow record matching complete object, type, state, property/unit and actual route; never use a property UUID as a flow.
+    - retail_service requires a specific final-accepted retail-service Product flow; failed_original requires the complete actual factory-packed tool with actual supplier lot/BOM and full receiving-gate vector; no invented packaging or composition.
+    - rejected_external and supplier_handoff need exact unopened whole-package state and recipient/responsibility records; failed_pack_waste needs actual whole mixed carrier and signed constituent/state acceptance with full treatment boundary.
+    - Complete all mandatory support modules with actual atomic bilingual cards, correct single-process protocols, raw/normalized denominators, original sources and full historical asset corrections before a complete dataset.
+    - AC flow and count/energy property/unit support are independently read historical official observations; they do not establish live availability, provider LCI or field quantities.
+  methodology_review_required: true
+  translation_review_required: true
+  verified_flow_identities_current:
+    - row_id: store_electricity
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+  current_identity_coverage:
+    inventory_rows: 6
+    selected_rows: 1
+    unbound_rows: 5
+    unbound_row_ids:
+      - failed_original
+      - retail_service
+      - rejected_external
+      - supplier_handoff
+      - failed_pack_waste
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  class_boundary_repair:
+    status: independent_class_review_candidate
+    class: Complete new dry factory-packed steel-body single-pivot manual side/diagonal wire cutters with hardened opposed edges and non-insulating polymer grips; one tool per original package
+    noninsulating_admission: Affirmative actual manufacturer specification or signed configuration declaration is required; absent VDE marking is insufficient and unknown insulation status blocks admission.
+    configuration_strata: Separate manufacturer/model/lot/steel-forming-hardening-finish/grip/spring/package/region native supplier source and final homogeneous beneficiary pool; brands and specimens are examples only
+    excluded_routes: Powered; compound/ratchet/hydraulic; bolt/plastic-only/combination/gripping; live-work insulated; bare grips/non-steel; parts/mixed kits; specialized/remote retail; delivery; repair/demonstration/use; changed states need disjoint extension
+    source_responsibility: Preserve original g/native A/D/component X, S/F/T/O, final beneficiary h and Q once; whole-package/component source exclusivity and complete historical asset replacements
+    evidence_limits: BAHCO and KNIPEX are construction cases, not actual site or lot full BOM/LCI, supplier quantities, safety/conformity limits or universal defaults. KNIPEX PDF original visually read; text extraction corruptions retained.
+  identity_completion_conditions: Each listed unbound row requires a separate actual manufacturer/model/material-route/grip/spring/package/state instance under identity_instances, official original/receipt/hash/name/type/state/property/unit/medium, exact source/treatment native vector and same-process protocol before complete dataset use. Reference display equals retail_service output display. Preserve exact valid AC identity; never copy a specimen UUID across unlike instances.
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62165-20261126.md; candidate state does not establish scientific or publication approval.

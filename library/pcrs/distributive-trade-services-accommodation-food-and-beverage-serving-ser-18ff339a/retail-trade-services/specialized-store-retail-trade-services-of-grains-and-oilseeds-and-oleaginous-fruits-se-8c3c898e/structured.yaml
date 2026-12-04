@@ -1,10 +1,1227 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62211"
-  title: "Specialized store retail trade services, of grains and oilseeds and oleaginous fruits, seeds and animal feed"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.specialized-store-retail-trade-services-of-grains-and-oilseeds-and-oleaginous-fruits-se-8c3c898e"
+  classification_refs: "CPC3.0 62211; specialist subset of cereals/animal-feed trade, not the entire leaf"
+  covered_products: "Specialist counter service for original sealed bags of single-ingredient whole Avena sativa oats for horse feeding, meeting scope_gate; brand and bag size are configuration parameters"
+  excluded_products: "Other cereals/oilseeds/seeds/feeds; seed use; food; crimped/rolled oats; open/repacked sales; wholesale; online/pickup transaction"
+  representative_product: "KBC Quality Sourced Whole Oats - 50 lbs, SKU61-608T is a commercial evidence case only, not an eligibility or quantity default; every manufacturer/lot requires its own scope_gate evidence"
+  production_route: "Receipt; intact ambient dry shelf holding; physical counter purchase; final acceptance; returns/losses"
+  market_state: "Actual original sealed bag; moisture and biological condition measured, not presumed inert"
+functional_unit:
+  what: "Counter retail service of one qualified original bag"
+  how_much: "One finally accepted distinct original bag service"
+  how_well: "Actual lot, whole-grain state, label, fill, moisture and supplier acceptance specification verified under service_gate"
+  how_long_or_cycle: "Receiving to final customer acceptance, with original-pool corrections for later returns"
+  reference_flow_link: "service_out"
+system_boundary:
+  rules:
+    - rule_id: scope_gate
+      applies_to: "retail"
+      rule: "Admit only physical specialist horse-feed retail premises with staff/owner-assisted choice and counter purchase of one homogeneous actual single-ingredient whole Avena sativa oats for horse feeding original bag. Verify the narrow related-goods range and staff/owner assistance under UN group622, using dated premises trade/department records, transaction and acceptance, supplier label, Avena sativa species, intended horse-feed use, actual lot and verified absence of additives/preservatives, whole unrolled/uncrimped grain state, bag closure/liner/label/BOM and receiving condition. The supplier webpage proves a commercial candidate only; online order, pickup reservation, wholesale, mixed non-specialist store, seed/germination use, human food and processed blends are outside this route. Unverified evidence blocks applicability; no invented current local stock or pure-oats composition. This ambient route additionally requires evidence of no heating, cooling, stationary combustion or refrigerant equipment throughout the whole period and ALL direct/shared served areas, including landlord services, closed periods and temporary/standby configurations. Verify actual equipment inventories, landlord contracts/service records and interval inspections; unknown is not0. Any occurrence requires reviewed actual atomic cards and fixed quantity/attribution methods before applicability; current power_method covers electricity only and does not establish complete coverage of other utilities. The reusable class excludes rolled, crimped, pelleted, blended or human-food/seed-use oats. No brand, SKU or nominal bag fill is prescribed. Another manufacturer with the same admitted grain/state/route uses these fixed methods with its own g, actual measurements and source vectors. Define configuration g before collection by manufacturer/site/region, species/cultivar, grain/hull and cleaning/conditioning state, ingredient/additive declaration, lot, pack material/liner/closure/label, measured net wet fill/moisture, storage and acceptance specification. Any additive or mixed-feed formulation is outside this single-ingredient class. Collect actual supplier release/label, lot identity and pack BOM plus observed receiving/acceptance evidence for every g; the commercial example establishes none of these for another lot. Keep original-count Q, S/F/T/O and actual sources W/I, biological fluxes, freight and shared services separated by g, source version and period; do not average raw bags with different fills or substitute 50 lb for actual mass. Apply the existing fixed collection/allocation/normalization methods within each stratum; cross-stratum aggregation requires actual totals divided by the same final-valid service count once and disclosure of the mix. Unknown class evidence blocks applicability, unknown quantities remain missing."
+      source_ids:
+        - un-cpc62211
+        - un-cpc622
+        - kbc-whole-oats
+    - rule_id: service_gate
+      applies_to: "service_out"
+      rule: "Start at physical acceptance into retailer custody; end at documented customer acceptance of the same intact original bag with legible lot/date, verified declared formulation, actual net fill and recorded moisture/quality state. Qualify using supplier lot acceptance specification and actual validated sampling/test methods, not invented numeric limits. No feeding, animal nutrition result or future shelf-life guarantee is the service. Q counts distinct original_bag_ID with final-valid acceptance at cutoff. Revocation removes that ID even without physical return; purely financial adjustment with valid acceptance does not. Resale/repeated checkout/internal transfer never creates a second final service. Retain original event dates and replace the original owner/pool/version after late corrections."
+      source_ids: []
+    - rule_id: pool_gate
+      applies_to: "retail"
+      rule: "Prospectively freeze period, geography, same formulation/pack configuration and all failed/idle/closed-day cohorts in one pool. Retain zero-sale cohorts; Q=0 makes the entire pool unnormalizable. Do not erase losses by choosing only successful days. No mass or price conversion of heterogeneous bags into service count."
+      source_ids: []
+    - rule_id: goods_responsibility
+      applies_to: "failed_original"
+      rule: "For each complete original j retain W_j at supplier dispatch (actual grain/cleaning/conditioning without additives plus complete original bag manufacture/packing), and separate I_j actual inbound to receiving. Verified stage separation is mandatory for a bundled provider. Its CURRENT responsibility is one-hot: S_j+F_j+T_j+O_j=1, each value0 or1; S=finally valid original bag, F=finally failed/damaged/sacrificed or event-confirmed missing complete original, T=intact transferred responsibility with named continuation, O=pending. Replace every old owner/pool/version on status correction; do not sum old states. N_F=sum F_j whole bags; failed_original=N_F/Q expands mean_W_F=sum(F_j*W_j)/N_F once, and separate I_F=sum(F_j*I_j) is included once through freight_completion. N_F=0 requires evidenced absence and no mean calculation. Successful W_S/I_S NEVER enter incremental retail, including a completed incremental footprint. Only an explicitly separate GOODS system adds sum(S_j*W_j)/Q and sum(S_j*I_j)/Q once to its own boundary, excluding duplicates. Natural moisture/respiration shrinkage in a still-valid original leaves that original S and the GOODS system carries its entire dispatch W_j/I_j; retail retains actual handling and exterior flux. Wet/dry physical losses never split this whole-kit vector. Opened/partitioned goods require reviewed separate actual grain/package source vectors and typed Product cards before use; no arbitrary common fraction. Supplier-return T continuation cannot create a new physical exchange or manufacturing input."
+      source_ids: []
+    - rule_id: physical_ledger
+      applies_to: "supplier_return; retained_failure; feed_waste"
+      rule: "Maintain separate typed goods ledgers u=count_bags, wet_feed_kg, packaging_kg. For each u: predicted_close_u=open_u+received_u+actual_customer_returns_u+actual_supplier_returns_u+internal_in_u-internal_out_u-gross_customer_handover_u-signed_supplier_handover_u-condemned_u-sacrificed_u-confirmed_missing_u+delta_u. At whole-store rollup internal_in/out cancel by shared transfer_ID. delta_count=0; delta_pack=measured packaging state change (unknown cannot be0); delta_feed=measured same-lot moisture/dry-state mass change under moisture_method, excluding all separately recorded removals/samples. Condemned and sacrificed are exclusive full-original goods-to-held-waste events; no additional sample removal from goods after sacrifice. Held-waste predicted_close_kg=open_kg+actual_condemnation/sacrifice_carrier_kg+returned_consignment_kg-actual_dispatch_kg-confirmed_missing_waste_kg+measured_delta_held_kg; internal waste transfers cancel; measured_delta_held_kg is actual held-carrier wet-state change, excluding dispatch/returns/sample removals, and remains unknown without measured state evidence. Actual custody/removal of destructive samples stays in held-waste or an actual sample-removal destination; add that actual measured terminal term once. residual_u=observed_close_u-predicted_close_u: positive excess, negative shortage; confirmed missing with event evidence is separate from unexplained signed residual. Investigate without clamp. No-movement acceptance edit changes neither ledger. supplier_return counts the unique (original_bag_ID, signed real handover_event_ID) pair once per real original-bag movement, so repeated real movement may count again but creates no W_j. retained_failure is distinct original IDs in final external intact failed custody at cutoff, a stock-state output, not another movement."
+      source_ids: []
+    - rule_id: waste_boundary
+      applies_to: "feed_waste"
+      rule: "M_W=sum unique carrier_ID/state_ID net_kg finally actually completely treated with a matching whole-carrier complete-treatment provider, each final carrier counted once. feed_waste amount M_W/Q uses this final same-state treatment handoff boundary. Direct net consignment weighing excludes external transport container and is not reduced by stock, composition or original-source fractions. Actual complete carrier includes original feed+bag; no second component waste. All dispatch attempts/returns, including repeated movement of one carrier, are ONLY custody QA quantities. Rejection/receipt/partial processing are not full treatment; freight_completion retains all real failed/return trips and partial processing source vectors, with actual changed-state atomic cards before completeness. A status-only receipt correction replaces a record without movement. Held/confirmed-missing waste is not fictional treated output."
+      source_ids: []
+    - rule_id: biological_completion
+      applies_to: "co2_air; oxygen_air; water_air; condensate"
+      rule: "Use moisture_method for water and biology_method for actual CO2, O2 and H2O quantities throughout all actual stock exposure. Whole grains are active; original closure is not proof of sterility, constant moisture or zero respiration. Record lot/species/formulation, time, temperature/RH, insects/mould/heat/odour and supplier acceptance/expiry criteria. Actual change below/above supplier criteria is observed, never invented numerical limits. No onsite drying/fumigation/refrigeration/cleaning/open-pack selling is admitted without reviewed route extension. Natural shrinkage does not split W_j; goods_responsibility controls one-hot source state. Measurements/identifiability unknown block completeness. Collection-only scientific instrument manufacture is excluded as data-acquisition overhead; actual store production equipment/utilities remain included."
+      source_ids: []
+    - rule_id: module_completion
+      applies_to: "retail"
+      rule: "Partial core requires actual inbound/return/failure/partial-treatment freight and sources, structural/shelf/cart/checkout/actual production equipment manufacture/installation, operation, maintenance and end-of-life, digital/consumables and biological carriers. Complete incremental retail adds those modules and failed-original W/I once, NEVER successful S manufacture/inbound. Extra actual exchanges use typed atomic cards and one-process protocol views with source_ID/stage/event and fixed methods below; a missing module is incomplete. Presence/absence needs actual inspections/records, not blank or unknown0. No complete retail claim before all actual modules close. Heating/cooling/stationary combustion/refrigerant equipment remain subject to scope_gate whole-period/all-shared-area absence evidence; the electricity module is not their substitute."
+      source_ids: []
+    - rule_id: module_math
+      applies_to: "all inventory rows"
+      rule: "Keep raw source X or normalized z with original D0 in exact exchange/property/unit. Restore X=z*D0 ONLY normalized mode; raw mode X unchanged. Allocate source to measured consignment then actual original/asset owner exactly once under freight_completion, or relevant fixed method. Remove exact source_ID/stage/event/version overlaps. Add only compatible identical-exchange/property/unit raw numerators; final divide Q once. A displayed card already divided Q is restored to its source raw numerator before aggregation. Original receiving/background state revision replaces all linked original pool/version contributions, never adds a second copy. Unknown source segmentation, denominator or coverage blocks completeness."
+      source_ids: []
+    - rule_id: asset_method
+      applies_to: "retail"
+      rule: "For actual complete model/BOM asset k, measure each historical beneficiary exposure e_h: structure/shelf=served area*time, cart/checkout/powered equipment=reserved device-time. Provisional f_h,V=e_actual_h/L_expected,V; manufacturing/installation attribution=W_asset*f_h,V. At each lifetime revision replace EVERY historical allocation A_h,V with W_asset*e_actual_h/L_new,V, post delta_h=A_new-A_old to original owner/pool/version; never restart manufacturing. At retirement E=sum_all historical e_actual_h, final f_h=e_actual_h/E, replace EVERY prior f_h,V and reconcile fractions1, including closed/failed/idle beneficiaries. Maintenance actual event source and asset freight/end-of-life source have separate vectors, allocated by the same final all-history f_h for asset-wide events; measured exclusive repair event beneficiaries use actual event reserved-time/all-event-time, with documented scope, then final historical correction if coverage changes. No retirement-period residual shortcut. Operation uses power_method, not another manufacture fraction. Terminal complete-device net weighing already excludes removed parts; direct weighing and BOM reconstruction exclusive. Carrier whole net kg*final f_h once, never manufacture fraction again; a complete-contract provider requires exact model/unit/D0/stage exclusions and removes matching duplicates."
+      source_ids: []
+    - rule_id: digital_method
+      applies_to: "retail"
+      rule: "Network/source interval: R_b=X_sourceh*(endpoint_reserved_sec_b/all_endpoint_reserved_sec), where X_sourceh is actual interval source-hours times verified per-source-hour vector; all endpoints include idle/failed reservations. Basket/admin event e: R_b=X_event_e*processing_sec_b/sum_all_processing_sec_e. Capture c: frozen g_cb=actual disjoint beneficiary footprint_area*time/sum_all_footprint_area*time for timestamped capture including empty reservations; R_capture_b=sum_c actual_per_capture_vector_c*g_cb, source unit and original D0 verified. No capture production from storage totals. Storage interval t: allocate storage-only X_storage_t to capture c by actual bytes_c*retention_h_ct/sum_all(bytes*retention_h), then to original b by frozen g_cb ONCE. Direct storage-per-capture measurement and aggregate byte*time are exclusive modes per source_ID. Future retention never changes capture production or original map. Preserve capture/source/storage IDs and versions, all beneficiaries and positive measured denominators; unknown undecomposed source or maps blocks completeness."
+      source_ids: []
+    - rule_id: moisture_method
+      applies_to: "failed_original; co2_air; oxygen_air; water_air; condensate"
+      rule: "Use oven-transfer coulometric Karl Fischer water assay, not loss-on-drying. For every actual lot/state/receiving/return/cutoff stratum randomly select documented distinct sacrificial original bags, weigh calibrated complete gross kg, recover and weigh full actual body/closure/liner/label tare kg and its moisture state; derive matching unopened fill with measured tare-distribution uncertainty. Homogenize a representative sealed wet-feed portion and weigh independent sealed aliquots; oven-transfer vapor to coulometric cell. w=(titrated_water_kg-matched_empty_vial_water_kg)/aliquot_wet_kg, blank once. Fix temperature by recorded stepwise oven-temperature scan to a water-release plateau with demonstrated no decomposition/volatile interference, verified certified-water recovery and matrix spike/replicate uncertainty; store actual scan steps, chosen temperature, time-to-endpoint, endpoint drift criterion and validation, no default parameters. Water-species specificity and representativity must pass before use; otherwise unknown. D=wet_feed_kg*(1-w), not conditioned mass. Sacrificial bags each become whole-original F; samples and residual carriers retain their own actual fate/quantity once. Destructive receiving/cutoff samples are distinct paired strata, never reuse consumed aliquots; map lot/time measured gross change and water assays to delta_feed with actual pairing/recovery/uncertainty, without inferring outdoor gases."
+      source_ids: []
+    - rule_id: power_method
+      applies_to: "electricity"
+      rule: "E=3.6*(K_direct+sum K_active*d_active_b/all_d_active+sum K_idle*d_reserved_b/all_d_reserved+sum K_fixed*a_time_b/all_a_time). K are actual disjoint kWh source pools. Direct measured circuit first; active variable device pools use measured active event device-seconds; idle equipment pools use measured reserved device-seconds including failed/empty reservations; fixed facility pools use measured served area*time. Actual source classification/circuit diagram fixes pool before allocation; no reclassification to select convenient driver. Positive known all-beneficiary denominators and complete source reconciliation mandatory, including idle/closed/zero-sale periods. If source driver all0, retain the full source as unresolved until evidenced actual reservation beneficiaries; do not drop it. Meter subtraction only for physically included submeter, no subtraction from disjoint meters."
+      source_ids: []
+    - rule_id: freight_completion
+      applies_to: "retail"
+      rule: "Each real loaded leg l: activity_tkm_l=sum(consignment_gross_kg_l/1000*distance_km_l), vehicle tare excluded; apply verified matching loaded-leg provider vector per tkm. Each actual empty leg: vehicle_km_l*provider_empty_per_vehiclekm. Each powered stationary idle interval: idle_h_l*provider_idle_per_vehicleh. alpha_empty_or_idle_c=reserved_vehicle_capacity_duration_c/all_reserved_vehicle_capacity_duration; R_c=R_source*alpha_c once, then R_j=R_c*consignment_to_original_share_j once. Three scopes are disjoint; if actual complete provider already includes an observed empty/idle stage, preserve contract and remove that exact second source, not drop the physical evidence. Loaded source vector R_l is allocated to consignment c by m_c*d_l/sum_all(m*d_l) ONLY after actual mass-capacity binding evidence; volume-capacity binding requires actual occupied loaded-volume*distance driver instead and matching provider capacity basis fixed from vehicle manifest, never modeller choice. Unknown binding/positive all-beneficiary denominator/provider scope is incomplete. Empty/idle source allocates by measured reserved vehicle-capacity*duration for all causal trip beneficiaries including failed/unused reservations, source->consignment shares sum1. Then consignment->original j share=gross_j/sum_all_gross for actual homogeneous original bags; if mixed dimensional load, use same proven occupied-capacity basis. Preserve carrier and consignment and original_ID separately. Original I_j follows one-hot goods_responsibility: I_F retail once, I_S GOODS only, I_T continuing receiver, I_O pending. Retail-initiated return/failure trips allocate to original service owner once irrespective S/F/T; asset transport uses asset_method lifetime beneficiaries; partial-treatment raw source vectors go by actual consignment/provider quantity to original carrier owner once. All failed/repeated real trips remain measured even if no final treatment."
+      source_ids: []
+    - rule_id: consumable_method
+      applies_to: "retail"
+      rule: "Every actual paper/cleaner/container source s has separate actual whole object/formulation W_s at dispatch, I_s inbound, measured source receipt quantity G_s in its own kg or complete-container count and persistent source_portion_ID. Paper first-use event j includes disjoint actual line rectangles (including failed/blank lines) plus exclusive/shared blank-cut area outside rectangles only; allocated paper sourcekg_j=actual_used_net_paperkg_j*area_bj/all_area_j, sum all areas reconciles actual paper. Actual cores/wrapping separate; coating stays paper. Cleaner first-use withdrawal sourcekg_bj=measured_original_formulation_withdrawal_kg_j*actual_cleaned_area_bj/all_cleaned_area_j; pre-use losses are separate measured sourcekg, owner is actual reserved storage area*time pool. Neither rinse-water nor dirt is original formulation kg. Source states unused_sealed/opened_residue/solution/film/tool/held_waste and cumulative final exports are exclusive current original-source portions; every transition replaces state, sum_current+sum_final=original_received, unknown not renormalized. First-use and pre-loss manufacturing/inbound ownership G_b/G_s assigned once; later rinse/film/tool transfers preserve original owner, no second W/I. Each complete disposable original container has separate actual count and full body/closure/liner/label BOM; W_container/I_container follows actual first-open beneficiary event by cleaned area shares (paper container by actual first-use paper-event shares), not formulationkg fraction. Reusable container follows asset_method. Actual complete service contracts may replace components only with verified same whole object/scope/unit/D0 and stage/event overlap removal. Every actual carrier dispatch/treatment follows waste_boundary; original sourcekg inside a carrier is distinct from whole wet carrierkg and provider consignmentkg. Add actual typed atomic rows with these fixed protocols before completeness; no undefined consumables selector. For each container_ID, first_open_event_ID and before_first_open_loss_event_ID are mutually exclusive. If the complete disposable original container is lost/damaged before first opening, attribute its whole W_container/I_container once by actual reserved-storage beneficiary share reserved_storage_area_time_b/all_reserved_storage_area_time, requiring a positive all-beneficiary denominator and event evidence. Damage after first use retains original ownership and adds only actual carrier/handling, never new manufacture/inbound. Current container_owner_state/version replaces history; manufacture/inbound assigned once per container, pending remains unresolved rather than0."
+      source_ids: []
+    - rule_id: biology_method
+      applies_to: "co2_air; oxygen_air; water_air; condensate"
+      rule: "Fixed full-exposure mode, no sampled-chamber extrapolation: log each actual original bag entry/exit/time/lot/state and instrument ALL actual stock-hours in two nonoverlapping control volumes nested (bag-stock, its air and its capture stocks) and room_only (remaining room air, capture and liquid stocks); the selected outer boundary is their union against actual outdoors through receiving/holding/handover/return/cutoff including actual retained failed/held-waste custody until final removal. Gaps or changed enclosure temperature/RH/pressure/handling not representative of actual stock block completeness. Measure calibrated absolute dry-gas mass-flow kg/h and species mass fractions for CO2/O2, plus H2O humidity-derived waterkg/h using actual pressure/temperature/humidity and validated calibration; wet-flow to dry-flow conversion uses measured water once, species_i_kg_h=drygas_kg_h*dry_species_massfraction_i; waterkg_h=measured_wetgas_kg_h-measured_drygas_kg_h, not the dry-gas species fraction. Cover ALL inlet/outlet/leak paths and initial/final air, captured species, whole condensate/liquid stocks. Matched empty bag-stock control retains identical air paths and measured blank-flow/state, never an assumed0. For i=CO2/O2/H2O, J_nested_loaded_i=sum_out kg_h-sum_in kg_h; J_nested_empty_i analogous from distinct matched empty control. Internal generation G_i=integral(J_nested_loaded_i-J_nested_empty_i)dt+nested_delta_air_i+nested_delta_capture_i+nested_nonair_to_room_i-room_only_nonair_to_nested_i+nested_nonair_to_exterior_i-exterior_nonair_to_nested_i; nested stock/nonair boundary terms are loaded-minus-matched-empty ONCE, never subtracted again. O2 consumption is -G_O2 if proven. Integrate each measured actual stock interval duration_h once; bag stock sets map by actual original_ID and measured complete-stock hours, no count/mass scaling or multiplying residence again. Internal G is NOT exterior emission. Independently measure actual outer room/outdoor absolute species/tracer flux y and air/capture/liquid stock terms; freeze all actual independent source profiles A and covariance C, use x=(A^T C^-1 A)^-1 A^T C^-1 y with full-rank/conditioning/recovery validation. Source vectors include actual non-goods sources, backgrounds and complete route; subtract matched outer instrument blank only in forming y ONCE, represent actual ambient background in its measured A source column, never subtract nested empty control or ambient background again from x. Actual grain-origin signed exterior air quantity Exterior_i=sum intervals x_grain*measured_species_to_tracer_i*duration_h, positive outward. Outer nonair net export outer_nonair_net_export_i=nested_nonair_to_exterior_i+room_only_nonair_to_exterior_i-exterior_nonair_to_nested_i-exterior_nonair_to_room_only_i. For independent union QA define grain_attributed_union_delta_stock_i and grain_attributed_outer_nonair_net_export_i from separately measured matched counterfactual/source-resolved nested and room_only stocks and nonair flows. The nested terms in G_i already contain their one matched-empty correction; never apply it again. Room_only inventories and outer nonair flows must exclude separately identified ambient/non-grain contributions using independent source observations and the same validated source attribution, not total room stocks or an invented zero. Reconcile G_i=Exterior_i+grain_attributed_union_delta_stock_i+grain_attributed_outer_nonair_net_export_i in matching kg species and common start/end stock cohort; carry any earlier/later cohort stocks explicitly. A stock/export source attribution that is not identifiable leaves closure incomplete; never fit stock terms to force this equality. Nested and room_only stocks are disjoint; record both sides of identical internal transfers with internal_transfer_ID and cancel them. Only crossing the selected union outer boundary is external export; internal capture transfer is not exterior removal. This equality is independent QA only: NEVER deduct any nested/room_only stock or capture again from measured Exterior_i, including a second nested-capture subtraction. Actual condensate and captured whole carrier are not also atmospheric H2O. Exterior_CO2>0 gives C_ENV=Exterior_CO2; Exterior_H2O>0 gives H_ENV=Exterior_H2O; proven Exterior_O2<0 gives O_ENV=-Exterior_O2 as a positive environmental resource input, not unresolved negative emission. Actual reverse CO2/H2O uptake or actual outward oxygen requires a separately reviewed direction-matching elementary card; nonidentifiable/unmeasured flux remains unknown, never zero clamp/automatic credit. All constants/assay relationships/stock corrections measured; no default biological rate. Internal capture transfers change the two disjoint control-volume stocks only, never also exterior export or leak. Whole wet condensate carrierkg and contained water-specieskg are separate; condensate_water_fraction uses independently spike/blank-validated coulometric KF for that actual liquid matrix, water-species export=measured carrierkg*measured water_fraction once, never another formulation share; sampling/stocks remain distinct from final treated netkg."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Physical custody receipt of original qualified supplier bags"
+  starting_condition_role: "Retail service gate; supplier-dispatch manufacture separate from mandatory F inbound"
+  product_classification_scope: "Narrow specialist whole-oat horse-feed counter route within CPC62211"
+  recursive_input_rule: "No recursive service substitution for merchandise; actual W/I inputs independently identified"
+  upstream_dataset_requirement: "Dispatch whole-original W_j and separate inbound I_j follow current one-hot state; electricity and actual modules use fixed methods. Incremental retail includes only failed-original W_F/I_F; successful W_S/I_S only separately declared GOODS."
+  disclosure: "Partial incremental core; pending identities/field quantities/providers/biological sources block complete claims"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Counter retail service for one finally accepted original bag of whole-oat horse feed"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "specialist premise and counter transaction"
+    - "SKU and species"
+    - "actual formulation and lot"
+    - "whole grain state"
+    - "pack BOM and closure"
+    - "wet fill and moisture"
+    - "acceptance specification"
+    - "pool/cutoff"
+    - "W/I responsibility"
+    - "partial core and completion status"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_basis
+    applies_to: "service_out; failed_original; supplier_return; retained_failure"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "service_out is1 Item(s) per reference flow; failed_original counts whole originals; supplier_return counts actual unique signed movement events; retained_failure counts distinct intact original cutoff states. Follow calc_goods/physical_ledger; never interchange or treat as new manufacture."
+  - id: energy_basis
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Meter kWh converted by3.6 MJ/kWh, source attribution before E/Q."
+  - id: carrier_mass
+    applies_to: "feed_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Actual wet net complete carrier mass; do not label as dry oats mass."
+process_map:
+  - id: retail
+    name: "Original-bag specialist counter retail"
+    inclusion: "required"
+    inclusion_condition: "Only after scope_gate verified"
+    role: "Partial incremental service"
+    quantitative_reference: "service_out"
+process_inventory:
+  - id: retail
+    label: "Original-bag specialist counter retail"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Alternating-current electricity at store meter"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Actual imported electrical energy for this retail pool; retains failures and idle reservations."
+          amount:
+            expression: "E/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids: []
+            ranges: []
+        - row_id: failed_original
+          role: "Original complete bag of whole-oat horse feed assigned to failed goods"
+          name: "Original complete bag of whole-oat horse feed assigned to failed goods"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Complete failed-original manufacture coupling, not a second physical receipt. N_F whole bags/Q times mean_W_F once; I_F separately once via freight_completion; successful S excluded."
+          amount:
+            expression: "N_F/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: oxygen_air
+          role: "Oxygen taken up from ambient outside air"
+          name: "oxygen"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "e2fb04b0-6555-11dd-ad8b-0800200c9a66"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual measured exterior oxygen resource input, not purchased oxygen/air product and not internal room consumption inferred as environment uptake."
+          amount:
+            expression: "O_ENV/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_biology
+              source_ids: []
+            ranges: []
+    outputs:
+      product:
+        - row_id: service_out
+          role: "Counter retail service for one finally accepted original bag of whole-oat horse feed"
+          name: "Counter retail service for one finally accepted original bag of whole-oat horse feed"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One defined service, not merchandise production, bag mass or nutritional outcome."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids: []
+            ranges: []
+        - row_id: supplier_return
+          role: "Intact original whole-oat horse-feed bag physically returned to supplier"
+          name: "Intact original whole-oat horse-feed bag physically returned to supplier"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual unique signed handover_event_ID counts real intact-bag movements; repeated real movement of one original may count again but creates no W_j/I_j; no-movement edits excluded."
+          amount:
+            expression: "N_T/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids: []
+            ranges: []
+        - row_id: retained_failure
+          role: "Intact original whole-oat horse-feed bag retained externally after failed acceptance"
+          name: "Intact original whole-oat horse-feed bag retained externally after failed acceptance"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual distinct-original external intact failed custody at cutoff, a stock-state not another movement; failed acceptance is not automatically shop waste. Record recipient/state and W_j/I_j owner."
+          amount:
+            expression: "N_R/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_goods
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: feed_waste
+          role: "Wet discarded complete whole-oat feed bag including original packaging"
+          name: "Wet discarded complete whole-oat feed bag including original packaging"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Unique same-state actual final fully treated whole-carrier netkg with matching full-treatment provider. All dispatch/returns only custody QA; actual failed freight/partial processing separately follows fixed modules."
+          amount:
+            expression: "M_W/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste
+              source_ids: []
+            ranges: []
+        - row_id: condensate
+          role: "Whole liquid condensate carrier collected from whole-oat storage air"
+          name: "Whole liquid condensate carrier collected from whole-oat storage air"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual whole wet liquid carrier including captured matter; unique final fully treated net kg with matching carrier/provider. Generation/held stock are separate QA, not fictional dispatch. No second contained-water elementary output."
+          amount:
+            expression: "L_ENV/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_biology
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: co2_air
+          role: "Carbon dioxide transferred to outside air from stored whole-oat feed"
+          name: "Carbon dioxide transferred to outside air from stored whole-oat feed"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Measured actual outer-boundary attributable CO2 mass; internal chamber generation alone is not an exterior transfer. Actual origin/compartment must be verified before binding."
+          amount:
+            expression: "C_ENV/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_biology
+              source_ids: []
+            ranges: []
+        - row_id: water_air
+          role: "Water vapor transferred to outside air from stored whole-oat feed"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Measured actual airborne exterior water mass only; actual captured condensate/stock excluded once, never inferred from wet weight loss."
+          amount:
+            expression: "H_ENV/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_biology
+              source_ids: []
+            ranges: []
+allocation_rules:
+  - rule_id: alloc_fixed
+    applies_to: "all inventory rows"
+    rule: "Direct subdivision first, then fixed power_method/freight_completion/asset_method/digital_method/consumable_method. Retain complete raw source and original owner. Positive measured denominators include all beneficiaries/empty/failure. Unknown is not0, no renormalization to hide it. Original responsibility is current one-hot S/F/T/O; physical transfer creates no W/I; incremental retail excludes successful W_S/I_S."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_goods
+      process_id: "retail"
+      flow_role: "service_out; failed_original; supplier_return; retained_failure"
+      record_type: "Original states and typed physical ledger"
+      raw_fields: "original_bag_ID; supplier_label; species; formulation; lot; gross_kg; bag_tare_kg; wet_feed_kg; packaging_kg; water_fraction; assay_ID; sample_ID; sacrifice_ID; open_u; received_u; actual_customer_returns_u; actual_supplier_returns_u; internal_in_u; internal_out_u; transfer_ID; gross_customer_handover_u; signed_supplier_handover_u; handover_event_ID; condemned_u; sacrificed_u; confirmed_missing_u; delta_u; observed_close_u; final_custody; recipient; acceptance_ID; status; cutoff; S_j; F_j; T_j; O_j; W_j; I_j; owner_pool_version"
+      collection_method: "At every receipt/movement/state change/cutoff scan original and independent event IDs; measure count/wet-feedkg/packagingkg under goods_responsibility/physical_ledger/calc_goods, confirmed missing needs event evidence. Water/tare via cp_moisture; acceptance edit creates no movement, current one-hot state replaces history."
+      unit: "Item(s); kg"
+      frequency: "Every event/interval/cutoff"
+      temporal_coverage: "Complete original history/full pool"
+      site_scope: "Actual all sources/beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original contracts/records, calibration, state replacement/full reconciliation"
+    - protocol_id: cp_power
+      process_id: "retail"
+      flow_role: "electricity"
+      record_type: "Disjoint power source pools"
+      raw_fields: "K_direct; K_active; K_idle; K_fixed; d_active_b; all_d_active; d_reserved_b; all_d_reserved; a_time_b; all_a_time; meter_ID; circuit_boundary; source_ID; timestamp; Q; owner_pool_version"
+      collection_method: "Calibrated meters and circuit map freeze direct/active/idle/fixed pools; collect actual active device-seconds/reserved device-seconds/served-area*time and all beneficiaries; power_method, unknown not0."
+      unit: "kWh; s; m2*h"
+      frequency: "Every event/interval/cutoff"
+      temporal_coverage: "Complete original history/full pool"
+      site_scope: "Actual all sources/beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original contracts/records, calibration, state replacement/full reconciliation"
+    - protocol_id: cp_waste
+      process_id: "retail"
+      flow_role: "feed_waste"
+      record_type: "Unique final full treatment and physical custody ledger"
+      raw_fields: "carrier_ID; state_ID; consignment_ID; attempt_ID; original_bag_ID; actual_dispatch_kg; returned_consignment_kg; unique_final_treated_net_kg; provider_scope; full_treatment_completion; open_kg; condemnation_carrier_kg; sacrifice_carrier_kg; sample_removal_kg; observed_close_kg; confirmed_missing_waste_kg; measured_delta_held_kg; recipient; timestamp; owner_pool_version"
+      collection_method: "For every actual dispatch/return weigh matching-tare netkg, retain carrier/state/consignment/attempt IDs and full treatment evidence. Under waste_boundary/calc_waste only unique final fully treated netkg is M_W; all movements reconcile physical_ledger, confirmed missing separate."
+      unit: "kg"
+      frequency: "Every event/interval/cutoff"
+      temporal_coverage: "Complete original history/full pool"
+      site_scope: "Actual all sources/beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original contracts/records, calibration, state replacement/full reconciliation"
+    - protocol_id: cp_completion
+      process_id: "retail"
+      flow_role: "electricity; failed_original; service_out; supplier_return; retained_failure; feed_waste"
+      record_type: "Original source and fixed module ledger"
+      raw_fields: "source_ID; source_version; stage; event_ID; owner_pool_version; unit; property; X; z; D0; Q; consignment_ID; carrier_ID; original_bag_ID; asset_ID; distance_km_l; loaded_gross_kg; vehicle_km_l; idle_h_l; provider_loaded_per_tkm; provider_empty_per_vehiclekm; provider_idle_per_vehicleh; capacity_binding; occupied_capacity; all_occupied_capacity; reserved_vehicle_capacity_duration; all_reserved_vehicle_capacity_duration; source_to_consignment_share; consignment_to_original_share; e_actual_h; L_expected; E_all_actual; A_old; A_new; delta_h; source_hours; endpoint_reserved_sec_b; all_endpoint_reserved_sec; processing_sec_b; all_processing_sec; capture_ID; footprint_area_time_b; all_footprint_area_time; g_cb; actual_per_capture_vector; bytes_c; retention_h_ct; all_bytes_time; G_s; source_portion_ID; original_formulation_withdrawal_kg; actual_cleaned_area_b; all_cleaned_area; actual_used_net_paperkg; line_area_b; all_line_blank_cut_area; first_open_event_ID; original_container_count; pre_use_loss_kg; unused_sealed; opened_residue; solution; film; tool; held_waste; cumulative_final_exports; presence_record; container_ID; first_open_event_ID; before_first_open_loss_event_ID; container_owner_state; reserved_storage_area_time_b; all_reserved_storage_area_time; whole_period_climate_absence_evidence; all_direct_shared_service_areas; landlord_service_record; closed_temporary_standby_record; heating_cooling_combustion_refrigerant_inspection"
+      collection_method: "Every source/interval/event collects actual typed vector/contract/original denominator/all-beneficiary drivers; apply module_math/freight_completion/asset_method/digital_method/consumable_method/calc_completion without downstream choice."
+      unit: "kg; MJ; tkm; vehiclekm; vehicleh; h; s; m2*h; byte*h"
+      frequency: "Every event/interval/cutoff"
+      temporal_coverage: "Complete original history/full pool"
+      site_scope: "Actual all sources/beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Original contracts/records, calibration, state replacement/full reconciliation"
+    - protocol_id: cp_moisture
+      process_id: "retail"
+      flow_role: "failed_original; co2_air; oxygen_air; water_air; condensate"
+      record_type: "Water-specific oven coulometric KF and paired strata"
+      raw_fields: "source_ID; source_version; stage; event_ID; owner_pool_version; unit; property; X; z; D0; Q; lot; state; receiving_return_cutoff_stratum; selection_frame; random_selection_record; independent_sacrificial_original_ID; sample_ID; paired_stratum_ID; gross_kg; recovered_complete_tare_kg; tare_moisture_state; tare_distribution_uncertainty; wet_feed_kg; sealed_aliquot_wet_kg; titrated_water_kg; matched_empty_vial_water_kg; oven_scan_steps; chosen_oven_temperature; time_to_endpoint; endpoint_drift_criterion; certified_water_recovery; matrix_spike; replicate_uncertainty; interference_validation; sample_recovery; water_fraction; D; delta_feed; actual_sample_destination"
+      collection_method: "At each lot/receiving/return/cutoff apply moisture_method: independent random sacrificial bags/aliquots, actual oven scan, blank once, recovery/interference/endpoint validation; no loss-on-drying or nominal fill."
+      unit: "kg; water mass fraction"
+      frequency: "Every actual lot/state/stratum"
+      temporal_coverage: "Full pool and paired actual intervals"
+      site_scope: "Actual lots and independent analytical samples"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tare/scale calibration, KF water-specific validation, actual random frame/all sample fates"
+    - protocol_id: cp_biology
+      process_id: "retail"
+      flow_role: "co2_air; oxygen_air; water_air; condensate"
+      record_type: "Full-exposure CO2/O2/H2O and actual exterior control-volume ledger"
+      raw_fields: "source_ID; source_version; stage; event_ID; owner_pool_version; unit; property; X; z; D0; Q; original_bag_ID; actual_stock_set_ID; custody_interval_ID; entry_time; exit_time; duration_h; nested_control_volume_ID; room_only_control_volume_ID; selected_outer_union_boundary_ID; instrument_ID; state_ID; matched_empty_ID; inlet_path_ID; outlet_path_ID; leak_path_ID; measured_wetgas_kg_h; measured_drygas_kg_h; dry_species_massfraction_i; temperature; pressure; humidity; J_nested_loaded_i; J_nested_empty_i; nested_delta_air_i; nested_delta_capture_i; nested_nonair_to_room_i; room_only_nonair_to_nested_i; nested_nonair_to_exterior_i; exterior_nonair_to_nested_i; room_only_delta_air_i; room_only_delta_capture_i; room_only_nonair_to_exterior_i; exterior_nonair_to_room_only_i; outer_nonair_net_export_i; internal_transfer_ID; G_i; outer_absolute_species_flux; outer_tracer_flux; outer_instrument_blank; stock_counterfactual_ID; stock_source_attribution; grain_attributed_union_delta_stock_i; grain_attributed_outer_nonair_net_export_i; common_stock_cohort_ID; A; C; y; x; species_to_tracer_i; Exterior_i; Exterior_O2; Exterior_CO2; Exterior_H2O; condensate_wet_kg; condensate_water_fraction; collector_stock_kg; unique_final_treated_net_kg; carrier_ID; provider_scope; uncertainty; identifiability_validation"
+      collection_method: "Under biology_method/calc_biology measure full actual stock time/all gas paths/air/capture/liquid stocks, independent matched empty control and exterior source matrix. Absolute mode only, internal G not exterior flux; gaps/nonidentifiability not0. Record nested/room_only independent IDs/stocks and internal transfer_ID; only union outer crossing is export. Proven measured Exterior_O2<0 yields O_ENV=-Exterior_O2 positive input; independent closure never subtracts capture again."
+      unit: "kg species; kg/h; h; gas mass fraction"
+      frequency: "Continuous full actual exposure and each carrier event"
+      temporal_coverage: "Receiving through cutoff/full pool/returned exposure"
+      site_scope: "Nested stock/room and actual outdoor boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Flow/composition calibration, recovery, rank/conditioning, independent blank, all stocks/final treatment evidence"
+  calculation_rules:
+    - id: calc_service
+      applies_to: "service_out"
+      rule: "Q=count distinct original_bag_ID whose acceptance is final-valid; service_out=Q/Q=1 Item(s) per reference flow. Replace revocation statuses; do not subtract them again."
+      inputs:
+        - original_bag_ID
+        - acceptance_ID
+        - status
+        - cutoff
+        - owner_pool_version
+        - cp_goods
+      output: "Q and one service"
+      source_ids: []
+    - id: calc_power
+      applies_to: "electricity"
+      rule: "Use power_method: E=3.6*(K_direct+sum K_active*d_active_b/all_d_active+sum K_idle*d_reserved_b/all_d_reserved+sum K_fixed*a_time_b/all_a_time), then E/Q once; disjoint measured pools and positive complete all-beneficiary drivers."
+      inputs:
+        - K_direct
+        - K_active
+        - K_idle
+        - K_fixed
+        - d_active_b
+        - all_d_active
+        - d_reserved_b
+        - all_d_reserved
+        - a_time_b
+        - all_a_time
+        - meter_ID
+        - circuit_boundary
+        - source_ID
+        - timestamp
+        - Q
+        - owner_pool_version
+        - cp_power
+      output: "E raw MJ; E/Q"
+      source_ids: []
+    - id: calc_goods
+      applies_to: "failed_original; supplier_return; retained_failure"
+      rule: "N_F=sum_j F_j whole original bags under current one-hot states. N_T=count unique (original_bag_ID, signed real handover_event_ID), each real original-bag physical movement once, not a multi-bag basket event, including repeated actual movement; no new manufacturing. N_R=count distinct original_bag_ID in final external intact failed custody at cutoff, stock-state not extra movement. Divide each numerator Q once; W_j/I_j follow goods_responsibility."
+      inputs:
+        - original_bag_ID
+        - supplier_label
+        - species
+        - formulation
+        - lot
+        - gross_kg
+        - bag_tare_kg
+        - wet_feed_kg
+        - packaging_kg
+        - water_fraction
+        - assay_ID
+        - sample_ID
+        - sacrifice_ID
+        - open_u
+        - received_u
+        - actual_customer_returns_u
+        - actual_supplier_returns_u
+        - internal_in_u
+        - internal_out_u
+        - transfer_ID
+        - gross_customer_handover_u
+        - signed_supplier_handover_u
+        - handover_event_ID
+        - condemned_u
+        - sacrificed_u
+        - confirmed_missing_u
+        - delta_u
+        - observed_close_u
+        - final_custody
+        - recipient
+        - acceptance_ID
+        - status
+        - cutoff
+        - S_j
+        - F_j
+        - T_j
+        - O_j
+        - W_j
+        - I_j
+        - owner_pool_version
+        - cp_goods
+      output: "N_F raw whole bags; N_T actual handover events; N_R cutoff original bag count"
+      source_ids: []
+    - id: calc_waste
+      applies_to: "feed_waste"
+      rule: "M_W=sum unique carrier_ID/state_ID unique_final_treated_net_kg with matching complete-treatment provider; no stock/composition/source-share subtraction. actual_dispatch_kg/returned_consignment_kg only stock QA; rejected/partial/failed-return sources retained under waste_boundary and freight_completion. Residuals and confirmed missing follow physical_ledger."
+      inputs:
+        - carrier_ID
+        - state_ID
+        - consignment_ID
+        - attempt_ID
+        - original_bag_ID
+        - actual_dispatch_kg
+        - returned_consignment_kg
+        - unique_final_treated_net_kg
+        - provider_scope
+        - full_treatment_completion
+        - open_kg
+        - condemnation_carrier_kg
+        - sacrifice_carrier_kg
+        - sample_removal_kg
+        - observed_close_kg
+        - confirmed_missing_waste_kg
+        - measured_delta_held_kg
+        - recipient
+        - timestamp
+        - owner_pool_version
+        - cp_waste
+      output: "M_W unique actual fully-treated raw kg; M_W/Q"
+      source_ids: []
+    - id: calc_state
+      applies_to: "all inventory rows"
+      rule: "D=wet_feed_kg*(1-water_fraction) under moisture_method. delta_feed uses measured paired same-lot/state change with independent destructive samples/recovery; it is not a species exterior flux. Every original current S_j/F_j/T_j/O_j is one-hot0/1, sum1, replacing history, never cumulative fractions. Natural shrinkage of valid S does not split W_j/I_j."
+      inputs:
+        - source_ID
+        - source_version
+        - stage
+        - event_ID
+        - owner_pool_version
+        - unit
+        - property
+        - X
+        - z
+        - D0
+        - Q
+        - lot
+        - state
+        - receiving_return_cutoff_stratum
+        - selection_frame
+        - random_selection_record
+        - independent_sacrificial_original_ID
+        - sample_ID
+        - paired_stratum_ID
+        - gross_kg
+        - recovered_complete_tare_kg
+        - tare_moisture_state
+        - tare_distribution_uncertainty
+        - wet_feed_kg
+        - sealed_aliquot_wet_kg
+        - titrated_water_kg
+        - matched_empty_vial_water_kg
+        - oven_scan_steps
+        - chosen_oven_temperature
+        - time_to_endpoint
+        - endpoint_drift_criterion
+        - certified_water_recovery
+        - matrix_spike
+        - replicate_uncertainty
+        - interference_validation
+        - sample_recovery
+        - water_fraction
+        - D
+        - delta_feed
+        - actual_sample_destination
+        - S_j
+        - F_j
+        - T_j
+        - O_j
+        - W_j
+        - I_j
+        - cp_moisture
+        - cp_goods
+      output: "D kg dry matter; measured delta_feed kg; one-hot original responsibility"
+      source_ids: []
+    - id: calc_biology
+      applies_to: "co2_air; oxygen_air; water_air; condensate"
+      rule: "Follow biology_method fixed full exposure: G_i=integral(J_nested_loaded_i-J_nested_empty_i)dt+nested_delta_air_i+nested_delta_capture_i+nested_nonair_to_room_i-room_only_nonair_to_nested_i+nested_nonair_to_exterior_i-exterior_nonair_to_nested_i, each nested matched-empty correction once. Exterior x=(A^T C^-1 A)^-1 A^T C^-1 y, outer_instrument_blank once in y, background in A column, no second nested blank. Exterior_i=sum intervals x_grain*species_to_tracer_i*duration_h, positive outward. Independent union QA follows biology_method; disjoint-control-volume stocks and cancelling internal transfers are NEVER deducted again from measured Exterior_i. C_ENV=Exterior_CO2 when proven>0; H_ENV=Exterior_H2O when proven>0; O_ENV=-Exterior_O2 when proven<0 is a positive environmental input, not unresolved negative emission. Reverse CO2/H2O or outward oxygen requires new matching-direction card; nonidentifiable/unmeasured flux not zero-clamped/credited. L_ENV is whole-carrier unique final fully-treated netkg, not its water-species amount; each card raw numerator/Q once."
+      inputs:
+        - source_ID
+        - source_version
+        - stage
+        - event_ID
+        - owner_pool_version
+        - unit
+        - property
+        - X
+        - z
+        - D0
+        - Q
+        - original_bag_ID
+        - actual_stock_set_ID
+        - custody_interval_ID
+        - entry_time
+        - exit_time
+        - duration_h
+        - nested_control_volume_ID
+        - room_only_control_volume_ID
+        - selected_outer_union_boundary_ID
+        - instrument_ID
+        - state_ID
+        - matched_empty_ID
+        - inlet_path_ID
+        - outlet_path_ID
+        - leak_path_ID
+        - measured_wetgas_kg_h
+        - measured_drygas_kg_h
+        - dry_species_massfraction_i
+        - temperature
+        - pressure
+        - humidity
+        - J_nested_loaded_i
+        - J_nested_empty_i
+        - nested_delta_air_i
+        - nested_delta_capture_i
+        - nested_nonair_to_room_i
+        - room_only_nonair_to_nested_i
+        - nested_nonair_to_exterior_i
+        - exterior_nonair_to_nested_i
+        - room_only_delta_air_i
+        - room_only_delta_capture_i
+        - room_only_nonair_to_exterior_i
+        - exterior_nonair_to_room_only_i
+        - outer_nonair_net_export_i
+        - internal_transfer_ID
+        - G_i
+        - outer_absolute_species_flux
+        - outer_tracer_flux
+        - outer_instrument_blank
+        - stock_counterfactual_ID
+        - stock_source_attribution
+        - grain_attributed_union_delta_stock_i
+        - grain_attributed_outer_nonair_net_export_i
+        - common_stock_cohort_ID
+        - A
+        - C
+        - y
+        - x
+        - species_to_tracer_i
+        - Exterior_i
+        - Exterior_O2
+        - Exterior_CO2
+        - Exterior_H2O
+        - condensate_wet_kg
+        - condensate_water_fraction
+        - collector_stock_kg
+        - unique_final_treated_net_kg
+        - carrier_ID
+        - provider_scope
+        - uncertainty
+        - identifiability_validation
+        - cp_biology
+      output: "C_ENV kg CO2; O_ENV kg O2; H_ENV kg H2O to air; L_ENV whole condensate kg"
+      source_ids: []
+    - id: calc_completion
+      applies_to: "all inventory rows"
+      rule: "Restore normalized external X=z*D0 only in that mode, retain raw X otherwise. Apply freight_completion/power_method/asset_method/digital_method/consumable_method fixed drivers and original owners; compatible raw sum after exact source/stage/event/version deduplication, final Q once. I_F included once; I_S/W_S excluded from incremental retail."
+      inputs:
+        - source_ID
+        - source_version
+        - stage
+        - event_ID
+        - owner_pool_version
+        - unit
+        - property
+        - X
+        - z
+        - D0
+        - Q
+        - consignment_ID
+        - carrier_ID
+        - original_bag_ID
+        - asset_ID
+        - distance_km_l
+        - loaded_gross_kg
+        - vehicle_km_l
+        - idle_h_l
+        - provider_loaded_per_tkm
+        - provider_empty_per_vehiclekm
+        - provider_idle_per_vehicleh
+        - capacity_binding
+        - occupied_capacity
+        - all_occupied_capacity
+        - reserved_vehicle_capacity_duration
+        - all_reserved_vehicle_capacity_duration
+        - source_to_consignment_share
+        - consignment_to_original_share
+        - e_actual_h
+        - L_expected
+        - E_all_actual
+        - A_old
+        - A_new
+        - delta_h
+        - source_hours
+        - endpoint_reserved_sec_b
+        - all_endpoint_reserved_sec
+        - processing_sec_b
+        - all_processing_sec
+        - capture_ID
+        - footprint_area_time_b
+        - all_footprint_area_time
+        - g_cb
+        - actual_per_capture_vector
+        - bytes_c
+        - retention_h_ct
+        - all_bytes_time
+        - G_s
+        - source_portion_ID
+        - original_formulation_withdrawal_kg
+        - actual_cleaned_area_b
+        - all_cleaned_area
+        - actual_used_net_paperkg
+        - line_area_b
+        - all_line_blank_cut_area
+        - first_open_event_ID
+        - original_container_count
+        - pre_use_loss_kg
+        - unused_sealed
+        - opened_residue
+        - solution
+        - film
+        - tool
+        - held_waste
+        - cumulative_final_exports
+        - presence_record
+        - cp_completion
+        - container_ID
+        - first_open_event_ID
+        - before_first_open_loss_event_ID
+        - container_owner_state
+        - reserved_storage_area_time_b
+        - all_reserved_storage_area_time
+        - whole_period_climate_absence_evidence
+        - all_direct_shared_service_areas
+        - landlord_service_record
+        - closed_temporary_standby_record
+        - heating_cooling_combustion_refrigerant_inspection
+      output: "Compatible raw completion vectors; once-Q incremental retail excluding successful goods"
+      source_ids: []
+  data_quality_requirements:
+    - id: quality_complete
+      applies_to: "all inventory rows"
+      requirement: "Every actual source/event needs complete raw fields, uncertainty and responsible owner. Unknown is not zero. Missing identity, field quantity, presence/absence, attribution/provider/biological evidence blocks complete reporting. Scientific approval independent of schema, fingerprints and translation alignment."
+      evidence: "Original records, calibrations, all-source reconciliations and independent review"
+    - id: quality_bilingual
+      applies_to: "all inventory rows"
+      requirement: "Match both languages for process/direction/type/object/state/property/unit/formula/Q/conditions/negation/exceptions and all linked IDs. Candidate identities are unbound; binding requires actual official original response with integrity hash, observed public state, bilingual official name, type, property/unit chain and compartment."
+      evidence: "Original identity response and row-specific closure; bilingual semantic review"
+validation_rules:
+  - rule_id: validate_gate
+    applies_to: "all inventory rows"
+    rule: "Enforce every boundary/state/quantity/original/module method; current each original S/F/T/O is0/1 and sums1; Q>0; source stage/event deduplicated then raw numerator/Q once. Typed stock confirmed missing and signed residual separate. feed_waste/condensate only unique same-state actual final fully treated netkg. Internal G is not exterior flux; water/gases/carriers disjoint. Incremental retail includes I_F once, excludes W_S/I_S. Unknown quantity/identity/exterior flux/positive denominator/full provider or missing extension is incomplete."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Candidate partial incremental retail service methodology"
+  downstream_use: "Complete incremental retail adds actual modules and failed-goods W_F/I_F once, NEVER successful W_S/I_S. Only a separately declared GOODS system adds actual S once within its own named boundary with original-source deduplication."
+  allowed_use: "Qualified specialist counter route only"
+  excluded_use: "Entire CPC leaf, online/wholesale, nutrition or complete footprint without completion"
+  required_metadata: "All qualifiers, original source/owner/pool/version, route and provider scopes"
+  required_quality_disclosure: "Unbound identities, actual evidence gaps, uncertainty, partial scope and independent review status"
+  update_trigger: "Actual formulation/pack/state/route changes, late return, revised lifetime or source/provider evidence"
+data_sources:
+  - id: "un-cpc622"
+    type: "official_guidance"
+    reference: "UN CPC3.0 group622, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/622"
+    used_for: "Narrow related-goods range and staff/owner assistance; actual premises evidence required"
+  - id: "un-cpc62211"
+    type: "official_guidance"
+    reference: "UN CPC3.0 subclass62211, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62211"
+    used_for: "Classification context: 011/014/015/016/017/018/0191/0192/0194/233; narrower route only"
+  - id: "kbc-whole-oats"
+    type: "dataset"
+    reference: "KBC Horse Supplies, Whole Oats - 50 lbs, SKU61-608T, https://kbchorsesupplies.com/whole-oats-50-lbs/"
+    used_for: "Actual commercial whole-oats candidate and horse-supply channel; no proof of species, formulation, bag BOM, current lot or counter transaction"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1e2b31ca1243bcc2931456f7d73dee496b8f4476c3d356af882881acc7be818b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_3810"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 3810
+          line: 54
+          column: 1
+        end:
+          offset: 30815
+          line: 86
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Physical custody receipt of original qualified supplier bags |\n| starting_condition_role | Retail service gate; supplier-dispatch manufacture separate from mandatory F inbound |\n| product_classification_scope | Narrow specialist whole-oat horse-feed counter route within CPC62211 |\n| recursive_input_rule | No recursive service substitution for merchandise; actual W/I inputs independently identified |\n| upstream_dataset_requirement | Dispatch whole-original W_j and separate inbound I_j follow current one-hot state; electricity and actual modules use fixed methods. Incremental retail includes only failed-original W_F/I_F; successful W_S/I_S only separately declared GOODS. |\n| disclosure | Partial incremental core; pending identities/field quantities/providers/biological sources block complete claims |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| scope_gate | retail |Admit only physical specialist horse-feed retail premises with staff/owner-assisted choice and counter purchase of one homogeneous actual single-ingredient whole Avena sativa oats for horse feeding original bag. Verify the narrow related-goods range and staff/owner assistance under UN group622, using dated premises trade/department records, transaction and acceptance, supplier label, Avena sativa species, intended horse-feed use, actual lot and verified absence of additives/preservatives, whole unrolled/uncrimped grain state, bag closure/liner/label/BOM and receiving condition. The supplier webpage proves a commercial candidate only; online order, pickup reservation, wholesale, mixed non-specialist store, seed/germination use, human food and processed blends are outside this route. Unverified evidence blocks applicability; no invented current local stock or pure-oats composition. This ambient route additionally requires evidence of no heating, cooling, stationary combustion or refrigerant equipment throughout the whole period and ALL direct/shared served areas, including landlord services, closed periods and temporary/standby configurations. Verify actual equipment inventories, landlord contracts/service records and interval inspections; unknown is not0. Any occurrence requires reviewed actual atomic cards and fixed quantity/attribution methods before applicability; current power_method covers electricity only and does not establish complete coverage of other utilities. The reusable class excludes rolled, crimped, pelleted, blended or human-food/seed-use oats. No brand, SKU or nominal bag fill is prescribed. Another manufacturer with the same admitted grain/state/route uses these fixed methods with its own g, actual measurements and source vectors. Define configuration g before collection by manufacturer/site/region, species/cultivar, grain/hull and cleaning/conditioning state, ingredient/additive declaration, lot, pack material/liner/closure/label, measured net wet fill/moisture, storage and acceptance specification. Any additive or mixed-feed formulation is outside this single-ingredient class. Collect actual supplier release/label, lot identity and pack BOM plus observed receiving/acceptance evidence for every g; the commercial example establishes none of these for another lot. Keep original-count Q, S/F/T/O and actual sources W/I, biological fluxes, freight and shared services separated by g, source version and period; do not average raw bags with different fills or substitute 50 lb for actual mass. Apply the existing fixed collection/allocation/normalization methods within each stratum; cross-stratum aggregation requires actual totals divided by the same final-valid service count once and disclosure of the mix. Unknown class evidence blocks applicability, unknown quantities remain missing. | un-cpc62211; un-cpc622; kbc-whole-oats |\n| service_gate | service_out | Start at physical acceptance into retailer custody; end at documented customer acceptance of the same intact original bag with legible lot/date, verified declared formulation, actual net fill and recorded moisture/quality state. Qualify using supplier lot acceptance specification and actual validated sampling/test methods, not invented numeric limits. No feeding, animal nutrition result or future shelf-life guarantee is the service. Q counts distinct original_bag_ID with final-valid acceptance at cutoff. Revocation removes that ID even without physical return; purely financial adjustment with valid acceptance does not. Resale/repeated checkout/internal transfer never creates a second final service. Retain original event dates and replace the original owner/pool/version after late corrections. |  |\n| pool_gate | retail | Prospectively freeze period, geography, same formulation/pack configuration and all failed/idle/closed-day cohorts in one pool. Retain zero-sale cohorts; Q=0 makes the entire pool unnormalizable. Do not erase losses by choosing only successful days. No mass or price conversion of heterogeneous bags into service count. |  |\n| goods_responsibility | failed_original | For each complete original j retain W_j at supplier dispatch (actual grain/cleaning/conditioning without additives plus complete original bag manufacture/packing), and separate I_j actual inbound to receiving. Verified stage separation is mandatory for a bundled provider. Its CURRENT responsibility is one-hot: S_j+F_j+T_j+O_j=1, each value0 or1; S=finally valid original bag, F=finally failed/damaged/sacrificed or event-confirmed missing complete original, T=intact transferred responsibility with named continuation, O=pending. Replace every old owner/pool/version on status correction; do not sum old states. N_F=sum F_j whole bags; failed_original=N_F/Q expands mean_W_F=sum(F_j*W_j)/N_F once, and separate I_F=sum(F_j*I_j) is included once through freight_completion. N_F=0 requires evidenced absence and no mean calculation. Successful W_S/I_S NEVER enter incremental retail, including a completed incremental footprint. Only an explicitly separate GOODS system adds sum(S_j*W_j)/Q and sum(S_j*I_j)/Q once to its own boundary, excluding duplicates. Natural moisture/respiration shrinkage in a still-valid original leaves that original S and the GOODS system carries its entire dispatch W_j/I_j; retail retains actual handling and exterior flux. Wet/dry physical losses never split this whole-kit vector. Opened/partitioned goods require reviewed separate actual grain/package source vectors and typed Product cards before use; no arbitrary common fraction. Supplier-return T continuation cannot create a new physical exchange or manufacturing input. |  |\n| physical_ledger | supplier_return; retained_failure; feed_waste | Maintain separate typed goods ledgers u=count_bags, wet_feed_kg, packaging_kg. For each u: predicted_close_u=open_u+received_u+actual_customer_returns_u+actual_supplier_returns_u+internal_in_u-internal_out_u-gross_customer_handover_u-signed_supplier_handover_u-condemned_u-sacrificed_u-confirmed_missing_u+delta_u. At whole-store rollup internal_in/out cancel by shared transfer_ID. delta_count=0; delta_pack=measured packaging state change (unknown cannot be0); delta_feed=measured same-lot moisture/dry-state mass change under moisture_method, excluding all separately recorded removals/samples. Condemned and sacrificed are exclusive full-original goods-to-held-waste events; no additional sample removal from goods after sacrifice. Held-waste predicted_close_kg=open_kg+actual_condemnation/sacrifice_carrier_kg+returned_consignment_kg-actual_dispatch_kg-confirmed_missing_waste_kg+measured_delta_held_kg; internal waste transfers cancel; measured_delta_held_kg is actual held-carrier wet-state change, excluding dispatch/returns/sample removals, and remains unknown without measured state evidence. Actual custody/removal of destructive samples stays in held-waste or an actual sample-removal destination; add that actual measured terminal term once. residual_u=observed_close_u-predicted_close_u: positive excess, negative shortage; confirmed missing with event evidence is separate from unexplained signed residual. Investigate without clamp. No-movement acceptance edit changes neither ledger. supplier_return counts the unique (original_bag_ID, signed real handover_event_ID) pair once per real original-bag movement, so repeated real movement may count again but creates no W_j. retained_failure is distinct original IDs in final external intact failed custody at cutoff, a stock-state output, not another movement. |  |\n| waste_boundary | feed_waste | M_W=sum unique carrier_ID/state_ID net_kg finally actually completely treated with a matching whole-carrier complete-treatment provider, each final carrier counted once. feed_waste amount M_W/Q uses this final same-state treatment handoff boundary. Direct net consignment weighing excludes external transport container and is not reduced by stock, composition or original-source fractions. Actual complete carrier includes original feed+bag; no second component waste. All dispatch attempts/returns, including repeated movement of one carrier, are ONLY custody QA quantities. Rejection/receipt/partial processing are not full treatment; freight_completion retains all real failed/return trips and partial processing source vectors, with actual changed-state atomic cards before completeness. A status-only receipt correction replaces a record without movement. Held/confirmed-missing waste is not fictional treated output. |  |\n| biological_completion | co2_air; oxygen_air; water_air; condensate | Use moisture_method for water and biology_method for actual CO2, O2 and H2O quantities throughout all actual stock exposure. Whole grains are active; original closure is not proof of sterility, constant moisture or zero respiration. Record lot/species/formulation, time, temperature/RH, insects/mould/heat/odour and supplier acceptance/expiry criteria. Actual change below/above supplier criteria is observed, never invented numerical limits. No onsite drying/fumigation/refrigeration/cleaning/open-pack selling is admitted without reviewed route extension. Natural shrinkage does not split W_j; goods_responsibility controls one-hot source state. Measurements/identifiability unknown block completeness. Collection-only scientific instrument manufacture is excluded as data-acquisition overhead; actual store production equipment/utilities remain included. |  |\n| module_completion | retail |Partial core requires actual inbound/return/failure/partial-treatment freight and sources, structural/shelf/cart/checkout/actual production equipment manufacture/installation, operation, maintenance and end-of-life, digital/consumables and biological carriers. Complete incremental retail adds those modules and failed-original W/I once, NEVER successful S manufacture/inbound. Extra actual exchanges use typed atomic cards and one-process protocol views with source_ID/stage/event and fixed methods below; a missing module is incomplete. Presence/absence needs actual inspections/records, not blank or unknown0. No complete retail claim before all actual modules close. Heating/cooling/stationary combustion/refrigerant equipment remain subject to scope_gate whole-period/all-shared-area absence evidence; the electricity module is not their substitute. |  |\n| module_math | all inventory rows | Keep raw source X or normalized z with original D0 in exact exchange/property/unit. Restore X=z*D0 ONLY normalized mode; raw mode X unchanged. Allocate source to measured consignment then actual original/asset owner exactly once under freight_completion, or relevant fixed method. Remove exact source_ID/stage/event/version overlaps. Add only compatible identical-exchange/property/unit raw numerators; final divide Q once. A displayed card already divided Q is restored to its source raw numerator before aggregation. Original receiving/background state revision replaces all linked original pool/version contributions, never adds a second copy. Unknown source segmentation, denominator or coverage blocks completeness. |  |\n| asset_method | retail | For actual complete model/BOM asset k, measure each historical beneficiary exposure e_h: structure/shelf=served area*time, cart/checkout/powered equipment=reserved device-time. Provisional f_h,V=e_actual_h/L_expected,V; manufacturing/installation attribution=W_asset*f_h,V. At each lifetime revision replace EVERY historical allocation A_h,V with W_asset*e_actual_h/L_new,V, post delta_h=A_new-A_old to original owner/pool/version; never restart manufacturing. At retirement E=sum_all historical e_actual_h, final f_h=e_actual_h/E, replace EVERY prior f_h,V and reconcile fractions1, including closed/failed/idle beneficiaries. Maintenance actual event source and asset freight/end-of-life source have separate vectors, allocated by the same final all-history f_h for asset-wide events; measured exclusive repair event beneficiaries use actual event reserved-time/all-event-time, with documented scope, then final historical correction if coverage changes. No retirement-period residual shortcut. Operation uses power_method, not another manufacture fraction. Terminal complete-device net weighing already excludes removed parts; direct weighing and BOM reconstruction exclusive. Carrier whole net kg*final f_h once, never manufacture fraction again; a complete-contract provider requires exact model/unit/D0/stage exclusions and removes matching duplicates. |  |\n| digital_method | retail | Network/source interval: R_b=X_sourceh*(endpoint_reserved_sec_b/all_endpoint_reserved_sec), where X_sourceh is actual interval source-hours times verified per-source-hour vector; all endpoints include idle/failed reservations. Basket/admin event e: R_b=X_event_e*processing_sec_b/sum_all_processing_sec_e. Capture c: frozen g_cb=actual disjoint beneficiary footprint_area*time/sum_all_footprint_area*time for timestamped capture including empty reservations; R_capture_b=sum_c actual_per_capture_vector_c*g_cb, source unit and original D0 verified. No capture production from storage totals. Storage interval t: allocate storage-only X_storage_t to capture c by actual bytes_c*retention_h_ct/sum_all(bytes*retention_h), then to original b by frozen g_cb ONCE. Direct storage-per-capture measurement and aggregate byte*time are exclusive modes per source_ID. Future retention never changes capture production or original map. Preserve capture/source/storage IDs and versions, all beneficiaries and positive measured denominators; unknown undecomposed source or maps blocks completeness. |  |\n| moisture_method | failed_original; co2_air; oxygen_air; water_air; condensate | Use oven-transfer coulometric Karl Fischer water assay, not loss-on-drying. For every actual lot/state/receiving/return/cutoff stratum randomly select documented distinct sacrificial original bags, weigh calibrated complete gross kg, recover and weigh full actual body/closure/liner/label tare kg and its moisture state; derive matching unopened fill with measured tare-distribution uncertainty. Homogenize a representative sealed wet-feed portion and weigh independent sealed aliquots; oven-transfer vapor to coulometric cell. w=(titrated_water_kg-matched_empty_vial_water_kg)/aliquot_wet_kg, blank once. Fix temperature by recorded stepwise oven-temperature scan to a water-release plateau with demonstrated no decomposition/volatile interference, verified certified-water recovery and matrix spike/replicate uncertainty; store actual scan steps, chosen temperature, time-to-endpoint, endpoint drift criterion and validation, no default parameters. Water-species specificity and representativity must pass before use; otherwise unknown. D=wet_feed_kg*(1-w), not conditioned mass. Sacrificial bags each become whole-original F; samples and residual carriers retain their own actual fate/quantity once. Destructive receiving/cutoff samples are distinct paired strata, never reuse consumed aliquots; map lot/time measured gross change and water assays to delta_feed with actual pairing/recovery/uncertainty, without inferring outdoor gases. |  |\n| power_method | electricity | E=3.6*(K_direct+sum K_active*d_active_b/all_d_active+sum K_idle*d_reserved_b/all_d_reserved+sum K_fixed*a_time_b/all_a_time). K are actual disjoint kWh source pools. Direct measured circuit first; active variable device pools use measured active event device-seconds; idle equipment pools use measured reserved device-seconds including failed/empty reservations; fixed facility pools use measured served area*time. Actual source classification/circuit diagram fixes pool before allocation; no reclassification to select convenient driver. Positive known all-beneficiary denominators and complete source reconciliation mandatory, including idle/closed/zero-sale periods. If source driver all0, retain the full source as unresolved until evidenced actual reservation beneficiaries; do not drop it. Meter subtraction only for physically included submeter, no subtraction from disjoint meters. |  |\n| freight_completion | retail | Each real loaded leg l: activity_tkm_l=sum(consignment_gross_kg_l/1000*distance_km_l), vehicle tare excluded; apply verified matching loaded-leg provider vector per tkm. Each actual empty leg: vehicle_km_l*provider_empty_per_vehiclekm. Each powered stationary idle interval: idle_h_l*provider_idle_per_vehicleh. alpha_empty_or_idle_c=reserved_vehicle_capacity_duration_c/all_reserved_vehicle_capacity_duration; R_c=R_source*alpha_c once, then R_j=R_c*consignment_to_original_share_j once. Three scopes are disjoint; if actual complete provider already includes an observed empty/idle stage, preserve contract and remove that exact second source, not drop the physical evidence. Loaded source vector R_l is allocated to consignment c by m_c*d_l/sum_all(m*d_l) ONLY after actual mass-capacity binding evidence; volume-capacity binding requires actual occupied loaded-volume*distance driver instead and matching provider capacity basis fixed from vehicle manifest, never modeller choice. Unknown binding/positive all-beneficiary denominator/provider scope is incomplete. Empty/idle source allocates by measured reserved vehicle-capacity*duration for all causal trip beneficiaries including failed/unused reservations, source->consignment shares sum1. Then consignment->original j share=gross_j/sum_all_gross for actual homogeneous original bags; if mixed dimensional load, use same proven occupied-capacity basis. Preserve carrier and consignment and original_ID separately. Original I_j follows one-hot goods_responsibility: I_F retail once, I_S GOODS only, I_T continuing receiver, I_O pending. Retail-initiated return/failure trips allocate to original service owner once irrespective S/F/T; asset transport uses asset_method lifetime beneficiaries; partial-treatment raw source vectors go by actual consignment/provider quantity to original carrier owner once. All failed/repeated real trips remain measured even if no final treatment. |  |\n| consumable_method | retail |Every actual paper/cleaner/container source s has separate actual whole object/formulation W_s at dispatch, I_s inbound, measured source receipt quantity G_s in its own kg or complete-container count and persistent source_portion_ID. Paper first-use event j includes disjoint actual line rectangles (including failed/blank lines) plus exclusive/shared blank-cut area outside rectangles only; allocated paper sourcekg_j=actual_used_net_paperkg_j*area_bj/all_area_j, sum all areas reconciles actual paper. Actual cores/wrapping separate; coating stays paper. Cleaner first-use withdrawal sourcekg_bj=measured_original_formulation_withdrawal_kg_j*actual_cleaned_area_bj/all_cleaned_area_j; pre-use losses are separate measured sourcekg, owner is actual reserved storage area*time pool. Neither rinse-water nor dirt is original formulation kg. Source states unused_sealed/opened_residue/solution/film/tool/held_waste and cumulative final exports are exclusive current original-source portions; every transition replaces state, sum_current+sum_final=original_received, unknown not renormalized. First-use and pre-loss manufacturing/inbound ownership G_b/G_s assigned once; later rinse/film/tool transfers preserve original owner, no second W/I. Each complete disposable original container has separate actual count and full body/closure/liner/label BOM; W_container/I_container follows actual first-open beneficiary event by cleaned area shares (paper container by actual first-use paper-event shares), not formulationkg fraction. Reusable container follows asset_method. Actual complete service contracts may replace components only with verified same whole object/scope/unit/D0 and stage/event overlap removal. Every actual carrier dispatch/treatment follows waste_boundary; original sourcekg inside a carrier is distinct from whole wet carrierkg and provider consignmentkg. Add actual typed atomic rows with these fixed protocols before completeness; no undefined consumables selector. For each container_ID, first_open_event_ID and before_first_open_loss_event_ID are mutually exclusive. If the complete disposable original container is lost/damaged before first opening, attribute its whole W_container/I_container once by actual reserved-storage beneficiary share reserved_storage_area_time_b/all_reserved_storage_area_time, requiring a positive all-beneficiary denominator and event evidence. Damage after first use retains original ownership and adds only actual carrier/handling, never new manufacture/inbound. Current container_owner_state/version replaces history; manufacture/inbound assigned once per container, pending remains unresolved rather than0. |  |\n| biology_method | co2_air; oxygen_air; water_air; condensate |Fixed full-exposure mode, no sampled-chamber extrapolation: log each actual original bag entry/exit/time/lot/state and instrument ALL actual stock-hours in two nonoverlapping control volumes nested (bag-stock, its air and its capture stocks) and room_only (remaining room air, capture and liquid stocks); the selected outer boundary is their union against actual outdoors through receiving/holding/handover/return/cutoff including actual retained failed/held-waste custody until final removal. Gaps or changed enclosure temperature/RH/pressure/handling not representative of actual stock block completeness. Measure calibrated absolute dry-gas mass-flow kg/h and species mass fractions for CO2/O2, plus H2O humidity-derived waterkg/h using actual pressure/temperature/humidity and validated calibration; wet-flow to dry-flow conversion uses measured water once, species_i_kg_h=drygas_kg_h*dry_species_massfraction_i; waterkg_h=measured_wetgas_kg_h-measured_drygas_kg_h, not the dry-gas species fraction. Cover ALL inlet/outlet/leak paths and initial/final air, captured species, whole condensate/liquid stocks. Matched empty bag-stock control retains identical air paths and measured blank-flow/state, never an assumed0. For i=CO2/O2/H2O, J_nested_loaded_i=sum_out kg_h-sum_in kg_h; J_nested_empty_i analogous from distinct matched empty control. Internal generation G_i=integral(J_nested_loaded_i-J_nested_empty_i)dt+nested_delta_air_i+nested_delta_capture_i+nested_nonair_to_room_i-room_only_nonair_to_nested_i+nested_nonair_to_exterior_i-exterior_nonair_to_nested_i; nested stock/nonair boundary terms are loaded-minus-matched-empty ONCE, never subtracted again. O2 consumption is -G_O2 if proven. Integrate each measured actual stock interval duration_h once; bag stock sets map by actual original_ID and measured complete-stock hours, no count/mass scaling or multiplying residence again. Internal G is NOT exterior emission. Independently measure actual outer room/outdoor absolute species/tracer flux y and air/capture/liquid stock terms; freeze all actual independent source profiles A and covariance C, use x=(A^T C^-1 A)^-1 A^T C^-1 y with full-rank/conditioning/recovery validation. Source vectors include actual non-goods sources, backgrounds and complete route; subtract matched outer instrument blank only in forming y ONCE, represent actual ambient background in its measured A source column, never subtract nested empty control or ambient background again from x. Actual grain-origin signed exterior air quantity Exterior_i=sum intervals x_grain*measured_species_to_tracer_i*duration_h, positive outward. Outer nonair net export outer_nonair_net_export_i=nested_nonair_to_exterior_i+room_only_nonair_to_exterior_i-exterior_nonair_to_nested_i-exterior_nonair_to_room_only_i. For independent union QA define grain_attributed_union_delta_stock_i and grain_attributed_outer_nonair_net_export_i from separately measured matched counterfactual/source-resolved nested and room_only stocks and nonair flows. The nested terms in G_i already contain their one matched-empty correction; never apply it again. Room_only inventories and outer nonair flows must exclude separately identified ambient/non-grain contributions using independent source observations and the same validated source attribution, not total room stocks or an invented zero. Reconcile G_i=Exterior_i+grain_attributed_union_delta_stock_i+grain_attributed_outer_nonair_net_export_i in matching kg species and common start/end stock cohort; carry any earlier/later cohort stocks explicitly. A stock/export source attribution that is not identifiable leaves closure incomplete; never fit stock terms to force this equality. Nested and room_only stocks are disjoint; record both sides of identical internal transfers with internal_transfer_ID and cancel them. Only crossing the selected union outer boundary is external export; internal capture transfer is not exterior removal. This equality is independent QA only: NEVER deduct any nested/room_only stock or capture again from measured Exterior_i, including a second nested-capture subtraction. Actual condensate and captured whole carrier are not also atmospheric H2O. Exterior_CO2>0 gives C_ENV=Exterior_CO2; Exterior_H2O>0 gives H_ENV=Exterior_H2O; proven Exterior_O2<0 gives O_ENV=-Exterior_O2 as a positive environmental resource input, not unresolved negative emission. Actual reverse CO2/H2O uptake or actual outward oxygen requires a separately reviewed direction-matching elementary card; nonidentifiable/unmeasured flux remains unknown, never zero clamp/automatic credit. All constants/assay relationships/stock corrections measured; no default biological rate. Internal capture transfers change the two disjoint control-volume stocks only, never also exterior export or leak. Whole wet condensate carrierkg and contained water-specieskg are separate; condensate_water_fraction uses independently spike/blank-validated coulometric KF for that actual liquid matrix, water-species export=measured carrierkg*measured water_fraction once, never another formulation share; sampling/stocks remain distinct from final treated netkg. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 363
+              line: 8
+              column: 85
+          text: "# Specialized-store counter retail service for original bags of whole-oat horse feed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 3810
+              line: 54
+              column: 1
+            end:
+              offset: 3831
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37650"
+      family: "allocation"
+      span:
+        start:
+          offset: 37650
+          line: 254
+          column: 1
+        end:
+          offset: 38223
+          line: 260
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_fixed | all inventory rows | Direct subdivision first, then fixed power_method/freight_completion/asset_method/digital_method/consumable_method. Retain complete raw source and original owner. Positive measured denominators include all beneficiaries/empty/failure. Unknown is not0, no renormalization to hide it. Original responsibility is current one-hot S/F/T/O; physical transfer creates no W/I; incremental retail excludes successful W_S/I_S. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 363
+              line: 8
+              column: 85
+          text: "# Specialized-store counter retail service for original bags of whole-oat horse feed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37650
+              line: 254
+              column: 1
+            end:
+              offset: 37690
+              line: 254
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_56682"
+      family: "validation"
+      span:
+        start:
+          offset: 56682
+          line: 292
+          column: 1
+        end:
+          offset: 57365
+          line: 298
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_gate | all inventory rows | Enforce every boundary/state/quantity/original/module method; current each original S/F/T/O is0/1 and sums1; Q>0; source stage/event deduplicated then raw numerator/Q once. Typed stock confirmed missing and signed residual separate. feed_waste/condensate only unique same-state actual final fully treated netkg. Internal G is not exterior flux; water/gases/carriers disjoint. Incremental retail includes I_F once, excludes W_S/I_S. Unknown quantity/identity/exterior flux/positive denominator/full provider or missing extension is incomplete. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 363
+              line: 8
+              column: 85
+          text: "# Specialized-store counter retail service for original bags of whole-oat horse feed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 56682
+              line: 292
+              column: 1
+            end:
+              offset: 56704
+              line: 292
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 4805
+          line: 69
+          column: 1
+        end:
+          offset: 7716
+          line: 69
+          column: 2912
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 7717
+          line: 70
+          column: 1
+        end:
+          offset: 8556
+          line: 70
+          column: 840
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "pool_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 8557
+          line: 71
+          column: 1
+        end:
+          offset: 8904
+          line: 71
+          column: 348
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "goods_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 8905
+          line: 72
+          column: 1
+        end:
+          offset: 10510
+          line: 72
+          column: 1606
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "physical_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 10511
+          line: 73
+          column: 1
+        end:
+          offset: 12408
+          line: 73
+          column: 1898
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "waste_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 12409
+          line: 74
+          column: 1
+        end:
+          offset: 13368
+          line: 74
+          column: 960
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "biological_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 13369
+          line: 75
+          column: 1
+        end:
+          offset: 14302
+          line: 75
+          column: 934
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "module_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 14303
+          line: 76
+          column: 1
+        end:
+          offset: 15192
+          line: 76
+          column: 890
+    - pointer: "/system_boundary/rules/8"
+      rule_id: "module_math"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 15193
+          line: 77
+          column: 1
+        end:
+          offset: 15955
+          line: 77
+          column: 763
+    - pointer: "/system_boundary/rules/9"
+      rule_id: "asset_method"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 15956
+          line: 78
+          column: 1
+        end:
+          offset: 17345
+          line: 78
+          column: 1390
+    - pointer: "/system_boundary/rules/10"
+      rule_id: "digital_method"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 17346
+          line: 79
+          column: 1
+        end:
+          offset: 18464
+          line: 79
+          column: 1119
+    - pointer: "/system_boundary/rules/11"
+      rule_id: "moisture_method"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 18465
+          line: 80
+          column: 1
+        end:
+          offset: 19991
+          line: 80
+          column: 1527
+    - pointer: "/system_boundary/rules/12"
+      rule_id: "power_method"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 19992
+          line: 81
+          column: 1
+        end:
+          offset: 20917
+          line: 81
+          column: 926
+    - pointer: "/system_boundary/rules/13"
+      rule_id: "freight_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 20918
+          line: 82
+          column: 1
+        end:
+          offset: 22891
+          line: 82
+          column: 1974
+    - pointer: "/system_boundary/rules/14"
+      rule_id: "consumable_method"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 22892
+          line: 83
+          column: 1
+        end:
+          offset: 25587
+          line: 83
+          column: 2696
+    - pointer: "/system_boundary/rules/15"
+      rule_id: "biology_method"
+      identity_kind: "explicit"
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 25588
+          line: 84
+          column: 1
+        end:
+          offset: 30813
+          line: 84
+          column: 5226
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_fixed"
+      identity_kind: "explicit"
+      unit_id: "normative_37650"
+      source_span:
+        start:
+          offset: 37763
+          line: 258
+          column: 1
+        end:
+          offset: 38221
+          line: 258
+          column: 459
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_56682"
+      source_span:
+        start:
+          offset: 56777
+          line: 296
+          column: 1
+        end:
+          offset: 57363
+          line: 296
+          column: 587
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 3810
+          line: 54
+          column: 1
+        end:
+          offset: 3831
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_3810"
+      source_span:
+        start:
+          offset: 3859
+          line: 58
+          column: 1
+        end:
+          offset: 4732
+          line: 65
+          column: 130
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37650"
+      source_span:
+        start:
+          offset: 37650
+          line: 254
+          column: 1
+        end:
+          offset: 37690
+          line: 254
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_56682"
+      source_span:
+        start:
+          offset: 56682
+          line: 292
+          column: 1
+        end:
+          offset: 56704
+          line: 292
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1e2b31ca1243bcc2931456f7d73dee496b8f4476c3d356af882881acc7be818b"
+  generated_content_sha256: "sha256:0faeeeeb26ab45e0fa0fffabb14935f89ac7724e6626a2f1604d47c711776bcc"

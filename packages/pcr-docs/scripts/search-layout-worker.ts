@@ -58,7 +58,7 @@ export async function buildSearchLogicalWires(
 export type SearchWorkerPayload =
   | { type: "build-wires"; language: string; docs: SearchDocumentInput[] }
   | { type: "plan-version"; wires: string[]; sourceCommit: string; language: string; version: 7 | 8 | 9 }
-  | { type: "encode-brotli"; payload: string; innerVersion: 7 | 8 | 9; context: boolean; compact: boolean };
+  | { type: "encode-brotli"; payload: string; innerVersion: 7 | 8 | 9; context: boolean; compact: boolean; disjoint?: boolean; sorted?: boolean };
 
 export type SearchWorkerRequest = (SearchWorkerPayload & { id: number }) | { type: "stop" };
 
@@ -78,7 +78,7 @@ export async function executeSearchWorkerTask(
   }
   try {
     return transport(
-      encodeBrotliSearchPack(message.payload, message.innerVersion, message.context, message.compact),
+      encodeBrotliSearchPack(message.payload, message.innerVersion, message.context, message.compact, message.disjoint, message.sorted),
     );
   } catch (error) {
     if (message.context && error instanceof SearchChannelCapacityError) return undefined;

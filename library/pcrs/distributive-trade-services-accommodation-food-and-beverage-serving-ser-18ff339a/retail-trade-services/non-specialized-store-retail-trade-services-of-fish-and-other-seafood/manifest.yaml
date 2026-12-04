@@ -1,23 +1,13 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-fish-and-other-seafood
 title:
-  en-US: "Non-specialized store retail trade services, of fish and other seafood"
-  zh-CN: null
-status: scaffold
+  en-US: Pickup retail services for supplier-packed chilled raw skinless boneless Atlantic salmon fillets
+  zh-CN: 供应商预包装冷藏生鲜去皮去骨大西洋鲑鱼片自提零售服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
@@ -28,10 +18,286 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62124"
-    title: "Non-specialized store retail trade services, of fish and other seafood"
-    mapping_type: exact
+    title: Non-specialized store retail trade services, of fish and other seafood
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  methodology_review:
+    status: pending_independent_review
+    boundary: partial_incremental_cabinet_service
+    mapping_recommendation: narrower
+    scientific_approval: false
+  unresolved_flow_identities:
+    - row_id: retail_service
+      status: unverified
+      selected_flow: Incremental pickup retail service for supplier-packed chilled raw Atlantic salmon fillets
+      process_id: cold_retail
+      direction: output
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind retail SERVICE output by accepted net drained salmon-flesh throughput, never salmon production; verify same gate, partial scope and kg property, then measure D from cp_goods. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: failed_goods_background
+      status: unverified
+      selected_flow: Supplier-packed chilled raw skinless boneless Atlantic salmon fillets at retail receiving gate
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind supplier-packed raw never-frozen skinless boneless Salmo salar at receiving gate on net drained flesh kg, with consumer/transport packaging and actual inbound transport; measure receiving-equivalent B = B_f_service+B_f_provisional from R_i/fate mapping; require downstream successful B_s/D gate coupling and verify final continuing owner. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: external_failed_goods
+      status: unverified
+      selected_flow: Supplier-packed chilled raw skinless boneless Atlantic salmon fillets transferred without qualified acceptance
+      process_id: cold_retail
+      direction: output
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind same gate/state salmon PRODUCT transfer in net drained flesh kg with actual external recipient and sealed-pack mass, continuing responsibility and F disposition; never auto-select waste. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: cleaner
+      status: unverified
+      selected_flow: Aqueous sodium hypochlorite cleaning solution
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind actual aqueous sodium-hypochlorite formulated solution product in kg to SDS, concentration and density; verify whole-solution C and supplier background, not active chlorine alone. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: carry_bag
+      status: unverified
+      selected_flow: Low-density polyethylene customer carrier bag
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind actual LDPE complete customer carrier bag in kg to composition and same-lot whole-bag weighing P; exclude supplier consumer pack. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: cabinet_asset
+      status: unverified
+      selected_flow: Complete self-contained propane refrigerated display cabinet
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind complete installed self-contained R290 display cabinet product in kg including listed integral parts and factory charge; verify A, manufacture/installation-only provider and persistent lifetime f. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: door_gasket
+      status: unverified
+      selected_flow: Complete elastomer refrigerator door gasket
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind one complete measured elastomer replacement door gasket product in kg to actual repair ID, formulation and G; exclude manufacture package repair duplication. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: propane_topup
+      status: unverified
+      selected_flow: Propane refrigerant supplied for cabinet replenishment
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind single-species R290 propane replenishment product in kg to cylinder purity/SDS, actual T and supplier scope; exclude initial charge. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: effluent
+      status: unverified
+      selected_flow: Cabinet-cleaning wastewater with fish drip and defrost condensate
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind actual combined full liquid cabinet-cleaning drain waste carrier in kg to concentration, density, receiving medium/treatment and measured J; exclude contained constituents. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: rejected_pack_waste
+      status: unverified
+      selected_flow: Discarded sealed salmon fillet consumer pack including fish and original packaging
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind actual complete discarded sealed salmon consumer pack waste in kg including fish, drip and original packaging to measured Z, composition and full-carrier treatment. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: case_waste
+      status: unverified
+      selected_flow: Discarded corrugated cardboard transport case
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind removed corrugated transport-case waste in kg to composition, K and actual recipient/treatment; keep disjoint from unopened consumer pack waste. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: bag_waste
+      status: unverified
+      selected_flow: Discarded low-density polyethylene carrier bag
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind actual LDPE complete bag waste in kg to U, retailer custody and treatment; exclude customer-retained bags. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: gasket_waste
+      status: unverified
+      selected_flow: Removed complete elastomer refrigerator door gasket
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind actual complete removed elastomer gasket waste in kg to H, repair ID, composition and actual recipient; exclude from terminal whole-device mass. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: cabinet_waste
+      status: unverified
+      selected_flow: Decommissioned drained self-contained refrigerated display cabinet
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind whole drained self-contained cabinet waste in kg to actual terminal composition, A_end, exclusive weighing mode, final lifetime f_end and whole-device treatment; exclude recovered propane/old removed parts. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: propane_recovery
+      status: unverified
+      selected_flow: Recovered propane refrigerant sent for external treatment
+      process_id: cold_retail
+      direction: output
+      flow_type: waste
+      required_property: Mass
+      required_unit: kg
+      completion_condition: Bind recovered single-species propane waste in kg to custody IDs, actual R_sent_raw custody after unallocated circuit/recovery-storage/air-capture closure, maintenance versus terminal lifetime allocation and treatment; exclude cabinet shell and atmospheric release. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+    - row_id: empty_transport
+      status: unverified
+      selected_flow: Empty light-commercial-vehicle road trip service
+      process_id: cold_retail
+      direction: input
+      flow_type: product
+      required_property: Vehicle distance
+      required_unit: vehicle*km
+      completion_condition: Bind actual empty light-commercial road trip product service in vehicle*km to observed route and provider manufacture/operation coverage; measure nonzero empty distance and exclude only proven loaded-provider coverage. Independently inspect official public original plus matching integrity receipt, state/type, exact bilingual names and full property-unit chain.
+  evidence_limitations:
+    - Candidate design; no measured facility inventory or legal conformity established.
+    - Selected rows and their direct public observations are enumerated in verified_flow_identities_current; reference property and unit support is recorded in current_reference_support. Identity does not establish actual occurrence, quantities, supplier backgrounds or independent scientific/translation approval. Unbound rows remain explicit.
+    - Selected rows and their direct public observations are enumerated in verified_flow_identities_current; reference property and unit support is recorded in current_reference_support. Identity does not establish actual occurrence, quantities, supplier backgrounds or independent scientific/translation approval. Unbound rows remain explicit. No complete retail-service result until named common-premises modules are joined.
+  methodology_repair:
+    date: 2026-11-24
+    status: source_repaired_pending_identity_and_external_review
+    rules:
+      - calc_transport
+      - cp_transport
+    scientific_approval: false
+  verified_flow_identities_current:
+    - row_id: electricity
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.375Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      limitation: Identity only; actual supplier, voltage, geography, temporal mix and background still required
+      inventory_unit: MJ
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      flow_reference_unit: MJ
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:14.560Z
+    - row_id: cleaning_water
+      uuid: c6fb2442-d527-4e3d-bf01-4c94ea2b71ec
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:04.162Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      reference_unit: kg
+      limitation: Tap-water identity only; actual potable quality, supplier, source boundary and measured density remain required; no default density or regional provider
+      inventory_unit: kg
+      localized_name_status: official_zh_baseName
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      flow_reference_unit: kg
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:13.880Z
+    - row_id: loaded_transport
+      uuid: 4f1a3f30-7b3b-11dd-ad8b-0800200c9a66
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:48:48.584Z
+      reference_property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      inventory_unit: t*km
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_support_verified_at_utc: 2026-11-24T09:54:15.211Z
+      limitation: Generic road-freight functional identity and official Goods-transport reference unit t*km match. Actual stated cargo/vehicle, complete disjoint loaded-stage provider and existing source/consignment/owner attribution remain required; no generic background technology is inferred.
+      localized_name_status: official_zh_baseName
+      flow_reference_unit: t*km
+      inventory_to_reference_factor: 1
+    - row_id: propane_air
+      uuid: fe0acd60-3ddc-11dd-aae9-0050c2490048
+      verification: direct_remote_public_single_reference_property
+      verified_at_utc: 2026-11-24T09:24:02.351Z
+      reference_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      inventory_unit: kg
+      environment_category: Emissions / Emissions to air / Emissions to air, unspecified
+      localized_name_status: official_zh_baseName
+      limitation: Exact molecular/biogenic species and Mass/kg match the declared exterior-air exchange. Preserve the actual control volume, source discrimination and flux protocol; no emission quantity or default factor is adopted. Actual quantity, source state, collection protocol and provider/LCIA boundary evidence remain required.
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      flow_reference_unit: kg
+      inventory_to_reference_factor: 1
+      reference_support_verified_at_utc: 2026-11-24T09:54:13.880Z
+  current_identity_coverage:
+    inventory_rows: 20
+    selected_rows: 4
+    unbound_rows: 16
+    unbound_row_ids:
+      - failed_goods_background
+      - cleaner
+      - carry_bag
+      - cabinet_asset
+      - door_gasket
+      - propane_topup
+      - empty_transport
+      - retail_service
+      - external_failed_goods
+      - effluent
+      - rejected_pack_waste
+      - case_waste
+      - bag_waste
+      - gasket_waste
+      - cabinet_waste
+      - propane_recovery
+    identity_status: incomplete
+    actual_data_status: not_established_by_identity_binding
+    scientific_approval: pending_independent_review
+  remaining_application_evidence:
+    status: actual_study_evidence_required
+    requirements:
+      - Actual site/product/configuration/channel and all required reference qualifiers
+      - Measured native-unit raw records, stocks, actual conversions and all-beneficiary denominators under every applicable collection protocol
+      - Actual source/supplier/BOM and nonoverlapping manufacture, transport, support and treatment stage evidence
+      - Present/absent/unknown register and actual atomic cards for all conditional support, changed-state carriers and laboratory activities
+      - Matrix-valid assay/SOP, calibration and uncertainty where the PCR requires them
+      - Independent substantive scientific and translation review before any lifecycle promotion
+  current_reference_support:
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      reference_unit: kg
+      verified_at_utc: 2026-11-24T09:54:13.880Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      reference_unit: MJ
+      verified_at_utc: 2026-11-24T09:54:14.560Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 838aaa20-0117-11db-92e3-0800200c9a66
+      unit_group_uuid: 838aaa21-0117-11db-92e3-0800200c9a66
+      reference_unit: t*km
+      verified_at_utc: 2026-11-24T09:54:15.211Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+    - property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+      unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+      reference_unit: Item(s)
+      verified_at_utc: 2026-11-24T09:54:15.856Z
+      scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
+  product_family_scope:
+    status: authored_candidate_pending_independent_review
+    brand_eligibility: brand_independent
+    rule_id: b_product_family
+    evidence_limit: Commercial examples are not class-wide defaults or complete BOM/LCI; actual homogeneous supplier/configuration strata and independent substantive review remain required

@@ -1,37 +1,559 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.specialized-store-retail-trade-services-of-sugar-confectionery-and-bakery-products
 title:
-  en-US: "Specialized store retail trade services, of sugar confectionery and bakery products"
-  zh-CN: null
-status: scaffold
+  en-US: Specialized confectionery-shop counter retail of original sealed fruit-flavour gummy bags
+  zh-CN: 糖果专门店原厂密封果味明胶软糖袋柜台零售服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services"
-modules:
-  core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+  - distributive-trade-services-accommodation-food-and-beverage-serving-services-transport-services-and-electricity-gas-and-water-distribution-services
 target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "62225"
-    title: "Specialized store retail trade services, of sugar confectionery and bakery products"
-    mapping_type: exact
+    title: Specialized store retail trade services, of sugar confectionery and bakery products
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    row_id: retail_service
+  scientific_review: pending
+  scope_review: candidate_narrower_original_sealed_gelatin_fruit_gummy_bag_counter_service
+  source_limitations:
+    - HARIBO recipe and Forrest inner-bag specification are distinct observations; actual lot label, formulation revision and complete primary bag BOM are mandatory before dataset use.
+    - Physical store directory proves channel existence only; exact branch stock, no-serving-plant route and actual field configuration remain unverified.
+    - No quantitative product LCI, packaging material/mass, operational default or provider is inferred from catalogues.
+    - Full incremental RETAIL methodology includes named process cards with fixed quantities, protocols and class methods. Actual flow binding, lot/model/provider/quantity evidence remains pending; successful goods S belongs only to separately named GOODS.
+  unresolved_flow_identities:
+    - row_id: failed_original
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag, complete manufacture at supplier dispatch
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_F/Q
+      protocol: cp_failed
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: retail_service
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Specialized-store counter retail service for one original sealed fruit-flavour gummy bag
+      direction: outputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: 1 Item(s)
+      protocol: cp_events
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: receipt_pack
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag in physical custody
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_R/Q
+      protocol: cp_custody
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: return_pack
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag in physical custody
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_CR/Q
+      protocol: cp_custody
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: transfer_in
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag in physical custody
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_TI/Q
+      protocol: cp_custody
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: gross_handover
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag in physical custody
+      direction: outputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_H/Q
+      protocol: cp_custody
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: supplier_pack
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag in physical custody
+      direction: outputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_P/Q
+      protocol: cp_custody
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: transfer_out
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Original fruit-flavour gummy sealed bag in physical custody
+      direction: outputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: N_TO/Q
+      protocol: cp_custody
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: returned_opened
+      method_completion_condition: "return_waste_gate: actual holder discard plus physical waste acceptance and independent retailer-failure F evidence; never infer F from opening/quarantine/Waste; exclude still-valid S post-consumer takeback."
+      status: unverified
+      object: Waste remaining fruit-flavour gelatin gummies with their own opened primary bag
+      direction: inputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_RW/Q
+      protocol: cp_waste
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: waste_intact
+      method_completion_condition: Actual independent waste declaration/state and original responsibility evidence under return_waste_gate; no automatic manufacture/F reassignment; source/state/receiver/unique processing and return-event quantities verified.
+      status: unverified
+      object: Waste complete unopened original fruit-flavour gummy bag
+      direction: outputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_D_intact/Q
+      protocol: cp_waste
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: waste_opened
+      method_completion_condition: Actual independent waste declaration/state and original responsibility evidence under return_waste_gate; no automatic manufacture/F reassignment; source/state/receiver/unique processing and return-event quantities verified.
+      status: unverified
+      object: Waste remaining fruit-flavour gelatin gummies with their own opened primary bag
+      direction: outputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_D_opened/Q
+      protocol: cp_waste
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: building_shell
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual shop building structural shell, excluding fitout and equipment
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: fixed_fitout
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual fixed shop fitout, excluding structural shell and all separately listed equipment
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: display_shelf
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual display shelving unit
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: checkout_counter
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual checkout counter furniture
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: luminaire
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual retail lighting luminaire including its light source
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: air_fan
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual electric air-circulation fan without heating or refrigerant
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: pos_terminal
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual POS computer terminal with its own display and original internal components
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: payment_reader
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual card payment reader device
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: network_router
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual network router device
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: security_camera
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual security camera device
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: admin_computer
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual administration computer including its own display
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: qa_balance
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual calibrated QA weighing balance
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: cleaning_mop
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual reusable cleaning mop with its assembled handle and head
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: cleaning_cloth
+      method_completion_condition: Same complete actual instance D_j/V_j; actual supplier D_provider/unit restored with measured matching object quantity, calibrated net whole-object kg if used, fixed geometry/lifetime basis and exact local/remote stage partition.
+      status: unverified
+      object: Complete actual reusable microfiber cleaning cloth
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: D_j*f_jh/Q
+      protocol: cp_assets
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: network_access
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: External network endpoint connection service, excluding on-site router and electricity
+      direction: inputs
+      flow_type: product
+      required_unit: h
+      quantity_rule: n_network_h/Q
+      protocol: cp_support
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: payment_processing
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: External card-payment authorization processing attempt, including its remote backend only
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: n_payment_h/Q
+      protocol: cp_support
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: admin_processing
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: External retail administrative record processing service, excluding on-site workstation and electricity
+      direction: inputs
+      flow_type: product
+      required_unit: h
+      quantity_rule: n_admin_h/Q
+      protocol: cp_support
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: video_processing
+      method_completion_condition: One Item(s) is one processed frame; capture_n_s and capture_D_s are matching frame counts; actual source frame-ID direct/shared sets disjoint and exhaustive, frozen map and stage unit verified.
+      status: unverified
+      object: Remote security video frame processing service, excluding on-site camera and its electricity
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: n_video_frames_h/Q
+      protocol: cp_support
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: video_storage
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Remote security-video byte-duration storage service, excluding original frame processing
+      direction: inputs
+      flow_type: product
+      required_unit: GB*h
+      quantity_rule: n_storage_GBh_h/Q
+      protocol: cp_support
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: routine_qa
+      method_completion_condition: Actual submitted original-bag job and distinct executed attempt count; restore each attempt vector from all executed stage IDs/native quantities/provider denominators. Failed/aborted/no-result/repeated resources retained, never full-success scaling; original F bag once.
+      status: unverified
+      object: Actual contracted QA attempt for one submitted original gummy-bag job
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: n_qa_attempts_h/Q
+      protocol: cp_support
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: effluent
+      method_completion_condition: Independent inlet/outlet registers, representative whole-carrier known-volume density/temperature/solids observations and dedicated identifiable independent receiver pipe gate; no outlet=receiver-U assumption.
+      status: unverified
+      object: Whole aqueous retail-cleaning effluent containing collected shop dust
+      direction: outputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: E_clean_h/Q
+      protocol: cp_cleaning
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: outer_case
+      method_completion_condition: Actual EMPTY complete carton component/BOM source excludes all primary bags and contents; original whole shipment gross QA is not carton quantity; shipment_quantity_modes source-native activity conservation required.
+      status: unverified
+      object: Complete actual corrugated-paperboard shipping case including its own print and joining adhesive
+      direction: inputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: C_case_h/Q
+      protocol: cp_packaging
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: case_waste
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Waste empty original corrugated-paperboard shipping case with its own print and joining adhesive
+      direction: outputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_case_D_h/Q
+      protocol: cp_packaging
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: loaded_freight
+      method_completion_condition: Mass-based mode-specific source/consignment/portion/original-event-owner g numerators and denominators; freeze real event owner/pool, retain actual assigned quantity at starting scope, preserve bag/carton native source conservation.
+      status: unverified
+      object: Actual loaded road freight service for the recorded consignment and segment
+      direction: inputs
+      flow_type: product
+      required_unit: tkm
+      quantity_rule: T_loaded_h/Q
+      protocol: cp_transport
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: empty_freight
+      method_completion_condition: Mass-based mode-specific source/consignment/portion/original-event-owner g numerators and denominators; freeze real event owner/pool, retain actual assigned quantity at starting scope, preserve bag/carton native source conservation.
+      status: unverified
+      object: Actual empty road vehicle movement service for the recorded causal trip
+      direction: inputs
+      flow_type: product
+      required_unit: vehiclekm
+      quantity_rule: T_empty_h/Q
+      protocol: cp_transport
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: idle_freight
+      method_completion_condition: Mass-based mode-specific source/consignment/portion/original-event-owner g numerators and denominators; freeze real event owner/pool, retain actual assigned quantity at starting scope, preserve bag/carton native source conservation. Verify actual vehicle powertrain and provider class for powered stationary operation; no generic internal-combustion engine-idle factor.
+      status: unverified
+      object: Actual powered stationary road-vehicle idle service for the recorded trip
+      direction: inputs
+      flow_type: product
+      required_unit: vehicleh
+      quantity_rule: T_idle_h/Q
+      protocol: cp_transport
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: treat_intact
+      method_completion_condition: Independent original pre-treatment intake net kg plus unique actual complete proof; incomplete/handling hours have all-consignment reservations before same-gate portion/event-owner allocation, correct actual-assigned scope and all executed resources.
+      status: unverified
+      object: Complete state-matched treatment service for waste_intact
+      direction: inputs
+      flow_type: product
+      required_unit: kg
+      quantity_rule: U_waste_intact_h/Q
+      protocol: cp_treatment
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: treat_opened
+      method_completion_condition: Independent original pre-treatment intake net kg plus unique actual complete proof; incomplete/handling hours have all-consignment reservations before same-gate portion/event-owner allocation, correct actual-assigned scope and all executed resources.
+      status: unverified
+      object: Complete state-matched treatment service for waste_opened
+      direction: inputs
+      flow_type: product
+      required_unit: kg
+      quantity_rule: U_waste_opened_h/Q
+      protocol: cp_treatment
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: treat_case
+      method_completion_condition: Independent original pre-treatment intake net kg plus unique actual complete proof; incomplete/handling hours have all-consignment reservations before same-gate portion/event-owner allocation, correct actual-assigned scope and all executed resources.
+      status: unverified
+      object: Complete state-matched treatment service for case_waste
+      direction: inputs
+      flow_type: product
+      required_unit: kg
+      quantity_rule: U_case_waste_h/Q
+      protocol: cp_treatment
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: treat_effluent
+      method_completion_condition: Independent original pre-treatment intake net kg plus unique actual complete proof; incomplete/handling hours have all-consignment reservations before same-gate portion/event-owner allocation, correct actual-assigned scope and all executed resources.
+      status: unverified
+      object: Complete state-matched treatment service for effluent
+      direction: inputs
+      flow_type: product
+      required_unit: kg
+      quantity_rule: U_effluent_h/Q
+      protocol: cp_treatment
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: partial_treatment
+      method_completion_condition: Independent original pre-treatment intake net kg plus unique actual complete proof; incomplete/handling hours have all-consignment reservations before same-gate portion/event-owner allocation, correct actual-assigned scope and all executed resources.
+      status: unverified
+      object: Measured waste-treatment plant operation time for the recorded incomplete processing attempt
+      direction: inputs
+      flow_type: product
+      required_unit: h
+      quantity_rule: H_partial_h/Q
+      protocol: cp_treatment
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: handling_service
+      method_completion_condition: Independent original pre-treatment intake net kg plus unique actual complete proof; incomplete/handling hours have all-consignment reservations before same-gate portion/event-owner allocation, correct actual-assigned scope and all executed resources.
+      status: unverified
+      object: Measured receiver waste-carrier handling service time for the recorded attempt
+      direction: inputs
+      flow_type: product
+      required_unit: h
+      quantity_rule: H_handling_h/Q
+      protocol: cp_treatment
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: receiver_return_intact
+      method_completion_condition: Actual independent waste declaration/state and original responsibility evidence under return_waste_gate; no automatic manufacture/F reassignment; source/state/receiver/unique processing and return-event quantities verified.
+      status: unverified
+      object: Waste complete unopened original fruit-flavour gummy bag
+      direction: inputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_TR_intact/Q
+      protocol: cp_waste
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: receiver_return_opened
+      method_completion_condition: Actual independent waste declaration/state and original responsibility evidence under return_waste_gate; no automatic manufacture/F reassignment; source/state/receiver/unique processing and return-event quantities verified.
+      status: unverified
+      object: Waste remaining fruit-flavour gelatin gummies with their own opened primary bag
+      direction: inputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_TR_opened/Q
+      protocol: cp_waste
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: case_return
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Waste empty original corrugated-paperboard shipping case with its own print and joining adhesive
+      direction: inputs
+      flow_type: waste
+      required_unit: kg
+      quantity_rule: M_case_R_h/Q
+      protocol: cp_packaging
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: case_supplier_out
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Unused original complete corrugated-paperboard shipping case, packaging object only
+      direction: outputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: C_unused_supplier_out/Q
+      protocol: cp_packaging
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+    - row_id: case_internal_out
+      method_completion_condition: Actual row-specific source/event/state quantities and original-event owner continuity; complete matching provider native-unit/stage evidence, no unknown=0 or default approval.
+      status: unverified
+      object: Unused original complete corrugated-paperboard shipping case, packaging object only
+      direction: outputs
+      flow_type: product
+      required_unit: Item(s)
+      quantity_rule: C_unused_internal_out/Q
+      protocol: cp_packaging
+      completion_condition: Direct official identity/type/property/unit confirmation for this exact state-specific row; actual original quantities and source/owner/pool/version evidence, complete model/BOM and stage-matched provider numerator/reference unit are required. Custody satellites never add backgrounds; F original, asset, operational, transport and treatment stages remain disjoint. No invented UUID or default amount.
+  historical_identity_evidence: AC and mass/count/energy support originals independently hash-checked; historical public observations only, no new live binding or provider verification. Other flow UUIDs unresolved.
+  class_boundary_completion:
+    status: requires_actual_configuration_evidence
+    scope: Actual gelatin-set fruit-flavour gummies in original sealed bags only; regional formulation and gelatin species/source evidence mandatory; no UK160g or merchant exclusivity.
+  local_remediation:
+    date: 2026-12-01
+    status: local_candidate_update
+    readable_reference_labels: translated_zh_CN
+    scientific_review: pending_independent_review
+    flow_identity_resolution: partial_direct_public_verification; unresolved_rows_retained
+  classification_review:
+    mapping_type: narrower
+    status: accepted_classification_only
+    decision_ref: docs/adr/2026-12-01-cpc622-candidate-class-mappings.md
+    decided_by: codex-cpc622-local-semantic-review
+    decided_at_utc: 2026-12-01T05:50:38.378Z
+    scientific_review: pending_independent_review
+  verified_flow_identities:
+    - row_id: counter_ac
+      uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+      flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
+      unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
+      unit: MJ
+      verification: direct_public_flow_property_unit_read
+      verified_on: 2026-12-01
+    - row_id: fresh_water
+      uuid: e5fef5ef-cb14-4e50-b037-cbf93e30b87c
+      flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+      unit: kg
+      verification: direct_public_flow_property_unit_read
+      verified_on: 2026-12-01
+  identity_evidence_note: The listed verified_flow_identities were read from public flow, property and unit records on 2026-12-01. Their identity does not establish supplier technology, actual foreground quantity, carbon origin, site compartment refinement or completeness of remaining rows. Unresolved row IDs and independent scientific/site review obligations remain in force.
+updated_at_utc: 2026-12-01T05:45:30.551Z

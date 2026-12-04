@@ -1,0 +1,46 @@
+---
+title: "CPC62286: retain a reusable corded rotary lawnmower counter-retail class"
+docType: decision
+scope: repo
+status: accepted
+authoritative: true
+owner: tiangong-lca-pcr
+language: en
+lastReviewedAt: "2026-12-02"
+---
+
+# Existing CPC62286 identity and class repair
+
+The user explicitly authorized this separate associated repair after CPC624 all55 content acceptance. Existing HEAD and initial baseline already contained a material candidate at the old62286 identity without an accepted edge, conflicting with its deterministic retirement alias. The normal alias build correctly failed; no alias, validation or catalog rule was bypassed.
+
+Retain original PCR ID `pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.specialized-store-retail-trade-services-of-agricultural-lawn-and-garden-machinery-and-e-8d7a57cf`, current candidate/authored_methodology and Chinese aligned. Accept a narrower mapping for the actual reusable cross-brand class below, not a brand/model/SKU nor the whole classification leaf. The existing incremental service boundary is retained; this is not another new PCR or one of the55CPC624 records. Root performed one eight-area substantive review, with original repair-author corrections and targeted acceptance where needed.
+
+Covered class: This cross-brand category covers new, complete manufacturer-boxed, mains-corded, wheeled rotary lawnmower kits controlled by an operator walking behind, sold originally over a specialist physical-store counter to a final consumer. Mains supply, rotary cutting, pedestrian operation and complete original-box state define the equipment and handover class; no brand, model, country voltage, motor rating, blade width, nominal weight, grassbox size or manual edition is a universal admission limit. g is the actual manufacturer/model/article/country/plug/control/drive/blade/body/material/BOM/packing/manual-revision configuration of one field dataset, not a brand eligibility rule. Keep every originally supplied component and original protective packing together as that one complete g: body, blade, motor/control/lead, handles, collection or mulching parts, fasteners and instructions only as actually supplied by that original manufacturer. Collector or cable accessories are not presumed universal. Stratify results by actual g and supplier gate; do not claim mowing-performance or mass equivalence across configurations. The box may require customer assembly after sale; this retail service certifies neither assembly nor powered performance. Exclude battery-only, petrol/combustion, robotic, ride-on, cylinder/reel or nonwheeled hover mowers and loose parts, as these have a different equipment/source boundary. Preserve the original incremental-service boundary: normal finally supplied S goods manufacture/first inbound remain outside this service; restore retailer-responsible condemned/lost F originals under source_responsibility, not a goods-inclusive 624 route.
+
+Excluded: Start at the specialist store receiving gate with individually identified complete original boxes; end at documented physical counter handover and payment acceptance by a final consumer. Include receiving, storage, advice, stock control, checkout, electronic receipt, returns, refusals, quarantine, losses and disposition attributable to that service. Exclude internet/mail order, wholesale/onward-resale acquisition, hire, used goods, parts-only sales, store assembly, energised demonstrations, commissioning, modifications, repair, mowing and customer travel after/before the store gate. A later qualifying final-consumer resale of the same original is eligible if every original state and acceptance condition still holds; preserve its history. Retailer delivery is excluded from this route.
+
+Route: Original-box receiving, store storage, electronic checkout and counter pickup without assembly/energising
+
+boundary: Reusable cross-brand new complete original-box mains-corded wheeled rotary walk-behind mower kits, actual g/source strata. Original specialized physical counter/final-consumer/no assembly/energising/delivery service retained. Normal valid S goods manufacture/first inbound stay in separate merchandise system; only retailer-responsible F restore original whole-g manufacture and actual first inbound once. Exclusions and evidence prevent whole-leaf or mowing-performance equivalence.
+
+quantities: Q=count unique finally valid retained original entitlements, fixed reference1Item(s), actual F/g source B_W/D_W/V_W independent of retail Q. Supplier stages, WIP/rework/failure family and measured mass/count conversion have their own denominators. Targeted F1 fixes OP/DW/TC/MT/VL source-period/cycle/lifetime quantities, actual physical drivers and direct/residual vector arithmetic without double normalization; zero activity preserves absolute resources.
+
+cards: Read all21paired rows individually: exact process/direction/Product or Waste/state/native property/unit/expression/protocol. Complete machinery and assets retain actual contained parts/packing; prospective bounded support contracts have explicit full scopes. F1 stationary capacity card now includes actual engine-off waiting with separate engine-on energy; exact unbound name/completion updated. F2 distinguishes actual dispatched carrier kg from immutable original-entry equivalent completed kg. No added/deleted row IDs.
+
+identity: Independently verified actual455f0ef5 electricity Product flow official response, version01.01.000/state100/EN Alternating current/ZH交流电/provider-voltage-unspecified point of use/no elementary compartment/referenceNCV1MJ, decoded archive equals full response and receipt hashes. Independently matched4Count/NCV property/unitgroup objects to actual historical archive, names/referenceunits/factors. Historical evidence only;20concrete row identities explicitly unbound with completion, not another agent/search assertion or fabricated binding.
+
+bilingual: One full paired substantive reading covered scope/gates/reference,21cards,6protocols,11boundary4allocation8calculation22quality5validation rules/profile/sources. Targeted v2 all44substantive fields read in full in both languages, with exact repeated rule/protocol strings independently verified before deduplicating. Objects, obligations, negations, native units, formula denominators and exceptions agree. Chinese aligned and localized markers do not claim independent scientific/translation approval.
+
+collection: Responsible store/supplier/provider/carrier/receiver and asset/energy custodians collect actual original events, same-instrument metering/calibration/uncertainty, all-owner sources and evidence of actual absence. F1 fixes all vehicle resource class records and denominators; F2 fixes store/transit/receiver and untreated/WIP/residue independent stocks, measured state conversion, immutable entry genealogy/one completion and ordinary late original-Q0 corrections. Methods and deduplication are PCR-owned; actual field quantities/providers remain to collect.
+
+projection: Normal source transaction and root independent actual parsing/check passed108performed/0skipped; strict full supported476cell/672card plus pair verified. Independent actual four-file snapshots/full parser stable-field deltas/rawdiffs bind v2. Exactly22authorized substantive fields per language changed; all other actual parsed content and manifest bytes equal reviewed v1, derived normative_context separately source-bound. Public guidance readback remains serial integration followup; no derived source concealment.
+
+associations: Original PCR ID/path/candidate/authored_methodology/zh aligned/classificationref retained. Actual official62286 refers group441 and44121 establishes lawnmower subclass; original two-brand manuals and partial showroom channel evidence support reusable class with disclosed limits. Accept narrower mapping for this bounded cross-brand incremental specialist-counter route, not one SKU or whole leaf. User separately authorized existing62286 repair; it is not one of55CPC624 nor newPCR. ADR0003 normal accepted-edge alias regeneration and catalog integration still required; no publication/science approval.
+
+The accepted edge allows normal deterministic alias regeneration to exclude this same original material ID under ADR0003. No explicit alias edit or identity/lifecycle change is used. Methodology, translation, field-data, UUID and publication limitations remain as disclosed.
+
+The accepted mapping points to the existing PCR's manifest, bilingual methodology and generated structured projection. This ADR records the product-class boundary and acceptance decision; concrete identity and instance-evidence conditions remain in the PCR.
+
+### Integration with current main
+
+The initial baseline conflict above is historical. At PR integration, main already contains an accepted narrower edge for this same PCR ID in docs/adr/2026-12-01-cpc622-candidate-class-mappings.md. Preserve that existing edge, decision-maker and acceptance time; this associated repair refines the retained candidate content and does not create or replace a classification acceptance. The 55 CPC624 edges are added separately.

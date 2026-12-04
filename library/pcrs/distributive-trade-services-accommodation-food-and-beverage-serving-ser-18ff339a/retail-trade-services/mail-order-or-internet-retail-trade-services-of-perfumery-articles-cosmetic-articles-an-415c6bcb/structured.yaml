@@ -1,10 +1,1374 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "62375"
-  title: "Mail order or Internet retail trade services, of perfumery articles, cosmetic articles and toilet soaps"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.mail-order-or-internet-retail-trade-services-of-perfumery-articles-cosmetic-articles-an-415c6bcb"
+  classification_refs: "CPC3.0:62375 proposed narrower; UN related-goods class3532; no mapping acceptance by this draft."
+  covered_products: "Admit a substantive class of new solid personal-washing sodium soap bars made from vegetable oils by heat/pressure saponification, drying, roller milling and pressing, retained glycerin as specified, no added fragrance, in complete original printed paper wrappers. Retail is Internet ordering, ambient fulfilment and documented road-parcel delivery to a consumer, with contractual return handling. Class eligibility follows b_class, b_gate and b_support; brand is traceability only. This is a candidate methodology, not a measured merchant dataset."
+  excluded_products: "Exclude liquid/paste soap, synthetic-detergent or mixed syndet bars, animal-fat feedstock, added perfume/essential-oil bars, cold-cured/unmilled routes, medicated/antimicrobial claims, testers, refill/decanting, retail reformulation, use-stage washing, store counter sale, wholesale and air/sea/rail delivery. Opened responsible returns are failure/tail states, never new eligible originals."
+  representative_product: "Dr Bronner Baby Unscented Pure-Castile Magic Bar Soap, nominal5oz, is one official product/manufacturing/online-policy case. Its vegetable oils, consumed alkali, retained glycerin and paper wrapper support feasibility only. Neither its size, oil ratios, recycled content, process yield nor45day policy is a class default or brand gate."
+  production_route: "Upstream raw-material extraction through finished wrapped factory acceptance -> inbound road legs -> ambient retailer custody -> Internet order/payment/pick/parcel preparation -> road delivery -> qualified physical release; responsible returns/replacements and policy closure remain linked."
+  market_state: "Solid as-supplied formulation with actual water, glycerin, free oil and additives; original paper is not hermetic. Source configuration, net/tare/wet/dry basis and remaining shelf life are measured/verified per lot."
+functional_unit:
+  what: "Goods-inclusive completed Internet retail fulfilment of one configured original soap bar."
+  how_much: "1 Item(s) final entitlement; Q counts distinct finally valid entitlements, not parcel dispatches, payments, grams, washing uses or replacement attempts."
+  how_well: "Correct declared bar/configuration, intact original wrapper and soap, verified shelf condition and complete qualified physical release under b_gate; no efficacy equivalence across sizes/formulations."
+  how_long_or_cycle: "Prospectively fixed merchant/site/configuration pool plus the actual policy-clock algorithm b_clock and all later original-version corrections; physical custody ends at qualified release."
+  reference_flow_link: "retail_output"
+system_boundary:
+  rules:
+    - rule_id: b_class
+      applies_to: "all"
+      rule: "Each dataset declares final entitlement configuration h separately from each original g: supplier/model/lot, actual dimensions/net mass, full formulation incl water/free oil/glycerin/additives, original wrapper construction/print, process route, shelf instructions and geographic merchant/consumer channel. Admit the class defined in scope only; no brand/SKU prerequisite. Separate h strata for different mass, composition, size or service level; no claimed washing-performance equivalence. Every unlike actual source/state/property/unit is a separate flow instance, including a failed predecessor unlike its replacement."
+      source_ids:
+        - bronner-product
+        - bronner-manufacture
+        - un-cpc62375
+    - rule_id: b_gate
+      applies_to: "merchandise; retail_output"
+      rule: "At factory finished-pack acceptance and retailer receiving, inspect actual lot and paper-wrapper closure, identity, count, net/tare, moisture condition, contamination/breakage and remaining shelf life against actual manufacturer storage/expiry instructions. Recheck at dispatch and delivery using batch/packing photos, recipient evidence and incident records; receipt scan or no-signature carrier policy alone does not prove condition. Qualified release is correct complete original physically handed over in acceptable shelf condition; normal later customer opening/use/wrapper disposal is downstream and does not retroactively create retail failure. Original unopened means undisturbed manufacturer paper closure, not an invented tamper seal. Carrier legal risk transfer is recorded separately and never replaces the physical output gate."
+      source_ids:
+        - bronner-shipping
+        - bronner-terms
+        - bronner-product
+    - rule_id: b_clock
+      applies_to: "retail_output"
+      rule: "Before pooling, retain dated applicable sale, cancellation, damage, guarantee, return, payment/dispute policies and responsible parties. For each actual clock record trigger event/time, duration and unit, calendar/timezone and exclusions; compute latest applicable cutoff for that entitlement, then wait for all known claims/returns/replacements to close. A policy without a finite relevant clock needs documented merchant/provider closure evidence, not an invented horizon. No universal45days applies. Keep late events version-linked and replace the original pool result; never create another Q. Financial refund alone neither proves fate nor vetoes an otherwise valid entitlement. A final conforming retained replacement fulfils an unfulfilled entitlement once; repeated attempts are not extra outputs."
+      source_ids:
+        - bronner-shipping
+        - bronner-terms
+    - rule_id: b_source
+      applies_to: "merchandise"
+      rule: "A whole original source includes actual vegetable-oil agriculture/extraction/refining, each oil and alkali/water/additive input, heat-pressure saponification, glycerin retained/recovered as actually documented, drying and real water/volatile outputs, rolling/pressing, process/reject/rework/waste treatment, utilities, complete capital and original wrapper/printing up to factory acceptance. Use matching supplier full source Y_gk and independently measured accepted native output D_g. Retained glycerin is part of the soap, not an exported co-product. Actual separate co-products follow a_source; label ingredient order and the fact that alkali is consumed never imply fractions, zero upstream alkali or zero process wastes. Do not add these components again outside the complete whole original. Unknown supplier coverage blocks completion."
+      source_ids:
+        - bronner-product
+        - bronner-manufacture
+    - rule_id: b_state
+      applies_to: "merchandise; waste_soap"
+      rule: "Weigh as-supplied net soap and wrapper tare separately at actual gates using calibrated balances, sampled same-lot sealed controls and full count reconciliation. Record conditioning temperature/RH/time and actual validated moisture/volatile assay for that formulation. Dry solids=m_wet*(1-w) only when w is measured mass fraction on that exact wet state; dry basis or active soap concentration is a separate tested basis, never label ingredient order. Quantify drying/volatile/water change separately from breakage, use and disposal; species-resolved actual exterior emissions require additional separate elementary rows with medium, measured quantity and source evidence. Indoor transfer is not an outdoor emission. Missing mass/species/assay or unresolved pathway stays unknown and blocks completed mass/emission claims. No zero-volatilization assumption from paper wrapping or absence of a complaint."
+      source_ids:
+        - bronner-product
+        - bronner-manufacture
+    - rule_id: b_pack
+      applies_to: "corrugated; kraft; tape; label; waste_liner"
+      rule: "Admit actual corrugated-paperboard parcel carton, kraft-paper cushioning, finished paper-backed self-adhesive tape and finished printed paper-face label with actual adhesive/silicone-paper liner only when actual parcel construction is verified. Each is one physical object and distinct actual construction is a separate instance. Other packing materials need bilingual atomic extension before completion, not zero. Manufacture includes substrate, coatings/adhesive, liner and actual printing/conversion resources with pre-finished-acceptance rejects; post-acceptance foreground rejects have retailer ownership. Customer/responsible return preparation and printing are included once; reused original packaging has no second manufacture. Full label purchase count includes liner, while transport payload excludes removed liner and includes only actual carried label. No double count of an inseparable coating or attached label/tape as separate waste from its carrier."
+      source_ids: []
+    - rule_id: b_support
+      applies_to: "all service inputs"
+      rule: "Before completion identify every real provider/owner/configuration/contract and component/stage for warehouse space, pick/pack/support person-time, ICT, payment, road transport and treatment. Each service row is permissible only as its exact measured native activity with complete independently checked constituent resource vector and a_source/c_service attribution. Warehouse owns room operations/building/racks and cleaning; handling owns manual activity workstations/tools/consumables, excluding warehouse room. Compute owns CPU/cooling/server capital; storage owns storage and controller; network owns links/switches; forbid overlapping original hardware fractions. Payment includes actual distinct authorization/capture/settlement/cancellation/reversal/refund/failure/dispute activities as separate provider-operation instances, not one operation per sale; support persons remain handling. Record electronic consumer ordering device/network and actual attributable household packing under the same owner/meter rules, without inventing a contract for own operations. Actual contracts are required where outsourced. Service price/wage is never a physical proxy. Unknown component coverage, unmeasurable native activity or missing owner blocks completeness; disaggregate into actual atomic resources if the complete service cannot be verified."
+      source_ids:
+        - bronner-shipping
+        - bronner-terms
+    - rule_id: b_waste
+      applies_to: "waste rows"
+      rule: "Use one net-new carrier generation basis c_waste, with source/member IDs. Waste_soap is actual wet soap residue only, waste_wrapper is separated original paper only, waste_corrugated is actual carton with still-attached members, waste_liner is peeled silicone-paper backing, waste_kraft is loose cushioning, waste_tape is actually separated tape and waste_label is actually removed printed face/adhesive. No liquid-effluent assumption. A parent losing a member decreases by the same actual state mass before that child appears. Opened/refused/used returns require actual responsibility, quantity/state and provider acceptance; never infer disposal from refund. Include all responsible preparation, reverse road legs and actual partial/rejected treatment stages, including professional processing where actually used. A service is not proof of complete treatment. Normal consumer washing and downstream original/parcel-pack disposal after valid release are excluded unless a real responsibility-triggered return brings actual members back."
+      source_ids:
+        - bronner-shipping
+boundary_abstraction:
+  declared_starting_condition: "Cradle of every actual source for goods and supporting resources; factory acceptance gate fixes merchandise source ownership; retailer receiving gate fixes custody, not zero upstream burden."
+  starting_condition_role: "Goods-inclusive retail service; upstream complete original manufacture and all attributable failed originals included once."
+  product_classification_scope: "Narrower online retail subset of class3532 related goods under UN62375, limited by b_class."
+  recursive_input_rule: "merchandise is a factory-gate whole wrapped soap, not an identical completed retail service. Never recursively purchase retail_output or add ingredient/wrapper burdens already in merchandise."
+  upstream_dataset_requirement: "Verified instance-specific supplier Y/D, native unit, actual BOM/state/process route, capital/yields/co-products and accepted gate; provider resources and treatment stages resolved under a_source and c_service."
+  disclosure: "Candidate class rules and unresolved flow identities; actual foreground quantities and all service resource profiles await collection. A source specification or verified Count support is not a complete product LCI or concrete flow binding."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed goods-inclusive Internet retail fulfilment of one factory-wrapped unscented vegetable sodium soap bar"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "actual supplier/lot/source g"
+    - "final entitlement/configuration h"
+    - "plant-oil formulation and glycerin/free-oil/water basis"
+    - "no-added-fragrance and hot-saponified milled route"
+    - "measured net/tare/conditioning/assays"
+    - "original paper construction/printing"
+    - "storage/shelf-life instructions and actual remaining life"
+    - "merchant/site/geography/period"
+    - "Internet channel and actual road legs"
+    - "actual parcel material construction"
+    - "goods-inclusive scope and all source-stage owners"
+    - "native A/D and component X/source profiles"
+    - "all-beneficiary drivers"
+    - "actual policy clocks/timezone/claim closure"
+    - "Q and S/F/T/O ledgers"
+    - "responsible returns/waste stages"
+    - "source identities/uncertainty/gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_reference
+    applies_to: "retail_output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Reference amount1 Item(s); c_pool fixes Q; c_once is the only final normalization."
+  - id: m_native
+    applies_to: "all"
+    required_property_ref:
+      name: ""
+      uuid: ""
+    required_unit: ""
+    rule: "Each row retains its stated native unit and exact source basis. c_mass/b_state control state conversions; actual original counts, native service activity and component resource vectors are distinct quantities."
+process_map:
+  - id: online_retail
+    name: "Goods-inclusive Internet retail of factory-wrapped unscented vegetable sodium soap bars"
+    inclusion: "required"
+    inclusion_condition: "Entire declared cohort and actual source/provider tails; b_class/b_gate/b_support"
+    role: "foreground"
+    quantitative_reference: "Q"
+process_inventory:
+  - id: online_retail
+    label: "Goods-inclusive Internet retail of factory-wrapped unscented vegetable sodium soap bars"
+    inputs:
+      product:
+        - row_id: merchandise
+          role: "Complete factory-wrapped unscented vegetable sodium soap bar"
+          name: "Complete factory-wrapped unscented vegetable sodium soap bar"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual whole accepted original source g; c_goods counts all attributable successful/failed originals, retaining exact original recipe/wrapper/source even when replacement differs. No separate oil/alkali/wrapper manufacture duplicates."
+          amount:
+            expression: "N_merchandise/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_merchandise
+              source_ids:
+                - bronner-product
+                - bronner-manufacture
+            ranges: []
+        - row_id: road
+          role: "Road parcel freight transport service"
+          name: "Road parcel freight transport service"
+          flow_type: "product"
+          property_unit: "Native service activity / t*km"
+          description: "Exact actual vehicle/provider/configuration leg service, inbound/outbound/reverse/replacement, road only; complete fuel/electricity, vehicle/capital, maintenance, roads and empty/standing resources under c_service. Dedicated delivery and common carrier use actual independent owner records; no tariff or assumed distance."
+          amount:
+            expression: "A_road/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road
+              source_ids:
+                - bronner-shipping
+            ranges: []
+        - row_id: warehouse
+          role: "Ambient warehouse reserved storage-volume service"
+          name: "Ambient warehouse reserved storage-volume service"
+          flow_type: "product"
+          property_unit: "Native service activity / m3*h"
+          description: "Exact actual ambient space service, including actual room utilities/cleaning, building/racks and all standing resources; native occupied/reserved volume-hours independently measured. Own operation is an accountable physical service, no invented external contract."
+          amount:
+            expression: "A_warehouse/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_warehouse
+              source_ids: []
+            ranges: []
+        - row_id: handling
+          role: "Accountable manual retail fulfilment and support person-hour service"
+          name: "Accountable manual retail fulfilment and support person-hour service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual unique person-time for receiving/pick/pack/inspection/customer support/returns and responsible customer preparation; workstations/tools/consumables owned once, room is warehouse-owned. No monetary wage or request-count proxy."
+          amount:
+            expression: "A_handling/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_handling
+              source_ids: []
+            ranges: []
+        - row_id: compute
+          role: "Reserved processor-core computing service"
+          name: "Reserved processor-core computing service"
+          flow_type: "product"
+          property_unit: "Native service activity / core*h"
+          description: "Actual physical-equivalent reserved core-hours for merchant and consumer ordering/control work; exact host mapping and complete server/cooling resources; no storage/network resource duplication."
+          amount:
+            expression: "A_compute/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_compute
+              source_ids: []
+            ranges: []
+        - row_id: storage
+          role: "Reserved data-storage byte-hour service"
+          name: "Reserved data-storage byte-hour service"
+          flow_type: "product"
+          property_unit: "Native service activity / byte*h"
+          description: "Actual retained order/customer/payment-audit data byte-hours, exact replicas/configuration; complete medium/controller resources allocated separately from compute."
+          amount:
+            expression: "A_storage/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_storage
+              source_ids: []
+            ranges: []
+        - row_id: network
+          role: "Accountable data-transfer network service"
+          name: "Accountable data-transfer network service"
+          flow_type: "product"
+          property_unit: "Native service activity / GB"
+          description: "Actual transferred decimal GB with reserved-bandwidth standing resource retained separately in X; includes merchant/consumer access, actual endpoint/link scope, no arbitrary per-order bytes."
+          amount:
+            expression: "A_network/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_network
+              source_ids: []
+            ranges: []
+        - row_id: payment
+          role: "Individually identified electronic payment processing operation"
+          name: "Individually identified electronic payment processing operation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One exact native processor operation type and configuration per instance, with real event logs and complete independently verified resource profile; authorization and refund are different instances, not equivalent activities or a bundled sale. Zero/failure/standing resources retained."
+          amount:
+            expression: "A_payment/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_payment
+              source_ids:
+                - bronner-shipping
+                - bronner-terms
+            ranges: []
+        - row_id: corrugated
+          role: "Finished corrugated-paperboard parcel carton"
+          name: "Finished corrugated-paperboard parcel carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Actual complete carton construction and dry/wet state at purchase; print/conversion pre-acceptance rejects included in source. Direct carton manufacture is not included in warehouse or handling profiles."
+          amount:
+            expression: "N_corrugated/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_corrugated
+              source_ids: []
+            ranges: []
+        - row_id: kraft
+          role: "Finished kraft-paper parcel cushioning"
+          name: "Finished kraft-paper parcel cushioning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual kraft-paper grade/grammage/configuration instance, no generic mixed packing; measure new quantity and reuse separately."
+          amount:
+            expression: "N_kraft/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_kraft
+              source_ids: []
+            ranges: []
+        - row_id: tape
+          role: "Finished paper-backed self-adhesive parcel tape"
+          name: "Finished paper-backed self-adhesive parcel tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "One actual finished inseparable paper/adhesive construction per instance, measured as supplied; no wet activation water assumed. Actual water-activated or plastic tape requires a reviewed atomic extension before completion."
+          amount:
+            expression: "N_tape/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tape
+              source_ids: []
+            ranges: []
+        - row_id: label
+          role: "Finished printed paper-face parcel-label assembly with silicone-paper liner"
+          name: "Finished printed paper-face parcel-label assembly with silicone-paper liner"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Exact complete face/adhesive/liner assembly and actual printing ownership under b_pack/a_pack; count accepted assemblies, not printing requests; supplied and carried mass differ after peeling."
+          amount:
+            expression: "N_label/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_label
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retail_output
+          role: "Completed goods-inclusive Internet retail fulfilment of one factory-wrapped unscented vegetable sodium soap bar"
+          name: "Completed goods-inclusive Internet retail fulfilment of one factory-wrapped unscented vegetable sodium soap bar"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Final entitlement output only under c_pool; one conforming retained replacement can complete the original entitlement once, and all failed attempts retain resources."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_retail_output
+              source_ids:
+                - bronner-shipping
+                - bronner-terms
+            ranges: []
+      waste:
+        - row_id: waste_soap
+          role: "Discarded wet unscented vegetable sodium soap residue"
+          name: "Discarded wet unscented vegetable sodium soap residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual soap only after separation; measured current moisture/contamination and no assumed dry active mass. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_soap/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_soap
+              source_ids: []
+            ranges: []
+        - row_id: waste_wrapper
+          role: "Separated discarded original printed paper soap wrapper"
+          name: "Separated discarded original printed paper soap wrapper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual separated original wrapper; record adhered soap/ink/coating in its real inseparable carrier state, no duplicate soap mass. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_wrapper/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_wrapper
+              source_ids: []
+            ranges: []
+        - row_id: waste_corrugated
+          role: "Discarded corrugated-paperboard parcel carton with remaining attachments"
+          name: "Discarded corrugated-paperboard parcel carton with remaining attachments"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual carton and its still-attached label/tape; removed members reduce this parent before separate child rows. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_corrugated/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_corrugated
+              source_ids: []
+            ranges: []
+        - row_id: waste_liner
+          role: "Peeled silicone-paper parcel-label liner waste"
+          name: "Peeled silicone-paper parcel-label liner waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual peeled paper backing and retained silicone coating; not transported outbound with the applied label. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_liner/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_liner
+              source_ids: []
+            ranges: []
+        - row_id: waste_kraft
+          role: "Loose discarded kraft-paper parcel cushioning"
+          name: "Loose discarded kraft-paper parcel cushioning"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Actual loose cushioning source and moisture state; attached assembly follows its actual carrier. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_kraft/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_kraft
+              source_ids: []
+            ranges: []
+        - row_id: waste_tape
+          role: "Separated discarded paper-backed self-adhesive parcel tape"
+          name: "Separated discarded paper-backed self-adhesive parcel tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only truly removed tape with retained adhesive; never also counted attached to carton. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_tape/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_tape
+              source_ids: []
+            ranges: []
+        - row_id: waste_label
+          role: "Separated discarded printed paper parcel-label face with adhesive"
+          name: "Separated discarded printed paper parcel-label face with adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only truly removed face/adhesive or a foreground reject after its liner has been separately recorded; a complete unused reject retains full member history, no invented duplicate liner generation. Apply b_waste and c_waste; receiver actual accepted constituents/state and all treatment stages required."
+          amount:
+            expression: "N_waste_label/Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_waste_label
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_source
+    applies_to: "all source/provider/component layers"
+    rule: "At EACH original source/component layer preserve native original extent D and component resource totals. Label amount as gross_total G, verified_residual R or already_target T. From G subtract all beneficiaries disjoint direct components d_j once, R=G-sum(d_j); allocate only R with fixed driver shares p_j, X_h=d_h+R*p_h. From verified R do not subtract direct parts again; add separately evidenced d_h once. Already-target amounts are neither allocated nor deducted again. Prove nonnegative residual and full beneficiary sum. Separate real joint factory outputs first by physical separation; unavoidable joint soap/co-product residual uses actual dry-mass output shares at separation for material/energy/capital, not prices or arbitrary glycerin credits. Retained glycerin is not a beneficiary. Native D is actual accepted finished output after rejects/rework, with actual failures retained in numerator. Zero/unknown D with positive resources is open liability, never zero or borrowed yield."
+    source_ids: []
+  - rule_id: a_drivers
+    applies_to: "service resource components"
+    rule: "Fix independent drivers: warehouse room operation area*time and occupied/reserved volume*time for storage share; room/building/rack capital actual allocated capacity*time divided by (service-equivalent capacity*available measured lifetime). Handling person activity uses unique person-hour logs; each workstation/tool capital uses mapped asset capacity*time/lifetime independently. Compute operating CPU core*time, storage operating byte*time, network traffic bytes for variable components and reserved bandwidth*time for standing components. CPU/storage/network capital use actual equivalent capacity*time/(capacity*available lifetime), with actual host/replica mapping, never1vCPU=1physicalcore or warranty=life. Road variable resources use actual carried tonne*km per leg; empty/standing tour resource uses all served parcels volume-distance share, or measured reserved volume*time for an idle reserved vehicle; driver cannot vanish because a leg is empty. Payment operating resource components use actual processor work-time; native operation counts and shared-event attribution follow c_native independently. Each standing/asset component uses its own capacity*time. Direct dedicated measured component precedes residual allocation. No common fee/activity fraction substitutes for these component drivers."
+    source_ids: []
+  - rule_id: a_intervals
+    applies_to: "all activities/assets"
+    rule: "Use unique event/person/asset/spatial-capacity cells and half-open actual intervals. Union overlaps: reservations include their occupied/idle subsets; add only genuinely unreserved occupancy, never task+reservation+idle twice. Preserve positive standing sources with zero target events and all other beneficiaries. Separate native service activity A from component resource X: capital lifetime fractions affect X only, never shrink A. Warehouse/carrier/customer custody intervals are mutually exclusive; contractual observation after physical release is not consumer stock."
+    source_ids: []
+  - rule_id: a_goods
+    applies_to: "merchandise; retail_output"
+    rule: "Every original g keeps its actual immutable identity/source coefficient v_gk=Y_gk/D_g; do not relabel it as replacement h. Assign whole original manufacture vector once to its actual entitlement h when released or failed in fulfilling h; still-held O retains open vector, and actual T transfers responsibility with named receiver/version and zero duplication. Separate member vectors only when actually independently additive supplier vectors exist; unknown joint burden is not a mass split. At a closure snapshot S means a successfully released original retained by its recipient, F a failed original attributable to fulfilling h, T an original whose source responsibility is transferred to a named other owner, and O held or unresolved open original stock; these are responsibility states, not four extra exchanges. A late return corrects the original S/F state in the same version lineage. Each original indicator partitions S/F/T/O disjointly, sum1; each component vector independently partitions Y, never adds kg/kWh into Item(s). Original returns and reshipments create no new manufacture. If a formerly accepted original is responsibly returned/treated, its manufacture stays the same once-assigned source; actual new replacement manufacture is additional input for the same single entitlement. Unknown original fate/responsibility remains open."
+    source_ids: []
+  - rule_id: a_pack
+    applies_to: "packing and mixed parcels"
+    rule: "For mixed parcels first measure each contents mass m_i and directly assigned carried packing d_i. Allocate common carried packing mass C by p_i=(m_i+d_i)/sum_j(m_j+d_j), before adding any common allocation. Use these completed actual carried masses for transport tonne-km, not nominal label weights. Direct manufacture and pre-acceptance print resource parts are removed from ALL beneficiaries same-layer gross pools before residual allocation a_source. A finished printed label owns its exact actual substrate/adhesive/liner and printing scope; onsite/outsourced/customer print owner must be fixed, with blank-stock procurement and actual printer energy/ink/capital captured if printing is not in finished purchase. Complete printer original head is not separately bought again; actual dated replacements exclude original/included parts. Positive printing resources with zero accepted label output stay open."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_merchandise
+      process_id: "online_retail"
+      flow_role: "merchandise"
+      record_type: "measured_records"
+      raw_fields: "N_merchandise; Q; factory and receiving source/lot, actual accepted count D_g, raw source Y_gk and per-source full BOM/process/resource model, S/F/T/O and entitlement IDs, actual net/tare/state assays"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "Item(s)"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_road
+      process_id: "online_retail"
+      flow_role: "road"
+      record_type: "measured_records"
+      raw_fields: "A_road; Q; paired consignment/leg IDs; actual carried kg and km, vehicle/service configuration, all parcels volume-distance, empty/standing/lifetime components and shared beneficiary records"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "t*km"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_warehouse
+      process_id: "online_retail"
+      flow_role: "warehouse"
+      record_type: "measured_records"
+      raw_fields: "A_warehouse; Q; actual m3 capacity cells and half-open occupied/reserved intervals, full room meters/cleaning inventories, building/rack capacity-life records and all beneficiaries"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "m3*h"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_handling
+      process_id: "online_retail"
+      flow_role: "handling"
+      record_type: "measured_records"
+      raw_fields: "A_handling; Q; person/event/time logs with task and owner, each actual workplace/tool/consumable native quantities, asset mapping/life and complete service resource profiles"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "h"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_compute
+      process_id: "online_retail"
+      flow_role: "compute"
+      record_type: "measured_records"
+      raw_fields: "A_compute; Q; actual provider/host/core mapping, request and reserved intervals incl idle, measured CPU activity and full power/cooling/server-lifetime components"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "core*h"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_storage
+      process_id: "online_retail"
+      flow_role: "storage"
+      record_type: "measured_records"
+      raw_fields: "A_storage; Q; actual logical/physical byte mapping, replicas, retained/reserved intervals, storage meters/asset resources and all beneficiaries"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "byte*h"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_network
+      process_id: "online_retail"
+      flow_role: "network"
+      record_type: "measured_records"
+      raw_fields: "A_network; Q; endpoint/link/provider, actual measured traffic bytes; decimal GB=10^9bytes, reservation intervals/bandwidth, switch/link resources/life and all beneficiaries"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "GB"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_payment
+      process_id: "online_retail"
+      flow_role: "payment"
+      record_type: "measured_records"
+      raw_fields: "A_payment; Q; processor/operation-type/configuration/period, unique real event/result ID and time, manual support owner, native D_A and processing-time shares, component operating/standing/asset resources"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "Item(s)"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_corrugated
+      process_id: "online_retail"
+      flow_role: "corrugated"
+      record_type: "measured_records"
+      raw_fields: "N_corrugated; Q; supplier construction/source, calibrated accepted new kg, consumed/rejected/reused/stock/transferred counts and tare; source accepted D and full resource vector"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_kraft
+      process_id: "online_retail"
+      flow_role: "kraft"
+      record_type: "measured_records"
+      raw_fields: "N_kraft; Q; supplier actual paper specification/source, new kg and full manufacture, reuse/reject/stock records and actual carried moisture state"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_tape
+      process_id: "online_retail"
+      flow_role: "tape"
+      record_type: "measured_records"
+      raw_fields: "N_tape; Q; actual backing/adhesive composition, source accepted mass D, whole manufactured tape resources, measured new applied/reject kg and carrier membership"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_label
+      process_id: "online_retail"
+      flow_role: "label"
+      record_type: "measured_records"
+      raw_fields: "N_label; Q; accepted label source/configuration/count D, actual face/adhesive/liner masses, print batch/blank/ink/energy/capital sources and all beneficiaries, foreground rejects/peeling"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "Item(s)"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_soap
+      process_id: "online_retail"
+      flow_role: "waste_soap"
+      record_type: "measured_records"
+      raw_fields: "N_waste_soap; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_wrapper
+      process_id: "online_retail"
+      flow_role: "waste_wrapper"
+      record_type: "measured_records"
+      raw_fields: "N_waste_wrapper; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_corrugated
+      process_id: "online_retail"
+      flow_role: "waste_corrugated"
+      record_type: "measured_records"
+      raw_fields: "N_waste_corrugated; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_liner
+      process_id: "online_retail"
+      flow_role: "waste_liner"
+      record_type: "measured_records"
+      raw_fields: "N_waste_liner; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_kraft
+      process_id: "online_retail"
+      flow_role: "waste_kraft"
+      record_type: "measured_records"
+      raw_fields: "N_waste_kraft; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_tape
+      process_id: "online_retail"
+      flow_role: "waste_tape"
+      record_type: "measured_records"
+      raw_fields: "N_waste_tape; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_waste_label
+      process_id: "online_retail"
+      flow_role: "waste_label"
+      record_type: "measured_records"
+      raw_fields: "N_waste_label; Q; original/member/custody IDs; calibrated kg/current state; opening/closing/new generation/external re-entry/transfers/stage acceptances/rejects; actual provider/resource vectors and responsible final fate"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "kg"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+    - protocol_id: cp_retail_output
+      process_id: "online_retail"
+      flow_role: "retail_output"
+      record_type: "measured_records"
+      raw_fields: "Q; Q; final configuration h; unique entitlement and all original/replacement IDs; condition/expiry/qualified physical release evidence; actual policy clocks/known-claim closure and late-version links"
+      collection_method: "Retain raw named records from responsible source/provider and calibrated meters/balances/event logs; apply c_pool/c_stock/c_goods/c_service/c_mass/c_pack/c_waste as applicable, fixed a_source/a_drivers/a_intervals and b_support owner coverage. Positive resources/zero events and direct/residual provenance are mandatory."
+      unit: "Item(s)"
+      frequency: "Each actual event/lot/reading; continuous interval union for standing resources, reconciliation at each pool closure and late correction."
+      temporal_coverage: "Entire prospectively fixed pool, including idle/failures, upstream accepted source period and all responsible tails."
+      site_scope: "Exact real source g, final entitlement h, site/provider/consumer/receiver and all same-layer beneficiaries; never a brand-wide proxy."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source model and original-byte hash; meter/event/receipt and calibration evidence; full beneficiary/stock/stage reconciliation; actual present/absent/unknown matrix and uncertainty."
+  calculation_rules:
+    - id: c_pool
+      applies_to: "retail_output"
+      rule: "Q_h=sum_e I_e where each final entitlement e has one eligible declared configuration and one finally valid qualified release under b_gate/b_clock. I_e is0or1, independent of original count/mass/source vectors; failure/replacement/return events remain linked. Pool Q=sum_h Q_h only for a disclosed portfolio, with each distinct configuration retained, no functional equivalence claim. If Q=0 keep all attributable numerators as open liabilities and issue no unit result."
+      inputs:
+        - I_e
+        - Q_h
+      output: "Q"
+      source_ids:
+        - bronner-shipping
+    - id: c_stock
+      applies_to: "merchandise"
+      rule: "At each exclusive custody boundary reconcile original counts opening+new first receipts+real external re-entry+internal inbound=qualified physical releases+internal outbound+newly failed removals+closing. Paired internal movement IDs cancel across boundaries; a return is re-entry of the same original/member, not a new source. Failed removal is a state transition, not proof of treatment. Keep signed separate wet soap/wrapper mass balance with measured moisture change, breakage and real member splits. Use a_goods for source vector responsibility separately; no fractions inferred from count balance."
+      inputs:
+        - opening
+        - receipts
+        - reentry
+        - transfers
+        - releases
+        - failures
+        - closing
+      output: "reconciled_original_ledger"
+      source_ids: []
+    - id: c_goods
+      applies_to: "merchandise"
+      rule: "For actual source g accepted at factory gate, independent native D_g and attributable full supplier Y_gk give v_gk=Y_gk/D_g after a_source. Actual whole original count n_gh and exclusive responsibility w_gh give goods numerator B_hk=sum_g n_gh*w_gh*v_gk; w is1for the responsible entitlement or0for a named other owner/open stock, with all original responsibilities conserved under a_goods. Maintain O liabilities separately and block completion when positive unassigned source exists. Never use final Q in supplier yield or D_g. Merchandise exchange amount is attributable whole original count N_merchandise/Q; its matching source factor v retains actual native units, actual source g and all losses."
+      inputs:
+        - Y_gk
+        - D_g
+        - n_gh
+        - w_gh
+        - N_merchandise
+        - Q
+      output: "goods_numerator"
+      source_ids: []
+    - id: c_native
+      applies_to: "road; warehouse; handling; compute; storage; network; payment"
+      rule: "Independently measure native activity before any component-resource or capital factor. Road A follows c_mass. Warehouse A is sum of actual m3 times unioned occupied/reserved hours per unique capacity cell; handling A is unique logged person-hours. Compute A is physical-equivalent reserved core-hours plus only genuinely unreserved occupied core-hours; storage A is actual physical-equivalent reserved byte-hours plus only unreserved occupied byte-hours, retaining real replica mappings once. Network A is actual event-linked transferred bytes/10^9 per exact provider/link scope; paired transmit/receive logs of the same transfer are not two transfers. Payment A is the count of unique actual events of exactly one operation type/configuration; no assumed operation per order. Assign directly linked activity to its actual entitlement. For genuinely shared native activity use all-beneficiary measured native activity weights: actual carried tonne-km for road, volume-hours for warehouse, directly logged support person-hours for handling, mapped core-hours for compute, mapped byte-hours for storage, event-linked bytes for network; a shared payment event uses independently recorded entitlement-specific processor work-time shares, conserving exactly one original event. Retain D^A, all direct d^A, disjoint residual and each p^A; evidence must distinguish activity weights from component X allocation even if numeric shares coincide. Unknown mapping/weights or a zero all-beneficiary weight with positive shared activity remains open, never a fee, sales-count, Q, resource-X or lifetime proxy. No positive shared source can disappear because the target has no events."
+      inputs:
+        - actual_native_activity
+        - event_entitlement_links
+        - all_beneficiary_activity_weights
+      output: "native_A"
+      source_ids: []
+    - id: c_service
+      applies_to: "all service inputs"
+      rule: "Derive target native activity A_h independently: preserve raw provider activity D^A and all beneficiaries direct activity d^A; allocate gross residual activity with the independently measured native-activity shares in c_native, A_h=d_h^A+(D^A-sum_j d_j^A)*p_h^A, or use evidenced residual/already-target without repeated subtraction. For EACH component k independently derive attributable X_hk from its original G/R/T and appropriate operation/standing/lifetime/empty-tour driver a_source/a_drivers/a_intervals. Then native source coefficient f_hk=X_hk/A_h and normalized service n_h=A_h/Q give n_h*f_hk=X_hk/Q exactly once. Never normalize f by Q, apply capital fraction to A, use service-output shares for every resource or borrow f across configurations. A_h=0 with positive X is retained open liability; unknown native activity/profile/beneficiaries blocks completion. Positive-resource zero-Q strata remain in portfolio numerator; canonical portfolio=sum(all original attributable numerators)/sum(Q_h), not a positive-Q-only weighted average."
+      inputs:
+        - D_A
+        - d_A
+        - p_A
+        - A_h
+        - G_k
+        - R_k
+        - T_k
+        - X_hk
+        - Q
+      output: "native_service_and_component_numerators"
+      source_ids: []
+    - id: c_mass
+      applies_to: "mass rows; transport"
+      rule: "Use actual kg by calibrated net/tare at stated moisture/temperature state; sum only matching instances. Dry/wet/active conversions require b_state and actual composition assay; volume-to-mass requires actual same-state density, no nominal5oz substitution. Road native A=sum_legs(actual_carried_kg*actual_leg_km/1000) after a_pack; include failed, reverse and replacement legs, do not charge removed liner as carried. Record external road scope already in merchandise/provider and exclude only that exact already-owned stage. Count-labelled source uses actual counted accepted source extent, never kg inferred from a class mass."
+      inputs:
+        - actual_kg
+        - actual_km
+        - assay
+        - density
+        - actual_count
+      output: "native_mass_transport"
+      source_ids: []
+    - id: c_pack
+      applies_to: "corrugated; kraft; tape; label"
+      rule: "Reconcile unused opening+first accepted new receipts+real external re-entry+internal inbound=consumed+unused closing+internal outbound. Attribute manufacture only to actual consumed new source members, including foreground rejects/replacements; opening members retain original manufacture/source ownership and reused members have no new manufacture. Real external re-entry preserves member origin and is not a first receipt. Apply a_source/a_pack. Keep source accepted native D and full pre-acceptance conversion/printing numerator distinct from retailer consumption. Reuse is a custody event, no new purchase. For labels count complete accepted assemblies; preserve as-supplied mass and member-state splits for waste/transport. Normalize N_row/Q once for every packing row; no second yield, recycled fraction or component share if already in source."
+      inputs:
+        - opening_unused
+        - first_receipts
+        - external_reentry
+        - internal_in
+        - consumed
+        - closing_unused
+        - internal_out
+        - Q
+      output: "packing_numerators"
+      source_ids: []
+    - id: c_waste
+      applies_to: "waste rows"
+      rule: "For each actual carrier/source/member use net-new-generation W=closing_held-opening_held-external_reentry-internal_in+internal_out+accepted_treatment+other_real_exit; equivalently opening+new_generation+external_reentry+internal_in=closing+internal_out+accepted_treatment+other_real_exit. Identify new generation and distinguish it from opening/closing stocks, logistics returns and repeated treatment. Opening carriers import their immutable original generated W and assigned source vector; an interval balance reconciles additional generation only and never resets that original W. Later treatment X corrects the original generation/entitlement cohort version, never creates current-period manufacture or a second waste output. Original physical mass is generated once; parent-to-child transfer signed to both carriers, not another original. For its attributed W preserve all actual treatment-stage resource vector X, accepted stage quantities, rejects, holds, return preparation and transports; f=X/W and n=W/Q characterize actual complete responsibility once. W=0 with positive X is open liability, never multiply complete-treatment factors per shipment or impose default disposal shares. Partial treatment/receiver rejection and unknown final state block closure. Treatment transport belongs either road row or provider X with exact stage exclusion, never both."
+      inputs:
+        - opening_held
+        - closing_held
+        - external_reentry
+        - internal_in
+        - internal_out
+        - accepted_treatment
+        - other_real_exit
+        - X
+        - Q
+      output: "net_new_waste_and_treatment"
+      source_ids: []
+    - id: c_once
+      applies_to: "all inventory rows"
+      rule: "Keep every attributed original native numerator N_row, service A and resource X through all failed/zero-output intervals. The only final normalization is amount=N_row/Q (or A/Q for service); retail_output=Q/Q=1 for Q>0. Collect quantity numerator before any source-factor multiplication; match the source unit exactly. For any missing numerator, calibration, ownership, factor or nonpositive/unknown denominator report incomplete, never zero, invented default, arbitrary split, selective deletion or a second normalization."
+      inputs:
+        - N_row
+        - A
+        - X
+        - Q
+      output: "amount"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "all"
+      requirement: "Every unbound actual instance requires exact official direct-response+receipt and original-byte hash; compare UUID, state/status, official EN/ZH name, Product/Waste/elementary type, physical state/medium, property and unit. No class/successor UUID substitutes for another original; Count support binds support only. Record missingness explicitly and do not characterize an unmatched background."
+      evidence: "Per-instance original response/receipt/hash and exact source-unit/state comparison retained outside canonical PCR."
+    - id: dq_measurement
+      applies_to: "all"
+      requirement: "Keep raw original values, timestamps, meter serial/calibration/uncertainty, tare/state/conditioning and native units. Full prospective pool includes closed/idle/failure intervals and all serving owners; sampled assays use recorded lot sampling design and assay uncertainty, never substitute product label nominal mass for site measurements."
+      evidence: "Calibrations, weighing/assay logs, timing/interval audit and full-period supplier/merchant/provider reconciliation."
+    - id: dq_completeness
+      applies_to: "all"
+      requirement: "For every source/component/state/stage record present/absent/unknown with owner and overlapping-source exclusions. Absent requires full-period site inspection, equipment/contract/meter/incident evidence. Unknown is not not_applicable or zero. Unmodelled chemical emissions, packaging, utility, capital, cleaning, treatment or professional service blocks complete reporting until actual atomic row/protocol and matching source added bilingually."
+      evidence: "Owner/component/stage coverage matrix and independent full-resource service audit; original budgets and all-beneficiary residual proof."
+    - id: dq_stock
+      applies_to: "merchandise; waste rows; retail_output"
+      requirement: "Resolve original count, separate wet/dry/member mass, exclusive custody, S/F/T/O source responsibility, real policy clock and treatment stage balances. Do not close unaccepted original loss, partial treatment, unexplained mass or a positive unassigned source. Late corrections supersede original result and conserve previous sources."
+      evidence: "Paired movement/member events, release/claim/receiver acceptance and conserved original/component ledgers with version history."
+    - id: dq_bilingual
+      applies_to: "all"
+      requirement: "Use same stable row/protocol/rule IDs and actual-instance objects in both languages; full translated obligations must preserve state, owner, units, denominator, strength, exceptions and negations. Every calculation/quality/source cell and protocol must project completely; do not hand-edit generated YAML."
+      evidence: "Actual both-language parser full-cell comparison and normal source/projection/core-guidance business-value comparison."
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "all"
+    rule: "Validate every required qualifier is explicitly recorded in metadata, process notes or equivalent fields; class/route/gates/configurations and goods-inclusive boundary satisfy b_class/b_gate/b_support. Policy/product case sources do not prove field eligibility, legal compliance, scientific review or complete LCI."
+    source_ids: []
+  - rule_id: v_quantity
+    applies_to: "all"
+    rule: "Require exactly one Q and native numerator/source chain under c_pool/c_goods/c_service/c_once; same units and actual source state. All service A and component X derived independently; all beneficiaries retained; no double normalization, gross/residual double subtraction, zero-output deletion, lifetime shrinkage of A or invented mass/yield/factor."
+    source_ids: []
+  - rule_id: v_identity
+    applies_to: "all"
+    rule: "Exact every instance official evidence and matched native source required before completed characterization. Candidate unresolved identities are disclosed, never verified by a historical Count property/unit. Retain all concrete unbound rows including output; never borrow an approximate UUID to pass checks."
+    source_ids: []
+  - rule_id: v_fate
+    applies_to: "merchandise; waste rows; retail_output"
+    rule: "Require c_stock/c_waste closure and original source conservation; qualified retained replacement may fulfil one original entitlement; dispatch alone never does. Normal qualified customer opening is downstream; real responsible opened returns retain source/member state and actual treatment. A known positive unknown vector or unresolved external pathway fails completeness, never passes by a forced zero."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "candidate methodology for goods-inclusive Internet retail fulfilment"
+  downstream_use: "secondary_dataset; background_dataset only after all actual evidence/identity/source/completeness gates pass"
+  allowed_use: "Declared actual configuration/route-specific goods-inclusive result with one Q and explicit uncertainty; portfolio includes positive-resource zero-output strata."
+  excluded_use: "Not incremental retail-only; not washing-use/safety/medical performance, category-wide averages, whole cosmetics leaf or comparative efficacy equivalence. Do not add merchandise manufacture again downstream."
+  required_metadata: "All required qualifiers, actual source g and entitlement h axes, owners/native units/source hashes, policy clocks, periods/geography, component/stage inclusions/exclusions and current revision."
+  required_quality_disclosure: "All unbound identities and background/field/assay/clock gaps, zero-denominator liabilities, uncertainty, audit status and finite measurement-check scope; candidate is not independent methodology approval."
+  update_trigger: "Actual formulation/wrapper/route/configuration/provider/policy changes, new original fate/late claim, source revision, assay or unresolved component evidence changes."
+data_sources:
+  - id: "un-cpc62375"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62375"
+    used_for: "Official CPC3.0 hierarchy and related goods class3532 only; narrower scope, no mapping acceptance."
+  - id: "bronner-product"
+    type: "standard"
+    reference: "https://www.drbronner.com/products/baby-unscented-pure-castile-bar-soap"
+    used_for: "Retained2026-10-30 official product specification case: oils/consumed alkali/retained glycerin/paper wrap; no class amounts, measured mass or LCI."
+  - id: "bronner-manufacture"
+    type: "extension_guidance"
+    reference: "https://drbronner.gorgias.help/en-US/how-is-pure-castile-magic-bar-soap-made-489861"
+    used_for: "Official manufacturer technical explanation: heat/pressure saponification, drying/milling/pressing; one actual route case, no quantitative yield/factor."
+  - id: "bronner-shipping"
+    type: "standard"
+    reference: "https://www.drbronner.com/pages/shipping-and-returns"
+    used_for: "Actual merchant sale/delivery/guarantee/return specification snapshot2026-11-26; native payment types, ground delivery and45day purchase-date clock are case only, not class defaults or observed events."
+  - id: "bronner-terms"
+    type: "standard"
+    reference: "https://info.drbronner.com/termsofuse/"
+    used_for: "Actual merchant terms snapshot2026-11-26: payment/order acceptance, independent carrier risk and guarantee reference; does not replace actual physical release gate or provide legal advice."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3a8379c89fb3f0f64770ddccdc73fbfb43d4aa2f20d9c78496f38e367a0b4629"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5673"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5673
+          line: 53
+          column: 1
+        end:
+          offset: 14975
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Cradle of every actual source for goods and supporting resources; factory acceptance gate fixes merchandise source ownership; retailer receiving gate fixes custody, not zero upstream burden. |\n| starting_condition_role | Goods-inclusive retail service; upstream complete original manufacture and all attributable failed originals included once. |\n| product_classification_scope | Narrower online retail subset of class3532 related goods under UN62375, limited by b_class. |\n| recursive_input_rule | merchandise is a factory-gate whole wrapped soap, not an identical completed retail service. Never recursively purchase retail_output or add ingredient/wrapper burdens already in merchandise. |\n| upstream_dataset_requirement | Verified instance-specific supplier Y/D, native unit, actual BOM/state/process route, capital/yields/co-products and accepted gate; provider resources and treatment stages resolved under a_source and c_service. |\n| disclosure | Candidate class rules and unresolved flow identities; actual foreground quantities and all service resource profiles await collection. A source specification or verified Count support is not a complete product LCI or concrete flow binding. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_class | all | Each dataset declares final entitlement configuration h separately from each original g: supplier/model/lot, actual dimensions/net mass, full formulation incl water/free oil/glycerin/additives, original wrapper construction/print, process route, shelf instructions and geographic merchant/consumer channel. Admit the class defined in scope only; no brand/SKU prerequisite. Separate h strata for different mass, composition, size or service level; no claimed washing-performance equivalence. Every unlike actual source/state/property/unit is a separate flow instance, including a failed predecessor unlike its replacement. | bronner-product; bronner-manufacture; un-cpc62375 |\n| b_gate | merchandise; retail_output | At factory finished-pack acceptance and retailer receiving, inspect actual lot and paper-wrapper closure, identity, count, net/tare, moisture condition, contamination/breakage and remaining shelf life against actual manufacturer storage/expiry instructions. Recheck at dispatch and delivery using batch/packing photos, recipient evidence and incident records; receipt scan or no-signature carrier policy alone does not prove condition. Qualified release is correct complete original physically handed over in acceptable shelf condition; normal later customer opening/use/wrapper disposal is downstream and does not retroactively create retail failure. Original unopened means undisturbed manufacturer paper closure, not an invented tamper seal. Carrier legal risk transfer is recorded separately and never replaces the physical output gate. | bronner-shipping; bronner-terms; bronner-product |\n| b_clock | retail_output | Before pooling, retain dated applicable sale, cancellation, damage, guarantee, return, payment/dispute policies and responsible parties. For each actual clock record trigger event/time, duration and unit, calendar/timezone and exclusions; compute latest applicable cutoff for that entitlement, then wait for all known claims/returns/replacements to close. A policy without a finite relevant clock needs documented merchant/provider closure evidence, not an invented horizon. No universal45days applies. Keep late events version-linked and replace the original pool result; never create another Q. Financial refund alone neither proves fate nor vetoes an otherwise valid entitlement. A final conforming retained replacement fulfils an unfulfilled entitlement once; repeated attempts are not extra outputs. | bronner-shipping; bronner-terms |\n| b_source | merchandise | A whole original source includes actual vegetable-oil agriculture/extraction/refining, each oil and alkali/water/additive input, heat-pressure saponification, glycerin retained/recovered as actually documented, drying and real water/volatile outputs, rolling/pressing, process/reject/rework/waste treatment, utilities, complete capital and original wrapper/printing up to factory acceptance. Use matching supplier full source Y_gk and independently measured accepted native output D_g. Retained glycerin is part of the soap, not an exported co-product. Actual separate co-products follow a_source; label ingredient order and the fact that alkali is consumed never imply fractions, zero upstream alkali or zero process wastes. Do not add these components again outside the complete whole original. Unknown supplier coverage blocks completion. | bronner-product; bronner-manufacture |\n| b_state | merchandise; waste_soap | Weigh as-supplied net soap and wrapper tare separately at actual gates using calibrated balances, sampled same-lot sealed controls and full count reconciliation. Record conditioning temperature/RH/time and actual validated moisture/volatile assay for that formulation. Dry solids=m_wet*(1-w) only when w is measured mass fraction on that exact wet state; dry basis or active soap concentration is a separate tested basis, never label ingredient order. Quantify drying/volatile/water change separately from breakage, use and disposal; species-resolved actual exterior emissions require additional separate elementary rows with medium, measured quantity and source evidence. Indoor transfer is not an outdoor emission. Missing mass/species/assay or unresolved pathway stays unknown and blocks completed mass/emission claims. No zero-volatilization assumption from paper wrapping or absence of a complaint. | bronner-product; bronner-manufacture |\n| b_pack | corrugated; kraft; tape; label; waste_liner | Admit actual corrugated-paperboard parcel carton, kraft-paper cushioning, finished paper-backed self-adhesive tape and finished printed paper-face label with actual adhesive/silicone-paper liner only when actual parcel construction is verified. Each is one physical object and distinct actual construction is a separate instance. Other packing materials need bilingual atomic extension before completion, not zero. Manufacture includes substrate, coatings/adhesive, liner and actual printing/conversion resources with pre-finished-acceptance rejects; post-acceptance foreground rejects have retailer ownership. Customer/responsible return preparation and printing are included once; reused original packaging has no second manufacture. Full label purchase count includes liner, while transport payload excludes removed liner and includes only actual carried label. No double count of an inseparable coating or attached label/tape as separate waste from its carrier. |  |\n| b_support | all service inputs | Before completion identify every real provider/owner/configuration/contract and component/stage for warehouse space, pick/pack/support person-time, ICT, payment, road transport and treatment. Each service row is permissible only as its exact measured native activity with complete independently checked constituent resource vector and a_source/c_service attribution. Warehouse owns room operations/building/racks and cleaning; handling owns manual activity workstations/tools/consumables, excluding warehouse room. Compute owns CPU/cooling/server capital; storage owns storage and controller; network owns links/switches; forbid overlapping original hardware fractions. Payment includes actual distinct authorization/capture/settlement/cancellation/reversal/refund/failure/dispute activities as separate provider-operation instances, not one operation per sale; support persons remain handling. Record electronic consumer ordering device/network and actual attributable household packing under the same owner/meter rules, without inventing a contract for own operations. Actual contracts are required where outsourced. Service price/wage is never a physical proxy. Unknown component coverage, unmeasurable native activity or missing owner blocks completeness; disaggregate into actual atomic resources if the complete service cannot be verified. | bronner-shipping; bronner-terms |\n| b_waste | waste rows | Use one net-new carrier generation basis c_waste, with source/member IDs. Waste_soap is actual wet soap residue only, waste_wrapper is separated original paper only, waste_corrugated is actual carton with still-attached members, waste_liner is peeled silicone-paper backing, waste_kraft is loose cushioning, waste_tape is actually separated tape and waste_label is actually removed printed face/adhesive. No liquid-effluent assumption. A parent losing a member decreases by the same actual state mass before that child appears. Opened/refused/used returns require actual responsibility, quantity/state and provider acceptance; never infer disposal from refund. Include all responsible preparation, reverse road legs and actual partial/rejected treatment stages, including professional processing where actually used. A service is not proof of complete treatment. Normal consumer washing and downstream original/parcel-pack disposal after valid release are excluded unless a real responsibility-triggered return brings actual members back. | bronner-shipping |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 368
+              line: 8
+              column: 90
+          text: "# Goods-inclusive Internet retail of factory-wrapped unscented vegetable sodium soap bars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5673
+              line: 53
+              column: 1
+            end:
+              offset: 5694
+              line: 53
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31031"
+      family: "allocation"
+      span:
+        start:
+          offset: 31031
+          line: 403
+          column: 1
+        end:
+          offset: 36529
+          line: 413
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_source | all source/provider/component layers | At EACH original source/component layer preserve native original extent D and component resource totals. Label amount as gross_total G, verified_residual R or already_target T. From G subtract all beneficiaries disjoint direct components d_j once, R=G-sum(d_j); allocate only R with fixed driver shares p_j, X_h=d_h+R*p_h. From verified R do not subtract direct parts again; add separately evidenced d_h once. Already-target amounts are neither allocated nor deducted again. Prove nonnegative residual and full beneficiary sum. Separate real joint factory outputs first by physical separation; unavoidable joint soap/co-product residual uses actual dry-mass output shares at separation for material/energy/capital, not prices or arbitrary glycerin credits. Retained glycerin is not a beneficiary. Native D is actual accepted finished output after rejects/rework, with actual failures retained in numerator. Zero/unknown D with positive resources is open liability, never zero or borrowed yield. |  |\n| a_drivers | service resource components | Fix independent drivers: warehouse room operation area*time and occupied/reserved volume*time for storage share; room/building/rack capital actual allocated capacity*time divided by (service-equivalent capacity*available measured lifetime). Handling person activity uses unique person-hour logs; each workstation/tool capital uses mapped asset capacity*time/lifetime independently. Compute operating CPU core*time, storage operating byte*time, network traffic bytes for variable components and reserved bandwidth*time for standing components. CPU/storage/network capital use actual equivalent capacity*time/(capacity*available lifetime), with actual host/replica mapping, never1vCPU=1physicalcore or warranty=life. Road variable resources use actual carried tonne*km per leg; empty/standing tour resource uses all served parcels volume-distance share, or measured reserved volume*time for an idle reserved vehicle; driver cannot vanish because a leg is empty. Payment operating resource components use actual processor work-time; native operation counts and shared-event attribution follow c_native independently. Each standing/asset component uses its own capacity*time. Direct dedicated measured component precedes residual allocation. No common fee/activity fraction substitutes for these component drivers. |  |\n| a_intervals | all activities/assets | Use unique event/person/asset/spatial-capacity cells and half-open actual intervals. Union overlaps: reservations include their occupied/idle subsets; add only genuinely unreserved occupancy, never task+reservation+idle twice. Preserve positive standing sources with zero target events and all other beneficiaries. Separate native service activity A from component resource X: capital lifetime fractions affect X only, never shrink A. Warehouse/carrier/customer custody intervals are mutually exclusive; contractual observation after physical release is not consumer stock. |  |\n| a_goods | merchandise; retail_output | Every original g keeps its actual immutable identity/source coefficient v_gk=Y_gk/D_g; do not relabel it as replacement h. Assign whole original manufacture vector once to its actual entitlement h when released or failed in fulfilling h; still-held O retains open vector, and actual T transfers responsibility with named receiver/version and zero duplication. Separate member vectors only when actually independently additive supplier vectors exist; unknown joint burden is not a mass split. At a closure snapshot S means a successfully released original retained by its recipient, F a failed original attributable to fulfilling h, T an original whose source responsibility is transferred to a named other owner, and O held or unresolved open original stock; these are responsibility states, not four extra exchanges. A late return corrects the original S/F state in the same version lineage. Each original indicator partitions S/F/T/O disjointly, sum1; each component vector independently partitions Y, never adds kg/kWh into Item(s). Original returns and reshipments create no new manufacture. If a formerly accepted original is responsibly returned/treated, its manufacture stays the same once-assigned source; actual new replacement manufacture is additional input for the same single entitlement. Unknown original fate/responsibility remains open. |  |\n| a_pack | packing and mixed parcels | For mixed parcels first measure each contents mass m_i and directly assigned carried packing d_i. Allocate common carried packing mass C by p_i=(m_i+d_i)/sum_j(m_j+d_j), before adding any common allocation. Use these completed actual carried masses for transport tonne-km, not nominal label weights. Direct manufacture and pre-acceptance print resource parts are removed from ALL beneficiaries same-layer gross pools before residual allocation a_source. A finished printed label owns its exact actual substrate/adhesive/liner and printing scope; onsite/outsourced/customer print owner must be fixed, with blank-stock procurement and actual printer energy/ink/capital captured if printing is not in finished purchase. Complete printer original head is not separately bought again; actual dated replacements exclude original/included parts. Positive printing resources with zero accepted label output stay open. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 368
+              line: 8
+              column: 90
+          text: "# Goods-inclusive Internet retail of factory-wrapped unscented vegetable sodium soap bars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31031
+              line: 403
+              column: 1
+            end:
+              offset: 31071
+              line: 403
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_72492"
+      family: "validation"
+      span:
+        start:
+          offset: 72492
+          line: 464
+          column: 1
+        end:
+          offset: 74097
+          line: 473
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | all | Validate every required qualifier is explicitly recorded in metadata, process notes or equivalent fields; class/route/gates/configurations and goods-inclusive boundary satisfy b_class/b_gate/b_support. Policy/product case sources do not prove field eligibility, legal compliance, scientific review or complete LCI. |  |\n| v_quantity | all | Require exactly one Q and native numerator/source chain under c_pool/c_goods/c_service/c_once; same units and actual source state. All service A and component X derived independently; all beneficiaries retained; no double normalization, gross/residual double subtraction, zero-output deletion, lifetime shrinkage of A or invented mass/yield/factor. |  |\n| v_identity | all | Exact every instance official evidence and matched native source required before completed characterization. Candidate unresolved identities are disclosed, never verified by a historical Count property/unit. Retain all concrete unbound rows including output; never borrow an approximate UUID to pass checks. |  |\n| v_fate | merchandise; waste rows; retail_output | Require c_stock/c_waste closure and original source conservation; qualified retained replacement may fulfil one original entitlement; dispatch alone never does. Normal qualified customer opening is downstream; real responsible opened returns retain source/member state and actual treatment. A known positive unknown vector or unresolved external pathway fails completeness, never passes by a forced zero. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 279
+              line: 8
+              column: 1
+            end:
+              offset: 368
+              line: 8
+              column: 90
+          text: "# Goods-inclusive Internet retail of factory-wrapped unscented vegetable sodium soap bars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 72492
+              line: 464
+              column: 1
+            end:
+              offset: 72514
+              line: 464
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_class"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 7054
+          line: 68
+          column: 1
+        end:
+          offset: 7747
+          line: 68
+          column: 694
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 7748
+          line: 69
+          column: 1
+        end:
+          offset: 8681
+          line: 69
+          column: 934
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_clock"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 8682
+          line: 70
+          column: 1
+        end:
+          offset: 9550
+          line: 70
+          column: 869
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_source"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 9551
+          line: 71
+          column: 1
+        end:
+          offset: 10460
+          line: 71
+          column: 910
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_state"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 10461
+          line: 72
+          column: 1
+        end:
+          offset: 11443
+          line: 72
+          column: 983
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 11444
+          line: 73
+          column: 1
+        end:
+          offset: 12471
+          line: 73
+          column: 1028
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "b_support"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 12472
+          line: 74
+          column: 1
+        end:
+          offset: 13888
+          line: 74
+          column: 1417
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "b_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 13889
+          line: 75
+          column: 1
+        end:
+          offset: 14973
+          line: 75
+          column: 1085
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_source"
+      identity_kind: "explicit"
+      unit_id: "normative_31031"
+      source_span:
+        start:
+          offset: 31144
+          line: 407
+          column: 1
+        end:
+          offset: 32195
+          line: 407
+          column: 1052
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_31031"
+      source_span:
+        start:
+          offset: 32196
+          line: 408
+          column: 1
+        end:
+          offset: 33555
+          line: 408
+          column: 1360
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_intervals"
+      identity_kind: "explicit"
+      unit_id: "normative_31031"
+      source_span:
+        start:
+          offset: 33556
+          line: 409
+          column: 1
+        end:
+          offset: 34174
+          line: 409
+          column: 619
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_goods"
+      identity_kind: "explicit"
+      unit_id: "normative_31031"
+      source_span:
+        start:
+          offset: 34175
+          line: 410
+          column: 1
+        end:
+          offset: 35573
+          line: 410
+          column: 1399
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_pack"
+      identity_kind: "explicit"
+      unit_id: "normative_31031"
+      source_span:
+        start:
+          offset: 35574
+          line: 411
+          column: 1
+        end:
+          offset: 36527
+          line: 411
+          column: 954
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_72492"
+      source_span:
+        start:
+          offset: 72587
+          line: 468
+          column: 1
+        end:
+          offset: 72924
+          line: 468
+          column: 338
+    - pointer: "/validation_rules/1"
+      rule_id: "v_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_72492"
+      source_span:
+        start:
+          offset: 72925
+          line: 469
+          column: 1
+        end:
+          offset: 73299
+          line: 469
+          column: 375
+    - pointer: "/validation_rules/2"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_72492"
+      source_span:
+        start:
+          offset: 73300
+          line: 470
+          column: 1
+        end:
+          offset: 73633
+          line: 470
+          column: 334
+    - pointer: "/validation_rules/3"
+      rule_id: "v_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_72492"
+      source_span:
+        start:
+          offset: 73634
+          line: 471
+          column: 1
+        end:
+          offset: 74095
+          line: 471
+          column: 462
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 5673
+          line: 53
+          column: 1
+        end:
+          offset: 5694
+          line: 53
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5673"
+      source_span:
+        start:
+          offset: 5722
+          line: 57
+          column: 1
+        end:
+          offset: 6981
+          line: 64
+          column: 257
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31031"
+      source_span:
+        start:
+          offset: 31031
+          line: 403
+          column: 1
+        end:
+          offset: 31071
+          line: 403
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_72492"
+      source_span:
+        start:
+          offset: 72492
+          line: 464
+          column: 1
+        end:
+          offset: 72514
+          line: 464
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3a8379c89fb3f0f64770ddccdc73fbfb43d4aa2f20d9c78496f38e367a0b4629"
+  generated_content_sha256: "sha256:308fc2897771a5ee10e81502dbfb04eb376f90bf2a4e64e7bb4ff308d8ab447d"
