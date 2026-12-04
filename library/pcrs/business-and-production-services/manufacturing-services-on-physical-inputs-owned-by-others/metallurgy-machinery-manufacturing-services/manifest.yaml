@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.metallurgy-machinery-manufacturing-services
 title:
-  en-US: "Metallurgy machinery manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll manufacture of a new metal rolling mill work roll"
+  zh-CN: "金属轧机新工作辊来料制造服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,49 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88773"
     title: "Metallurgy machinery manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "Narrower subset of CPC 3.0 88773 for first paid manufacture of a complete dedicated cast-iron metal rolling mill work roll from a customer-owned near-net new blank. Accepted classification relationships and their decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A dedicated paid work-roll manufacturing service with the verified Number of items property and unit group needs independent native identity. CPC 44320 represents the physical article on a mass basis."
+  unresolved_quantity_evidence:
+    - "The public notices establish a separately sourced conversion from the buyer's cast-iron blank or show adverse combined and recutting scopes. Actual contracts, continuous title, fee, complete fitted article acceptance, first handback and attributable environmental records require verification for each study."
+    - "No transferable defaults for article mass, consumption, material yield, waste, release or processing time. Measure actual quantities and link verified electricity suppliers and residue receivers."
+  unresolved_inventory_flow_candidates:
+    - row_id: roll_blank_in
+      candidate: "New near-net cast-iron work-roll blank"
+      rejection_reason: "Verify the new near-net blank and its supported Mass property independently of the finished roll."
+    - row_id: workshop_electricity_in
+      candidate: "Electricity, alternating current"
+      rejection_reason: "Verify the actual voltage, boundary, market and provider. Directly checked named flows cover specific grids or delivery tiers, or represent generation instead of consumption."
+    - row_id: roll_manufacture_service_out
+      candidate: "Toll manufacturing service for a new dedicated metal rolling mill work roll"
+      rejection_reason: "Verify a dedicated service identity supporting the count basis. Available CPC 44320 goods flow represents general finished parts by mass."
+    - row_id: accepted_work_roll_custody_out
+      candidate: "Complete new cast-iron metal rolling mill work roll"
+      rejection_reason: "Verify a native custody article matching this dedicated material and fitment. The CPC 44320 family record leaves component and material unspecified."
+    - row_id: unused_roll_blank_return
+      candidate: "Unused near-net cast-iron work-roll blank"
+      rejection_reason: "Verify the returned blank as a physical product transfer paired to the original issued blank."
+    - row_id: rejected_work_roll_custody_out
+      candidate: "Rejected intact cast-iron work roll"
+      rejection_reason: "Verify the rejected article in returned customer custody independently of waste and accepted product roles."
+    - row_id: cast_iron_chips_waste
+      candidate: "Waste cast-iron chips"
+      rejection_reason: "Confirm cast iron, measured condition and actual disposition. Directly checked iron chips and rail-related or pipe-and-tube waste candidates do not establish equivalence."
+    - row_id: rejected_work_roll_waste
+      candidate: "Discarded cast-iron work roll"
+      rejection_reason: "Verify a whole cast-iron rejected work-roll waste exchange compatible with the actual receiver and quantity basis."

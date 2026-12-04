@@ -1,10 +1,1300 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86121"
-  title: "Farm animal husbandry services on inputs owned by others"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.farm-animal-husbandry-services-on-inputs-owned-by-others"
+  classification_refs: "See the corresponding manifest entry and canonical classification mapping."
+  covered_products: "Contract rearing of customer-owned dairy replacement heifers before breeding"
+  excluded_products: "Standalone support or veterinary services, animal trade, birth and weaning, breeding and subsequent rearing, milk production, separately supplied animal transport."
+  representative_product: "Accepted post-weaning dairy replacement heifer rearing stage"
+  production_route: "Receive the identified animal, operate the rearing unit and account for daily inputs and excreta, verify the agreed development condition, secure acceptance of same-animal handback and close out attributable residuals."
+  market_state: "Service completed and accepted at the declared pre-breeding handback gate."
+functional_unit:
+  what: "Accepted post-weaning dairy replacement heifer rearing stage"
+  how_much: "One completed rearing stage with accepted handback of the same eligible heifer."
+  how_well: "Verified animal identity and title, documented agreed pre-breeding development condition and live weights, and acceptance by the authorized receiver."
+  how_long_or_cycle: "One complete contract stage using the actual verified dates and days from post-weaning intake to pre-breeding handback. Residual closeout records may follow handback."
+  reference_flow_link: "accepted_rearing_stage"
+system_boundary:
+  rules:
+    - rule_id: contract_and_gates
+      applies_to: "heifer_rearing"
+      rule: "Fix the animal service boundary with contractual intake and authorized pre-breeding handback. Include attributable on-site animal movement, feeding and watering, housing or grazing management, daily observation, cleanup and closeout. Keep inbound and outbound off-site animal transport, independent veterinary work, discrete support and breeding separate. Disclose inseparable loads from shared equipment or staff."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - penn-state-heifer-contracting-2025
+        - cafre-contract-heifer-rearing-2020
+    - rule_id: owner_supplied_inputs
+      applies_to: "heifer_rearing"
+      rule: "Include in-gate consumption attributable to the stage even if the customer furnishes it. Count a feed lot and its upstream supply once. Track receipt and return of customer animals in the custody ledger."
+      source_ids:
+        - penn-state-heifer-contracting-2025
+        - cafre-contract-heifer-rearing-2020
+    - rule_id: residual_cutoff
+      applies_to: "heifer_rearing"
+      rule: "Follow excreta into the actual housing collection, storage and treatment stages, or record direct deposition on the actual grazed parcels. Attribute housing, storage and treatment to the responsible cohort even if residuals leave after handback. Distinguish closing stock, actual transfers and emissions. Link evidenced receiving treatment, define its gate, and exclude from site emissions any stage already covered in treatment. Define a separate boundary for independent crop production."
+      source_ids:
+        - ipcc-2019-livestock-manure
+        - ipcc-2019-managed-soils
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned, identified, post-weaning and unbred heifers are received at the declared rearer's unit under the service contract."
+  starting_condition_role: "The custody record fixes animal identity, entry state, title and responsibility period. Earlier animal production remains in the customer's product system."
+  product_classification_scope: "The fee-based, full daily operation of a rearing stage for animals owned by another party at one production unit."
+  recursive_input_rule: "Use the linked inventory once where a compatible input or treatment dataset covers the same activity. Remove overlapping resources or emissions based on actual coverage."
+  upstream_dataset_requirement: "Match feed, bedding, power, fuel and each water source to actual supply state, geography, period and quantity property. Link treatment with receiver evidence and check transport, material and emission coverage."
+  disclosure: "Report title, party responsibilities, actual housing and grazing coverage, and inclusion or separate accounting of external transport, site and equipment capital, residual stages, excluded services and material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted post-weaning dairy replacement heifer rearing stage"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Rearing unit and included housing or parcels"
+    - "contract ID and fee arrangement"
+    - "continuous customer title and party responsibilities"
+    - "animal and cohort IDs"
+    - "post-weaning and pre-breeding status"
+    - "intake and handback locations and dates"
+    - "animal-days by interval"
+    - "entry and exit live weights and weighing method"
+    - "measured evidence of the agreed development condition"
+    - "authorized acceptance and outcome ledger"
+    - "production route and transport and residual-treatment coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_stage_count
+    applies_to: "accepted_rearing_stage"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count one authorized, accepted handback per unique contract, animal ID and stage. Retain billed head-days and live mass as cross-checks and descriptors."
+  - id: animal_exposure
+    applies_to: "Animal custody intervals"
+    required_property_ref:
+      name: "Time and animal activity"
+      uuid: ""
+    required_unit: "d; animal-day"
+    rule: "Sum actual custody time in days by animal, splitting by housing or parcel and relevant interval. Prorate partial days using traceable timestamps and a consistent cutoff convention."
+  - id: mass_and_water
+    applies_to: "Animal and material mass, supplied-water volume"
+    required_property_ref:
+      name: "Mass and volume"
+      uuid: ""
+    required_unit: "kg; m3"
+    rule: "Record entry and exit live weights and weighing conditions. Keep as-fed and dry-matter masses separate and convert using a measured or traceable fraction for the same feed lot. Subtract tare from weighed residuals and record moisture state. Measure water by meter or verified volume, with 1000 L = 1 m3."
+  - id: energy_units
+    applies_to: "Electricity and diesel"
+    required_property_ref:
+      name: "Energy and volume"
+      uuid: ""
+    required_unit: "kWh; MJ; L"
+    rule: "Retain attributed electricity consumption, with 1 kWh = 3.6 MJ. Collect actual diesel use in L. If a selected dataset uses energy, document the applicable heating value for the actual fuel and book the exchange once."
+  - id: reported_gases
+    applies_to: "Methane and nitrous oxide emissions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record each gas as mass of the emitted substance. Convert N2O-N to N2O mass by 44/28 where the method reports N2O-N. Retain the gas and pathway detail and characterize climate impact separately."
+process_map:
+  - id: heifer_rearing
+    name: "Contract rearing of customer-owned dairy replacement heifers before breeding"
+    inclusion: "required"
+    inclusion_condition: "One rearing unit, one defined post-weaning to pre-breeding contract stage and verifiable same-animal handback."
+    role: "One service unit process with separate custody, daily operation, acceptance and residual subledgers."
+    quantitative_reference: "accepted_rearing_stage"
+process_inventory:
+  - id: heifer_rearing
+    label: "Contract rearing of customer-owned dairy replacement heifers before breeding"
+    inputs:
+      product:
+        - row_id: grass_silage
+          role: "Grass silage"
+          name: "Grass silage"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual silo or delivered grass silage used in the rearing stage."
+          amount:
+            expression: "kg as-fed drawn into this cohort, net of unused returns. Track internal feed losses separately from animal intake and record lot dry matter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - penn-state-heifer-contracting-2025
+                - cafre-contract-heifer-rearing-2020
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: heifer_compound_feed
+          role: "Dairy heifer compound feed"
+          name: "Dairy heifer compound feed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this flow for a sourced finished compound feed. Separate its purchased ingredients only when the farm mixes them itself."
+          amount:
+            expression: "As-fed kg consumed or lost within the declared system for each identified purchased formulation. Split distinct supplied products and account for mixing only once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - penn-state-heifer-contracting-2025
+                - cafre-contract-heifer-rearing-2020
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: grazed_ryegrass
+          role: "Grazed perennial ryegrass"
+          name: "Grazed perennial ryegrass"
+          flow_type: "product"
+          property_unit: "Mass / kg DM"
+          description: "Model this pasture forage only for parcels and periods with evidenced consumption of the specified grass. Book forage production as a supporting input if its inventory sits outside the rearing unit."
+          amount:
+            expression: "Use only for the actual ryegrass feed source. Estimate attributable consumed dry matter from traceable paddock and forage records with a documented method. Keep unconsumed standing forage and any separately inventoried silage out of this amount."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: piped_water
+          role: "Mains-supplied water"
+          name: "Mains-supplied water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include the actual public-supply intake attributable to the contract stage."
+          amount:
+            expression: "Attributable delivered m3 for drinking and cleaning from this supply. Keep end uses in the ledger and one nonoverlapping quantity for the supply. Count self-abstracted water separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+        - row_id: wheat_straw_bedding
+          role: "Wheat straw bedding"
+          name: "Wheat straw bedding"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record wheat straw bedding issued for the contracted herd independently of forage."
+          amount:
+            expression: "Measured as-used kg of actual wheat straw placed as bedding during the included stage. Reconcile opening stock, receipts and unused stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Cover service-related purchased electricity at the declared rearing unit."
+          amount:
+            expression: "Meter attributable kWh for actual lighting, ventilation, water pumping and feed or manure handling. Reconcile shared sets with the whole interval meter."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+        - row_id: diesel_fuel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record diesel supplied for actual eligible on-site equipment duty. Use measured burned fuel and documented attributable pre-use handling loss on the supply side once. Keep idle periods, cleaning, feeding, bedding and manure work tied to the matched cohort where actual."
+          amount:
+            expression: "Record attributable litres from actual equipment use and evidenced unburned loss once. Exclude unused returns, carryover, forage production already in a linked supply process, and off-site animal transport."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: well_groundwater
+          role: "Fresh groundwater withdrawn from an on-site well"
+          name: "Fresh groundwater withdrawn from an on-site well"
+          flow_type: "elementary"
+          property_unit: "Volume / m3"
+          description: "Where the operator abstracts water from its own well, record the resource withdrawal at the source."
+          amount:
+            expression: "Meter actual m3 abstracted for the stage at the well, separately from mains supply. Declare aquifer provenance and attribute pumping energy separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+    outputs:
+      product:
+        - row_id: accepted_rearing_stage
+          role: "Accepted post-weaning dairy replacement heifer rearing stage"
+          name: "Accepted post-weaning dairy replacement heifer rearing stage"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count each uniquely identified heifer once after accepted return under the same contract and stage."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - penn-state-heifer-contracting-2025
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+      waste:
+        - row_id: cattle_slurry_to_treatment
+          role: "Cattle slurry sent to treatment"
+          name: "Cattle slurry sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply this waste route only to documented transfer of collected slurry for treatment."
+          amount:
+            expression: "Record actual transferred net kg of slurry in its documented state and actual destination. Exclude retained slurry and stocks assigned to other cohorts. For volume readings, document the applicable density before converting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: spent_straw_manure_to_treatment
+          role: "Spent straw bedding pack with cattle manure sent to treatment"
+          name: "Spent straw bedding pack with cattle manure sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account for the removed physically mixed bedding and manure as a single stream."
+          amount:
+            expression: "Actual net kg of the removed mixed bedding pack accepted for treatment, identified as one stream. Attribute it once and keep it separate from the liquid slurry stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: washwater_to_treatment
+          role: "Housing washwater sent to wastewater treatment"
+          name: "Housing washwater sent to wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Include only a separately collected and evidenced washwater route."
+          amount:
+            expression: "Actual m3 collected into a separately verified wastewater route. Washwater entering the measured slurry stream stays within that stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cafre-contract-heifer-rearing-2020
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: grass_silage_refusal_to_treatment
+          role: "Separately discarded grass silage feed refusals"
+          name: "Separately discarded grass silage feed refusals"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for weighed, identifiable grass silage refusals actually segregated and sent to a documented receiver as waste. Keep as-fed mass and representative dry matter by actual lot. Return or reuse remains a stock or custody event. Refusals mixed into slurry, bedding or a managed solid stream follow that actual stream once. Distinguish refused feed from animal intake and excreted manure nitrogen."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_manure_n_and_refusals
+              source_ids:
+                - heifer-grass-silage-intake-study
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+        - row_id: carcass_to_treatment
+          role: "Heifer carcass sent to treatment"
+          name: "Heifer carcass sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Assign the documented treatment route for an in-scope loss of an animal."
+          amount:
+            expression: "Report evidenced treated carcass net kg and receiver for any death in scope. Keep the death count and unweighed fates in the event ledger, and declare missing weights."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - penn-state-heifer-contracting-2025
+                - cafre-contract-heifer-rearing-2020
+            ranges: []
+      elementary:
+        - row_id: enteric_methane_air
+          role: "Biogenic methane from enteric fermentation to air"
+          name: "Biogenic methane from enteric fermentation to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg CH4"
+          description: "Separate methane generated by animal digestion from manure emissions."
+          amount:
+            expression: "Attribute measured or method-calculated CH4 mass to actual in-scope animal intervals for the matching heifer category. Keep the activity and factor basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: manure_methane_air
+          role: "Biogenic methane from cattle manure to air"
+          name: "Biogenic methane from cattle manure to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg CH4"
+          description: "Distinguish methane from each observed manure handling or deposition path from enteric methane in the method ledger."
+          amount:
+            expression: "Use observed or calculated CH4 mass from actual in-scope manure pathways and periods. Keep storage, pasture deposition and receiver-treatment attribution distinct."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-2019-livestock-manure
+            ranges: []
+        - row_id: manure_nitrous_oxide_air
+          role: "Nitrous oxide from cattle manure to air"
+          name: "Nitrous oxide from cattle manure to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg N2O"
+          description: "Record management and pasture N2O in the activity ledger before aggregation by native substance and compartment."
+          amount:
+            expression: "Record attributable N2O mass. Document nitrogen fate, separate managed systems from actual pasture deposition and locate direct and attributable indirect components in the correct emitting process and compartment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-2019-livestock-manure
+                - ipcc-2019-managed-soils
+            ranges: []
+        - row_id: diesel_carbon_dioxide_air
+          role: "Fossil carbon dioxide from on-site diesel combustion to air"
+          name: "Fossil carbon dioxide from on-site diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg CO2"
+          description: "Attribute combustion emissions to the actual equipment duty in the service boundary."
+          amount:
+            expression: "Use source-separated CO2 for the verified fossil portion of actual burned fuel. Track any biogenic fuel or evidenced reagent carbon separately, and reconcile coverage before using a complete fuel-use supply activity or tailpipe measurement."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: manure_ammonia_air
+          role: "Ammonia from heifer manure and pasture deposition to air"
+          name: "Ammonia from heifer manure and pasture deposition to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for independently supported NH3 emitted from the actual eligible housing, storage or documented pasture deposition stage. Identify each stage and exposure or control, and count its released mass once. Where modeled, use an applicable species-specific nitrogen-flow method. Joint volatilized NH3 plus NOx as N is retained for indirect N2O evidence and does not determine NH3 by itself."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_manure_n_and_refusals
+              source_ids:
+                - eea-2023-manure-nh3
+                - ipcc-2019-livestock-manure
+                - ipcc-2019-managed-soils
+            ranges: []
+        - row_id: manure_nitrate_to_freshwater
+          role: "Measured manure-derived nitrate discharged to freshwater"
+          name: "Measured manure-derived nitrate discharged to freshwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when a specific nitrate result and quantity establish an attributable direct crossing to freshwater from the declared rearing service. Match the outlet or documented runoff event to actual volume and source contribution. A transfer for wastewater treatment or aggregate leached nitrogen does not establish this species release."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_manure_n_and_refusals
+              source_ids:
+                - ipcc-2019-livestock-manure
+                - ipcc-2019-managed-soils
+            ranges: []
+        - row_id: rearing_diesel_ch4_air
+          role: "Methane from on-site diesel equipment to air"
+          name: "Methane from on-site diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for independently supported exhaust methane from actual in-scope equipment duty. Record actual fuel, engine and control coverage and the verified carbon origin when resolved. Keep enteric and manure methane separate."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - ipcc-nonroad-diesel-2006
+            ranges: []
+        - row_id: rearing_diesel_n2o_air
+          role: "Nitrous oxide from on-site diesel equipment to air"
+          name: "Nitrous oxide from on-site diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for verified engine and applicable aftertreatment N2O with a representative test or documented source-specific nonroad method. Keep animal and soil pathway records separate."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - ipcc-nonroad-diesel-2006
+            ranges: []
+        - row_id: rearing_diesel_co_air
+          role: "Carbon monoxide from on-site diesel equipment to air"
+          name: "Carbon monoxide from on-site diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for matched measured or justified source-specific nonroad CO from eligible on-site equipment and actual work and control state."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - epa-nonroad-diesel-rearing
+            ranges: []
+        - row_id: rearing_diesel_nox_air
+          role: "Nitrogen oxides as NO2 from on-site diesel equipment to air"
+          name: "Nitrogen oxides as NO2 from on-site diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible source-specific NOx result for actual on-site equipment on the documented NO2 mass basis. Keep manure-volatilized nitrogen separately identified for its own pathways."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - epa-nonroad-diesel-rearing
+            ranges: []
+        - row_id: rearing_diesel_exhaust_pm25_air
+          role: "Diesel equipment exhaust PM2.5 to air"
+          name: "Diesel equipment exhaust PM2.5 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for the supported exhaust fraction with aerodynamic diameter at most 2.5 micrometres from actual equipment. Match controls and active duty. Keep fodder, bedding, yard and field dust separate."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - epa-nonroad-diesel-rearing
+            ranges: []
+        - row_id: rearing_diesel_so2_air
+          role: "Sulfur dioxide from on-site diesel combustion to air"
+          name: "Sulfur dioxide from on-site diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual measured exhaust SO2 or an applicable source method with verified burned fuel sulfur and partition. Keep unburned storage or handling loss and particle-bound sulfur separate."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - epa-nonroad-diesel-rearing
+            ranges: []
+        - row_id: rearing_diesel_biogenic_co2_air
+          role: "Biogenic carbon dioxide from on-site diesel fuel combustion to air"
+          name: "Biogenic carbon dioxide from on-site diesel fuel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use where documented combusted fuel contains demonstrable biogenic carbon. Determine the biogenic carbon mass basis and oxidation from relevant evidence. Reconcile separately reported origins with the actual fuel-origin total."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rearing_diesel
+              source_ids:
+                - ipcc-nonroad-diesel-2006
+            ranges: []
+allocation_rules:
+  - rule_id: direct_and_shared
+    applies_to: "heifer_rearing"
+    rule: "Directly assign submetered utilities, feed and bedding issues, equipment use and residual routes. Split shared tasks only after feasible subdivision. For electricity, use measured load and contemporaneous equipment time. For a measured common basal pen load, animal-days may be a driver in comparable pens. Stratify differing load intensities and retain the pool, each user's share and any unattributed remainder. Incomplete driver evidence leaves incomplete coverage."
+    source_ids:
+      - cafre-contract-heifer-rearing-2020
+      - ipcc-2019-livestock-manure
+  - rule_id: retain_failed_work
+    applies_to: "heifer_rearing"
+    rule: "Retain the closed cohort's in-gate burdens and residues from animals that fail acceptance, leave early or die, up to actual custody end. Keep repeat care and handback attempts under the original stage ID. Carry open cases forward with matching burdens for closure. Defer normalization if common loads cannot be bridged consistently."
+    source_ids:
+      - penn-state-heifer-contracting-2025
+      - cafre-contract-heifer-rearing-2020
+      - ipcc-2019-livestock-manure
+  - rule_id: allocate_service_output
+    applies_to: "accepted_rearing_stage"
+    rule: "Assign attributable operating burdens to the service. Book retained-title animal return in the custody ledger with no co-product share. Account for actual treatment and releases without avoided product credits. If evidence establishes a distinct saleable manure output, subdivide its actual activity first and disclose any residual joint allocation, causal evidence and sensitivity for separate methodology review."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - penn-state-heifer-contracting-2025
+      - cafre-contract-heifer-rearing-2020
+      - ipcc-2019-livestock-manure
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "heifer_rearing"
+      flow_role: "Contract, animal identity, custody and acceptance"
+      record_type: "Contract and animal event ledger"
+      raw_fields: "contract_id; owner_id; rearer_id; cohort_id; animal_id; age; weaning_record; entry_gate; entry_time; pen_or_parcel; body_weight_kg; scale_id; weight_time; development_method; development_result; exit_gate; exit_time; exit_status; disposition_id; receiver_id; acceptance_id; linked_attempt"
+      collection_method: "Reconcile owner, rearer and every animal ID. Verify custody intervals and applicable contract criteria against the matched entry and exit live weights and measured development evidence. Record authorized acceptance or the actual exception fate and link repeat attempts."
+      unit: "Item(s); kg; d"
+      frequency: "Each intake, movement, weighing, exception and handback"
+      temporal_coverage: "Intake through accepted handback or other actual closure"
+      site_scope: "Declared rearing unit and matching handback gate"
+      aggregation_rule: "Reconcile grouped outcomes and distinct animal-days within cohort"
+      quality_evidence: "Signed contract, tag record, scale verification and acceptance or disposition evidence"
+    - protocol_id: cp_feed_bedding
+      process_id: "heifer_rearing"
+      flow_role: "Feed and bedding supply and use"
+      record_type: "Materials and stock ledger"
+      raw_fields: "cohort_id; interval; pen_or_parcel; supplier; provider_party; product; lot_id; mass_as_fed; dm_fraction; refusal; loss; opening_stock; received; returns; closing_stock; bedding_used; forage_method"
+      collection_method: "Use scale, supplier and inventory records for each actual product. Separate intake and losses from issued feed. Record a traceable same-lot dry-matter fraction. For grazing record forage supply and product-specific intake estimates with calculation evidence."
+      unit: "kg as-fed; kg DM"
+      frequency: "Each material movement, measurement and grazing interval"
+      temporal_coverage: "Matched in-gate cohort and attributable supply periods"
+      site_scope: "Included pens, parcels and linked forage supply activities"
+      aggregation_rule: "Balance each lot. Summarize by attributable cohort and type of use."
+      quality_evidence: "Weigh tickets, supplier records, dry-matter evidence, inventories and parcel records"
+    - protocol_id: cp_site_utilities
+      process_id: "heifer_rearing"
+      flow_role: "Water, electricity, fuel and shared loads"
+      record_type: "Meter and equipment records"
+      raw_fields: "cohort_id; site_id; source; meter_id; reading_start; reading_end; time_start; time_end; multiplier; fuel_grade; litres; task; measured_pool; causal_driver; other_share"
+      collection_method: "Read matched meters or checked equipment records. Document measured duty power and time for common electricity loads. Reconcile fuel issues with equipment use and record each water supply separately."
+      unit: "m3; kWh; L"
+      frequency: "Each matched interval and fuel issue"
+      temporal_coverage: "Actual custody, setup and attributable closeout"
+      site_scope: "Included equipment and documented common source pools"
+      aggregation_rule: "Sum dedicated use and nonoverlapping shares of common loads"
+      quality_evidence: "Meter map and readings, fuel records, task logs and pool reconciliation"
+    - protocol_id: cp_manure_n_and_refusals
+      process_id: "heifer_rearing"
+      flow_role: "Feed refusals and site N pathways by actual fate"
+      record_type: "Feed weighings and dry-matter samples, manure stock and transfer ledger, site and laboratory records"
+      raw_fields: "Cohort, housing or pasture intervals, feed lot and offered and refused mass and dry matter, reuse or waste receiver, manure route ID, stage deposits, volatile solids and excreted N and TAN basis, additional N entering residue streams, stock and transfers, assigned mass, pathway, actual destination or release, identified substance, volume or outlet flow, test basis and uncertainty"
+      collection_method: "Trace refusals by physical state and disposal. Follow measured or defensibly estimated excretion N by distinctly housed and grazed periods. Track housing and store N after losses, internal transfers and terminal destination. For environmental release collect compound-resolved measurements or an applicable species-specific nitrogen flow estimate with actual system and receiving basis."
+      unit: "kg as-fed, kg DM, kg N, kg substance, m3"
+      frequency: "Each relevant feed issue and collection, source interval, stock cutoff and residual handoff"
+      temporal_coverage: "Actual matched cohort, with attributable closeout and separately evidenced treatment boundary"
+      site_scope: "Included housing, actual pasture and stores, first transfer and documented direct receiving points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh and dry-matter evidence, nitrogen balance and field assignment, receiving records, analyte and method and uncertainty"
+    - protocol_id: cp_rearing_diesel
+      process_id: "heifer_rearing"
+      flow_role: "Equipment fuel supply and actual combustion"
+      record_type: "Engine, supplier, refill, meter, stock and operation evidence"
+      raw_fields: "Equipment ID, engine class, age and power, actual work and idle by task, fuel batch and grade or blend, density and lower heating value, sulfur and carbon origin, opening and closing stock, receipts or transfers, measured actual fuel use and handling loss, controls and active aftertreatment, supplier coverage, emission method"
+      collection_method: "Reconcile actual engine burn and evidenced unburned loss against stock, refunds and shared tasks. Verify a representative source test or match factor to actual engine and operating and control state. Separate any independently modeled forage work or animal transport and match each eligible equipment load to the same cohort."
+      unit: "L, kg, MJ, kWh of work, h"
+      frequency: "Each refill, task and matched operating state or measurement interval"
+      temporal_coverage: "Same custody and eligible closeout period as the qualified cohort"
+      site_scope: "Only actual included on-site machines and fuel handling points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified meters, stock and tasks, supplier specifications, actual engine and emission evidence and boundary overlap checks"
+    - protocol_id: cp_fates_emissions
+      process_id: "heifer_rearing"
+      flow_role: "Residual destination and measured or estimated emissions"
+      record_type: "Route, stock and emissions ledger"
+      raw_fields: "cohort_id; interval; housing_or_pasture; stream_id; state; opening_stock; generation; closing_stock; gross; tare; volume; density; animal_days; volatile_solids; nitrogen_basis; receiving_stage; receipt_id; gas; compartment; method_version; factor_scope; uncertainty"
+      collection_method: "Record and reconcile custody dispositions, residual generation, internal movement, storage, measured transfer and receiver. Characterize actual manure routes and collect evidence for gas measurement or an applicable calculation, including site conditions, period, nitrogen and volatile solids where required."
+      unit: "kg; m3; animal-days; kg by emitted gas"
+      frequency: "Each transfer, inventory cutoff and emission interval"
+      temporal_coverage: "Custody and evidenced later attributable treatment or releases"
+      site_scope: "Actual housing, parcels, stores, treatment stages and receiver gates"
+      aggregation_rule: "Reconcile by stream, route, substance and compartment, with transfers documented once"
+      quality_evidence: "Stock and receiver records, direct measurements or evidenced activity and applicable factors"
+  calculation_rules:
+    - id: reconcile_animals
+      applies_to: "accepted_rearing_stage"
+      rule: "For T unique admitted animal-stages, reconcile T = N + U + D + P, where N is accepted same-animal handback, U is other closed live dispositions, D is deaths in custody, and P is open cases. Log refusals before admission separately. Repeat care or handback updates the same event. Normalize a closed cohort only where N > 0. Bridge liabilities and activity of open cases across cutoffs until closure."
+      inputs:
+        - cp_custody
+      output: "Matched accepted count N and cohort disposition balance"
+      source_ids:
+        - penn-state-heifer-contracting-2025
+        - cafre-contract-heifer-rearing-2020
+    - id: animal_days_by_stratum
+      applies_to: "heifer_rearing"
+      rule: "Sum nonoverlapping actual custody intervals as animal-days by housing or parcel and period, converting partial days using traceable start and end times. Include elapsed in-gate intervals of animals that later die, are removed or fail acceptance. Keep open cases identifiable for the cutoff bridge."
+      inputs:
+        - cp_custody
+      output: "Animal-days by animal group, route and interval"
+      source_ids:
+        - penn-state-heifer-contracting-2025
+        - cafre-contract-heifer-rearing-2020
+        - ipcc-2019-livestock-manure
+    - id: derive_resource_quantities
+      applies_to: "heifer_rearing"
+      rule: "Reconcile each actual input and stock state. For feed, multiply as-fed mass by the matching dry-matter fraction for dry mass and separate losses from intake. A meter interval is end minus start times its verified multiplier. The attributable common share is measured interval use times cohort driver divided by total driver over that interval. Reconcile attributed, excluded and unassigned shares against the meter."
+      inputs:
+        - cp_feed_bedding
+        - cp_site_utilities
+        - cp_custody
+      output: "Actual attributable cohort quantities by exchange"
+      source_ids:
+        - cafre-contract-heifer-rearing-2020
+        - ipcc-2019-livestock-manure
+    - id: derive_emission_pathways
+      applies_to: "heifer_rearing"
+      rule: "Use measured enteric CH4 or sum category- and interval-specific animal-days times a compatible documented daily factor. Convert an annual factor using the number of days in its reference year. Measure or calculate manure CH4 and N2O with an appropriate method and actual route-specific activity, including volatile solids and nitrogen evidence as applicable. Apply managed-soils accounting to N2O from actual pasture deposition. Trace emitting stages and any indirect pathways to the relevant receiving process once, with no overlap with linked treatment inventories."
+      inputs:
+        - cp_custody
+        - cp_feed_bedding
+        - cp_fates_emissions
+      output: "Cohort gas quantities by pathway and compartment"
+      source_ids:
+        - ipcc-2019-livestock-manure
+        - ipcc-2019-managed-soils
+    - id: reconcile_residuals
+      applies_to: "heifer_rearing"
+      rule: "Check opening and closing stock, generation, internal movements, actual external transfers and in-scope treatment by stream and state. Net weighed mass is gross minus tare. Document density for any mass calculated from measured volume. Keep unresolved fates and unweighed streams visible. Measure exports independently of animal headcount, weight gain and total estimated excretion."
+      inputs:
+        - cp_custody
+        - cp_fates_emissions
+      output: "Verified residual transfers, stock and route coverage"
+      source_ids:
+        - cafre-contract-heifer-rearing-2020
+        - ipcc-2019-livestock-manure
+        - ipcc-2019-managed-soils
+    - id: reconcile_feed_refusal_and_manure_n
+      applies_to: "Actual feeding and manure nitrogen fates"
+      rule: "Reconcile weighed feed and refusal on matching as-fed and dry-matter bases against actual intake, closing stock, usable return, reuse, separate discard and any documented inclusion in a combined stream. Allocate measured or method-supported excreted N by actual housing and pasture intervals. Treat pasture deposition under managed soils and route housing N through actual collection, storage, treatment or transfer. For each stage reconcile incoming N and opening stock to closing and transferred stock and independently supported lost N, preserving TAN separately when the method requires it. Keep aggregate volatilized and leached N as inputs to the applicable indirect N2O method, without reporting aggregate N as a specific emitted compound. Keep the same source and interval out of any linked downstream treatment inventory that already accounts for it."
+      inputs:
+        - cp_manure_n_and_refusals
+        - cp_custody
+        - cp_feed_bedding
+        - cp_fates_emissions
+        - derive_emission_pathways
+      output: "Verified feed destinations and stage-resolved manure N balance"
+      source_ids:
+        - heifer-grass-silage-intake-study
+        - eea-2023-manure-nh3
+        - ipcc-2019-livestock-manure
+        - ipcc-2019-managed-soils
+    - id: manure_species_release_basis
+      applies_to: "manure_ammonia_air, manure_nitrate_to_freshwater"
+      rule: "Use measured NH3 mass or a matching NH3-specific manure or pasture N-flow method. Convert only confirmed NH3-N to NH3 using M(NH3)/M(N). For verified nitrate reaching freshwater use actual measured mass or multiply matched concentration in mg/L by discharged m3 and 10^-3 for kg. If the assay confirms nitrate as N, convert the nitrate-specific result by M(NO3)/M(N). Keep unassigned analyte and missing volume separate from actual zero. Use only the documented actual release and attributable share. Divide each supported exchange by positive N through normalize_service."
+      inputs:
+        - cp_manure_n_and_refusals
+        - reconcile_feed_refusal_and_manure_n
+        - cp_fates_emissions
+      output: "kg of each confirmed released species in its actual receiving medium"
+      source_ids:
+        - eea-2023-manure-nh3
+        - ipcc-2019-livestock-manure
+        - ipcc-2019-managed-soils
+    - id: reconcile_rearing_diesel_and_exhaust
+      applies_to: "On-site diesel supply and actual engine exhaust"
+      rule: "Reconcile receipts and opening stock to actual burn, closing stock, usable returns or custody transfers and documented losses. Include attributable actual engine use plus documented attributable unburned losses once in the fuel input. Keep unused or held volumes and documented handling loss out of exhaust activity, tracing cause and fate. Use measured exhaust or factors matched to actual equipment class, engine and load, fuel, work units and controls. For SO2 use actual sulfur and justified source-method partition before converting sulfur to compound mass, or use actual measured SO2. Separate supported fossil and biogenic carbon and any evidenced aftertreatment source. If linked fuel use or equipment datasets already include the same direct emissions, account for each source once. Exclude separately linked feed production and off-site transport from the actual engine ledger."
+      inputs:
+        - cp_rearing_diesel
+        - cp_site_utilities
+        - normalize_service
+      output: "Attributable supplied L, actual burned fuel and each exhaust species mass before normalization"
+      source_ids:
+        - ipcc-nonroad-diesel-2006
+        - epa-nonroad-diesel-rearing
+    - id: normalize_service
+      applies_to: "accepted_rearing_stage"
+      rule: "Divide each single attributable exchange total by N once. Use the matched closed cohort, including applicable operations, failed outcomes and residual closeout. For compatible cohorts divide summed exchange totals by the sum of nonoverlapping accepted counts. Retain the unnormalized totals and interval evidence."
+      inputs:
+        - cp_custody
+        - cp_feed_bedding
+        - cp_site_utilities
+        - cp_fates_emissions
+      output: "Inventory per accepted rearing stage"
+      source_ids:
+        - penn-state-heifer-contracting-2025
+        - cafre-contract-heifer-rearing-2020
+        - ipcc-2019-livestock-manure
+  data_quality_requirements:
+    - id: dq_same_animal
+      applies_to: "Contract and animal"
+      requirement: "Verify continuous title, same-animal handback, matched weights and agreed development evidence. Preserve authorization, failures, early closures and repeated attempts."
+      evidence: "Contract, animal movement history, contemporaneous observations and acceptance or other disposition evidence"
+    - id: dq_cohort_attribution
+      applies_to: "Foreground sources and loads"
+      requirement: "Match the site's observation periods and collection coverage to the cohort. Record feed, housing, grazing, water, stock and route distinctions and uncertainty in the causal drivers. Describe missing observations and their effect on coverage."
+      evidence: "Scale and meter checks, lot and event ledgers, reconciled shared pools and inventory boundaries"
+    - id: dq_fate_and_emissions
+      applies_to: "Residuals and emissions"
+      requirement: "Distinguish measured gas from site-calculated and factor-based estimates. Verify actual temporal coverage, compartments, receiver and treatment path. Distinguish an evidenced zero from a missing observation or unverified fate."
+      evidence: "Receiver and inventory records, monitoring, compatible method and factors, and coverage notes"
+    - id: dq_quantity_evidence
+      applies_to: "All stages and exchanges"
+      requirement: "Use actual stage and site evidence for quantities and rates. The listed sources provide no transferable range per accepted stage, default growth or feed target, or default mortality limit."
+      evidence: "Actual duration, measured weights and site quantities, observed loss dispositions, emission methods and uncertainty"
+validation_rules:
+  - rule_id: check_contract_scope
+    applies_to: "heifer_rearing"
+    rule: "Verify paid full operation of the relevant rearing unit, retained customer ownership and the post-weaning and pre-breeding gates. Check separate veterinary, trading, transport and support activities for boundary overlap."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - penn-state-heifer-contracting-2025
+      - cafre-contract-heifer-rearing-2020
+  - rule_id: check_gate_count
+    applies_to: "accepted_rearing_stage"
+    rule: "Require 1 Item(s) per reference with unique same-animal handbacks, authorized acceptance and a reconciled positive N. Check body weights, stage dates, observed development, loss, other closures and custody duration against actual records. An invoice is cross-check evidence."
+    source_ids:
+      - penn-state-heifer-contracting-2025
+      - cafre-contract-heifer-rearing-2020
+  - rule_id: check_cohort_totals
+    applies_to: "heifer_rearing"
+    rule: "Check that each exchange numerator matches the cohort and the in-scope activities and residuals of its accepted and other closed cases. Verify shared pools, inputs and one normalization. Flag unknown coverage or an unmatched open-case bridge."
+    source_ids:
+      - penn-state-heifer-contracting-2025
+      - cafre-contract-heifer-rearing-2020
+      - ipcc-2019-livestock-manure
+  - rule_id: check_fate_emissions
+    applies_to: "heifer_rearing"
+    rule: "Require actual transfer or retained-stock evidence and separate compatible enteric and manure pathway accounting. Recheck each receiving treatment gate, gas mass unit and coverage of direct, indirect and linked-stage emissions. Treat missing or overlapping material routes as an inventory gap."
+    source_ids:
+      - ipcc-2019-livestock-manure
+      - ipcc-2019-managed-soils
+  - rule_id: check_manure_and_diesel_sources
+    applies_to: "Manure nitrogen, refused feed and actual diesel coverage"
+    rule: "Verify intake and separate refused-feed disposition, excreted and additional residual N and distinct actual pasture, housing, storage and transfer paths. Require independently supported species identity and receiving medium for each accounted direct release, and maintain an explicit coverage gap for unmeasured applicable forms. Check actual on-site fuel burn, stock, duty and controls, carbon and sulfur basis and compatible supplier coverage without repeated tailpipe or downstream treatment loads."
+    source_ids:
+      - eea-2023-manure-nh3
+      - ipcc-2019-livestock-manure
+      - ipcc-2019-managed-soils
+      - ipcc-nonroad-diesel-2006
+      - epa-nonroad-diesel-rearing
+  - rule_id: check_native_identity
+    applies_to: "accepted_rearing_stage"
+    rule: "Verify the selected service product flow, count property compatibility and every native exchange's actual identity, unit and relevant compartment before releasing native data for this service. The evidence applies within the environmental inventory boundary."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Site-specific foreground unit process per accepted contract rearing stage before breeding"
+  downstream_use: "One linked service input in a customer's larger herd or milk study"
+  allowed_use: "Matched stage, cohort, scope and actual rearing and treatment route. Comparisons require equivalent gates, resource data coverage and data quality."
+  excluded_use: "Whole-animal or milk footprint, other stages or sites, and feeding, veterinary, welfare, breeding or regulatory assessment"
+  required_metadata: "Reference qualifiers, actual physical resource and treatment evidence, observed period and responsible parties, case disposition and linked dataset coverage"
+  required_quality_disclosure: "Site and cohort completeness, losses and open cases, shared-load attribution, transport and capital, emission and treatment coverage, exchange and fate gaps"
+  update_trigger: "New stage or gate, material changes in site or manure management, or verified activity, treatment or exchange evidence"
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 463](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=463)"
+    used_for: "Fee operation of a farm animal production unit and separate husbandry support and veterinary scope."
+  - id: "penn-state-heifer-contracting-2025"
+    type: "extension_guidance"
+    reference: "[Penn State Extension, Dairy Heifer Contracting Fundamentals, 2025 update, Types of Contracts and Contract Contents](https://extension.psu.edu/dairy-heifer-contracting-fundamentals)"
+    used_for: "Full fee contract versus sell/buy-back, animal identity, gate, body and duration evidence, animal losses and other exceptions."
+  - id: "cafre-contract-heifer-rearing-2020"
+    type: "extension_guidance"
+    reference: "[College of Agriculture, Food and Rural Enterprise, Contract Dairy Heifer Rearing, 19 May 2020, contract roles and return dates](https://www.cafre.ac.uk/2020/05/19/contract-dairy-heifer-rearing/)"
+    used_for: "Daily stock management, feed, water, housing and electricity, contracted handback and evidence of development."
+  - id: "heifer-grass-silage-intake-study"
+    type: "literature"
+    reference: "[Zanton and Heinrichs (2008), Rumen Digestion and Nutritional Efficiency of Dairy Heifers Limit-Fed a High Forage Ration, Abstract and Materials and Methods](https://www.journalofdairyscience.org/article/S0022-0302%2808%2971072-5/fulltext)"
+    used_for: "Primary heifer study confirms grass silage ration use and observable feed refusals. Collection and receiver quantities require actual rearing evidence."
+  - id: "eea-2023-manure-nh3"
+    type: "method_factor"
+    reference: "[EMEP/EEA 2023 Guidebook, 3.B Manure Management, §§2.1.1 and 3.4.1](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/3-agriculture/3-b-manure-management-2023/@@download/file)"
+    used_for: "Actual manure-system and stage-specific ammonia evidence, using analytical or method-matched nitrogen flows and reporting NH3 separately."
+  - id: "epa-nonroad-diesel-rearing"
+    type: "method_factor"
+    reference: "[US EPA MOVES3.0.2, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Applicable equipment classes, controls, duty adjustment, actual sulfur assumptions and exhaust size fractions. No factor is transferred to an unidentified engine."
+  - id: "ipcc-nonroad-diesel-2006"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2.1.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Matching observed engine activity and actual fuel type, GHG coverage and fossil versus biogenic carbon origin."
+  - id: "ipcc-2019-livestock-manure"
+    type: "method_factor"
+    reference: "[IPCC 2019 Refinement, Volume 4 Chapter 10, Emissions from Livestock and Manure Management, sections 10.2–10.5](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch10_Livestock.pdf)"
+    used_for: "Growing dairy replacement heifer category, actual animal activity, enteric and manure methane, manure nitrous oxide and coordination with managed soils."
+  - id: "ipcc-2019-managed-soils"
+    type: "method_factor"
+    reference: "[IPCC 2019 Refinement, Volume 4 Chapter 11, managed soils emissions, section 11.2](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf)"
+    used_for: "Grazing deposition nitrous oxide pathways distinct from housing collection and managed manure processes."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4df8565e4199eb9d9918d5ba4dc2d6f68d4d88e62a6d13854bb00e211424fdfb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5969"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5969
+          line: 59
+          column: 1
+        end:
+          offset: 8806
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned, identified, post-weaning and unbred heifers are received at the declared rearer's unit under the service contract. |\n| starting_condition_role | The custody record fixes animal identity, entry state, title and responsibility period. Earlier animal production remains in the customer's product system. |\n| product_classification_scope | The fee-based, full daily operation of a rearing stage for animals owned by another party at one production unit. |\n| recursive_input_rule | Use the linked inventory once where a compatible input or treatment dataset covers the same activity. Remove overlapping resources or emissions based on actual coverage. |\n| upstream_dataset_requirement | Match feed, bedding, power, fuel and each water source to actual supply state, geography, period and quantity property. Link treatment with receiver evidence and check transport, material and emission coverage. |\n| disclosure | Report title, party responsibilities, actual housing and grazing coverage, and inclusion or separate accounting of external transport, site and equipment capital, residual stages, excluded services and material gaps. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| contract_and_gates | heifer_rearing | Fix the animal service boundary with contractual intake and authorized pre-breeding handback. Include attributable on-site animal movement, feeding and watering, housing or grazing management, daily observation, cleanup and closeout. Keep inbound and outbound off-site animal transport, independent veterinary work, discrete support and breeding separate. Disclose inseparable loads from shared equipment or staff. | `unsd-cpc-3-0-explanatory-notes-2025`; `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020` |\n| owner_supplied_inputs | heifer_rearing | Include in-gate consumption attributable to the stage even if the customer furnishes it. Count a feed lot and its upstream supply once. Track receipt and return of customer animals in the custody ledger. | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020` |\n| residual_cutoff | heifer_rearing | Follow excreta into the actual housing collection, storage and treatment stages, or record direct deposition on the actual grazed parcels. Attribute housing, storage and treatment to the responsible cohort even if residuals leave after handback. Distinguish closing stock, actual transfers and emissions. Link evidenced receiving treatment, define its gate, and exclude from site emissions any stage already covered in treatment. Define a separate boundary for independent crop production. | `ipcc-2019-livestock-manure`; `ipcc-2019-managed-soils` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 249
+              line: 8
+              column: 1
+            end:
+              offset: 327
+              line: 8
+              column: 79
+          text: "# Contract rearing of customer-owned dairy replacement heifers before breeding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5969
+              line: 59
+              column: 1
+            end:
+              offset: 5990
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30663"
+      family: "allocation"
+      span:
+        start:
+          offset: 30663
+          line: 495
+          column: 1
+        end:
+          offset: 32454
+          line: 503
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_and_shared | heifer_rearing | Directly assign submetered utilities, feed and bedding issues, equipment use and residual routes. Split shared tasks only after feasible subdivision. For electricity, use measured load and contemporaneous equipment time. For a measured common basal pen load, animal-days may be a driver in comparable pens. Stratify differing load intensities and retain the pool, each user's share and any unattributed remainder. Incomplete driver evidence leaves incomplete coverage. | `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |\n| retain_failed_work | heifer_rearing | Retain the closed cohort's in-gate burdens and residues from animals that fail acceptance, leave early or die, up to actual custody end. Keep repeat care and handback attempts under the original stage ID. Carry open cases forward with matching burdens for closure. Defer normalization if common loads cannot be bridged consistently. | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |\n| allocate_service_output | accepted_rearing_stage | Assign attributable operating burdens to the service. Book retained-title animal return in the custody ledger with no co-product share. Account for actual treatment and releases without avoided product credits. If evidence establishes a distinct saleable manure output, subdivide its actual activity first and disclose any residual joint allocation, causal evidence and sensitivity for separate methodology review. | `unsd-cpc-3-0-explanatory-notes-2025`; `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 249
+              line: 8
+              column: 1
+            end:
+              offset: 327
+              line: 8
+              column: 79
+          text: "# Contract rearing of customer-owned dairy replacement heifers before breeding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30663
+              line: 495
+              column: 1
+            end:
+              offset: 30703
+              line: 495
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48146"
+      family: "validation"
+      span:
+        start:
+          offset: 48146
+          line: 541
+          column: 1
+        end:
+          offset: 50855
+          line: 552
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_contract_scope | heifer_rearing | Verify paid full operation of the relevant rearing unit, retained customer ownership and the post-weaning and pre-breeding gates. Check separate veterinary, trading, transport and support activities for boundary overlap. | `unsd-cpc-3-0-explanatory-notes-2025`; `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020` |\n| check_gate_count | accepted_rearing_stage | Require 1 Item(s) per reference with unique same-animal handbacks, authorized acceptance and a reconciled positive N. Check body weights, stage dates, observed development, loss, other closures and custody duration against actual records. An invoice is cross-check evidence. | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020` |\n| check_cohort_totals | heifer_rearing | Check that each exchange numerator matches the cohort and the in-scope activities and residuals of its accepted and other closed cases. Verify shared pools, inputs and one normalization. Flag unknown coverage or an unmatched open-case bridge. | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |\n| check_fate_emissions | heifer_rearing | Require actual transfer or retained-stock evidence and separate compatible enteric and manure pathway accounting. Recheck each receiving treatment gate, gas mass unit and coverage of direct, indirect and linked-stage emissions. Treat missing or overlapping material routes as an inventory gap. | `ipcc-2019-livestock-manure`; `ipcc-2019-managed-soils` |\n| check_manure_and_diesel_sources | Manure nitrogen, refused feed and actual diesel coverage | Verify intake and separate refused-feed disposition, excreted and additional residual N and distinct actual pasture, housing, storage and transfer paths. Require independently supported species identity and receiving medium for each accounted direct release, and maintain an explicit coverage gap for unmeasured applicable forms. Check actual on-site fuel burn, stock, duty and controls, carbon and sulfur basis and compatible supplier coverage without repeated tailpipe or downstream treatment loads. | eea-2023-manure-nh3, ipcc-2019-livestock-manure, ipcc-2019-managed-soils, ipcc-nonroad-diesel-2006, epa-nonroad-diesel-rearing |\n| check_native_identity | accepted_rearing_stage | Verify the selected service product flow, count property compatibility and every native exchange's actual identity, unit and relevant compartment before releasing native data for this service. The evidence applies within the environmental inventory boundary. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 249
+              line: 8
+              column: 1
+            end:
+              offset: 327
+              line: 8
+              column: 79
+          text: "# Contract rearing of customer-owned dairy replacement heifers before breeding"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48146
+              line: 541
+              column: 1
+            end:
+              offset: 48168
+              line: 541
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "contract_and_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_5969"
+      source_span:
+        start:
+          offset: 7319
+          line: 76
+          column: 1
+        end:
+          offset: 7891
+          line: 76
+          column: 573
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "owner_supplied_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_5969"
+      source_span:
+        start:
+          offset: 7892
+          line: 77
+          column: 1
+        end:
+          offset: 8217
+          line: 77
+          column: 326
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "residual_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_5969"
+      source_span:
+        start:
+          offset: 8218
+          line: 78
+          column: 1
+        end:
+          offset: 8804
+          line: 78
+          column: 587
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_30663"
+      source_span:
+        start:
+          offset: 30776
+          line: 499
+          column: 1
+        end:
+          offset: 31354
+          line: 499
+          column: 579
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_30663"
+      source_span:
+        start:
+          offset: 31355
+          line: 500
+          column: 1
+        end:
+          offset: 31836
+          line: 500
+          column: 482
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_service_output"
+      identity_kind: "explicit"
+      unit_id: "normative_30663"
+      source_span:
+        start:
+          offset: 31837
+          line: 501
+          column: 1
+        end:
+          offset: 32452
+          line: 501
+          column: 616
+    - pointer: "/validation_rules/0"
+      rule_id: "check_contract_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 48241
+          line: 545
+          column: 1
+        end:
+          offset: 48621
+          line: 545
+          column: 381
+    - pointer: "/validation_rules/1"
+      rule_id: "check_gate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 48622
+          line: 546
+          column: 1
+        end:
+          offset: 49021
+          line: 546
+          column: 400
+    - pointer: "/validation_rules/2"
+      rule_id: "check_cohort_totals"
+      identity_kind: "explicit"
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 49022
+          line: 547
+          column: 1
+        end:
+          offset: 49414
+          line: 547
+          column: 393
+    - pointer: "/validation_rules/3"
+      rule_id: "check_fate_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 49415
+          line: 548
+          column: 1
+        end:
+          offset: 49810
+          line: 548
+          column: 396
+    - pointer: "/validation_rules/4"
+      rule_id: "check_manure_and_diesel_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 49811
+          line: 549
+          column: 1
+        end:
+          offset: 50538
+          line: 549
+          column: 728
+    - pointer: "/validation_rules/5"
+      rule_id: "check_native_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 50539
+          line: 550
+          column: 1
+        end:
+          offset: 50853
+          line: 550
+          column: 315
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5969"
+      source_span:
+        start:
+          offset: 5969
+          line: 59
+          column: 1
+        end:
+          offset: 5990
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5969"
+      source_span:
+        start:
+          offset: 6018
+          line: 63
+          column: 1
+        end:
+          offset: 7226
+          line: 70
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30663"
+      source_span:
+        start:
+          offset: 30663
+          line: 495
+          column: 1
+        end:
+          offset: 30703
+          line: 495
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48146"
+      source_span:
+        start:
+          offset: 48146
+          line: 541
+          column: 1
+        end:
+          offset: 48168
+          line: 541
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4df8565e4199eb9d9918d5ba4dc2d6f68d4d88e62a6d13854bb00e211424fdfb"
+  generated_content_sha256: "sha256:25d83bd4a0b21870089b1bb719c94c3c686de08404e0852f57be15d5f2dca1cd"

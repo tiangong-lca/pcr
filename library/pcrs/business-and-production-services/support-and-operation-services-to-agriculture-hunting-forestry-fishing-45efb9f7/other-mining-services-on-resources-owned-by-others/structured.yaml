@@ -1,10 +1,1134 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86229"
-  title: "Other mining services on resources owned by others"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.other-mining-services-on-resources-owned-by-others"
+  classification_refs: "CPC 3.0 86229 Other mining services on resources owned by others, restricted here to one permitted raw sand extraction unit operated on the resource holder's behalf."
+  covered_products: "Paid whole operation of the declared sand extraction unit through accepted raw stockpile receipt."
+  excluded_products: "Own-account resource production or sale, resource rights, stripping or site preparation only, asset rental, haulage only, independent restoration and downstream primary sand processing."
+  representative_product: "The completed extraction-unit operation service per accepted net mass of raw sand at first stockpile receipt."
+  production_route: "Authorized unit accepted for contracted operation, accountable extraction and in-unit movement, measured first custody handoff of eligible raw sand."
+  market_state: "Contract service delivered to the resource holder, with the holder's raw sand recorded separately as a custody transfer."
+functional_unit:
+  what: "Contract operation of the identified sand extraction unit through signed first receipt of eligible unprocessed sand by the resource holder."
+  how_much: "1 kg of accepted net raw sand at first stockpile handoff on the measured as-received wet basis, or 1 kg on one explicitly justified measured-moisture adjusted basis disclosed for the complete dataset."
+  how_well: "Meets the documented source and raw grade or composition and the agreed receipt criteria, including the declared moisture basis. Records verify operational responsibility, retained title and authorized custody."
+  how_long_or_cycle: "One declared reconciled operating cohort, from actual operational acceptance to first receipt of the associated eligible material. Use a closed reporting period only with traceable carry-in and carry-out."
+  reference_flow_link: "contract_sand_operation"
+system_boundary:
+  rules:
+    - rule_id: verify_operating_assignment
+      applies_to: "contract and operating unit"
+      rule: "Require the executed scope and fee terms, permissions and rights applicable during the cohort, title evidence and operating records. Include only the actual contracted operation of the declared unit, with retained title and accountable operations. Exclude preparation, rental and haulage delivered independently."
+      source_ids:
+        - unsd-cpc-v3-notes-2025
+        - smart-sand-mining-agreement-2014
+        - us-silica-lamesa-technical-2021
+    - rule_id: trace_stockpile_gate
+      applies_to: "accepted raw stockpile receipt"
+      rule: "Include attributable extraction, within-unit movement, first stockpile receipt and associated resources and losses. End at signed custody and scope acceptance, before any later material processing. Exclude pre-existing stock or outside receipts from newly delivered service, and record linked carry-in when its burdens and provenance can be reconciled."
+      source_ids:
+        - us-silica-lamesa-technical-2021
+        - us-silica-crane-technical-2022
+    - rule_id: separate_nonroad_duty
+      applies_to: "Nonroad equipment and independently supplied operations"
+      rule: "Include only the activity of assets and shifts attributable to extraction, within-unit haul, first raw receipt and other in-gate support. Treat actual nonroad engine duty and its documented grade as separate evidence fields. Use a fuel supply dataset that excludes equipment combustion. When a complete equipment operation provider covers the same duty, retain one verified representation of the covered phases and reconcile fuel supply, other inputs and direct releases at that boundary."
+      source_ids:
+        - us-silica-lamesa-technical-2021
+        - ipcc-offroad-mobile-combustion-2006
+        - ec-ef-method-2021
+    - rule_id: distinguish_actual_fates
+      applies_to: "disturbance, residuals and releases"
+      rule: "Record the actual separate fates of overburden, fines, rejected sand and in-scope site water. Retained stock, returned material and captured residues remain physical ledger entries with actual destinations. Model independently documented releases against the actual compartment and release point. Include attributable site disturbance and restoration performed within the contracted operation, with a documented location, area, period and status."
+      source_ids:
+        - us-silica-lamesa-technical-2021
+        - us-silica-crane-technical-2022
+        - us-epa-ap42-sand-gravel
+boundary_abstraction:
+  declared_starting_condition: "Identified permitted extraction unit accepted by the contractor, with agreed resource and raw grade or composition, opening stocks and a designated owner-receipt stockpile."
+  starting_condition_role: "Site and custody evidence anchor the actual operating window and distinguish material inherited from prior operations. Account separately for extracted in-situ resources and held stock."
+  product_classification_scope: "Paid operation of a non-oil-and-gas sand extraction unit on the holder's behalf through first raw stockpile receipt."
+  recursive_input_rule: "Link a distinctly performed subcontracted service only if its attributable inputs and outputs are absent from the direct model. Match scope, period and gate and disclose the supplier and role."
+  upstream_dataset_requirement: "Link independently supplied fuel, electricity, water, other actual consumables and distinctly modeled treatment to appropriate background records once. Distinguish fuel supply from direct fuel use and site emissions."
+  disclosure: "Declare authorization, site and temporal boundaries, responsibility and title, grade or composition, acceptance criteria, stock accounting, material movements, operating disturbance, water source and fate, exclusions and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract operation of a raw sand extraction unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Site and authorized extraction unit"
+    - "deposit or source and contracted raw grade or composition"
+    - "roles of the resource holder and actual operator and accountable receiver"
+    - "paid operating agreement with extraction authorization and references for retained mineral and sand title"
+    - "operating cohort and opening and closing stock"
+    - "stockpile and signed first acceptance"
+    - "net weighing and measured moisture basis"
+    - "included operations and residual fates and data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Sum net masses of eligible first accepted quantities in the matched cohort after tare and reconciliation. Use calibrated traceable site weigh records linked to unique receipt and lot records. Declare the as-received wet basis and the corresponding measured moisture."
+  - id: stock_mass_basis
+    applies_to: "eligible sand, held stock and segregated residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use consistent material boundaries and measured moisture when balancing stocks or reporting an alternate mass basis. Any alternate basis must be specified, justified and applied to the entire denominator. Record directly measured quantities separately from any supported inventory estimates and disclose uncertainty. A bank, loose or stockpile volume without site-specific density and moisture evidence cannot substitute for accepted weighed mass."
+process_map:
+  - id: sand_extraction
+    name: "Contract extraction unit and first raw stockpile handoff"
+    inclusion: "required"
+    inclusion_condition: "Assigned extraction and agreed receipt form one operating unit. Keep extraction, within-unit movement and receipt resources disjoint in the activity records."
+    role: "Foreground contracted operation through first accepted raw sand receipt."
+    quantitative_reference: "1 kg of reference service on the declared accepted net mass basis."
+process_inventory:
+  - id: sand_extraction
+    label: "Contract extraction unit and first raw stockpile handoff"
+    inputs:
+      product:
+        - row_id: mobile_diesel
+          role: "Diesel fuel for nonroad extraction equipment"
+          name: "Diesel fuel for nonroad extraction equipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This product input is the diesel supply for in-scope nonroad duties such as observed loader, excavator, dozer, grader, in-unit haul or dust-control vehicle work. Identify the actual equipment, duty and supplied fuel grade from site records."
+          amount:
+            expression: "Use the mass actually burned plus documented net non-combustion losses attributable to the same in-gate cohort. Use grade- and temperature-compatible density for logged volume. Exclude unused or transferred stock and unrelated fuel use. Keep any full vehicle or equipment operation provider at a nonoverlapping boundary."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - us-silica-lamesa-technical-2021
+                - ipcc-offroad-mobile-combustion-2006
+                - epa-mobile-combustion-fuel-reconciliation-2023
+            ranges: []
+        - row_id: nonroad_diesel_exhaust_fluid
+          role: "Aqueous urea solution for diesel exhaust treatment"
+          name: "Aqueous urea solution for diesel exhaust treatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this technical product only if the in-scope nonroad equipment actually uses an aqueous urea solution for selective catalytic reduction."
+          amount:
+            expression: "Use the documented mass of solution consumed in attributable equipment operation with the actual concentration and source. Reconcile issues, stocks and any losses. Verify that the operation provider does not already include solution supply."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - ipcc-offroad-mobile-combustion-2006
+            ranges: []
+        - row_id: site_grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Purchased electricity is within the gate when attributable to extraction, in-unit movement or first handoff."
+          amount:
+            expression: "Use attributable grid electricity when an in-scope asset or shared meter shows actual consumption. Identify the supply voltage and grid region."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: municipal_supply_water
+          role: "Treated municipal water"
+          name: "Treated municipal water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Treated water from a supplier is a product input distinct from direct abstraction."
+          amount:
+            expression: "Record measured externally delivered municipal water used within the gate. Track recycled water within the ledger to avoid a second input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: in_situ_sand
+          role: "In-situ natural sand"
+          name: "In-situ natural sand"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "The holder's natural deposit crosses the environment boundary as a mineral resource taken out of the ground."
+          amount:
+            expression: "Record the documented natural sand extracted from the deposit, including in-scope losses or retained sand on a compatible mass basis. Keep separately identified overburden out of this sand quantity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-silica-lamesa-technical-2021
+            ranges: []
+        - row_id: withdrawn_fresh_groundwater
+          role: "Fresh groundwater withdrawn at site"
+          name: "Fresh groundwater withdrawn at site"
+          flow_type: "elementary"
+          property_unit: "Volume / m3"
+          description: "A direct withdrawal crosses the environment boundary at the documented source if attributable to the declared unit."
+          amount:
+            expression: "Record this flow only for measured or corroborated abstraction from a documented freshwater aquifer. Disclose separate uses, returns and losses in the water ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+    outputs:
+      product:
+        - row_id: contract_sand_operation
+          role: "Contract operation of a raw sand extraction unit"
+          name: "Contract operation of a raw sand extraction unit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the sole quantitative reference for the completed operation. Use eligible unique first receipts from the matched site cohort on its declared accepted raw sand mass basis."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-silica-lamesa-technical-2021
+            ranges: []
+        - row_id: owner_raw_sand_handoff
+          role: "Owner-held unprocessed run-of-mine sand"
+          name: "Owner-held unprocessed run-of-mine sand"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This companion material stream moves into the resource holder's custody at the first raw stockpile while title remains with the holder."
+          amount:
+            expression: "Use the traceable net wet mass and measured moisture in the custody ledger. If the service uses an alternate mass basis, retain the measured physical transfer and label the derived service-equivalent mass separately. This row represents the same accepted sand, with no separate service allocation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-silica-lamesa-technical-2021
+            ranges: []
+      waste:
+        - row_id: removed_overburden_to_management
+          role: "Excavated mineral overburden sent to waste management"
+          name: "Excavated mineral overburden sent to waste management"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separately removed overburden may cross a management boundary before sand acceptance."
+          amount:
+            expression: "Record segregated mineral overburden when it crosses into separately accountable waste management. In-unit stock and reuse remain ledger movements with a recorded fate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-silica-lamesa-technical-2021
+            ranges: []
+        - row_id: captured_mineral_fines_to_management
+          role: "Captured mineral fines sent to waste management"
+          name: "Captured mineral fines sent to waste management"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Captured solid residue remains accountable as material through documented transfer."
+          amount:
+            expression: "Record separately inventoried captured fines transferred for management. Distinguish fines still in retained stock or accepted sand and airborne particles released from the operation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: discarded_off_grade_raw_sand
+          role: "Off-grade run-of-mine sand sent to waste management"
+          name: "Off-grade run-of-mine sand sent to waste management"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "A documented failed lot can leave the extraction unit for separate waste management."
+          amount:
+            expression: "Record measured off-grade sand actually discarded to a receiving operation. Exclude returned material later accepted from discarded quantities and reconcile all dispositions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: fugitive_mineral_pm10_air
+          role: "Fugitive mineral PM10 to air"
+          name: "Fugitive mineral PM10 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Mineral particulates released directly to air are an elementary flow at the actual source."
+          amount:
+            expression: "Use site measurements or applicable documented estimation for actual fugitive releases attributable to extraction, movement or first receipt. Keep captured fines and independently modelled combustion particles separate. Use source-resolved data or a supported partition when site monitoring combines dust and tailpipe particles. An unresolved combined observation cannot also be counted as mineral dust alongside a complete exhaust estimate."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-ap42-sand-gravel
+            ranges: []
+        - row_id: fossil_carbon_dioxide_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct fossil carbon dioxide belongs to the equipment duty that caused the release."
+          amount:
+            expression: "Use measured origin-resolved fossil CO2 or an applicable method on actual attributable fossil carbon oxidized to CO2 from fuel burned. Account for any verified fossil CO2 from aqueous urea treatment distinctly in the calculation. Keep fuel and solution production upstream."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - ipcc-offroad-mobile-combustion-2006
+                - epa-mobile-combustion-fuel-reconciliation-2023
+            ranges: []
+        - row_id: biogenic_carbon_dioxide_air
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Direct biogenic carbon dioxide can arise from burning a verified biogenic component of the actual diesel blend."
+          amount:
+            expression: "Use measured origin-resolved CO2 or the attributable documented biogenic carbon actually oxidized to CO2. Treat any aftertreatment carbon contribution separately in the calculation and report the biogenic amount separately from fossil CO2."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - ipcc-offroad-mobile-combustion-2006
+                - epa-mobile-combustion-fuel-reconciliation-2023
+            ranges: []
+        - row_id: nonroad_methane_air
+          role: "Methane to air from nonroad diesel exhaust"
+          name: "Methane to air from nonroad diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Methane is recorded as the emitted CH4 species."
+          amount:
+            expression: "Use matched exhaust measurement or a nonroad diesel CH4 factor on the same fuel or equipment duty basis. Separate any part of a source factor covering non-combustion losses before using it as exhaust mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - ipcc-offroad-mobile-combustion-2006
+            ranges: []
+        - row_id: nonroad_nitrous_oxide_air
+          role: "Nitrous oxide to air from nonroad diesel exhaust"
+          name: "Nitrous oxide to air from nonroad diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Nitrous oxide is recorded as the emitted N2O species."
+          amount:
+            expression: "Use matched exhaust measurement or a nonroad diesel N2O factor on the same fuel or equipment duty basis, including the actual emissions control configuration where it affects the result."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - ipcc-offroad-mobile-combustion-2006
+            ranges: []
+        - row_id: nonroad_carbon_monoxide_air
+          role: "Carbon monoxide to air from nonroad diesel exhaust"
+          name: "Carbon monoxide to air from nonroad diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This exchange represents tailpipe carbon monoxide where material."
+          amount:
+            expression: "Use measured CO or a compatible nonroad diesel CO factor matched to the engine and duty, without separately adding pollutant coverage already captured by the same operation provider."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - epa-moves3-nonroad-ci-exhaust-2021
+            ranges: []
+        - row_id: nonroad_nitric_oxide_air
+          role: "Nitric oxide to air from nonroad diesel exhaust"
+          name: "Nitric oxide to air from nonroad diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual NO as a distinct tailpipe species where material."
+          amount:
+            expression: "Use measured NO mass or applicable equipment- and control-specific NOx speciation on its original reporting basis. Convert to actual NO mass and reconcile any other identified nitrogen species without retaining an overlapping NOx total."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - epa-moves3-nonroad-ci-exhaust-2021
+            ranges: []
+        - row_id: nonroad_nitrogen_dioxide_air
+          role: "Nitrogen dioxide to air from nonroad diesel exhaust"
+          name: "Nitrogen dioxide to air from nonroad diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual NO2 as a distinct tailpipe species where material."
+          amount:
+            expression: "Use measured NO2 mass or applicable equipment- and control-specific NOx speciation. A total NOx factor reported as NO2 equivalent requires speciation before it can be used for the actual NO2 species."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - epa-moves3-nonroad-ci-exhaust-2021
+            ranges: []
+        - row_id: nonroad_sulfur_dioxide_air
+          role: "Sulfur dioxide to air from nonroad diesel exhaust"
+          name: "Sulfur dioxide to air from nonroad diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This exchange represents sulfur dioxide in exhaust where material."
+          amount:
+            expression: "Use measured SO2 or a supported nonroad exhaust method based on the actual burned fuel sulfur and documented sulfur fate and controls."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - epa-moves3-nonroad-ci-exhaust-2021
+            ranges: []
+        - row_id: nonroad_exhaust_pm25_air
+          role: "Primary exhaust particulate matter up to 2.5 µm to air"
+          name: "Primary exhaust particulate matter up to 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Particle mass in this row is primary nonroad diesel exhaust PM2.5, measured or modelled at the exhaust source."
+          amount:
+            expression: "Where material, use exhaust-only measurements or a matched factor for PM2.5 with actual equipment controls and fuel sulfur. Exclude captured particles and mineral dust from this row. Do not add it to overlapping exhaust PM10 or bulk site PM."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_nonroad_diesel
+              source_ids:
+                - epa-moves3-nonroad-ci-exhaust-2021
+                - us-epa-ap42-sand-gravel
+            ranges: []
+        - row_id: suspended_solids_to_freshwater
+          role: "Suspended mineral solids discharged to freshwater"
+          name: "Suspended mineral solids discharged to freshwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "A release of suspended mineral solids enters the freshwater compartment at an evidenced discharge point."
+          amount:
+            expression: "Use a recorded direct discharge with matched mineral suspended solids measurements and discharge volume. Keep captured sediment or water delivered to external treatment out of this elementary flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+allocation_rules:
+  - rule_id: assign_service_once
+    applies_to: "accepted operation and holder's sand"
+    rule: "Attribute dedicated activity and loss burdens to the contracted service. The retained sand custody transfer measures the service and creates no second independently delivered function. Carry the attributed operation into the holder's material chain once. Retain in-scope failed or reworked lots, operating delays and zero-acceptance activity attributable to this service in its matched cohort."
+    source_ids:
+      - us-silica-lamesa-technical-2021
+      - ec-ef-method-2021
+  - rule_id: subdivide_shared_activity
+    applies_to: "shared operations, assets and utilities"
+    rule: "Separate measurable operations, unrelated work, grade-specific activity and onsite processing first. For remaining shared quantities use a verified physical driver tied to the exchange, such as attributable metered energy or recorded working time for the same asset and duty. Document evidence, fractions, excluded activities and uncertainty. Review unresolved causal allocation or genuinely independent co-functions under the goal and scope of the study."
+    source_ids:
+      - ec-ef-method-2021
+  - rule_id: verify_residual_fate
+    applies_to: "stock, waste and reuse"
+    rule: "Retained stock, disposal and reuse follow their actual records. Include attributed management through the gate or link known downstream treatment once as applicable to the study boundary. If a residual is independently delivered for a documented function, review separate classification and allocation before transferring any burden. Avoid substitution credits based on stock or reuse alone."
+    source_ids:
+      - us-silica-crane-technical-2022
+      - ec-ef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_operation_gate
+      process_id: "sand_extraction"
+      flow_role: "Eligibility and custody"
+      record_type: "Contract, title and site records"
+      raw_fields: "agreement and fee reference; rights and title evidence; authorization and effective dates; responsible party and receiver; site and unit; raw grade or composition; first stockpile and acceptance criteria; operating acceptance record"
+      collection_method: "Compare the executed agreement and work records with applicable authorizations, rights and holder custody evidence. Retain auditable confidential references as needed."
+      unit: "record"
+      frequency: "At mobilization, changes and cohort closure"
+      temporal_coverage: "Entire declared cohort"
+      site_scope: "Authorized extraction unit and designated first raw stockpile"
+      aggregation_rule: "Assign only explicit contracted operations and auditable receipts to the cohort."
+      quality_evidence: "Signed records traceable to the unit, periods, parties and authorized receiving role"
+    - protocol_id: cp_accept_mass
+      process_id: "sand_extraction"
+      flow_role: "Accepted raw sand quantity and moisture"
+      record_type: "Weigh ticket, custody receipt and moisture evidence"
+      raw_fields: "lot and source; timestamp and unique receipt ID; measured gross and tare; signed acceptance and rejected mass; sample linkage; wet-basis moisture mass fraction; scale calibration and test uncertainty"
+      collection_method: "Match calibrated weighing records and representative measured moisture to eligible receipts and the agreed grade or composition. Preserve original values, laboratory moisture method and reported basis. For aggregate moisture methods such as ASTM C566, verify lot coverage and the basis of the reported moisture before conversion."
+      unit: "kg and mass fraction"
+      frequency: "Every accepted receipt, with representative moisture for each lot or justified stratum"
+      temporal_coverage: "Matched closed cohort with linked carry-in and carry-out"
+      site_scope: "Declared source, grade and raw stockpile receiver"
+      aggregation_rule: "Sum eligible net first receipts once on one declared basis. Keep initially failed and later accepted quantities traceable."
+      quality_evidence: "Scale calibration, tare check, matched sample or test and signed acceptance"
+    - protocol_id: cp_mineral_fates
+      process_id: "sand_extraction"
+      flow_role: "Extracted solids, stock and dispositions"
+      record_type: "Site survey, stock ledger, waste or transfer receipt and quality log"
+      raw_fields: "opening and closing stocks; dry or wet basis and moisture; excavated sand and separately identified overburden; fines; rehandled and rejected sand; actual exit destination; uncertainty"
+      collection_method: "Reconcile lot movements with scale and stock records and independently trace retained, used and transferred material. Site surveys require a documented density and moisture basis and uncertainty when converted to dry mass."
+      unit: "kg"
+      frequency: "Each relevant stock movement or transfer, plus opening and closing inventory"
+      temporal_coverage: "Same cohort and cut-off as accepted receipts"
+      site_scope: "Declared unit and pre-acceptance staging, with external destinations identified"
+      aggregation_rule: "Balance unique dry solids by fate, preserving internal transfers separately and excluding downstream processing residues."
+      quality_evidence: "Measured or supported stock records, handoff and management receipts, explained discrepancies"
+    - protocol_id: cp_site_resources
+      process_id: "sand_extraction"
+      flow_role: "Utilities, materials and water"
+      record_type: "Site activity, resource meter and stock ledger"
+      raw_fields: "asset and activity; opening and closing stocks; electricity meter and supply specification; water origin and metering; supplier records; shared activity driver"
+      collection_method: "Reconcile each meter, stock or supplier record against activity and asset logs. Separate delivered water from documented abstraction and account for return, loss and internal reuse."
+      unit: "kg, L, kWh, m3 and recorded driver unit as applicable"
+      frequency: "Each shift or metered interval, reconciled at cohort close"
+      temporal_coverage: "Same attributable cohort as delivery"
+      site_scope: "Attributable in-unit assets and signed handoff functions"
+      aggregation_rule: "Subdivide each resource by activity. Report distinct collected exchange totals and shares on the accepted reference basis."
+      quality_evidence: "Reconciled stock and meter records, split rationale, site water balance and uncertainty"
+    - protocol_id: cp_nonroad_diesel
+      process_id: "sand_extraction"
+      flow_role: "Fuel supply, fuel burned, aftertreatment consumption and separate exhaust species"
+      record_type: "Fuel, stock, equipment-duty and release ledger"
+      raw_fields: "Equipment ID, asset class, engine and model year, rated power, emission tier and controls, duty and idle intervals, witnessed or metered activity, fuel batch and grade, blend and carbon origin, sulfur and applicable density or heating value, stocks and movements, net loss and actual fate, measured exhaust or factor version, pollutant, activity unit and conditions, urea-solution amount and actual concentration and origin when applicable"
+      collection_method: "Join each asset and fuel or solution lot to in-gate shifts and the accepted cohort. Match direct fuel metering to issues and stocks. Retain separate non-combustion losses and evidence of actual handling. For each exhaust species match measurement or applicable factor to the same engine, control state, fuel and observed duty. Retain measured equipment work or support for estimated load. Check supplier scope before recording any primary emissions."
+      unit: "kg, L, MJ, h, kW, kWh of engine work and kg per identified emission as applicable"
+      frequency: "Each attributed asset shift, fuel batch, material loss and monitored or factored duty interval"
+      temporal_coverage: "Same extraction and receipt cohort on the declared accepted mass basis"
+      site_scope: "Actual attributable nonroad work before first raw stockpile handoff, including matched shared assets"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Fuel and solution supply records, calibrated metering or stock reconciliation, workshop and engine logs, flux measurements or factor applicability and uncertainty, verified loss fate and provider boundary"
+    - protocol_id: cp_environment_fates
+      process_id: "sand_extraction"
+      flow_role: "Releases and site disturbance"
+      record_type: "Monitoring, permit, receiving record and environmental inventory"
+      raw_fields: "source or release point; medium and species or size fraction; mass or concentration and linked throughput or discharge; capture and management record; location and area or duration; method boundary and uncertainty"
+      collection_method: "Match observations or applicable site inventory estimates to exact source, control state, medium and cohort. Distinguish observed absence from missing evidence."
+      unit: "kg, m3, m2 and area duration as applicable"
+      frequency: "When recorded at the applicable monitoring interval, reconciled at cohort close"
+      temporal_coverage: "Record coverage and gaps for the same operating cohort"
+      site_scope: "Actual in-scope emission sources, receiving compartments and land disturbance"
+      aggregation_rule: "Add disjoint attributable releases by boundary, species and compartment. Keep captured mass, water and land accounting separately documented."
+      quality_evidence: "Current-to-cohort source records and a defensible quantification method with documented coverage"
+  calculation_rules:
+    - id: accepted_cohort_mass
+      applies_to: "reference product and custody"
+      rule: "For each eligible first receipt, subtract actual tare from gross and adjust for a documented partial rejection on the same wet basis. Sum the accepted net amounts. If the test reports moisture on a dry-mass basis, calculate the wet-basis fraction as dry-basis fraction divided by (1 + dry-basis fraction). For a justified dry basis use wet mass × (1 − measured wet-basis moisture fraction) by receipt or matched moisture stratum. For a justified target moisture basis divide that dry mass by (1 − target wet-basis moisture fraction). Record values, assumptions and uncertainty before aggregation."
+      inputs:
+        - "Matched weighed receipts"
+        - "accepted and rejected portions"
+        - "measured moisture and chosen basis"
+      output: "Positive accepted cohort mass in kg and reconciled custody quantity"
+      source_ids:
+        - us-silica-lamesa-technical-2021
+        - astm-c566-25
+    - id: normalize_operation_inventory
+      applies_to: "in-scope exchanges"
+      rule: "Divide each attributable consolidated exchange total by the positive accepted cohort mass on the declared basis. Include attributable losses and rework once. Match any carried burdens and receipts and fence off previously counted or outside material. Preserve numerator units and normalize before rounding. A zero-acceptance cohort has no standalone per-kg result. Carry its burdens only into a traceable eligible cohort or disclose as undelivered work."
+      inputs:
+        - "Subdivided numerator totals"
+        - "matched custody receipts and accepted cohort mass"
+      output: "Exchange quantities per 1 kg reference flow"
+      source_ids:
+        - ec-ef-method-2021
+    - id: reconcile_mineral_stock
+      applies_to: "solids inventory"
+      rule: "Opening dry solids plus extracted dry solids must reconcile to accepted dry solids plus separately managed overburden, fines and rejected material, independently attributable mineral releases and closing dry stock. Keep internal rehandling out of both sides and reconcile confirmed compatible fates. Record any residual as an explained balance difference with combined uncertainty. An unexplained difference requires review."
+      inputs:
+        - "Opening and closing stocks"
+        - "extraction and handoff records"
+        - "measured moisture"
+        - "external dispositions and mineral releases"
+      output: "Disjoint dry solids balance with documented difference and uncertainty"
+      source_ids:
+        - us-silica-lamesa-technical-2021
+        - us-silica-crane-technical-2022
+    - id: reconcile_nonroad_fuel
+      applies_to: "mobile_diesel and nonroad_diesel_exhaust_fluid"
+      rule: "By equipment duty and fuel grade, use measured burned mass or determine it from opening stock plus documented additions less closing stock, transfers out and documented net non-combustion losses. Reconcile attributed and unassigned quantities. The supply numerator is the attributable mass burned plus documented attributable net losses, excluding unused stock, transfers and other duties. A recovered amount returned to stock is a stock movement. Trace verified loss material to its actual recovery, managed waste or separately identified direct release. No balance difference proves an emission. Reconcile actual consumed urea solution separately. Divide supported totals once by the same positive accepted cohort mass."
+      inputs:
+        - cp_nonroad_diesel
+        - cp_accept_mass
+      output: "kg of each actual supply and separately traced losses per 1 kg reference flow, and burned mass for exhaust calculations"
+      source_ids:
+        - us-silica-lamesa-technical-2021
+        - ipcc-offroad-mobile-combustion-2006
+        - epa-mobile-combustion-fuel-reconciliation-2023
+    - id: quantify_nonroad_carbon_dioxide
+      applies_to: "fossil_carbon_dioxide_air, biogenic_carbon_dioxide_air"
+      rule: "For each documented carbon origin use measured attributable CO2 or matching burned-component mass or energy times the applicable direct CO2 factor. A carbon calculation uses kg of that origin oxidized to CO2 times 44/12. Record the compatible oxidation and heating-value basis, and the basis of any fuel-blend conversion. Blend volume fraction alone establishes neither carbon share nor origin. Where actual urea solution use is documented and within the method's scope, multiply kg of solution consumed by its measured or supplier-verified urea mass fraction and 44/60 for kg of CO2. Report the fuel and aftertreatment contributions separately in the worksheet, assign documented carbon origin and avoid overlap with a measured or supplied total. Divide each origin total once by the same positive accepted cohort mass."
+      inputs:
+        - cp_nonroad_diesel
+        - cp_accept_mass
+      output: "Separate fossil and biogenic kg CO2 per 1 kg reference flow"
+      source_ids:
+        - ipcc-offroad-mobile-combustion-2006
+        - epa-mobile-combustion-fuel-reconciliation-2023
+    - id: quantify_nonroad_exhaust
+      applies_to: "Other direct nonroad diesel exhaust"
+      rule: "By species and disjoint asset and duty interval, use measured mass or compatible activity times a documented nonroad factor. Integrate source-matched concentration times exhaust flow over the observed interval if using that measurement method. A kg/MJ factor needs MJ of fuel actually burned on the factor's heating-value basis. For a g/kWh factor use actual engine work in kWh or observed run hours times rated kW times a documented matching load fraction. Treat idle separately when the operating factor excludes it and an applicable idle measurement or factor exists. Convert to kg of each species before summing. Use fuel grade, sulfur, asset class, engine year and technology, operating load and idle, controls and regional/period applicability. Exclude spills, upstream supply, road factors, downstream plant and unmatched phases. Keep separately supported species and disjoint exhaust and mineral particle sources. Divide each supported total once by the same positive accepted cohort mass."
+      inputs:
+        - cp_nonroad_diesel
+        - cp_accept_mass
+        - cp_environment_fates
+      output: "kg of each separately identified exhaust species or applicable particle fraction per 1 kg reference flow"
+      source_ids:
+        - ipcc-offroad-mobile-combustion-2006
+        - epa-moves3-nonroad-ci-exhaust-2021
+        - us-epa-ap42-sand-gravel
+    - id: quantify_direct_fates
+      applies_to: "releases to air or water"
+      rule: "Use measured release mass where covered. For direct water releases, sum matched concentration × discharge volume on compatible units for the declared substance or fraction. For mineral or other air releases estimated separately from the nonroad exhaust method, disclose the applicable site-matched method, activity basis, treatment of capture and uncertainty. Missing material releases require review. Never infer either released or captured mass solely from a solids balance difference."
+      inputs:
+        - "Source monitoring"
+        - "attributable activity"
+        - "recorded controls and discharge"
+        - "receiving compartment and separately weighed capture"
+      output: "Independently quantified emissions and fate coverage"
+      source_ids:
+        - us-epa-ap42-sand-gravel
+  data_quality_requirements:
+    - id: dq_authority_and_title
+      applies_to: "applicability"
+      requirement: "Verify the actual paid operator, owner or resource holder, authorized receiver and continuing title in the holder through the gate. A commercial invoice or owner name alone cannot establish both resource and sand title."
+      evidence: "Executed agreement, title or rights references, period-specific permission and acknowledgment by authorized receiver"
+    - id: dq_mass_and_scope
+      applies_to: "reference and cohort"
+      requirement: "Grade or composition, matched moisture, weighing, unique receipts and operating activity must describe the same site and period or reconciled cohort. Specify representativeness, uncertainty and reconciliation tolerance from actual measurement evidence."
+      evidence: "Linked sampling, scale calibration, activity and stock records, duplicate checks and audited acceptance"
+    - id: dq_actual_resources_and_fates
+      applies_to: "complete material inventory"
+      requirement: "Separate meter and asset scope, shared uses, disposal, inventory changes, actual releases, evidenced absence and unknown. Identify every material unmatched exchange and quantify its coverage where possible."
+      evidence: "Calibrated resource balances, transfer receipts, site inventory, source-bound methods and compartment records"
+    - id: dq_nonroad_factor_coverage
+      applies_to: "Nonroad fuel and exhaust"
+      requirement: "Document actual fuel grade, blend and carbon origin, duty, engine and control configuration, fuel reconciliation, heating value and factor basis. Verify applicability by pollutant, equipment, operating phase, time and geography. Use compatible and documented reporting bases for aggregation, speciation and particle size. Unmatched sources, quantities and origins are gaps. Quantify zero only where measurement or documented absence supports it."
+      evidence: "Calibration and original measurement, site duties and fuel specifications, any uncertainty from model substitutions, air release and provider records"
+    - id: dq_quantitative_limits
+      applies_to: "transferability and ranges"
+      requirement: "Require observed site values or separately justified estimates with uncertainty. The public route reports provide no representative range for the service on this accepted-mass basis. Document site-specific mineral mix, soil and moisture, operating scope and raw gate before comparing any intensity."
+      evidence: "Source relevance assessment, data gaps, actual measurements, method provenance and uncertainty statement"
+validation_rules:
+  - rule_id: validate_operating_boundary
+    applies_to: "classification and service delivery"
+    rule: "Hold the report if evidence cannot distinguish operating the mining unit on a fee basis from supply of equipment, independent support, transport or own-account sand sales. Check retained resource and sand title, permitted unit, agreed grade or composition, signed first raw receipt and separate accounting for all later processing."
+    source_ids:
+      - unsd-cpc-v3-notes-2025
+      - smart-sand-mining-agreement-2014
+      - us-silica-lamesa-technical-2021
+  - rule_id: validate_positive_matched_mass
+    applies_to: "reference basis and quantities"
+    rule: "Verify positive accepted net mass, receipt uniqueness, calibrated mass evidence, measured moisture coverage, matching numerator period and reconciled opening and closing inventories. Review any unsupported conversion, untraceable carried burden, repeated receipt, exceeded evidence-based tolerance or unresolved materially different numerator."
+    source_ids:
+      - us-silica-lamesa-technical-2021
+      - ec-ef-method-2021
+  - rule_id: validate_nonroad_combustion
+    applies_to: "Equipment fuel and direct releases before raw stockpile handoff"
+    rule: "Reconcile attributable fuel supply, fuel burned, separate documented loss, aftertreatment inputs and actual fate. Check that the burned quantity excludes all non-combustion losses. Exclude any duplication with upstream supply or full equipment operation, and verify exhaust, captured fines and mineral dust are disjoint by source and particle-size basis. Verify compatible fuels, controls and factor units, separate verified CO2 origins and the same positive accepted-mass denominator. Flag unknown source, quantity or composition as unresolved."
+    source_ids:
+      - ipcc-offroad-mobile-combustion-2006
+      - epa-moves3-nonroad-ci-exhaust-2021
+      - epa-mobile-combustion-fuel-reconciliation-2023
+      - us-epa-ap42-sand-gravel
+      - ec-ef-method-2021
+  - rule_id: validate_material_fates
+    applies_to: "physical transfer, stock and emissions"
+    rule: "Check custody and service are not double counted and releases have source and compartment evidence. Review unexplained balance differences, incompatible mass bases, double-counted fines, and material flows with unknown fate, identity or coverage. Disclose unresolved identities before claiming dataset readiness."
+    source_ids:
+      - us-silica-crane-technical-2022
+      - us-epa-ap42-sand-gravel
+      - ec-ef-method-2021
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate operation service normalized to net accepted unprocessed sand on a declared mass basis."
+  downstream_use: "Link once to the resource holder's raw sand supply chain at first accepted stockpile receipt. Maintain the separate material custody record and downstream process models."
+  allowed_use: "Foreground modeling of a contracted extraction operation with equivalent resource, grade, boundary, custody and measured mass basis."
+  excluded_use: "Declaration for merchant sand, sale of extraction rights, finished sand product, downstream processing footprint, permitting or eligibility in a certification, health, environmental declaration or product claim scheme."
+  required_metadata: "Source unit and site, operating contract and parties, extraction authorization, retained title, operating and custody gate, reporting cohort, raw grade or composition, accepted net mass and moisture, stock balance and attribution basis."
+  required_quality_disclosure: "Data and site coverage, unresolved flow identities, estimated or absent quantities and documented fates, measurement and allocation uncertainty, excluded processes and actual disjoint releases."
+  update_trigger: "Change in operating or title arrangement, authorized unit, grade, gate, period coverage, mass basis, resource metering, stock or release accounting."
+data_sources:
+  - id: "unsd-cpc-v3-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, p. 465](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=465)"
+    used_for: "Distinction of fee or contract operation from separate support services."
+  - id: "us-silica-lamesa-technical-2021"
+    type: "literature"
+    reference: "[U.S. Silica Lamesa technical report summary, §§1.4, 1.9–1.10, 3.2, 13.2–13.4, 14 and 23](https://www.sec.gov/Archives/edgar/data/1524741/000152474122000006/slca-20211231xex963.htm)"
+    used_for: "Direct evidence of contracted excavation and movement to the raw stockpile before owner's processing, reported mineral ownership and basis of fee. Signed lot acceptance, continuing extracted material title and net weighed mass must be documented at the actual site."
+  - id: "smart-sand-mining-agreement-2014"
+    type: "literature"
+    reference: "[Smart Sand and Earth, Inc., Mining Services Agreement, recitals and §§1–5 and 9](https://www.sec.gov/Archives/edgar/data/1617326/000119312514411260/d772224dex107.htm)"
+    used_for: "Assigned excavation and movement, owner-operated wet facility, processed sand stockpile and separate owner and contractor roles."
+  - id: "us-silica-crane-technical-2022"
+    type: "literature"
+    reference: "[U.S. Silica Crane technical report summary, §§1.6.1–1.6.2, 13 and 17](https://www.sec.gov/Archives/edgar/data/1524741/000162828023005026/slca-20221231xexhibit964.htm)"
+    used_for: "Corroborates contractor extraction to raw stockpile before processing and the need to distinguish separately handled overburden."
+  - id: "us-epa-ap42-sand-gravel"
+    type: "official_guidance"
+    reference: "[U.S. EPA AP-42, §11.19.1, Sand and Gravel Processing](https://www.epa.gov/sites/default/files/2020-10/documents/c11s19-1.pdf)"
+    used_for: "Separates excavation and raw material handling from downstream processing. Its source-specific dust tables and qualifications do not establish nonroad exhaust or a default in-gate factor."
+  - id: "ec-ef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §4](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Source for transparent inventory and annual or period data attribution, subdivision and physical causal allocation."
+  - id: "astm-c566-25"
+    type: "standard"
+    reference: "[ASTM C566-25, Aggregate Evaporable Moisture](https://store.astm.org/c0566-25.html)"
+    used_for: "Supports the distinction between measured aggregate sample moisture and representative lot moisture, with method and reported basis recorded before conversion."
+  - id: "ipcc-offroad-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 3, §3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=32)"
+    used_for: "Nonroad fuel and equipment-activity methods for CO2, CH4 and N2O in equations 3.3.1–3.3.3 and urea-related CO2 in equation 3.3.4. Check the actual technology, grade, fuel basis and exhaust coverage before applying a factor."
+  - id: "epa-moves3-nonroad-ci-exhaust-2021"
+    type: "method_factor"
+    reference: "[U.S. EPA, MOVES3.0.2 Nonroad Compression-Ignition Exhaust, EPA-420-R-21-021, 2021, §§4–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Exhaust CO, aggregated NOx, SO2 and size-specific PM method coverage, with equipment, transient duty, deterioration and fuel-sulfur applicability. Aggregated NOx does not provide a species-specific NO or NO2 factor."
+  - id: "epa-mobile-combustion-fuel-reconciliation-2023"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Source, December 2023, §§1–2 and 4.1](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Carbon-origin accounting, fuel actually combusted, and reconciliation of purchase, inventory changes and separate losses. No default fleet, grade, blend or emission value is adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:dcdbfa67ebbee75b9b92d9dae5a1bb3d0f973bd700c5ad503a146881bfe032dc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7247"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7247
+          line: 58
+          column: 1
+        end:
+          offset: 10949
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified permitted extraction unit accepted by the contractor, with agreed resource and raw grade or composition, opening stocks and a designated owner-receipt stockpile. |\n| starting_condition_role | Site and custody evidence anchor the actual operating window and distinguish material inherited from prior operations. Account separately for extracted in-situ resources and held stock. |\n| product_classification_scope | Paid operation of a non-oil-and-gas sand extraction unit on the holder's behalf through first raw stockpile receipt. |\n| recursive_input_rule | Link a distinctly performed subcontracted service only if its attributable inputs and outputs are absent from the direct model. Match scope, period and gate and disclose the supplier and role. |\n| upstream_dataset_requirement | Link independently supplied fuel, electricity, water, other actual consumables and distinctly modeled treatment to appropriate background records once. Distinguish fuel supply from direct fuel use and site emissions. |\n| disclosure | Declare authorization, site and temporal boundaries, responsibility and title, grade or composition, acceptance criteria, stock accounting, material movements, operating disturbance, water source and fate, exclusions and uncertainty. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_operating_assignment` | contract and operating unit | Require the executed scope and fee terms, permissions and rights applicable during the cohort, title evidence and operating records. Include only the actual contracted operation of the declared unit, with retained title and accountable operations. Exclude preparation, rental and haulage delivered independently. | `unsd-cpc-v3-notes-2025`, `smart-sand-mining-agreement-2014`, `us-silica-lamesa-technical-2021` |\n| `trace_stockpile_gate` | accepted raw stockpile receipt | Include attributable extraction, within-unit movement, first stockpile receipt and associated resources and losses. End at signed custody and scope acceptance, before any later material processing. Exclude pre-existing stock or outside receipts from newly delivered service, and record linked carry-in when its burdens and provenance can be reconciled. | `us-silica-lamesa-technical-2021`, `us-silica-crane-technical-2022` |\n| `separate_nonroad_duty` | Nonroad equipment and independently supplied operations | Include only the activity of assets and shifts attributable to extraction, within-unit haul, first raw receipt and other in-gate support. Treat actual nonroad engine duty and its documented grade as separate evidence fields. Use a fuel supply dataset that excludes equipment combustion. When a complete equipment operation provider covers the same duty, retain one verified representation of the covered phases and reconcile fuel supply, other inputs and direct releases at that boundary. | `us-silica-lamesa-technical-2021`, `ipcc-offroad-mobile-combustion-2006`, `ec-ef-method-2021` |\n| `distinguish_actual_fates` | disturbance, residuals and releases | Record the actual separate fates of overburden, fines, rejected sand and in-scope site water. Retained stock, returned material and captured residues remain physical ledger entries with actual destinations. Model independently documented releases against the actual compartment and release point. Include attributable site disturbance and restoration performed within the contracted operation, with a documented location, area, period and status. | `us-silica-lamesa-technical-2021`, `us-silica-crane-technical-2022`, `us-epa-ap42-sand-gravel` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 51
+          text: "# Contract operation of a raw sand extraction unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7247
+              line: 58
+              column: 1
+            end:
+              offset: 7268
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30346"
+      family: "allocation"
+      span:
+        start:
+          offset: 30346
+          line: 417
+          column: 1
+        end:
+          offset: 32034
+          line: 425
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_service_once` | accepted operation and holder's sand | Attribute dedicated activity and loss burdens to the contracted service. The retained sand custody transfer measures the service and creates no second independently delivered function. Carry the attributed operation into the holder's material chain once. Retain in-scope failed or reworked lots, operating delays and zero-acceptance activity attributable to this service in its matched cohort. | `us-silica-lamesa-technical-2021`, `ec-ef-method-2021` |\n| `subdivide_shared_activity` | shared operations, assets and utilities | Separate measurable operations, unrelated work, grade-specific activity and onsite processing first. For remaining shared quantities use a verified physical driver tied to the exchange, such as attributable metered energy or recorded working time for the same asset and duty. Document evidence, fractions, excluded activities and uncertainty. Review unresolved causal allocation or genuinely independent co-functions under the goal and scope of the study. | `ec-ef-method-2021` |\n| `verify_residual_fate` | stock, waste and reuse | Retained stock, disposal and reuse follow their actual records. Include attributed management through the gate or link known downstream treatment once as applicable to the study boundary. If a residual is independently delivered for a documented function, review separate classification and allocation before transferring any burden. Avoid substitution credits based on stock or reuse alone. | `us-silica-crane-technical-2022`, `ec-ef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 51
+          text: "# Contract operation of a raw sand extraction unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30346
+              line: 417
+              column: 1
+            end:
+              offset: 30386
+              line: 417
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48028"
+      family: "validation"
+      span:
+        start:
+          offset: 48028
+          line: 460
+          column: 1
+        end:
+          offset: 50394
+          line: 469
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_operating_boundary` | classification and service delivery | Hold the report if evidence cannot distinguish operating the mining unit on a fee basis from supply of equipment, independent support, transport or own-account sand sales. Check retained resource and sand title, permitted unit, agreed grade or composition, signed first raw receipt and separate accounting for all later processing. | `unsd-cpc-v3-notes-2025`, `smart-sand-mining-agreement-2014`, `us-silica-lamesa-technical-2021` |\n| `validate_positive_matched_mass` | reference basis and quantities | Verify positive accepted net mass, receipt uniqueness, calibrated mass evidence, measured moisture coverage, matching numerator period and reconciled opening and closing inventories. Review any unsupported conversion, untraceable carried burden, repeated receipt, exceeded evidence-based tolerance or unresolved materially different numerator. | `us-silica-lamesa-technical-2021`, `ec-ef-method-2021` |\n| `validate_nonroad_combustion` | Equipment fuel and direct releases before raw stockpile handoff | Reconcile attributable fuel supply, fuel burned, separate documented loss, aftertreatment inputs and actual fate. Check that the burned quantity excludes all non-combustion losses. Exclude any duplication with upstream supply or full equipment operation, and verify exhaust, captured fines and mineral dust are disjoint by source and particle-size basis. Verify compatible fuels, controls and factor units, separate verified CO2 origins and the same positive accepted-mass denominator. Flag unknown source, quantity or composition as unresolved. | `ipcc-offroad-mobile-combustion-2006`, `epa-moves3-nonroad-ci-exhaust-2021`, `epa-mobile-combustion-fuel-reconciliation-2023`, `us-epa-ap42-sand-gravel`, `ec-ef-method-2021` |\n| `validate_material_fates` | physical transfer, stock and emissions | Check custody and service are not double counted and releases have source and compartment evidence. Review unexplained balance differences, incompatible mass bases, double-counted fines, and material flows with unknown fate, identity or coverage. Disclose unresolved identities before claiming dataset readiness. | `us-silica-crane-technical-2022`, `us-epa-ap42-sand-gravel`, `ec-ef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 51
+          text: "# Contract operation of a raw sand extraction unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48028
+              line: 460
+              column: 1
+            end:
+              offset: 48050
+              line: 460
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "verify_operating_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 8698
+          line: 73
+          column: 1
+        end:
+          offset: 9174
+          line: 73
+          column: 477
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "trace_stockpile_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 9175
+          line: 74
+          column: 1
+        end:
+          offset: 9659
+          line: 74
+          column: 485
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_nonroad_duty"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 9660
+          line: 75
+          column: 1
+        end:
+          offset: 10332
+          line: 75
+          column: 673
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "distinguish_actual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 10333
+          line: 76
+          column: 1
+        end:
+          offset: 10947
+          line: 76
+          column: 615
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_service_once"
+      identity_kind: "explicit"
+      unit_id: "normative_30346"
+      source_span:
+        start:
+          offset: 30459
+          line: 421
+          column: 1
+        end:
+          offset: 30976
+          line: 421
+          column: 518
+    - pointer: "/allocation_rules/1"
+      rule_id: "subdivide_shared_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_30346"
+      source_span:
+        start:
+          offset: 30977
+          line: 422
+          column: 1
+        end:
+          offset: 31530
+          line: 422
+          column: 554
+    - pointer: "/allocation_rules/2"
+      rule_id: "verify_residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_30346"
+      source_span:
+        start:
+          offset: 31531
+          line: 423
+          column: 1
+        end:
+          offset: 32032
+          line: 423
+          column: 502
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_operating_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_48028"
+      source_span:
+        start:
+          offset: 48123
+          line: 464
+          column: 1
+        end:
+          offset: 48626
+          line: 464
+          column: 504
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_positive_matched_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_48028"
+      source_span:
+        start:
+          offset: 48627
+          line: 465
+          column: 1
+        end:
+          offset: 49099
+          line: 465
+          column: 473
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_nonroad_combustion"
+      identity_kind: "explicit"
+      unit_id: "normative_48028"
+      source_span:
+        start:
+          offset: 49100
+          line: 466
+          column: 1
+        end:
+          offset: 49923
+          line: 466
+          column: 824
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_material_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_48028"
+      source_span:
+        start:
+          offset: 49924
+          line: 467
+          column: 1
+        end:
+          offset: 50392
+          line: 467
+          column: 469
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 7247
+          line: 58
+          column: 1
+        end:
+          offset: 7268
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7247"
+      source_span:
+        start:
+          offset: 7296
+          line: 62
+          column: 1
+        end:
+          offset: 8625
+          line: 69
+          column: 251
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30346"
+      source_span:
+        start:
+          offset: 30346
+          line: 417
+          column: 1
+        end:
+          offset: 30386
+          line: 417
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48028"
+      source_span:
+        start:
+          offset: 48028
+          line: 460
+          column: 1
+        end:
+          offset: 48050
+          line: 460
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:dcdbfa67ebbee75b9b92d9dae5a1bb3d0f973bd700c5ad503a146881bfe032dc"
+  generated_content_sha256: "sha256:6d833fd76c5cb9a61d7ae2b59ead0d3d8d8779f55266a6e6801f96cdd7cb9ee3"

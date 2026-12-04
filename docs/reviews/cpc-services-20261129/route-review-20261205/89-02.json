@@ -1,0 +1,71 @@
+[
+  {
+    "code": "89410",
+    "route": "Dry fixed-site shredding and magnetic recovery of source-segregated nonhazardous oversized ferrous industrial scrap through return of one specification-accepted grade.",
+    "keyInputs": "intake_scrap, line_electricity and accept-first recovery_service controlled by source and tared feed kg. Accepted ferrous output tracked as material, not as the reference quantity.",
+    "auxiliaries": "hammer_steel, dedusting_bag and bearing_grease already represent steel tooling, polyester filter and lubrication. Wet controls, vehicles and WEEE are outside this route.",
+    "wastes": "nonmagnetic_residue, captured_dust and offspec_ferrous distinguish process fates. dedusting_bag explicitly requires bag substrate separate from dust but no spent bag card. Retired tooling and grease include actual transfer vs wear/retention.",
+    "directEmissions": "released_dust has concentration/activity and control evidence. BAT 8 also lists metal and organics monitoring for broad shredder sources; only tied to actual grade, contaminants and observed outlet here. No default mercury or PCB emission follows from the strict feed acceptance criteria.",
+    "collectionCalculation": "normalized_inventory uses same accepted net feed mass for every exchange after custody and stock closure. dry_solids_closure avoids treating wear as scrap-derived. direct_releases separates monitored and fugitive coverages. Bag waste needs a matched replacement interval, discarded substrate net of captured dust and actual destination.",
+    "sources": [
+      {
+        "id": "eu-waste-treatment-bat-2018",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?toc=OJ%3AL%3A2018%3A208%3ATOC&uri=uriserv%3AOJ.L_.2018.208.01.0038.01.ENG",
+        "locator": "BAT 8, 25, 26",
+        "judgment": "Dry capture and contaminated feed rejection support process boundaries. Wet injection is an alternative outside this narrow method. Pollutant screens are source-dependent."
+      },
+      {
+        "id": "jrc-waste-treatment-2018",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/waste-treatment",
+        "locator": "BREF download entry and mechanical shredder route cited in current PCR",
+        "judgment": "Official BREF index accessible. Direct repository PDF path failed, so no table value was inferred."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The existing conditional polyester filter replacement identifies an auditable physical residual that lacks a distinct card.",
+    "proposedChanges": [
+      "Add spent polyester filter substrate to managed residue conditional on use and disposal, with matched replacement and source records, disjoint dust mass, treatment and accepted-feed normalization. Check separately managed retired hammers/grease when the route evidence establishes them."
+    ],
+    "evidenceGaps": [
+      "Actual filters, grade, retained mass, disposal and any measured contaminant release. No conversion of concentration limits into inventory factors."
+    ]
+  },
+  {
+    "code": "89420",
+    "route": "Sorted owner-held post-consumer PET bottle wash, dry, melt-filter, extrude and pelletize for non-food-contact converter use.",
+    "keyInputs": "pet_bottle_feed and grid_electricity, mutually nonoverlapping purchased steam/hot-water heat versus boiler_natural_gas, and handling_diesel. service and accepted pellet custody distinct.",
+    "auxiliaries": "supplied_water, sodium_hydroxide_solution and iron_chloride_solution are explicit. PRIMUS gate survey specifically identifies polyacrylamide, polyaluminium chloride and named acids/defoamers as candidate conditional inputs. Need disaggregate actual wash/onsite treatment from survey aggregate before binding chemistry to stage.",
+    "wastes": "HDPE recovery/discard, wash_float_reject, captured_pet_fines, wash_sludge, extrusion_filter_cake, rejected pellets and disjoint sewer/tanker exits covered. Direct outfall does not also take whole wastewater as outsourced treatment.",
+    "directEmissions": "co2_fossil_to_air and phosphate_to_freshwater explicit. Missing triggered CH4/N2O for both gas boiler and mobile diesel. Primary PET flake survey reports suspended solids and organic oxygen demand, so a confirmed direct outfall needs independent supported loads; BOD/COD must not be used as if named compounds or interchangeable. Review actual grinding particles that escape capture.",
+    "collectionCalculation": "cp_intake/release and c_pet_balance match origin, dry fraction and accepted pellet kg. cp_water/c_water_balance close water options. cp_utilities/cp_residues and c_attribute support causally assigned amounts but need named chemical and equipment/site collection, actual burn vs loss and outfall species calculations.",
+    "sources": [
+      {
+        "id": "primus-rpet-gate-2025",
+        "url": "https://nexus.openlca.org/ws/files/38601",
+        "locator": "\u00a7\u00a71\u20133, Table 1, pp. 4\u20135",
+        "judgment": "Named conditional material candidates and diesel sources exist. Aggregate survey supplies neither each chemical at each line nor actual grant of direct discharge."
+      },
+      {
+        "id": "franklin-recycled-resin-2011",
+        "url": "https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf",
+        "locator": "Ch. 2 Table 2-9 and p. 2-16",
+        "judgment": "Four PET reclaimer surveys include wash chemistry and solids and oxygen-demand monitoring. Incomplete separation of actual outlets prohibits using category loads as direct site releases."
+      },
+      {
+        "id": "stationary-gas-method",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+        "locator": "AP-42 \u00a71.4.2",
+        "judgment": "Supports distinct applicable stationary combustion species. Use equipment-matched evidence."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Cited source names route-compatible optional auxiliaries and actual fuel paths with species issues, alongside direct and indirect water fates.",
+    "proposedChanges": [
+      "Add source- and site-confirmed named wash and treatment auxiliaries with grade, purity, net issue and stock/return accounting. Source disaggregation or site evidence gates each chemical.",
+      "Add separate conditional stationary/mobile CH4 and N2O, supported other combustion species, and evidence-bound direct water solids/relevant loads. Preserve mutually exclusive water fates and accepted pellet denominator."
+    ],
+    "evidenceGaps": [
+      "Site wash/treatment formulation grades and stages, external provider boundary, outlet species and control basis, comparative ranges and native UUIDs."
+    ]
+  }
+]

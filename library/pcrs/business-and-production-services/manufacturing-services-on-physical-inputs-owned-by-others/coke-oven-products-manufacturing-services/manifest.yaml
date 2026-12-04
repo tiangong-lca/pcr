@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.coke-oven-products-manufacturing-services
 title:
-  en-US: "Coke oven products manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll conversion of customer-owned coking coal to dry-quenched metallurgical coke
+  zh-CN: 客户所有炼焦煤的干熄冶金焦委托加工服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,82 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88411"
-    title: "Coke oven products manufacturing services"
-    mapping_type: exact
+    title: Coke oven products manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: customer_coking_coal
+      reason: Match the actual coal grade and as-received state to the native product flow.
+    - row_id: purchased_electricity
+      reason: Verify the actual grid supply and voltage against the native exchange.
+    - row_id: purchased_natural_gas
+      reason: Verify the actual supply type and calorific basis against the native exchange.
+    - row_id: supplied_process_water
+      reason: Verify the actual supplier and water treatment grade against the native exchange.
+    - row_id: toll_cokemaking_service
+      reason: Verify a native fee-based service flow compatible with mass-based quantification of the accepted service.
+    - row_id: customer_accepted_coke
+      reason: Verify the native coke goods flow, grade and recorded release basis.
+    - row_id: returned_unused_coal
+      reason: Verify the matching incoming grade and native identity for the separate return.
+    - row_id: raw_coke_oven_gas
+      reason: Verify the native raw-gas composition and transferred measurement state.
+    - row_id: exported_recovered_steam
+      reason: Verify the native steam flow and the net useful energy convention.
+    - row_id: exported_recovered_hot_water
+      reason: Verify the independent heat delivery carrier and native energy flow.
+    - row_id: marketable_coke_breeze
+      reason: Verify the physical grading and native product flow for useful coke breeze.
+    - row_id: marketable_coke_nuts
+      reason: Verify the separate useful size class against its native product flow.
+    - row_id: coking_wastewater_to_treatment
+      reason: Verify wastewater identity, actual treatment and carrier unit.
+    - row_id: discarded_coke_dust
+      reason: Verify composition and classification at the documented waste outlet.
+    - row_id: discarded_offgrade_coke
+      reason: Verify physical form and waste-flow identity after rejection.
+    - row_id: emitted_fossil_carbon_dioxide
+      reason: Verify fossil origin and the actual elementary air compartment.
+    - row_id: emitted_sulfur_dioxide
+      reason: Verify the measured species and the actual elementary air compartment.
+    - row_id: emitted_nitrogen_oxides
+      reason: Verify the reported nitrogen oxide aggregate, conversion and actual air compartment.
+    - row_id: emitted_filterable_particulate
+      reason: Verify the measured particulate fraction and the native air compartment.
+    - row_id: emitted_benzene
+      reason: Verify the substance and the reported release compartment.
+    - row_id: emitted_fossil_methane
+      reason: Match native fossil methane, air compartment and the disjoint stack or leak source evidence.
+    - row_id: emitted_combustion_nitrous_oxide
+      reason: Match native nitrous oxide and the applicable actual combustion outlet.
+    - row_id: emitted_carbon_monoxide
+      reason: Match native carbon monoxide to the measured or appropriately calculated air release.
+    - row_id: emitted_hydrogen_sulfide
+      reason: Match native hydrogen sulfide and the evidenced in-gate air compartment.
+    - row_id: emitted_ammonia
+      reason: Match native ammonia and the evidenced air compartment separately from water or recovered gas.
+  evidence_limitations:
+    - Industry filings substantiate paid conversion, feed and finished coke ownership, and separate purchases of raw gas. Their all-coke settlement and gas estimates do not establish first accepted grade-specific masses or measured physical exchanges.
+    - Public filings and technical guidance do not supply paired facility gate, grade, moisture, meter, mass and carbon closure, or comparable baseline records. Collect these from a qualifying site and campaign. No generally transferable values or ranges are asserted.
+    - Verify site gas grades, active firing and actual releases, dry-quench and control coverage, and native emitted species and quantities. No transferable release range or leak factor is established here.
+    - Retained native evidence confirms the mass property and kg reference unit group. A matching fee service product flow and the individual inventory exchange identities require direct confirmation.

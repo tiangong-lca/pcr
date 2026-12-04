@@ -1,10 +1,871 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87230"
-  title: "Repair services of garments and household textiles"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.repair-services-of-garments-and-household-textiles"
+  classification_refs: "CPC 3.0 87230 (narrower)"
+  covered_products: "Completed workshop closure of a single 10–100 mm straight seam opening caused by stitch failure between two sound plies of a used woven cotton garment, using a straight 301 lockstitch"
+  excluded_products: "Fabric damage, other seam types or materials, multiple openings, protective garments, household textiles, hand stitching, patching, component replacement, decorative or fit alteration, cleaning, pressing, manufacture, resale and garment replacement"
+  representative_product: "One accepted workshop repair of a single straight side seam on a customer-owned used woven cotton shirt"
+  production_route: "Receive and screen → measure and align → machine-restitch and trim → inspect and hand back the same garment"
+  market_state: "Completed workshop repair service at handoff to the customer or the customer's authorized recipient"
+functional_unit:
+  what: "Restore continuity and alignment of one existing straight seam of one used woven cotton garment by workshop machine restitching."
+  how_much: "One accepted repair of one original seam opening measuring 10–100 mm at intake."
+  how_well: "The inspection confirms both plies are secured continuously along the original line, overlapping sound stitching at both ends, with secured ends and no gaps, missed stitches, visible new fabric damage or distortion."
+  how_long_or_cycle: "One service episode from intake through documented handoff, including any rework within that episode. Record elapsed time from site records. Handoff inspection establishes immediate condition only."
+  reference_flow_link: "accepted_repair"
+system_boundary:
+  rules:
+    - rule_id: intake_to_handoff
+      applies_to: "seam_repair"
+      rule: "Include qualified job intake, inspection, mapping of the opening, loose-thread removal, alignment, setup, machine stitching, repairs to the original work, trimming, final checks and return of the same garment. Include attributable cleanup at the workshop."
+      source_ids:
+        - patagonia-open-seam
+    - rule_id: garment_custody
+      applies_to: "seam_repair"
+      rule: "Match intake and handoff by order and garment ID. Ownership stays with the customer. Represent garment receipt and return in custody records. Keep original garment production, use before arrival, customer travel or shipping, and care, wear and end of life after handoff outside the workshop service."
+      source_ids:
+        - unsd-cpc3-87230
+    - rule_id: incremental_inputs
+      applies_to: "seam_repair"
+      rule: "Include actual new thread, attributable electricity including setup, standby, lighting and cleanup, and attributable consumable use and supply packaging. The operational profile excludes fixed workshop and equipment capital. Record the scope of any separately modelled capital."
+      source_ids:
+        - ghgp-product-allocation
+    - rule_id: residual_handover
+      applies_to: "seam_repair"
+      rule: "Include on-site segregation and storage through handoff to the first receiving party. Model downstream collection, transport and treatment through specific provider links where the study includes them. Track each residual separately. If a site uses other inputs or produces other material waste streams or direct emissions in the covered task, add one exchange per evidenced flow and disclose any unresolved quantity or identity."
+      source_ids:
+        - ghgp-product-allocation
+boundary_abstraction:
+  declared_starting_condition: "Customer's used garment arrives at the workshop with an eligible open seam, sound woven cotton plies and sound anchor sections."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Single-seam electric machine repair of a qualifying used woven cotton garment."
+  recursive_input_rule: "Identify the covered repair line on a bundled order. The declared route is performed at the enrolled workshop. A subcontracted repair requires a separate provider-specific scope and the same operations may only be counted once."
+  upstream_dataset_requirement: "Link actual electricity and new thread supply, material inputs and inbound logistics where applicable. Document packaging already included in supplier datasets. Link waste transport and treatment to each verified receiving route when extending beyond the collection boundary."
+  disclosure: "Declare the site, cohort dates and follow-up through disposition, fabric and thread evidence, shared meter and stock boundaries, support energy, excluded infrastructure and incomplete background links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted workshop repair of one open seam on a woven cotton garment"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "site and cohort observation dates"
+    - "anonymized order and garment identifiers"
+    - "qualifying garment and fibre evidence"
+    - "seam location and construction"
+    - "thread failure and sound-fabric intake check"
+    - "open length and resewn length in mm"
+    - "machine stitch type and needle and bobbin thread specification"
+    - "acceptance checks and handoff"
+    - "inclusion of rework and failed jobs"
+    - "bundled task segregation and any shared meter allocation"
+    - "residual destinations and coverage gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one documented acceptance and handoff per qualifying original job. Link every repeat ticket and correction of the original defect to that job until disposition. Normalize to the positive accepted count of the matched cohort."
+  - id: seam_lengths
+    applies_to: "intake and stitching evidence"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "mm"
+    rule: "At intake measure the opening along the relaxed original seam line between the last intact stitches. Record the finished length between the outermost repair stitches, including both overlaps. Record cumulative stitched path length, including reverse stitching and repeat passes, separately when estimating consumption from measured samples."
+  - id: net_thread_mass
+    applies_to: "new_polyester_thread, discarded_polyester_thread"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use tared mass or measured thread metres and lot-matched linear density in tex. Maintain separate records for new thread retained, new thread discarded or lost, and removed original thread. Treat any unweighable portion or unresolved fibre identity as an evidence gap."
+  - id: metered_energy
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered kWh or the attributable share of an independently reconciled metered total. Machine run time and bench occupancy are activity measures."
+process_map:
+  - id: seam_repair
+    name: "Workshop seam repair and garment handoff"
+    inclusion: "required"
+    inclusion_condition: "Enrolled in-house task on one qualifying opening, followed through final disposition"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: seam_repair
+    label: "Workshop seam repair and garment handoff"
+    inputs:
+      product:
+        - row_id: new_polyester_thread
+          role: "Spun polyester sewing thread"
+          name: "Spun polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the documented same thread specification for needle and bobbin. Count consumption during regular stitching, setup, failed attempts and rework. The new thread may be supplied by either party."
+          amount:
+            expression: "Net consumed thread mass, including new thread left in the garment and attributable trim, trial, breakage and unpicked thread."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - coats-thread-measurement
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Workshop electricity"
+          name: "Low-voltage workshop electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure dedicated sewing loads and any evidenced share of remaining support loads. Identify the actual supply by region and voltage."
+          amount:
+            expression: "Attributable direct metered electricity plus the defensibly apportioned remainder of the shared meter load."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: steel_needle
+          role: "Steel sewing-machine needle"
+          name: "Steel sewing-machine needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Attribute needles consumed over recorded use intervals, including accountable breakage. Reusable needles in service at period close remain in stock."
+          amount:
+            expression: "Attributable net needle consumption from recorded issues, use intervals and verified needle mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: paperboard_tube
+          role: "Paperboard sewing-thread tube"
+          name: "Paperboard sewing-thread tube"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account for paperboard tubes where they accompany the thread used, using thread drawn from each tube to attribute use. Check supplier dataset coverage before adding tube supply separately."
+          amount:
+            expression: "Attributable net tube mass where relevant to the thread supplied and absent from its provider inventory."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: new_defrix_no1_lubricant
+          role: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+          name: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an actual net operating issue of this named lubricant to a documented machine servicing the covered electric lockstitch work. Match the product receipt, label, machine support record and relevant use interval. Keep on-hand usable stock, returns and any initial fill already accounted for with equipment capital separate."
+          amount:
+            expression: "Supported attributable kg of the named operating lubricant divided by the accepted repair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-lockstitch-lubricant
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_repair
+          role: "Accepted seam repair"
+          name: "Accepted workshop repair of one open seam on a woven cotton garment"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Close the service only when the same garment passes the final check and is handed to the customer or authorized recipient."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - patagonia-open-seam
+            ranges: []
+      waste:
+        - row_id: discarded_polyester_thread
+          role: "Discarded polyester sewing thread"
+          name: "Discarded polyester sewing thread"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Capture new trims, broken thread, trial thread and rejected stitches, and add original thread only where polyester composition and the same receiving stream are verified. Keep origins separate in site records. Other verified original fibre compositions require separate atomic exchanges. Collect and document unidentified original thread separately by observed stream and disclose its unresolved composition."
+          amount:
+            expression: "Attributable net discarded polyester thread from job collection or a segregated cohort balance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - coats-thread-measurement
+            ranges: []
+        - row_id: discarded_steel_needle
+          role: "Discarded steel sewing-machine needle"
+          name: "Discarded steel sewing-machine needle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use separate sharps collection. Record whole needles and recovered fragments together for each needle disposition. Record missing fragments as a discrepancy."
+          amount:
+            expression: "Attributable net mass of worn needles and recovered broken pieces routed to the applicable receiver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_paperboard_tube
+          role: "Discarded paperboard sewing-thread tube"
+          name: "Discarded paperboard sewing-thread tube"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded tubes when applicable even where tube supply is included in the upstream thread dataset. Track returned tubes through the reuse ledger."
+          amount:
+            expression: "Attributable discarded tube mass reconciled to net stock and collection records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_defrix_no1_lubricant
+          role: "Separately collected spent JUKI New Defrix Oil No. 1 lubricant"
+          name: "Separately collected spent JUKI New Defrix Oil No. 1 lubricant"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only independently identified used oil actually transferred as waste following operation of the documented machine. Preserve service-interval evidence, tared mass, grade or product traceability, contamination and receiving route. Mixed or unidentified oil retains its actual distinct identity. Keep reusable or held oil under its actual custody."
+          amount:
+            expression: "Attributable segregated spent oil net mass actually received as waste divided by the accepted repair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-lockstitch-lubricant
+                - ghgp-product-allocation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_subdivision
+    applies_to: "seam_repair"
+    rule: "Assign job-specific issues, power and residuals directly. Split unrelated alterations, other repairs and cleaning from bundled orders by work-order line and measured activity. Attach setup, repeated passes, replacements, abandoned eligible attempts and related wastes to the same cohort. The garment is in customer custody and the accepted seam repair is the sole product output."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: shared_physical_drivers
+    applies_to: "workshop_electricity, steel_needle, paperboard_tube"
+    rule: "Partition metered load first. For remaining shared machine electricity use recorded duty and measured load by operating mode. For stable shared bench lighting use area-time served with comparable load per area. Attribute needle consumption to comparable recorded usage over its service interval and tube use to thread drawn from that tube. Include all relevant users in each driver denominator, reconcile to measured totals and mark unsupported shares incomplete."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: residual_treatment
+    applies_to: "discarded_polyester_thread, discarded_steel_needle, discarded_paperboard_tube"
+    rule: "Account for actual waste collection and treatment. This waste-output profile assigns workshop burdens to the repair service. A recovered material or scrap sale gives no avoided-production credit in this profile. Omit avoided garment manufacture, garment replacement and lifetime-extension credits from the service inventory."
+    source_ids:
+      - ghgp-product-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: job_ledger
+      process_id: "seam_repair"
+      flow_role: "Accepted service output and cohort membership"
+      record_type: "Intake, production and handoff ledger"
+      raw_fields: "Pseudonymous order and garment IDs, intake time, fibre evidence, seam type, eligible opening and condition, trial and repeat-pass events, actual resewn length, final status, inspector and handoff date"
+      collection_method: "Use a mm ruler or tape on the relaxed seam. Record reopens under the original episode."
+      unit: "item, mm"
+      frequency: "At intake, during trials and repeat passes, and at disposition"
+      temporal_coverage: "Enrol comparable jobs by intake window and follow each through disposition, including jobs that close later."
+      site_scope: "Declared workshop and eligible intake cohort"
+      aggregation_rule: "Deduplicate original episodes. Retain eligible jobs declined after in-scope intake or abandoned after attempts with their attributable effort. Keep out-of-scope orders separate."
+      quality_evidence: "Linked intake and fibre evidence, inspection and handoff records"
+    - protocol_id: thread_ledger
+      process_id: "seam_repair"
+      flow_role: "New thread consumption and waste origin"
+      record_type: "Needle and bobbin stock and trials ledger"
+      raw_fields: "SKU, lot, tex, spool and bobbin tare, opening and closing net stock, issues, returns, refill and stock transfers, job consumption, waste origins, cumulative stitched length and extra tails, trial use and breakage recorded separately"
+      collection_method: "Where balance resolution is insufficient, measure pulled needle and bobbin lengths separately from representative sewn samples of the same machine setup, thread, stitch density and fabric plies."
+      unit: "kg, m, tex"
+      frequency: "At stock movements and checks, and during matched sampling where needed"
+      temporal_coverage: "Cover all enrolled attempts and related setup."
+      site_scope: "Declared workshop and matching machine setup, thread, stitch density and fabric plies"
+      aggregation_rule: "Treat winding within the declared system as a stock transfer."
+      quality_evidence: "Reconcile sampled consumption to later stock checks."
+    - protocol_id: power_ledger
+      process_id: "seam_repair"
+      flow_role: "Machine and workshop support electricity"
+      record_type: "Meter and activity ledger"
+      raw_fields: "Meter and circuit boundaries, interval readings, loads by machine mode, timings, served bench area and occupancy where used, all shared users and actual grid supply"
+      collection_method: "Record interval readings for direct and shared loads with the corresponding activity observations."
+      unit: "kWh"
+      frequency: "By metered interval when the cohort has relevant activity"
+      temporal_coverage: "Cover actual activity periods of the cohort, including later rework."
+      site_scope: "Declared workshop circuits and all users served by each shared load"
+      aggregation_rule: "Remove directly measured kWh from each enclosing shared total."
+      quality_evidence: "Verify metering and reconcile allocated and excluded activity to each metered interval."
+    - protocol_id: supply_ledger
+      process_id: "seam_repair"
+      flow_role: "Consumables and supply packaging"
+      record_type: "Needle and tube stock ledger"
+      raw_fields: "Needle material, issue and retirement, use interval, measured mass, relevant task shares, tube material and mass, thread use by tube and supplier inventory coverage"
+      collection_method: "Track needle issues and retirement, measure needle and tube mass and trace thread use by tube. If a named sewing-machine lubricant is actually issued for the covered work, record exact product, weighed issue or matched density, asset, support interval, usable reservoir and store stock, returns, shared users and linked coverage. Establish the portion attributable to this cohort."
+      unit: "kg"
+      frequency: "At needle issue and retirement and as thread use is recorded by tube"
+      temporal_coverage: "Recorded needle use intervals and actual tube use for the cohort, including stock carry-over"
+      site_scope: "Declared workshop stock and its users"
+      aggregation_rule: "Include all users of shared stock when attributing use."
+      quality_evidence: "Verify tare, stock carry-over and tube supply coverage."
+    - protocol_id: waste_ledger
+      process_id: "seam_repair"
+      flow_role: "Residual generation and handover"
+      record_type: "Segregation, stock and receiving ledger"
+      raw_fields: "Original and new thread recorded separately, fibre evidence, sharps and paperboard as distinct streams, tare and net mass, opening and closing stocks, receipts, transfers, returns and treatment destination"
+      collection_method: "Segregate by stream and record net mass and custody movements. For independently identified lubricant residues record the tared net amount, held, returned or actually received waste, contaminant and classification evidence, and first receiver. In-scope housekeeping records distinguish material captured on wipes or lint from a separately identified direct release with a supported receiving compartment."
+      unit: "kg"
+      frequency: "At stock checks and recorded receipts, transfers and returns"
+      temporal_coverage: "Account for any collection period extending beyond job handoff."
+      site_scope: "Declared workshop residual streams and their receivers"
+      aggregation_rule: "Match the cohort's contribution by direct segregation or measured share."
+      quality_evidence: "Reconcile stocks and transfers to receiving records."
+  calculation_rules:
+    - id: normalize_completed_repairs
+      applies_to: "all inventory rows"
+      rule: "Divide each matched attributable exchange total by the positive count of unique, finally accepted and handed-back repairs. Retain intake and attempt burdens of eligible jobs that never qualify as accepted output. If open cases or unmatched records prevent closure, report incomplete coverage. Apply normalization once."
+      inputs:
+        - job_ledger
+        - "matched exchange records"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ghgp-product-allocation
+    - id: thread_method
+      applies_to: "new_polyester_thread, discarded_polyester_thread"
+      rule: "Prefer cohort-specific net weighing. For matched samples, divide extracted needle and bobbin lengths by sampled stitch-line length to obtain separate ratios. Apply both to corresponding cumulative sewn lengths and add measured non-stitch consumption not captured in the samples. Convert metres to kg by multiplying by lot-specific tex and dividing by 1,000,000. Check new consumption against thread retained on all garments, new discards and documented losses. Record removed original thread independently. Published illustrative ratios and loss percentages cannot replace site measurements."
+      inputs:
+        - thread_ledger
+        - job_ledger
+        - waste_ledger
+      output: "matched new and discarded thread totals in kg before normalization"
+      source_ids:
+        - coats-thread-measurement
+    - id: power_reconciliation
+      applies_to: "workshop_electricity"
+      rule: "For each shared interval add direct cohort kWh to residual shared kWh multiplied by the cohort's physically justified driver share among all users served by that shared load, including out-of-scope jobs. Sum across applicable intervals and normalize once. Document unexplained residuals and test sensitivity to alternative supported physical drivers when the share is material."
+      inputs:
+        - power_ledger
+        - job_ledger
+      output: "matched cohort electricity in kWh before normalization"
+      source_ids:
+        - ghgp-product-allocation
+    - id: reconcile_operating_lubricant
+      applies_to: "new_defrix_no1_lubricant, discarded_defrix_no1_lubricant"
+      rule: "For each machine or validated pool over the same accounting interval, reconcile opening usable oil plus documented additions against closing usable oil, unused returns, transfers to other pools and actual operating use. Verify the supported operating balance and record unexplained differences separately. Separate equipment initial fills already included elsewhere, recovered oil recirculating in the same stock and one-time supplier coverage. Attribute dedicated use directly. For shared equipment allocate the matched supply using an observed causal driver over all users served by that interval, such as measured sewing activity where comparable. Preserve a separate measured first-discard amount, its actual recipient and inventory of held or returned material. Stock difference, surface residue or lint alone establishes no emitted amount. Disclose missing balance or fate evidence."
+      inputs:
+        - supply_ledger
+        - waste_ledger
+        - job_ledger
+        - "matched lubricant stock"
+        - "actual machine-use driver and receiving evidence"
+      output: "Attributable lubricant input and measured discard, in kg before normalization"
+      source_ids:
+        - juki-lockstitch-lubricant
+        - ghgp-product-allocation
+    - id: waste_stock_balance
+      applies_to: "discarded_polyester_thread, discarded_steel_needle, discarded_paperboard_tube, discarded_defrix_no1_lubricant"
+      rule: "By physical stream, reconcile cohort generation to transfers out plus closing stock less opening stock, adjusting for documented returns, internal stream transfers and noncohort additions without counting the same material twice. Attribute shared residuals from measured contributions. Report unknown destination separately from unknown mass."
+      inputs:
+        - waste_ledger
+        - supply_ledger
+        - job_ledger
+      output: "matched cohort residual mass by stream in kg before normalization"
+      source_ids:
+        - ghgp-product-allocation
+  data_quality_requirements:
+    - id: dq_eligible
+      applies_to: "accepted_repair"
+      requirement: "Keep a site trace from material and damage at intake through alignment, visual and gentle handling checks and documented handoff. Show cohort opening lengths and the distribution of garment classes and fabric weights where known. Separate materially different strata."
+      evidence: "job_ledger, intake photos or equivalent record, material labels or specifications and signed or digitally closed acceptance"
+    - id: dq_measurement
+      applies_to: "seam_repair"
+      requirement: "Record sample selection, limits of resolution and calibration, uncertainty and actual representativeness of each driver. Disclose any unavailable quantitative range for materials, energy, rework and waste. A value below detection or a missing record requires an explicit coverage decision. Claim zero only with evidence of absence."
+      evidence: "cohort records, meter checks, supplier specifications, calibration and waste receipts"
+    - id: dq_providers
+      applies_to: "seam_repair"
+      requirement: "Verify atomic flow identities, supplier scope and destination links before claiming complete dataset coverage. Keep missing identities, providers, measurements and unknown thread composition explicit."
+      evidence: "provider data, waste custody and identity records"
+validation_rules:
+  - rule_id: validate_scope_and_output
+    applies_to: "accepted_repair"
+    rule: "Check one eligible original straight opening, the 10–100 mm intake measurement, both sound cotton plies, specified machine route, intact overlaps, continuous secured stitches without visible distortion, and same-garment handoff. Require exactly 1 item of service output per reference flow."
+    source_ids:
+      - unsd-cpc3-87230
+      - patagonia-open-seam
+  - rule_id: validate_cohort_and_energy
+    applies_to: "seam_repair"
+    rule: "Match attempts, eligible intake-only jobs and rework to the intake cohort, deduplicate accepts, require a positive closed denominator and reconcile coverage across every relevant power and stock interval. Reject duplicated electricity or allocations missing the other users of the same shared resource."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: validate_thread_and_residuals
+    applies_to: "seam_repair"
+    rule: "Reconcile thread retained and discarded, segregate removed original thread with unknown composition, check the tex conversion and actual packaging scope, and reconcile each waste path to a receiving record or an explicit gap. Check that new thread mass is neither duplicated nor netted against removed original thread."
+    source_ids:
+      - coats-thread-measurement
+      - ghgp-product-allocation
+  - rule_id: validate_actual_machine_support
+    applies_to: "Machine support supplies and witnessed fates"
+    rule: "Check the actual machine, lubricant identity, use interval and reconciled shares across all users before posting an amount. Verify any separate discard at the actual receiver and keep supplier-covered operation, maintenance stock and any independently evidenced direct release distinct. Retain unresolved quantities or receiving paths."
+    source_ids:
+      - juki-lockstitch-lubricant
+      - ghgp-product-allocation
+  - rule_id: validate_claims
+    applies_to: "seam_repair"
+    rule: "Report gaps in quantity, identity, provider or treatment as incomplete, with their consequences for reuse. Treat the acceptance check as evidence at handoff only. A durability claim or avoided-production estimate needs a separate supported study beyond this foreground profile."
+    source_ids:
+      - patagonia-open-seam
+      - ghgp-product-allocation
+published_dataset_profile:
+  dataset_role: "Foreground unit process representing a declared workshop and matched repair cohort"
+  downstream_use: "Use as a service input to an apparel maintenance scenario when the defect, repair route and acceptance conditions match. Apply a separately evidenced repair frequency in that study."
+  allowed_use: "Site and period specific inventory per accepted single-seam repair, with matched providers and declared limitations"
+  excluded_use: "Average for all CPC 87230 services, durability or service-life guarantee, garment footprint, repairability rating, garment replacement proxy or avoided impacts claim"
+  required_metadata: "Reference qualifiers, accepted and attempted job counts, observation and closure dates, thread composition and method, kWh supply and attribution, provider and receiving scope, limitations and gaps"
+  required_quality_disclosure: "Intake-length band and observed distribution, cohort coverage and failures, sampling and meter precision, physical allocation sensitivity, missing identities, unavailable quantitative ranges and unknown destinations"
+  update_trigger: "Changed eligibility band, garments or seam type, thread or stitching configuration, throughput or job mix, shared meter drivers, supply or treatment, or new evidence about quantities and coverage"
+data_sources:
+  - id: "unsd-cpc3-87230"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 470, subclass 87230. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Inclusion of repair of used textile garments and authority for the narrower classification relation"
+  - id: "unsd-cpc3-structure"
+    type: "dataset"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Structure, 30 June 2025. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Structure_30Jun2025.csv"
+    used_for: "Official leaf and separate washing, cleaning and pressing subclasses"
+  - id: "patagonia-open-seam"
+    type: "handbook"
+    reference: "Patagonia and iFixit, Brittany McCrigler, How to Repair a Torn Seam in your Patagonia Clothing, guide 19464, steps 1–9. https://documents.cdn.ifixit.com/pdf/ifixit/guide_19464_en.pdf"
+    used_for: "Primary procedure for straight machine-restitching on the original seam line, overlap, securing and inspecting stitches"
+  - id: "coats-thread-measurement"
+    type: "method_factor"
+    reference: "Coats Group, Thread Consumption Guide, accessed 29 November 2026. https://www.coats.com/en/info-hub/thread-consumption-guide/"
+    used_for: "Type 301 lockstitch, measured consumption method and dependence on thickness, stitch density and plies"
+  - id: "ghgp-product-allocation"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapter 9, accessed 29 November 2026. https://ghgprotocol.org/product-standard"
+    used_for: "Subdivision and causal physical allocation principles. Used as method evidence for this foreground profile."
+  - id: "juki-lockstitch-lubricant"
+    type: "handbook"
+    reference: "[JUKI DDL-8700-7 Instruction Manual, Specifications, PDF p. 43](https://juki.com/pub/media/wysiwyg/products/DDL-8700-7_SC920C_M92_manual.pdf#page=43)"
+    used_for: "Identifies JUKI New Defrix Oil No. 1 as one lubricant specified for compatible machines. Record actual supported use at the workshop."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6d831cece2d9981c527791f3d93269d9e73bee4379ce8c9b58697d3618b8e058"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7090"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7090
+          line: 60
+          column: 1
+        end:
+          offset: 9867
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer's used garment arrives at the workshop with an eligible open seam, sound woven cotton plies and sound anchor sections. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Single-seam electric machine repair of a qualifying used woven cotton garment. |\n| recursive_input_rule | Identify the covered repair line on a bundled order. The declared route is performed at the enrolled workshop. A subcontracted repair requires a separate provider-specific scope and the same operations may only be counted once. |\n| upstream_dataset_requirement | Link actual electricity and new thread supply, material inputs and inbound logistics where applicable. Document packaging already included in supplier datasets. Link waste transport and treatment to each verified receiving route when extending beyond the collection boundary. |\n| disclosure | Declare the site, cohort dates and follow-up through disposition, fabric and thread evidence, shared meter and stock boundaries, support energy, excluded infrastructure and incomplete background links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `intake_to_handoff` | seam_repair | Include qualified job intake, inspection, mapping of the opening, loose-thread removal, alignment, setup, machine stitching, repairs to the original work, trimming, final checks and return of the same garment. Include attributable cleanup at the workshop. | patagonia-open-seam |\n| `garment_custody` | seam_repair | Match intake and handoff by order and garment ID. Ownership stays with the customer. Represent garment receipt and return in custody records. Keep original garment production, use before arrival, customer travel or shipping, and care, wear and end of life after handoff outside the workshop service. | unsd-cpc3-87230 |\n| `incremental_inputs` | seam_repair | Include actual new thread, attributable electricity including setup, standby, lighting and cleanup, and attributable consumable use and supply packaging. The operational profile excludes fixed workshop and equipment capital. Record the scope of any separately modelled capital. | ghgp-product-allocation |\n| `residual_handover` | seam_repair | Include on-site segregation and storage through handoff to the first receiving party. Model downstream collection, transport and treatment through specific provider links where the study includes them. Track each residual separately. If a site uses other inputs or produces other material waste streams or direct emissions in the covered task, add one exchange per evidenced flow and disclose any unresolved quantity or identity. | ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 66
+          text: "# Workshop repair of a single open seam on a woven cotton garment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7090
+              line: 60
+              column: 1
+            end:
+              offset: 7111
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18144"
+      family: "allocation"
+      span:
+        start:
+          offset: 18144
+          line: 240
+          column: 1
+        end:
+          offset: 19739
+          line: 248
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_subdivision` | seam_repair | Assign job-specific issues, power and residuals directly. Split unrelated alterations, other repairs and cleaning from bundled orders by work-order line and measured activity. Attach setup, repeated passes, replacements, abandoned eligible attempts and related wastes to the same cohort. The garment is in customer custody and the accepted seam repair is the sole product output. | ghgp-product-allocation |\n| `shared_physical_drivers` | workshop_electricity, steel_needle, paperboard_tube | Partition metered load first. For remaining shared machine electricity use recorded duty and measured load by operating mode. For stable shared bench lighting use area-time served with comparable load per area. Attribute needle consumption to comparable recorded usage over its service interval and tube use to thread drawn from that tube. Include all relevant users in each driver denominator, reconcile to measured totals and mark unsupported shares incomplete. | ghgp-product-allocation |\n| `residual_treatment` | discarded_polyester_thread, discarded_steel_needle, discarded_paperboard_tube | Account for actual waste collection and treatment. This waste-output profile assigns workshop burdens to the repair service. A recovered material or scrap sale gives no avoided-production credit in this profile. Omit avoided garment manufacture, garment replacement and lifetime-extension credits from the service inventory. | ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 66
+          text: "# Workshop repair of a single open seam on a woven cotton garment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18144
+              line: 240
+              column: 1
+            end:
+              offset: 18184
+              line: 240
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29857"
+      family: "validation"
+      span:
+        start:
+          offset: 29857
+          line: 280
+          column: 1
+        end:
+          offset: 31974
+          line: 290
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_output` | accepted_repair | Check one eligible original straight opening, the 10–100 mm intake measurement, both sound cotton plies, specified machine route, intact overlaps, continuous secured stitches without visible distortion, and same-garment handoff. Require exactly 1 item of service output per reference flow. | unsd-cpc3-87230; patagonia-open-seam |\n| `validate_cohort_and_energy` | seam_repair | Match attempts, eligible intake-only jobs and rework to the intake cohort, deduplicate accepts, require a positive closed denominator and reconcile coverage across every relevant power and stock interval. Reject duplicated electricity or allocations missing the other users of the same shared resource. | ghgp-product-allocation |\n| `validate_thread_and_residuals` | seam_repair | Reconcile thread retained and discarded, segregate removed original thread with unknown composition, check the tex conversion and actual packaging scope, and reconcile each waste path to a receiving record or an explicit gap. Check that new thread mass is neither duplicated nor netted against removed original thread. | coats-thread-measurement; ghgp-product-allocation |\n| `validate_actual_machine_support` | Machine support supplies and witnessed fates | Check the actual machine, lubricant identity, use interval and reconciled shares across all users before posting an amount. Verify any separate discard at the actual receiver and keep supplier-covered operation, maintenance stock and any independently evidenced direct release distinct. Retain unresolved quantities or receiving paths. | juki-lockstitch-lubricant; ghgp-product-allocation |\n| `validate_claims` | seam_repair | Report gaps in quantity, identity, provider or treatment as incomplete, with their consequences for reuse. Treat the acceptance check as evidence at handoff only. A durability claim or avoided-production estimate needs a separate supported study beyond this foreground profile. | patagonia-open-seam; ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 66
+          text: "# Workshop repair of a single open seam on a woven cotton garment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29857
+              line: 280
+              column: 1
+            end:
+              offset: 29879
+              line: 280
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_to_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7090"
+      source_span:
+        start:
+          offset: 8351
+          line: 75
+          column: 1
+        end:
+          offset: 8668
+          line: 75
+          column: 318
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "garment_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7090"
+      source_span:
+        start:
+          offset: 8669
+          line: 76
+          column: 1
+        end:
+          offset: 9024
+          line: 76
+          column: 356
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "incremental_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_7090"
+      source_span:
+        start:
+          offset: 9025
+          line: 77
+          column: 1
+        end:
+          offset: 9369
+          line: 77
+          column: 345
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_handover"
+      identity_kind: "explicit"
+      unit_id: "normative_7090"
+      source_span:
+        start:
+          offset: 9370
+          line: 78
+          column: 1
+        end:
+          offset: 9865
+          line: 78
+          column: 496
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_18144"
+      source_span:
+        start:
+          offset: 18257
+          line: 244
+          column: 1
+        end:
+          offset: 18703
+          line: 244
+          column: 447
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_physical_drivers"
+      identity_kind: "explicit"
+      unit_id: "normative_18144"
+      source_span:
+        start:
+          offset: 18704
+          line: 245
+          column: 1
+        end:
+          offset: 19279
+          line: 245
+          column: 576
+    - pointer: "/allocation_rules/2"
+      rule_id: "residual_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_18144"
+      source_span:
+        start:
+          offset: 19280
+          line: 246
+          column: 1
+        end:
+          offset: 19737
+          line: 246
+          column: 458
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_output"
+      identity_kind: "explicit"
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 29952
+          line: 284
+          column: 1
+        end:
+          offset: 30332
+          line: 284
+          column: 381
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cohort_and_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 30333
+          line: 285
+          column: 1
+        end:
+          offset: 30710
+          line: 285
+          column: 378
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_thread_and_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 30711
+          line: 286
+          column: 1
+        end:
+          offset: 31133
+          line: 286
+          column: 423
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_actual_machine_support"
+      identity_kind: "explicit"
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 31134
+          line: 287
+          column: 1
+        end:
+          offset: 31609
+          line: 287
+          column: 476
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 31610
+          line: 288
+          column: 1
+        end:
+          offset: 31972
+          line: 288
+          column: 363
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7090"
+      source_span:
+        start:
+          offset: 7090
+          line: 60
+          column: 1
+        end:
+          offset: 7111
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7090"
+      source_span:
+        start:
+          offset: 7139
+          line: 64
+          column: 1
+        end:
+          offset: 8278
+          line: 71
+          column: 219
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18144"
+      source_span:
+        start:
+          offset: 18144
+          line: 240
+          column: 1
+        end:
+          offset: 18184
+          line: 240
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 29857
+          line: 280
+          column: 1
+        end:
+          offset: 29879
+          line: 280
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6d831cece2d9981c527791f3d93269d9e73bee4379ce8c9b58697d3618b8e058"
+  generated_content_sha256: "sha256:8ea3ccaa1364b7b738a5c43dfc09c92b80402138e6b2ba811e24d7e69a68813f"

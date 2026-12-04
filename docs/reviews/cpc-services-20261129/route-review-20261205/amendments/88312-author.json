@@ -1,0 +1,71 @@
+{
+  "code": "88312",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/veneer-sheet-and-wood-panel-manufacturing-services",
+  "authorCommit": "83137201831f2a8c61ad19e20b8c07689643a7b9",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "903adcbc9cc3c512e4168f709b59c2d8aeedd7ef0ffba505b2385afcd667d259",
+    "pcr.en-US.md": "35732ffa7a55b6e024551c9e1bcc6b3e5999d842b366e144daede1030a6af363",
+    "pcr.zh-CN.md": "cb0dfb7ffa60e0fd2c7f13328b1f048c8c170121024168a4c31a385fb2f889ff",
+    "structured.yaml": "f086a055d87166b5017cb0646958fbf80775dfb264f86f911c9cfec4f7b12da4"
+  },
+  "sources": [
+    {
+      "id": "raute-r7-hybrid-veneer-machinery",
+      "url": "https://www.raute.com/en/lines-and-machines/lines/veneer-peeling/veneer-peeling-line-r7-hybrid/?pdf=brochure#page=2",
+      "locator": "R7-Hybrid brochure p. 2, electrical and hydraulic systems and automatic knife change",
+      "judgment": "First-party specifications verify one actual design with hydraulic systems and replaceable knife tooling. They do not establish that a particular site installs it or shares its performance, oil grade, charge, life or waste treatment."
+    },
+    {
+      "id": "corrim-western-plywood-2025",
+      "url": "https://corrim.org/wp-content/uploads/2025/05/LCA-Report-Western-Plywood-Report-Final.pdf#page=26",
+      "locator": "§5.4.4, Fig. 6 and Table 10",
+      "judgment": "Primary industry report separates green-end peeling from conditioning, drying and panelling. The inventory is facility-wide and no amount is transferred."
+    },
+    {
+      "id": "epa-used-industrial-hydraulic-oil",
+      "url": "https://www.epa.gov/hw/reference-table-question-what-used-oil",
+      "locator": "Reference Table, used industrial hydraulic fluid",
+      "judgment": "Provides a physically relevant example of managed used fluid. Classification and receiver are determined for the actual site and waste. No geographic rule, assumed treatment or loss factor is transferred."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "reconcile_green_hydraulic_oil",
+      "attribute_rotary_knife_life"
+    ],
+    "collectionProtocols": [
+      "record_green_end_maintenance"
+    ],
+    "inventoryRows": [
+      "green_peeling_hydraulic_oil",
+      "green_peeling_used_hydraulic_oil",
+      "replacement_rotary_peeling_knife",
+      "discarded_rotary_peeling_knife"
+    ]
+  },
+  "evidenceGaps": [
+    "No installed equipment evidence, fluid grade, retained charge, net issue and drain records, documented knife part grade or life, site waste receipt, environmental release or transferable amount range. Native four flow searches returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ],
+  "reviewNotes": [
+    "First-party Raute confirms potentially installed hydraulics and replaceable rotary knives. Actual verified green peeling/clipping hydraulic supply and separate treatment-bound fluid only. Actual rotary blade consumption and terminal dispatched blades both separate from part returns, sharpening and capital equipment. Existing accepted green V, state and context kept, with no copied dry-route dust."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "88312-author-check.json",
+    "checkReceiptSha256": "cddf670c1177ead40d9b0e6f2d0247ea57fa3d37101d5677137fd51d66522550",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 28,
+      "performed": 55,
+      "skipped": 0
+    },
+    "warnings": 11,
+    "amountRangeWarnings": 11
+  }
+}

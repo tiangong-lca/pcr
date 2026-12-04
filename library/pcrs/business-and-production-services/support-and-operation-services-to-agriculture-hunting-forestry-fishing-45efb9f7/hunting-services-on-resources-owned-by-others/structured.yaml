@@ -1,10 +1,936 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86131"
-  title: "Hunting services on resources owned by others"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.hunting-services-on-resources-owned-by-others"
+  classification_refs: "CPC 3.0 Hunting services on resources owned by others, narrower scope. See the manifest and unsd-cpc3-2025."
+  covered_products: "Paid full operation of one declared wild game unit for commercial food supply, with a distinct authorized first receiver."
+  excluded_products: "Population control or culling support, recreational guiding, individual support tasks, own-account activity, farmed game, land or wildlife right transactions, post-acceptance transport and processing."
+  representative_product: "Accepted contracted operating service measured by unique positive net mass of one declared class and state of wild game carcass at first food receiver acceptance."
+  production_route: "Completed assigned operation with documented authorization and service settlement, reconciled to qualified closeout and receiver acceptance records."
+  market_state: "Paid service closed for the declared contract scope. The receiver's material receipt is recorded as a custody event separately from the service."
+functional_unit:
+  what: "Complete contracted operation of one declared wild game unit on the wildlife resource authority holder's behalf for commercial human-food supply."
+  how_much: "Service corresponding to 1 kg of uniquely counted net accepted wild game carcass mass."
+  how_well: "A distinct authorized food receiver records identity, documentary acceptance and net mass for the declared carcass class and state. The contract and settlement establish the agreed operating service for the same cohort."
+  how_long_or_cycle: "One closed accounting cohort within the effective contract period, including documented failed or repeated work attributable to the assigned operation."
+  reference_flow_link: "contracted_wild_game_unit_operation"
+system_boundary:
+  rules:
+    - rule_id: bd_service_gate
+      applies_to: "contracted operation and first receiver"
+      rule: "Begin with the contract's evidenced opening authority and attributable completed work. Include operator and subcontract resources and contracted pre-acceptance logistics through first verified food receiver acceptance. Place the receiver's subsequent operations and post-acceptance movements outside the product boundary. Reconcile rejected streams or transfer to a documented treatment provider separately."
+      source_ids:
+        - unsd-cpc3-2025
+        - namibia-game-payment-2010
+        - victoria-game-receipt
+    - rule_id: bd_cohort
+      applies_to: "attributable service inventory"
+      rule: "Match all actual attributable exchanges to the same closed service cohort, including failed or repeated work, rejected lot portions and completed work with no qualifying output within that cohort. Correct earlier administrative entries without duplicating their resource totals. If no positive accepted mass remains, report the activity separately with no normalized result."
+      source_ids:
+        - eu-ef-2021
+    - rule_id: bd_observed_environment
+      applies_to: "environmental flows and context"
+      rule: "Include observed resource and emission exchanges only with a documented basis and materiality assessment. Disclose separately any evidenced service-attributable land or ecological change and unresolved impacts. Permission, accepted mass or broad resource setting alone cannot establish a numerical land occupation, biodiversity effect, wildlife biomass extraction or carbon-stock change."
+      source_ids:
+        - eu-ef-2021
+boundary_abstraction:
+  declared_starting_condition: "Existing wild game resource, with continuing authority retained by the holder and a documented authorized appointment of the separate commercial food-supply unit operator."
+  starting_condition_role: "Declared condition and custody context for the paid service. Separate the wildlife resource and its authority from service remuneration."
+  product_classification_scope: "Full commissioned operation on resources controlled by another party, narrowed to a single closed commercial food-supply scope through first accepted receipt."
+  recursive_input_rule: "Subcontract inputs for the same completed work must be subdivided into attributable records or linked once as a documented supply component. Prevent double entry of subcontract inventory and a dataset already carrying those exchanges. Never recurse into an identical complete downstream service."
+  upstream_dataset_requirement: "Link material resources to compatible datasets by actual type, grade, geography and unit. Document coverage and gaps, including the boundary of subcontract datasets. Existing wildlife authority and bare ownership have no default upstream production proxy."
+  disclosure: "Report the role and authority chain, declared cohort window, inclusion decisions, inventory coverage, separate settlement, first receiver acceptance and residual custody. Use coded evidence references and aggregate observations in the dataset."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract operation of a wild game unit for commercial food supply"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Contract ID and closed cohort window"
+    - "resource holder and continuing documented authority"
+    - "separate operator and full assigned responsibility"
+    - "commercial human-food purpose"
+    - "distinct authorized first receiver"
+    - "declared carcass class and state"
+    - "accepted net mass and weighing basis"
+    - "separate paid operating service settlement and resource attribution"
+    - "title and custody plus residual dispositions"
+    - "missing observations and verification limits"
+reference_flows:
+  []
+measurement_rules:
+  - id: receiver_net_mass
+    applies_to: "contracted_wild_game_unit_operation"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use the authorized receiver's verified weighing record for the accepted portion of each unique lot. Use recorded net mass or subtract recorded tare from gross mass on the same weighing basis. Match lot ID, declared carcass class and state, acceptance, weighing revision and custody. Exclude packaging, rejected portions, non-food diversion and receiving-stage processing yields. [namibia-game-payment-2010; victoria-game-receipt]"
+  - id: closed_cohort_mass
+    applies_to: "contracted_wild_game_unit_operation"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Sum uniquely accepted net masses after final reconciliation to obtain positive Q for one completed service cohort. A duplicate receipt, correction, return or re-submission changes an existing lot record and adds no independent qualifying mass. Separate incompatible carcass states or service assignments only when their obligations, resources and receipts can be attributed independently. Otherwise withhold the normalized result."
+  - id: record_unit_conversion
+    applies_to: "foreground observation records"
+    required_property_ref:
+      name: "Recorded exchange property"
+      uuid: ""
+    required_unit: "native observation unit"
+    rule: "Keep original records and units. Convert t to kg by multiplying by 1000, or kWh to MJ by multiplying by 3.6 when the linked exchange requires it. Use density only when evidenced for the actual recorded fuel and measurement basis. Keep exchange numerator units distinct from the service kg denominator. [eu-ef-2021]"
+process_map:
+  - id: closed_operation
+    name: "Completed contracted operation through first receiver acceptance"
+    inclusion: "required"
+    inclusion_condition: "Completed qualifying commercial food-supply contract scope, including resources and handoff within the operator's responsibility"
+    role: "Service foreground with separate material custody and waste outputs"
+    quantitative_reference: "1 kg of the contracted operation service on the positive eligible net receiver-mass basis"
+process_inventory:
+  - id: closed_operation
+    label: "Completed contracted operation through first receiver acceptance"
+    inputs:
+      product:
+        - row_id: petroleum_diesel
+          role: "Attributable petroleum diesel input"
+          name: "Petroleum diesel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For the declared cohort and actual fuel grade, record diesel burned plus documented unburned handling or stock loss attributable to that cohort. Reconcile opening and closing stock, issues, transfers and unused returns, excluding fuel available to another cohort. Record the evidenced destination of any loss and disclose unexplained differences. Use the burned portion alone for combustion."
+          amount:
+            expression: "Attributable diesel burned plus documented attributable unburned diesel losses, divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity only when the documented contracted boundary contains the corresponding attributable consumption. Identify the supply and metering boundary."
+          amount:
+            expression: "Attributable observed electricity / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+            ranges: []
+        - row_id: mains_water
+          role: "Supplied mains water"
+          name: "Supplied mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record purchased mains water only when a service-attributable record identifies its supply and consumption within the boundary."
+          amount:
+            expression: "Attributable observed mains water / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: contracted_wild_game_unit_operation
+          role: "Accepted contracted operation service"
+          name: "Contract operation of a wild game unit for commercial food supply"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count the service upon contract closeout and verified first receiver acceptance for the matched cohort."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - namibia-game-payment-2010
+                - victoria-game-receipt
+            ranges: []
+        - row_id: accepted_carcass_custody
+          role: "Wild game carcass transferred in custody"
+          name: "Food-accepted wild game carcass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual accepted physical lot in the custody ledger. Identify the same carcass class and state used by the receiver and identify the documented title transfer independently of the service payment."
+          amount:
+            expression: "Verified accepted custody mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - namibia-game-payment-2010
+                - victoria-game-receipt
+            ranges: []
+      waste:
+        - row_id: rejected_carcass_waste
+          role: "Rejected wild game carcass sent to treatment"
+          name: "Rejected wild game carcass waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected carcass mass as waste only when the documented classification and final custody support treatment as waste. Track authorized non-food material transfer separately if evidenced."
+          amount:
+            expression: "Attributable observed rejected waste net mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - victoria-game-receipt
+                - eu-ef-2021
+            ranges: []
+      elementary:
+        - row_id: co2_fossil_air
+          role: "Fossil carbon dioxide emitted to air"
+          name: "Fossil carbon dioxide emission to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report direct fossil CO2 from attributable combustion through the first receiver's acceptance. Use an origin-resolved measurement or the verified fossil-carbon share of actual burned fuel with a compatible factor. Maintain a separate biogenic CO2 amount for a verified blend. For unresolved fuel origin retain the known total and disclose the missing split."
+          amount:
+            expression: "Attributable observed or traceably calculated direct fossil carbon dioxide / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+                - eu-ef-2021
+            ranges: []
+        - row_id: diesel_methane_air
+          role: "Methane from diesel combustion to air"
+          name: "Methane from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the applicable direct exhaust methane mass by source and interval. Use an individually measured or factor-derived CH4 value."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_n2o_air
+          role: "Nitrous oxide from diesel combustion to air"
+          name: "Nitrous oxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the applicable direct exhaust N2O mass on the matched engine and emissions-control basis. Keep N2O separate from NOx."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_co_air
+          role: "Carbon monoxide from diesel combustion to air"
+          name: "Carbon monoxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct exhaust CO by applicable source duty and interval. Use an actual measurement or a factor compatible with the equipment and the documented activity basis."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_nox_air
+          role: "Nitrogen oxides from diesel combustion to air"
+          name: "Nitrogen oxides from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct exhaust NOx using the mass convention supported by the observation or factor, such as NO2-equivalent mass. Confirm the convention of the selected flow. Keep the covered NOx aggregate and its components mutually exclusive."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_exhaust_pm25_air
+          role: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+          name: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the PM2.5 exhaust mass on a size-cut basis compatible with the measurement or factor. Keep non-exhaust dust separate and avoid adding the same particulate mass via another size fraction or total."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_so2_air
+          role: "Sulfur dioxide from diesel combustion to air"
+          name: "Sulfur dioxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matched exhaust measurement, a compatible SO2 factor, or a fuel-sulfur balance with an evidenced gaseous sulfur fraction and conversion from S to SO2. For factor or balance estimates verify the actual fuel sulfur basis and separate any sulfur retained or already represented in particulate matter."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+            ranges: []
+        - row_id: diesel_biogenic_co2_air
+          role: "Biogenic carbon dioxide from blended diesel combustion to air"
+          name: "Biogenic carbon dioxide from blended diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "If the burned fuel contains evidenced biogenic carbon, report the matching biogenic share of direct carbon dioxide. Use documented carbon content and origin or a compatible origin-resolved exhaust result. Preserve total CO2 and the origin gap where the split lacks evidence."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+allocation_rules:
+  - rule_id: alloc_direct_first
+    applies_to: "resources and shared exchange records"
+    rule: "Attribute recorded dedicated activity directly. Subdivide periods or meters where possible. For remaining shared resources use a demonstrable observed causal basis, such as metered consumption or recorded aggregate equipment use for comparable measured loads. Reconcile allocated shares to the total with no overlap. Withhold the normalized result when a material shared exchange cannot be attributed credibly."
+    source_ids:
+      - eu-ef-2021
+  - rule_id: alloc_payment_custody
+    applies_to: "service, wildlife resource and physical material receipt"
+    rule: "Require distinct lines or records for operating service settlement and payments for material or resource authority. Custody transfer with title held by the resource owner or its designated buyer carries no co-product allocation by the operator. If contracts add a separate marketable operator output, require evidenced subdivision or exclude the mixed scope pending review. Avoid double counting the contracted service when linking its inventory to a separate carcass product system."
+    source_ids:
+      - namibia-game-payment-2010
+      - eu-ef-2021
+  - rule_id: alloc_residual_fate
+    applies_to: "rejected or diverted lot portions"
+    rule: "Record mass, authorized final recipient, fate and any attributable waste-treatment burden separately. Assign no substitution, avoided disposal, population-control, biodiversity or carbon credit. If fate is uncertain, disclose the unexplained balance and withhold any result dependent on that fate."
+    source_ids:
+      - victoria-game-receipt
+      - eu-ef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract_closeout
+      process_id: "closed_operation"
+      flow_role: "Eligibility, authority and fee"
+      record_type: "Executed agreement or equivalent records, signed closeout, fee settlement"
+      raw_fields: "Coded contract, resource-holder, operator and receiver IDs, full responsibility and food purpose, authority and title status, period and cohort IDs, separate service line, accepted closeout or correction ID"
+      collection_method: "Reconcile contemporaneous records from the responsible parties and identify the documentary link to completed lots. Distinguish the operating service fee from title, quota, land and product consideration."
+      unit: "coded records"
+      frequency: "Once per contract, cohort close and revision"
+      temporal_coverage: "Effective contract term and closure of accounts"
+      site_scope: "One declared unit and its distinct authorized receiver"
+      aggregation_rule: "Retain one resolved settlement chain per qualifying cohort. Separate nonservice payments and excluded work."
+      quality_evidence: "Executed instrument, authority evidence, closeout, separate paid service entry and verified link to receipts"
+    - protocol_id: cp_receiver_mass
+      process_id: "closed_operation"
+      flow_role: "Qualifying net accepted mass"
+      record_type: "Authorized receiver acceptance and archived weighing records"
+      raw_fields: "Coded lot and receiver IDs, class and state, original unit, gross and tare or verified net, accepted and rejected portions, weighing evidence, acceptance disposition and revision"
+      collection_method: "Reconcile archived receipt and weighing records by lot and service cohort. Confirm the scale's contemporaneous calibration record and compatible tare or certified net evidence."
+      unit: "kg"
+      frequency: "Each receipt and correction"
+      temporal_coverage: "Closed cohort including reconciliation of exceptions"
+      site_scope: "First distinct food receiving gate"
+      aggregation_rule: "Select one final eligible accepted net mass per lot as defined in receiver_net_mass and close the matched positive mass basis."
+      quality_evidence: "Matched acceptance ticket, scale record and reconciliation trail"
+    - protocol_id: cp_aggregate_resources
+      process_id: "closed_operation"
+      flow_role: "Resource, subcontract and direct exchange observations"
+      record_type: "Meter, issue, supplier and service records"
+      raw_fields: "Coded cohort, asset or service ID, aggregate observation, overall attributable effort total if recorded, resource grade, unit, source, direct or shared attribution, included supplier exchange evidence"
+      collection_method: "Read only completed records and reconcile attribution to cohort obligations. Use any recorded aggregate effort total for coverage and attribution checks only. Identify direct exchange measurements or supported factors and any linked datasets already carrying the exchange."
+      unit: "original exchange units"
+      frequency: "By recorded observation or settlement, reconciled at close"
+      temporal_coverage: "Full closed cohort including attributable repeats and failures"
+      site_scope: "Contracted foreground and evidenced pre-acceptance subcontract components"
+      aggregation_rule: "Sum per exchange and compatible unit, after removing duplicates and separating activity for other contracts. Use matched mass to normalize."
+      quality_evidence: "Retained readings, aggregate effort reconciliation when available, documented allocation and dataset scope"
+    - protocol_id: cp_engine_and_handoff
+      process_id: "closed_operation"
+      flow_role: "Combustion, included goods movement and receiving gate"
+      record_type: "Closed service, asset, fuel, transport and supplier records"
+      raw_fields: "Coded cohort and asset, acceptance checkpoint, covered duty interval, source class, fuel grade, combustion and stock quantities, volume-to-mass or energy basis, sulfur and carbon origin where relevant, controls, actual receiving gate, provider dataset coverage"
+      collection_method: "Match source intervals to the completed cohort and actual receipt. Distinguish documented road carriage, non-road equipment and any stationary auxiliary in the service. Align direct measurements or applicable factors with that source. Link any water residual from documented within-gate activities to its actual collection or discharge destination."
+      unit: "kg fuel, source-appropriate activity units and kg emitted"
+      frequency: "Per record, leg or supported interval and closeout"
+      temporal_coverage: "Completed cohort and verified pre-acceptance intervals"
+      site_scope: "Actual contracted foreground and evidenced supplier operation up to first independent authorized receiver acceptance"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Issue, operation and acceptance records, actual provider boundary, fuel specifications, any point of discharge or recipient record, and emissions calculation trace"
+    - protocol_id: cp_custody_and_fate
+      process_id: "closed_operation"
+      flow_role: "Physical lot and residual disposition"
+      record_type: "Custody register, receiving record and authorized fate evidence"
+      raw_fields: "Coded lot and revision IDs, stated mass and unit, material classification, custody or title event, recipient and disposition"
+      collection_method: "Reconcile accepted, rejected, diverted and pending portions against recorded material movement. Distinguish holder title transfer from operator custody."
+      unit: "kg"
+      frequency: "Each evidenced disposition and final reconciliation"
+      temporal_coverage: "Closed cohort and any linked recorded treatment evidence"
+      site_scope: "Contracted boundary, receiving gate and authorized treatment handoff"
+      aggregation_rule: "Keep one record per physical transfer and fate. Flag unclosed balances and unresolved fates separately."
+      quality_evidence: "Receiver or treatment receipt, authority record and signed mass reconciliation"
+  calculation_rules:
+    - id: calc_qualified_mass
+      applies_to: "contracted_wild_game_unit_operation"
+      rule: "For each eligible unique lot use the final documented accepted net kg. When only gross and tare are recorded for the accepted portion, subtract like-basis tare from gross after unit alignment. Q is the sum of these positive accepted net masses. Withhold the normalized result if Q is unavailable or nonpositive."
+      inputs:
+        - cp_contract_closeout
+        - cp_receiver_mass
+      output: "Q in kg of eligible first receiver mass"
+      source_ids:
+        - namibia-game-payment-2010
+        - victoria-game-receipt
+    - id: normalize_observation
+      applies_to: "petroleum_diesel, grid_electricity, mains_water, rejected_carcass_waste, co2_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air"
+      rule: "For each exchange, divide its cohort total in compatible observation units by Q. Include resources of unsuccessful or corrective work attributable to that cohort. Keep unknown amounts and supported zeros distinct."
+      inputs:
+        - Q
+        - cp_aggregate_resources
+        - cp_engine_and_handoff
+        - cp_custody_and_fate
+      output: "Attributable exchange amount per 1 kg reference flow"
+      source_ids:
+        - eu-ef-2021
+    - id: calculate_engine_air
+      applies_to: "co2_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air"
+      rule: "For each actual source and species, use a compatible measured released mass or sum documented burned fuel or another applicable activity × matched factor over disjoint source intervals. Retain original activity and factor units, conversions and coverage. Distinguish road duty, non-road duty and any stationary auxiliary by the documented source class and control conditions. Verify fuel origin and support any sulfur correction with the actual basis. For any source segment accounted for by a complete fuel-and-use activity dataset, do not add the covered fuel supply or direct exhaust again. If fuel and exhaust are modelled separately, use supply-only upstream fuel. Carry unquantified possible emissions as missing and report zero only with evidence of absence."
+      inputs:
+        - cp_engine_and_handoff
+        - cp_aggregate_resources
+      output: "Supported kg by species and actual air compartment before division by Q"
+      source_ids:
+        - ipcc-mobile-combustion
+        - epa-moves-nonroad
+        - epa-moves6-overview
+        - eu-ef-2021
+    - id: reconcile_custody
+      applies_to: "accepted_carcass_custody, rejected_carcass_waste"
+      rule: "For any common mass boundary, reconcile recorded physical mass to accepted, rejected, separately diverted and still pending portions and report the discrepancy at the documented reconciliation tolerance and retain the original quantities and units. Count only final accepted mass in Q. Do not combine weights measured at different physical states without documented conversion."
+      inputs:
+        - cp_receiver_mass
+        - cp_custody_and_fate
+      output: "Reconciled physical transfer and residual ledger, with open discrepancies"
+      source_ids:
+        - victoria-game-receipt
+        - eu-ef-2021
+  data_quality_requirements:
+    - id: dq_service_role
+      applies_to: "Full operation, authority and payment"
+      requirement: "Fully identify the actual operating scope, unchanged holder authority over the originating resource, documented custody and title, and payment for completed operation. Establish a distinct authorized receiver."
+      evidence: "Matched authority, executed agreement or equivalent, service invoice and verified settlement, closeout and receiver record"
+    - id: dq_mass_gate
+      applies_to: "Reference denominator"
+      requirement: "Check compatible carcass class and state, archived calibrated mass, positive net acceptance, one current record per lot and reconciliation of corrections."
+      evidence: "Receiver's matched weighing and acceptance records, revision trail and cohort mass total"
+    - id: dq_resource_coverage
+      applies_to: "Foreground inventory and uncertainty"
+      requirement: "Compare resource and custody record coverage against the complete closed cohort. Report direct, shared and subcontracted quantities, uncertainty, confirmed absent activity and gaps separately. There are no transferable default ranges for resource use, rejects, direct releases or ecological impacts."
+      evidence: "Source readings, uncertainty disclosure, documented subdivision and exchange reconciliation"
+    - id: dq_custody
+      applies_to: "Material handoff and residuals"
+      requirement: "Record traceable authorization and custody for each actual route. Disclose disputed or unknown fates and any unresolved flow identity."
+      evidence: "Coded manifests, verified final disposition receipts and reconciliation record"
+validation_rules:
+  - rule_id: val_contract_and_receipt
+    applies_to: "applicability and service output"
+    rule: "Require credible evidence of full paid operation, distinct resource-holder and operator roles, a distinct authorized receiver, and linkage among closeout, service settlement and accepted lots. Fail cases that document only a land, rights or carcass purchase, separately supplied support, or population control."
+    source_ids:
+      - unsd-cpc3-2025
+      - namibia-game-payment-2010
+      - namibia-game-value-chain
+      - victoria-game-receipt
+  - rule_id: val_mass_and_effort
+    applies_to: "denominators and foreground exchanges"
+    rule: "Confirm unique accepted net kg, positive Q, common period and declared carcass state, compatible units, no duplicate correction entries, and complete coverage of both productive and zero-output attributable work. Withhold a normalized result for a missing or unreliable denominator or a material unclosed inventory balance."
+    source_ids:
+      - victoria-game-receipt
+      - eu-ef-2021
+  - rule_id: val_engine_handoff
+    applies_to: "Combustion source and custody match"
+    rule: "Reconcile support activity by source and covered interval against the documented receiver checkpoint, accepted cohort and actual waste or water destination where relevant. Require compatible amount and identity evidence for emission rows and retain gaps. Exclude downstream processing and supplier exchanges already covered by the selected representation."
+    source_ids:
+      - ipcc-mobile-combustion
+      - epa-moves-nonroad
+      - epa-moves6-overview
+      - victoria-game-receipt
+      - eu-ef-2021
+  - rule_id: val_exchange_coverage
+    applies_to: "native dataset use"
+    rule: "Verify exchange identity, flow type, direction, units, compartments and source links before binding any native exchange. Disclose each omitted or unverified flow, unresolved custody and unavailable observation."
+    source_ids:
+      - eu-ef-2021
+  - rule_id: val_claim_limits
+    applies_to: "interpretation and reuse"
+    rule: "Restrict conclusions to retrospective environmental inventory for the qualified completed contract scope. Exclude operational planning, food safety certification, legality determinations and claims about wildlife or habitat outcomes."
+    source_ids:
+      - victoria-game-receipt
+      - eu-ef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Inventory for an equivalent documented contracted food-supply service through first accepted receipt."
+  allowed_use: "Retrospective assessment and linking once as contracted operating service in a compatible downstream product model, with independent physical carcass custody accounting."
+  excluded_use: "Operational planning, population-control service, food-safety certification, legal authorization, environmental crediting, a generic carcass product dataset or comparison across incompatible custody and mass bases."
+  required_metadata: "Contract and authority references, responsibilities, cohort window, carcass class and state, first receiver and weighing basis, positive Q, separate billing and material custody decisions."
+  required_quality_disclosure: "Record and exchange coverage, methods for included resources and direct releases, unresolved identities, uncertainty, fate coverage and material exclusions."
+  update_trigger: "Change to responsibility, resource authority, title or custody, accepted state, receiving gate, material allocation basis or verified foreground source coverage."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, physical PDF p. 464](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=464)"
+    used_for: "Fee or contract unit operation and the distinct population-control support subclass."
+  - id: "namibia-game-payment-2010"
+    type: "official_guidance"
+    reference: "[Van Schalkwyk and Hoffman, Guidelines for the Harvesting of Game for Meat Export, 2010, §§2.3–2.4, printed pp. 15–17, supported by Namibia's MET and GTZ](https://the-eis.com/elibrary/sites/default/files/downloads/literature/Guidelines%20for%20the%20harvesting%20of%20game%20for%20meat%20export.pdf)"
+    used_for: "Documented commercial contracting practice, retained resource authority, distinct resource and team payments, and separate food receiver."
+  - id: "namibia-game-value-chain"
+    type: "official_guidance"
+    reference: "[Namibian Ministry of Industrialisation, Trade and SME Development, Growth Strategy for Namibia's Game Meat Industry and Associated Value Chains, pp. 18–19](https://mit.gov.na/documents/41692/64347/Game%2BMeat_Strategies_Web.pdf/6d135994-e74f-2e01-2a27-6d236e94cff0?download=true&t=1600687407555)"
+    used_for: "Observed distinct contracted operator and food-receiver roles in the commercial value chain."
+  - id: "victoria-game-receipt"
+    type: "official_guidance"
+    reference: "[Victoria DJSIR, Processing of wild deer, commercial purposes](https://djsir.vic.gov.au/game-hunting/processing-of-wild-deer)"
+    used_for: "Separate contracting authority, authorized operator, licensed food receiving gate and distinction of non-food destinations."
+  - id: "eu-ef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§3.2.2, 4.3, 4.5, 4.6](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230)"
+    used_for: "Foreground boundary, subdivision, physical attribution, inventory and data-quality accounting principles."
+  - id: "ipcc-mobile-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2–3.3 including §3.2.1.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Activity by documented source class, fossil and biogenic carbon accounting, and gas-specific CH4 and N2O calculation."
+  - id: "epa-moves-nonroad"
+    type: "method_factor"
+    reference: "[US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition."
+  - id: "epa-moves6-overview"
+    type: "official_guidance"
+    reference: "[US EPA, Overview of EPA’s Motor Vehicle Emission Simulator (MOVES6), EPA-420-R-26-005, §§3.1 and 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Distinguish the mobile source classes and road/non-road modelling boundaries. Select a matched local emissions method before use."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:36178dceccfe23df5f13dbffd90944d2f2b600cd6418026199eaab5e366271a4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8015"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8015
+          line: 64
+          column: 1
+        end:
+          offset: 11072
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing wild game resource, with continuing authority retained by the holder and a documented authorized appointment of the separate commercial food-supply unit operator. |\n| starting_condition_role | Declared condition and custody context for the paid service. Separate the wildlife resource and its authority from service remuneration. |\n| product_classification_scope | Full commissioned operation on resources controlled by another party, narrowed to a single closed commercial food-supply scope through first accepted receipt. |\n| recursive_input_rule | Subcontract inputs for the same completed work must be subdivided into attributable records or linked once as a documented supply component. Prevent double entry of subcontract inventory and a dataset already carrying those exchanges. Never recurse into an identical complete downstream service. |\n| upstream_dataset_requirement | Link material resources to compatible datasets by actual type, grade, geography and unit. Document coverage and gaps, including the boundary of subcontract datasets. Existing wildlife authority and bare ownership have no default upstream production proxy. |\n| disclosure | Report the role and authority chain, declared cohort window, inclusion decisions, inventory coverage, separate settlement, first receiver acceptance and residual custody. Use coded evidence references and aggregate observations in the dataset. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| bd_service_gate | contracted operation and first receiver | Begin with the contract's evidenced opening authority and attributable completed work. Include operator and subcontract resources and contracted pre-acceptance logistics through first verified food receiver acceptance. Place the receiver's subsequent operations and post-acceptance movements outside the product boundary. Reconcile rejected streams or transfer to a documented treatment provider separately. | unsd-cpc3-2025; namibia-game-payment-2010; victoria-game-receipt |\n| bd_cohort | attributable service inventory | Match all actual attributable exchanges to the same closed service cohort, including failed or repeated work, rejected lot portions and completed work with no qualifying output within that cohort. Correct earlier administrative entries without duplicating their resource totals. If no positive accepted mass remains, report the activity separately with no normalized result. | eu-ef-2021 |\n| bd_observed_environment | environmental flows and context | Include observed resource and emission exchanges only with a documented basis and materiality assessment. Disclose separately any evidenced service-attributable land or ecological change and unresolved impacts. Permission, accepted mass or broad resource setting alone cannot establish a numerical land occupation, biodiversity effect, wildlife biomass extraction or carbon-stock change. | eu-ef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 277
+              line: 9
+              column: 1
+            end:
+              offset: 344
+              line: 9
+              column: 68
+          text: "# Contract operation of a wild game unit for commercial food supply"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8015
+              line: 64
+              column: 1
+            end:
+              offset: 8036
+              line: 64
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22404"
+      family: "allocation"
+      span:
+        start:
+          offset: 22404
+          line: 305
+          column: 1
+        end:
+          offset: 24014
+          line: 313
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_direct_first | resources and shared exchange records | Attribute recorded dedicated activity directly. Subdivide periods or meters where possible. For remaining shared resources use a demonstrable observed causal basis, such as metered consumption or recorded aggregate equipment use for comparable measured loads. Reconcile allocated shares to the total with no overlap. Withhold the normalized result when a material shared exchange cannot be attributed credibly. | eu-ef-2021 |\n| alloc_payment_custody | service, wildlife resource and physical material receipt | Require distinct lines or records for operating service settlement and payments for material or resource authority. Custody transfer with title held by the resource owner or its designated buyer carries no co-product allocation by the operator. If contracts add a separate marketable operator output, require evidenced subdivision or exclude the mixed scope pending review. Avoid double counting the contracted service when linking its inventory to a separate carcass product system. | namibia-game-payment-2010; eu-ef-2021 |\n| alloc_residual_fate | rejected or diverted lot portions | Record mass, authorized final recipient, fate and any attributable waste-treatment burden separately. Assign no substitution, avoided disposal, population-control, biodiversity or carbon credit. If fate is uncertain, disclose the unexplained balance and withhold any result dependent on that fate. | victoria-game-receipt; eu-ef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 277
+              line: 9
+              column: 1
+            end:
+              offset: 344
+              line: 9
+              column: 68
+          text: "# Contract operation of a wild game unit for commercial food supply"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22404
+              line: 305
+              column: 1
+            end:
+              offset: 22444
+              line: 305
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33831"
+      family: "validation"
+      span:
+        start:
+          offset: 33831
+          line: 343
+          column: 1
+        end:
+          offset: 35935
+          line: 353
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| val_contract_and_receipt | applicability and service output | Require credible evidence of full paid operation, distinct resource-holder and operator roles, a distinct authorized receiver, and linkage among closeout, service settlement and accepted lots. Fail cases that document only a land, rights or carcass purchase, separately supplied support, or population control. | unsd-cpc3-2025; namibia-game-payment-2010; namibia-game-value-chain; victoria-game-receipt |\n| val_mass_and_effort | denominators and foreground exchanges | Confirm unique accepted net kg, positive Q, common period and declared carcass state, compatible units, no duplicate correction entries, and complete coverage of both productive and zero-output attributable work. Withhold a normalized result for a missing or unreliable denominator or a material unclosed inventory balance. | victoria-game-receipt; eu-ef-2021 |\n| val_engine_handoff | Combustion source and custody match | Reconcile support activity by source and covered interval against the documented receiver checkpoint, accepted cohort and actual waste or water destination where relevant. Require compatible amount and identity evidence for emission rows and retain gaps. Exclude downstream processing and supplier exchanges already covered by the selected representation. | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; victoria-game-receipt; eu-ef-2021 |\n| val_exchange_coverage | native dataset use | Verify exchange identity, flow type, direction, units, compartments and source links before binding any native exchange. Disclose each omitted or unverified flow, unresolved custody and unavailable observation. | eu-ef-2021 |\n| val_claim_limits | interpretation and reuse | Restrict conclusions to retrospective environmental inventory for the qualified completed contract scope. Exclude operational planning, food safety certification, legality determinations and claims about wildlife or habitat outcomes. | victoria-game-receipt; eu-ef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 277
+              line: 9
+              column: 1
+            end:
+              offset: 344
+              line: 9
+              column: 68
+          text: "# Contract operation of a wild game unit for commercial food supply"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33831
+              line: 343
+              column: 1
+            end:
+              offset: 33853
+              line: 343
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bd_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8015"
+      source_span:
+        start:
+          offset: 9630
+          line: 81
+          column: 1
+        end:
+          offset: 10168
+          line: 81
+          column: 539
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bd_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_8015"
+      source_span:
+        start:
+          offset: 10169
+          line: 82
+          column: 1
+        end:
+          offset: 10605
+          line: 82
+          column: 437
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bd_observed_environment"
+      identity_kind: "explicit"
+      unit_id: "normative_8015"
+      source_span:
+        start:
+          offset: 10606
+          line: 83
+          column: 1
+        end:
+          offset: 11070
+          line: 83
+          column: 465
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_22404"
+      source_span:
+        start:
+          offset: 22517
+          line: 309
+          column: 1
+        end:
+          offset: 23005
+          line: 309
+          column: 489
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_payment_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_22404"
+      source_span:
+        start:
+          offset: 23006
+          line: 310
+          column: 1
+        end:
+          offset: 23616
+          line: 310
+          column: 611
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_22404"
+      source_span:
+        start:
+          offset: 23617
+          line: 311
+          column: 1
+        end:
+          offset: 24012
+          line: 311
+          column: 396
+    - pointer: "/validation_rules/0"
+      rule_id: "val_contract_and_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_33831"
+      source_span:
+        start:
+          offset: 33926
+          line: 347
+          column: 1
+        end:
+          offset: 34395
+          line: 347
+          column: 470
+    - pointer: "/validation_rules/1"
+      rule_id: "val_mass_and_effort"
+      identity_kind: "explicit"
+      unit_id: "normative_33831"
+      source_span:
+        start:
+          offset: 34396
+          line: 348
+          column: 1
+        end:
+          offset: 34821
+          line: 348
+          column: 426
+    - pointer: "/validation_rules/2"
+      rule_id: "val_engine_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_33831"
+      source_span:
+        start:
+          offset: 34822
+          line: 349
+          column: 1
+        end:
+          offset: 35340
+          line: 349
+          column: 519
+    - pointer: "/validation_rules/3"
+      rule_id: "val_exchange_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_33831"
+      source_span:
+        start:
+          offset: 35341
+          line: 350
+          column: 1
+        end:
+          offset: 35613
+          line: 350
+          column: 273
+    - pointer: "/validation_rules/4"
+      rule_id: "val_claim_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_33831"
+      source_span:
+        start:
+          offset: 35614
+          line: 351
+          column: 1
+        end:
+          offset: 35933
+          line: 351
+          column: 320
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8015"
+      source_span:
+        start:
+          offset: 8015
+          line: 64
+          column: 1
+        end:
+          offset: 8036
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8015"
+      source_span:
+        start:
+          offset: 8064
+          line: 68
+          column: 1
+        end:
+          offset: 9537
+          line: 75
+          column: 261
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22404"
+      source_span:
+        start:
+          offset: 22404
+          line: 305
+          column: 1
+        end:
+          offset: 22444
+          line: 305
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33831"
+      source_span:
+        start:
+          offset: 33831
+          line: 343
+          column: 1
+        end:
+          offset: 33853
+          line: 343
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:36178dceccfe23df5f13dbffd90944d2f2b600cd6418026199eaab5e366271a4"
+  generated_content_sha256: "sha256:f570d715b3221f8bda1432743e2eb73deb54eeaa37194721f0139d2e6bf8e00e"

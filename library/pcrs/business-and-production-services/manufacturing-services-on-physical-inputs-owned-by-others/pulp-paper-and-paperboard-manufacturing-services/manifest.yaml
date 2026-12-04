@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.pulp-paper-and-paperboard-manufacturing-services
 title:
-  en-US: "Pulp, paper and paperboard manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll manufacture of uncoated unbleached kraftliner reels"
+  zh-CN: "未涂布本色牛皮箱板纸卷代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,81 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88321"
     title: "Pulp, paper and paperboard manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a dedicated fee-based non-integrated kraftliner papermaking service flow that supports mass on the net accepted paper basis. Verified Mass and Units of mass identities do not establish native compatibility of a service flow."
+  unresolved_quantity_evidence:
+    - "No site-weighted matched release, furnish and reject, moisture, utility, wastewater, or residue records were available to set quantitative quantities, comparison ranges or balance tolerances. A generic paper or integrated mill dataset does not match the toll operation."
+    - "No matched winding-core receipts, tare, reuse, handoff or waste observations establish a service-specific quantity range. Published papermaking data can use a different tare basis and does not establish amounts per net accepted paper kilogram."
+  unresolved_inventory_flow_candidates:
+    - row_id: kraft_pulp_in
+      candidate: "Unbleached kraft wood pulp"
+      rejection_reason: "Verify a solid unbleached kraft wood pulp flow for the actual furnish and mass basis."
+    - row_id: unused_kraft_pulp_return
+      candidate: "Unused unbleached kraft wood pulp"
+      rejection_reason: "Confirm that returns have the same verified pulp grade and flow identity as accepted pulp."
+    - row_id: cationic_starch_in
+      candidate: "Cationic starch"
+      rejection_reason: "Confirm the commercial form and native mass basis of the actual cationic starch."
+    - row_id: stock_screen_reject
+      candidate: "Kraft pulp stock screen reject"
+      rejection_reason: "Verify the segregated kraft stock-screen residue and actual route before linking a waste flow."
+    - row_id: dryer_water_vapour
+      candidate: "Water vapour to air"
+      rejection_reason: "Verify the water-vapour elementary identity and air compartment before linking any quantified release."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm grid supply, voltage, geography and native energy basis for this mill."
+    - row_id: process_water_in
+      candidate: "Purchased process water"
+      rejection_reason: "Verify the actual supplied water identity and unit. Direct abstraction uses a different flow."
+    - row_id: purchased_drying_steam
+      candidate: "Purchased steam"
+      rejection_reason: "Confirm purchased steam identity, delivery and condensate convention, and native energy or mass support."
+    - row_id: condensate_return
+      candidate: "Returned steam condensate"
+      rejection_reason: "Verify returned condensate identity and its distinct contractual interface and unit."
+    - row_id: paper_machine_wastewater
+      candidate: "Papermaking wastewater to sewer"
+      rejection_reason: "Verify the actual sewer transfer and treatment link, including the applicable volume basis."
+    - row_id: onsite_treatment_sludge
+      candidate: "Papermaking wastewater treatment sludge"
+      rejection_reason: "Confirm sludge from the actual on-site treatment process and the provider's amount basis."
+    - row_id: completed_papermaking_service
+      candidate: "Toll manufacture service for uncoated unbleached kraftliner reels"
+      rejection_reason: "Verify a dedicated toll service compatible with net accepted paper in kg."
+    - row_id: accepted_kraftliner_transfer
+      candidate: "Uncoated unbleached kraftliner reel"
+      rejection_reason: "Verify the physical reel grade, paper-only kg support, and matching handoff moisture basis."
+    - row_id: exported_paper_broke
+      candidate: "Off-grade kraftliner paper for recycling"
+      rejection_reason: "Confirm segregated kraftliner paper for recycling, shipment and destination before linking."
+    - row_id: paperboard_winding_core_in
+      candidate: "Paperboard winding core supplied by the mill"
+      rejection_reason: "Verify the actual mill-procured paperboard winding core as a product input with a compatible mass basis."
+    - row_id: customer_paperboard_winding_core_in
+      candidate: "Customer-owned paperboard winding core received"
+      rejection_reason: "Verify the actual customer-provided core grade and mass basis as a physical custody input."
+    - row_id: paperboard_winding_core_with_reel
+      candidate: "Paperboard winding core handed over inside an accepted reel"
+      rejection_reason: "Verify the separate material identity and mass basis for the actual paperboard core handed over on the accepted reel."
+    - row_id: returned_paperboard_winding_core
+      candidate: "Paperboard winding core separately returned to the owner"
+      rejection_reason: "Verify that the returned core remains a usable identified paperboard core, with the actual ownership and mass basis."
+    - row_id: discarded_paperboard_winding_core
+      candidate: "Discarded paperboard winding core"
+      rejection_reason: "Verify separately discarded paperboard core material and the actual waste route with a compatible mass unit."

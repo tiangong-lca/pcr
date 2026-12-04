@@ -1,10 +1,1121 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88130"
-  title: "Fruit and vegetables processing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fruit-and-vegetables-processing-services"
+  classification_refs: "CPC 3.0 88130, narrower route within fruit and vegetables processing services (unsd-cpc3-fruit-vegetable-services-2025)"
+  covered_products: "Paid conversion of customer-owned fresh carrots to plain frozen diced carrots through first accepted factory release"
+  excluded_products: "Crop production, primary-market sorting alone, standalone packaging, own-account goods, other cuts and products, alternative preservation and freezing routes, and separate downstream cold-chain services"
+  representative_product: "One contracted grade of blanched, unglazed frozen diced carrots in a tared reusable bulk container"
+  production_route: "Accepted intake → washing and grading → steam peeling, trimming and dicing → hot-water blanching → chilled-water cooling and draining → mechanical blast freezing → first documented acceptance and release"
+  market_state: "Completed factory conversion service, with frozen carrots still owned by the customer and documented at the contracted state and temperature"
+functional_unit:
+  what: "Completed toll manufacturing service for frozen diced carrots"
+  how_much: "Service corresponding to 1 kg net frozen diced carrots physically measured and accepted at first factory release"
+  how_well: "Accepted under the documented contract grade, dice specification, frozen state and release-temperature criterion using the contract's verified measurement and sign-off"
+  how_long_or_cycle: "From documented acceptance of raw carrots into factory custody through first accepted release, including attributable pre-release holding, retesting and rework"
+  reference_flow_link: "carrot_toll_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_contract_gate
+      applies_to: "Contract and lot ledger"
+      rule: "Start at accepted factory intake of raw carrots. Stop at first documented acceptance of measured conforming frozen dice at the site's release point. Tie fee, title, lot IDs, scale and release records to this handover. Include attributable factory intake holding and pre-release frozen holding. Assign post-release cold storage, carriage, retail and use to separate downstream activity."
+      source_ids:
+        - unsd-cpc3-fruit-vegetable-services-2025
+        - codex-quick-frozen-vegetables-2022
+    - rule_id: boundary_route_support
+      applies_to: "Line and supporting operations"
+      rule: "Include preparation, steam peeling, dicing, blanching, cooling, draining, blast freezing, release weighing, line and container cleaning, start-up, standby, defrost, attributable rework and onsite residual handling. Capture refrigeration and treatment across the meter and custody boundaries. Add specific evidenced exchanges for any site-specific inputs or releases within this configuration."
+      source_ids:
+        - jrc-fdm-bref-2019
+    - rule_id: boundary_customer_link
+      applies_to: "Customer model and plant service inventory"
+      rule: "Reconcile accepted raw-carrot transfers, unused returns, and released carrots as custody quantities. Link cultivation and inbound supply for the actual material consumed in the customer's model and link conversion once at the measured accepted mass. Add covered treatment once under its documented operator or customer responsibility."
+      source_ids:
+        - unsd-cpc3-fruit-vegetable-services-2025
+        - jrc-fdm-bref-2019
+boundary_abstraction:
+  declared_starting_condition: "Documented receipt and acceptance of identifiable customer-owned fresh raw carrot lots into factory custody"
+  starting_condition_role: "Customer material transfer and physical starting condition of the fee-based conversion"
+  product_classification_scope: "Toll manufacture of plain frozen diced carrots on the specified factory route through measured first accepted release"
+  recursive_input_rule: "Link conversion once by accepted net mass. Reconcile and cancel intra-cohort transfers and rework when consolidating the service."
+  upstream_dataset_requirement: "Assign cultivation, upstream conditioning and off-site inbound carriage to the customer material chain. Include attributable operator supplies and residual treatment under the documented responsibility boundary."
+  disclosure: "Describe contract and title, assigned lots, intake and release gates, route and matched data window, pre-release storage, meter and discharge boundaries, residual fates, and unresolved coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacturing service for frozen diced carrots"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Fee and ownership terms"
+    - "intake and release points"
+    - "site and line"
+    - "contract grade and dice specification"
+    - "frozen condition and measured release temperature"
+    - "unique lot IDs and reporting period"
+    - "scale and tare basis"
+    - "acceptance status"
+    - "input and residual custody"
+    - "water and refrigeration configuration"
+    - "allocation and treatment responsibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: net_accepted_carrots
+    applies_to: "Service reference, carrot release and normalization"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use 1 kg reference flow per 1 kg of net accepted frozen carrots at first release. From calibrated gross weights deduct verified matching container tare and separately quantified foreign ice or surface water when present and separable under the verified method. Keep inherent carrot moisture and ice in the as-released basis. Exclude held, rejected and duplicate release entries. If net mass cannot be substantiated, keep the affected lot unresolved."
+  - id: carrot_mass_basis
+    applies_to: "Raw carrots, output, residues and stocks"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg and wet-basis mass fraction"
+    rule: "Use matched as-weighed net masses and record state and sample time. Account separately for moisture exchange, carryover and solids in drain streams using site measurements where necessary to resolve the balance. Where a dry-matter check is used, calculate dry matter as wet mass times one minus the measured wet-basis moisture fraction. Keep dry matter as a diagnostic."
+  - id: utility_units
+    applies_to: "Electricity, delivered steam heat, liquid water and refrigerant"
+    required_property_ref:
+      name: "Energy, volume and mass"
+      uuid: ""
+    required_unit: "kWh, MJ, m3, kg"
+    rule: "Keep electricity meter readings in kWh or convert using 1 kWh = 3.6 MJ. Determine delivered steam heat from a verified heat meter or steam mass and applicable enthalpy difference at the documented supply and return or discharge conditions. Apply measured temperature and density when converting water volumes to mass for balancing. Record refrigerant in kg by substance and fate."
+process_map:
+  - id: carrot_prep
+    name: "Receipt, washing, steam peeling and dicing"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Establish custody, prepare dice, segregate residues"
+    quantitative_reference: "kg net raw carrots"
+  - id: thermal_prep
+    name: "Hot-water blanching and chilled-water cooling"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Track water, steam and drained dice"
+    quantitative_reference: "kg drained dice and m3 water"
+  - id: cold_release
+    name: "Mechanical freezing, holding and release"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Verify frozen state and unique accepted release"
+    quantitative_reference: "1 kg reference flow"
+  - id: factory_support
+    name: "Utilities, cleaning and residual handling"
+    inclusion: "required"
+    inclusion_condition: "Actual attributable factory activity"
+    role: "Attribute shared heat, water, electricity and discharge"
+    quantitative_reference: "Per 1 kg reference flow"
+process_inventory:
+  - id: carrot_prep
+    label: "Receipt, washing, steam peeling and dicing"
+    inputs:
+      product:
+        - row_id: raw_customer_carrots
+          role: "Fresh raw carrots"
+          name: "Fresh raw carrots"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh accepted incoming carrot lots net of their containers and track material issued and unused raw returns."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-fruit-vegetable-services-2025
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: wash_water
+          role: "Potable water for carrot washing"
+          name: "Potable water for carrot washing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the actual external water supplied to the wash circuit. Track recycled water separately within the water balance."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_raw_carrots_returned
+          role: "Unused fresh raw carrots"
+          name: "Unused fresh raw carrots"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record unused carrots returned to the owner by lot. Record their accepted intake separately and remove the return from consumed feed."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-fruit-vegetable-services-2025
+            ranges: []
+        - row_id: released_carrot_peels
+          role: "Wet carrot peels released as a usable material"
+          name: "Wet carrot peels released as a usable material"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separately weighed peel lots with confirmed use, recipient and custody. Keep this mass separate from peel waste."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        - row_id: discarded_carrot_peels
+          role: "Waste wet carrot peels"
+          name: "Waste wet carrot peels"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for segregated peel sent to treatment. Record wet mass and destination and identify peel entrained in water separately in the balance."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_carrot_trim
+          role: "Waste raw carrot trim"
+          name: "Waste raw carrot trim"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded trimmings segregated during raw carrot preparation. Record the treatment destination."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_raw_dice
+          role: "Waste raw carrot dice"
+          name: "Waste raw carrot dice"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record off-spec raw dice discarded at preparation. Retain rework records for dice returned to the line separately."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: wash_screenings
+          role: "Sediment screened from carrot washing"
+          name: "Sediment screened from carrot washing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed mineral sediment removed from the washing circuit as a separate waste when separately collected."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+  - id: thermal_prep
+    label: "Hot-water blanching and chilled-water cooling"
+    inputs:
+      product:
+        - row_id: blanch_water
+          role: "Potable make-up water for hot-water blanching"
+          name: "Potable make-up water for hot-water blanching"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure external bath fill and make-up within the matched window. Internal recirculation adds no external intake."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cooling_water
+          role: "Potable make-up water for contact cooling"
+          name: "Potable make-up water for contact cooling"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record water entering the product-contact cooling circuit separately from blanch and refrigeration-system water."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cold_release
+    label: "Mechanical freezing, holding and release"
+    inputs:
+      product:
+        - row_id: ammonia_makeup
+          role: "Anhydrous ammonia refrigerant"
+          name: "Anhydrous ammonia refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use maintenance and charge records for actual ammonia added and any charge change. Separate initial charge and recovered quantities from routine losses."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: carrot_toll_service
+          role: "Toll manufacturing service for frozen diced carrots"
+          name: "Toll manufacturing service for frozen diced carrots"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The only reference output reflects one kilogram of unique net carrots accepted at first release. The fee and title records identify the service."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-fruit-vegetable-services-2025
+                - codex-quick-frozen-vegetables-2022
+            ranges: []
+        - row_id: frozen_diced_carrots_transfer
+          role: "Accepted frozen diced carrots"
+          name: "Accepted frozen diced carrots"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical custody handover of the frozen carrots at the verified net release mass. Use this line for material balance and customer handover."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-fruit-vegetable-services-2025
+                - codex-quick-frozen-vegetables-2022
+            ranges: []
+      waste:
+        - row_id: discarded_frozen_dice
+          role: "Waste frozen diced carrots"
+          name: "Waste frozen diced carrots"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh frozen dice rejected before release and sent to treatment. Keep temporarily held lots and successful internal rework in their own ledger states."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        - row_id: ammonia_to_air
+          role: "Ammonia to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report only evidenced emissions to that compartment. Reconcile charge changes and recovered quantities before interpreting a loss as an environmental release."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+  - id: factory_support
+    label: "Utilities, cleaning and residual handling"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the compatible supply meter boundary and track attributable line drives, pumps, compressor loads, fans, defrost, cold holding and sanitation. Confirm region, voltage and supplier."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: purchased_steam_heat
+          role: "Purchased steam heat"
+          name: "Purchased steam heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Partition plant-gate heat readings between peeling, the blanch-bath heat exchanger and other documented users. Count the purchased heat once and keep condensate flows in the water ledger."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: sanitation_water
+          role: "Potable water for sanitation"
+          name: "Potable water for sanitation"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure attributable line and reusable container cleaning water separately from contact water used in processing."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: sanitation_sodium_hydroxide_solution
+          role: "Aqueous sodium hydroxide cleaning solution"
+          name: "Aqueous sodium hydroxide cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input when purchase and issue records identify aqueous sodium hydroxide cleaning solution supplied for in-scope line or reusable-container sanitation. Verify the actual product, lot and strength using supplier documentation. Record the net as-supplied solution mass. Keep its carrier water within the supplied product and count added site water separately in the applicable water ledger. Classify any other separately issued cleaner by its documented formulation."
+          amount:
+            expression: "Attributable net as-supplied cleaning solution mass (kg) divided by the matched first accepted net frozen diced carrot mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: vegetable_wastewater_to_treatment
+          role: "Carrot processing wastewater to treatment"
+          name: "Carrot processing wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Measure each contributing wash, peel, blanch, cooling purge, defrost or sanitation stream at its actual routing point when practicable. Aggregate only where records confirm the same treatment interface and responsibility."
+          amount:
+            expression: "Attributable measured or calculated amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_shared_utilities
+    applies_to: "Shared steam, electricity, water and treatment"
+    rule: "Use direct submetering and subdivision first. Allocate the remaining shared quantity using a documented physical driver over all loads in the same interval. Use measured thermal duty for shared refrigeration where available. A time-based proxy requires comparable load modes and documented standby and defrost attribution. Reconcile all shares to the supplier meter and report unallocated quantities and uncertainty."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-pef-method-2021
+  - rule_id: allocation_rework_and_waste
+    applies_to: "Service, physical handover and process losses"
+    rule: "Use one paid service reference. The customer handover supplies a material balance, so it receives no second share of service resources. Keep all attributable rejected production, repeat processing and treatment in the cohort burden. Count successful internal rework once at first acceptance and cancel its internal transfers on consolidation."
+    source_ids:
+      - unsd-cpc3-fruit-vegetable-services-2025
+      - eu-pef-method-2021
+  - rule_id: allocation_peel_disposition
+    applies_to: "Carrot peel and raw trim"
+    rule: "Distinguish treatment-bound waste from material with verified separate useful function, acceptance and destination. If there is a co-function, subdivide recovery operations first. Justify any shared allocation with the study's method, a relevant physical relationship and a sensitivity check. A waste transfer or possible use alone establishes no co-function or credit. No default share or avoided burden applies."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_carrots
+      process_id: "carrot_prep"
+      flow_role: "Customer feed, stocks and returns"
+      record_type: "Intake and custody ledger"
+      raw_fields: "Contract ID, title, lot, timestamps, gross and tare, opening and closing stock, issues and unused returns"
+      collection_method: "Match calibrated scale slips to the contract, inventory and production genealogy"
+      unit: "kg"
+      frequency: "Each lot and stock reconciliation"
+      temporal_coverage: "Same production and release cohort with opening and closing cutoffs"
+      site_scope: "Assigned intake gate and line"
+      aggregation_rule: "Sum matched accepted intake, returns and stock changes by lot"
+      quality_evidence: "Signed custody event, scale and tare checks"
+    - protocol_id: cp_release_carrots
+      process_id: "cold_release"
+      flow_role: "Accepted net mass"
+      record_type: "First release record"
+      raw_fields: "Unique lot and release event, contract grade and measured dice state and temperature, scale ID, gross mass, verified tote tare, separable foreign ice or water, decision and time"
+      collection_method: "Measure net frozen mass and verify the lot against the actual release criteria and sign-off. Trace splits, merges and repeated checks."
+      unit: "kg"
+      frequency: "Each release event"
+      temporal_coverage: "Same cohort through first documented acceptance"
+      site_scope: "Line release point before downstream storage"
+      aggregation_rule: "Sum positive verified net mass for unique first accepted releases"
+      quality_evidence: "Scale and temperature-instrument checks, contract revision, lot genealogy and signed release"
+    - protocol_id: cp_carrot_residues
+      process_id: "carrot_prep"
+      flow_role: "Solids, rejects, rework and dispositions"
+      record_type: "Stage and residual ledger"
+      raw_fields: "Lot, stage, feed/intermediate/output mass, moisture evidence, stocks, peels, trim, rejects, rework/return ID, destination and custody"
+      collection_method: "Join stage weights, applicable moisture tests, stock records, and treatment or acceptance receipts by lot and fate"
+      unit: "kg and wet-basis mass fraction"
+      frequency: "Each stage, rework, stock assessment and transfer"
+      temporal_coverage: "Start through matched release and evidence for attributable residual transfers"
+      site_scope: "Preparation, cooling/freezing and documented residual handover"
+      aggregation_rule: "Retain stage transfers for balance; cancel internal movements on consolidation and sum external fates separately"
+      quality_evidence: "Calibrated weights, test method and destination receipts"
+    - protocol_id: cp_process_water
+      process_id: "factory_support"
+      flow_role: "Supply, use and discharge"
+      record_type: "Meter, drain and treatment ledger"
+      raw_fields: "Meter and drain IDs, interval and volume, supply and use, steam water/condensate, recirculation and purge, defrost, effluent type, sampling and destination"
+      collection_method: "Read supply and drain meters or use verified tank or mass records. Match any measured effluent constituent to flow during representative sampling. Reconcile actual onsite treatment, sewer or direct discharge."
+      unit: "m3, kg and as-measured concentration"
+      frequency: "Per batch or meter interval and at documented sampling"
+      temporal_coverage: "Matched production and shared intervals, including cleaning and defrost"
+      site_scope: "Wash, peel, blanch, cooling, freezing, sanitation and treatment interfaces"
+      aggregation_rule: "Sum external inputs and output destinations separately. Cancel recirculation and avoid counting combined drains and their feeds twice."
+      quality_evidence: "Meter bounds, water balance, sampling method and discharge records"
+    - protocol_id: cp_sanitation_chemicals
+      process_id: "factory_support"
+      flow_role: "Sanitation chemical supply, reuse and fate"
+      record_type: "Issue, stock and cleaning ledger"
+      raw_fields: "Cleaned line or container ID, beneficiary lots, dates, product ID and lot, as-supplied quantity and documented strength basis, opening/closing stock, returns, reused solution, receiving drain, recovered or separately transferred quantity and destination"
+      collection_method: "Join supplier evidence and actual issue/return or inventory records to completed cleaning and affected lots. Trace reuse and destination by cleaning event and verify conversion data if purchase and issue units differ."
+      unit: "kg as supplied, with original measurement unit retained"
+      frequency: "Per cleaning issue, reuse or transfer and matched stock closure"
+      temporal_coverage: "Same sanitation and shared-load interval assigned to accepted cohorts"
+      site_scope: "Declared production line and reusable containers through actual drain or waste handover"
+      aggregation_rule: "Track each separately supplied formulation and destination. Allocate shared cleaning over the actual benefited loads on a documented physical basis."
+      quality_evidence: "Supplier specification or safety data sheet, weighed issues or verified density, stock and drainage/transfer evidence"
+    - protocol_id: cp_plant_energy
+      process_id: "factory_support"
+      flow_role: "Electricity, purchased steam heat and shared duty"
+      record_type: "Utility and operating ledger"
+      raw_fields: "Meter IDs, readings and intervals, steam/return conditions, custody delivery point, stage duty and occupied time by mode, loaded and idle intervals, defrost and pre-release holding"
+      collection_method: "Align submeter and utility records with operating records and reconcile the residual to measured total supply"
+      unit: "kWh and MJ"
+      frequency: "Batch or meter interval and each mode change"
+      temporal_coverage: "Matched cohort plus shared meter windows and attributable downtime"
+      site_scope: "Selected line, steam interface and refrigeration plant"
+      aggregation_rule: "Assign direct quantities by stage and allocate shared quantities using the documented physical driver"
+      quality_evidence: "Calibrations, supplier statements and reconciliation to total utility"
+    - protocol_id: cp_refrigerant_charge
+      process_id: "cold_release"
+      flow_role: "Refrigerant and releases"
+      record_type: "Refrigeration circuit ledger"
+      raw_fields: "Circuit ID, refrigerant, dated opening and closing charge, additions, recovery, transfer, measured or evidenced release, location and affected loads"
+      collection_method: "Reconcile service logs, weighed refrigerant quantities and recovery receipts by circuit. Link any supported release to the actual compartment."
+      unit: "kg"
+      frequency: "Each service event and reporting-period closure"
+      temporal_coverage: "Shared system window overlapping the matched release cohort"
+      site_scope: "Verified ammonia refrigeration equipment"
+      aggregation_rule: "Allocate documented additions and releases to the cohort after matching circuit coverage; retain unaccounted charge separately"
+      quality_evidence: "Charge and service records, custody receipt and source evidence"
+  calculation_rules:
+    - id: calc_accepted_net
+      applies_to: "carrot_toll_service, frozen_diced_carrots_transfer"
+      rule: "Sum gross mass less matching tare and separately verified non-carrot ice or water, over unique first-accepted releases in the cohort. Keep the temperature and acceptance evidence with each term."
+      inputs:
+        - "Gross and tare records"
+        - "correction weights"
+        - "accepted release events"
+      output: "Total net accepted frozen carrot mass in kg"
+      source_ids:
+        - codex-quick-frozen-vegetables-2022
+    - id: calc_carrot_yield
+      applies_to: "Raw intake, accepted output and residues"
+      rule: "Raw feed consumed is matched intake plus opening raw stock less unused returns and closing raw stock. Adjust the processed-carrot balance for changes in in-process and finished stocks using lot genealogy. Divide accepted mass by matched consumed raw feed to report wet-mass yield for fully reconciled cohorts. Reconcile peel, trim, rejects, solids lost to water, moisture changes and stock corrections. Investigate a residual outside documented measurement uncertainty."
+      inputs:
+        - Intake
+        - "accepted mass"
+        - "stage weights"
+        - residues
+        - "moisture and stock records"
+      output: "Wet-mass yield and carrot balance with disclosed differences"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_water_ledger
+      applies_to: "Water, steam condensate and wastewater"
+      rule: "Balance external water and condensate attributable to the boundary against net discharge, evaporation, carried moisture and inventory change. Use separate subprocess records for wash, blanch, cooling and sanitation. Where a pollutant load is quantified, multiply the flow-matched concentration by discharge volume with explicit conversion and assign it to its actual treatment or release path."
+      inputs:
+        - "Meter readings"
+        - "steam and condensate records"
+        - "product and residue moisture"
+        - "sample concentration and effluent volume"
+      output: "Attributable external water, routed wastewater and supported constituent loads"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: reconcile_sanitation_supply
+      applies_to: "Externally supplied cleaning product and spent solution"
+      rule: "Use reconciled actual issue less unused returns and unconsumed carryover, or use opening stock plus receipts less unused returns to supplier and closing stock. Separate non-cohort use and identify documented losses. Count the cohort-attributable supply loss once with its documented fate, and assign shared use over the actual benefited loads. Count internal recirculation or reuse once at the external supply interface. Convert volume to mass with verified density for the supplied product at the documented conditions when needed. Trace recovery, separate transfer and drain discharge as distinct actual destinations. Use matched outlet measurement for any discharge load under the water-ledger rule."
+      inputs:
+        - "Product identity"
+        - "actual issues or receipts"
+        - returns
+        - "stock and carryover"
+        - "verified density if needed"
+        - "cleaning/use records and destination evidence"
+      output: "Attributable net kg of supplied product for first-release normalization, with disposition recorded separately"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_shared_load
+      applies_to: "Unsubmetered portion of an attributable utility or release"
+      rule: "After subtracting directly measured assignments, multiply the shared residual by the cohort's documented driver divided by the driver total across all loads in the same meter window. Preserve idle load and noncovered process shares."
+      inputs:
+        - "Shared residual"
+        - "meter interval and measured or justified driver by load"
+      output: "Cohort utility or release quantity and reconciled allocated total"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-pef-method-2021
+    - id: calc_reference_intensity
+      applies_to: "Non-reference exchanges"
+      rule: "Divide the attributable quantity for the matched cohort by the sum of verified net kg accepted at first release. Use the cohort ratio of sums. Require a positive denominator; where there is zero acceptance, retain the burden and resolve its attribution before calculating intensity."
+      inputs:
+        - "Attributable quantity by exchange and total net accepted frozen carrot mass"
+      output: "Exchange amount per 1 kg reference flow"
+      source_ids:
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: quality_cohort
+      applies_to: "Contracted route and release"
+      requirement: "Use a single identifiable line and contract grade. Trace accepted release back through the actual production, rework and utility windows with matched cohort boundaries. Explain stock carryover rather than dividing one period's operation by a different period's release."
+      evidence: "Contract, dated lot genealogy, release evidence and reconciled period registers"
+    - id: quality_causal_attribution
+      applies_to: "Material, utility and discharge balances"
+      requirement: "Preserve measured values, method, site and uncertainty. A generic literature figure does not establish a site quantity. Distinguish measured zero, not applicable and missing evidence, including for refrigerant and wastewater."
+      evidence: "Calibration, meter and load reconciliation, time-matched sampling, and stated data gaps"
+    - id: quality_flow_binding
+      applies_to: "Native service and each applicable exchange"
+      requirement: "Verify individual flow identity against its function or material, flow property, unit, geography and state or receiving compartment before native linkage."
+      evidence: "Direct-read flow and measurement support records"
+validation_rules:
+  - rule_id: validate_fee_title_route
+    applies_to: "Applicability, title, line and endpoints"
+    rule: "Require documented service fee and customer ownership of raw and processed carrots, accepted factory intake, and evidence of the stated site route and release. Exclude jobs whose route, title or gate differs from scope."
+    source_ids:
+      - unsd-cpc3-fruit-vegetable-services-2025
+      - jrc-fdm-bref-2019
+  - rule_id: validate_unique_denominator
+    applies_to: "Reference flow, first release and matched calculation"
+    rule: "Check a single reference link and positive measured net accepted kg for the same identified lots used for the attributed numerators. Require tare, contracted dice grade and measured release temperature/state with signed acceptance. Challenge replayed, held, rejected and unresolved lots."
+    source_ids:
+      - codex-quick-frozen-vegetables-2022
+      - eu-pef-method-2021
+  - rule_id: validate_sanitation_source
+    applies_to: "Sanitation chemicals and spent solution"
+    rule: "Verify the actual formulation, measured basis and beneficiary interval of every counted supply. Reconcile issue, stock, unused return, reuse, documented loss and destination. Record unresolved differences and missing outlet evidence explicitly. Establish chemical identity and quantity at the measured outlet before recording the corresponding direct release. Use one treatment or discharge path for each spent quantity."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: validate_balances_and_fates
+    applies_to: "Material, water, energy, refrigerant and rejects"
+    rule: "Reconcile stocks, measured state, retained moisture, reject/rework history, each residual destination, water routing and utility/charge balance. Investigate unexplained differences against site measurement uncertainty. Require evidence for any transition from waste to useful material or from charge loss to elementary release."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-pef-method-2021
+  - rule_id: validate_linkage_and_completeness
+    applies_to: "Downstream assembly and open evidence items"
+    rule: "Check single service linkage and one count of material supply and treatment. Require native identity compatibility and compatible site records before claiming a complete dataset. Document each unresolved flow, missing quantity, omission or proxy and its coverage effect."
+    source_ids:
+      - unsd-cpc3-fruit-vegetable-services-2025
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for matching factory toll conversion"
+  downstream_use: "Link once per measured net kg of accepted frozen diced carrots in the customer's model, with upstream material production, external transport and treatment responsibilities reconciled separately."
+  allowed_use: "Same release definition and comparable measured contract grade, route, geography, electricity, steam, refrigeration and water-treatment configuration, with disclosed uncertainty"
+  excluded_use: "Whole frozen carrot product footprint, own-account manufacture, cultivation, grading-only service, canning or other preservation routes, packaging-only contracts, and post-release cold-chain operations"
+  required_metadata: "Contract, ownership, site, line, production and release windows, grade, measured release condition, reference mass and custody, steam and refrigeration technology, treatment boundaries and shared-utility drivers"
+  required_quality_disclosure: "Measurement coverage and tolerance, material and water losses and yield, reworked and rejected quantities, verified fates, allocation, unconfirmed native identities, and gaps in site figures"
+  update_trigger: "Changes in ownership, customer specification, route, energy, refrigerant, release gate, residual or wastewater disposition, allocation driver or quantitative evidence"
+data_sources:
+  - id: "unsd-cpc3-fruit-vegetable-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473–474, subclasses 86111 and 85400](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 fee and title criteria, subclass 88130 and separation from primary-market preparation and packing-only services"
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, §2.3.3.2.4 (printed p. 23), §§8.2.1–8.2.2, 8.2.12, 8.3.5.3 and 19.2.6.1](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627)"
+    used_for: "Carrot preparation, frozen vegetable route, stage energy, water and peeling residuals, and mechanical blast freezing. Published figures describe different equipment and boundaries and supply no service intensity. Section 2.3.3.2.4 identifies sodium hydroxide as a possible cleaning chemical for food processing equipment."
+  - id: "codex-quick-frozen-vegetables-2022"
+    type: "standard"
+    reference: "[Codex Alimentarius CXS 320-2015, amended 2022, Annex on Carrots §§1.1 and 1.2.2(i)](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B320-2015%252FCXS_320e.pdf)"
+    used_for: "Carrot product identity and distinction of diced style. Used as product description context. The actual contract and site measurements establish acceptance and release."
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.5 and 4.6](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021H2279-20211230)"
+    used_for: "Functional unit and reference flow, subdivision and physical allocation, and primary site evidence principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:dca809b0ad3e237c94c35f1830eb059cce74cbf3f9b1ad084939d276da1d1457"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6258"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6258
+          line: 57
+          column: 1
+        end:
+          offset: 8920
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented receipt and acceptance of identifiable customer-owned fresh raw carrot lots into factory custody |\n| starting_condition_role | Customer material transfer and physical starting condition of the fee-based conversion |\n| product_classification_scope | Toll manufacture of plain frozen diced carrots on the specified factory route through measured first accepted release |\n| recursive_input_rule | Link conversion once by accepted net mass. Reconcile and cancel intra-cohort transfers and rework when consolidating the service. |\n| upstream_dataset_requirement | Assign cultivation, upstream conditioning and off-site inbound carriage to the customer material chain. Include attributable operator supplies and residual treatment under the documented responsibility boundary. |\n| disclosure | Describe contract and title, assigned lots, intake and release gates, route and matched data window, pre-release storage, meter and discharge boundaries, residual fates, and unresolved coverage. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_contract_gate` | Contract and lot ledger | Start at accepted factory intake of raw carrots. Stop at first documented acceptance of measured conforming frozen dice at the site's release point. Tie fee, title, lot IDs, scale and release records to this handover. Include attributable factory intake holding and pre-release frozen holding. Assign post-release cold storage, carriage, retail and use to separate downstream activity. | `unsd-cpc3-fruit-vegetable-services-2025`; `codex-quick-frozen-vegetables-2022` |\n| `boundary_route_support` | Line and supporting operations | Include preparation, steam peeling, dicing, blanching, cooling, draining, blast freezing, release weighing, line and container cleaning, start-up, standby, defrost, attributable rework and onsite residual handling. Capture refrigeration and treatment across the meter and custody boundaries. Add specific evidenced exchanges for any site-specific inputs or releases within this configuration. | `jrc-fdm-bref-2019` |\n| `boundary_customer_link` | Customer model and plant service inventory | Reconcile accepted raw-carrot transfers, unused returns, and released carrots as custody quantities. Link cultivation and inbound supply for the actual material consumed in the customer's model and link conversion once at the measured accepted mass. Add covered treatment once under its documented operator or customer responsibility. | `unsd-cpc3-fruit-vegetable-services-2025`; `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 211
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 43
+          text: "# Toll manufacture of frozen diced carrots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6258
+              line: 57
+              column: 1
+            end:
+              offset: 6279
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24389"
+      family: "allocation"
+      span:
+        start:
+          offset: 24389
+          line: 411
+          column: 1
+        end:
+          offset: 26063
+          line: 419
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_shared_utilities` | Shared steam, electricity, water and treatment | Use direct submetering and subdivision first. Allocate the remaining shared quantity using a documented physical driver over all loads in the same interval. Use measured thermal duty for shared refrigeration where available. A time-based proxy requires comparable load modes and documented standby and defrost attribution. Reconcile all shares to the supplier meter and report unallocated quantities and uncertainty. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `allocation_rework_and_waste` | Service, physical handover and process losses | Use one paid service reference. The customer handover supplies a material balance, so it receives no second share of service resources. Keep all attributable rejected production, repeat processing and treatment in the cohort burden. Count successful internal rework once at first acceptance and cancel its internal transfers on consolidation. | `unsd-cpc3-fruit-vegetable-services-2025`; `eu-pef-method-2021` |\n| `allocation_peel_disposition` | Carrot peel and raw trim | Distinguish treatment-bound waste from material with verified separate useful function, acceptance and destination. If there is a co-function, subdivide recovery operations first. Justify any shared allocation with the study's method, a relevant physical relationship and a sensitivity check. A waste transfer or possible use alone establishes no co-function or credit. No default share or avoided burden applies. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 211
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 43
+          text: "# Toll manufacture of frozen diced carrots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24389
+              line: 411
+              column: 1
+            end:
+              offset: 24429
+              line: 411
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37269"
+      family: "validation"
+      span:
+        start:
+          offset: 37269
+          line: 452
+          column: 1
+        end:
+          offset: 39571
+          line: 462
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_fee_title_route` | Applicability, title, line and endpoints | Require documented service fee and customer ownership of raw and processed carrots, accepted factory intake, and evidence of the stated site route and release. Exclude jobs whose route, title or gate differs from scope. | `unsd-cpc3-fruit-vegetable-services-2025`; `jrc-fdm-bref-2019` |\n| `validate_unique_denominator` | Reference flow, first release and matched calculation | Check a single reference link and positive measured net accepted kg for the same identified lots used for the attributed numerators. Require tare, contracted dice grade and measured release temperature/state with signed acceptance. Challenge replayed, held, rejected and unresolved lots. | `codex-quick-frozen-vegetables-2022`; `eu-pef-method-2021` |\n| `validate_sanitation_source` | Sanitation chemicals and spent solution | Verify the actual formulation, measured basis and beneficiary interval of every counted supply. Reconcile issue, stock, unused return, reuse, documented loss and destination. Record unresolved differences and missing outlet evidence explicitly. Establish chemical identity and quantity at the measured outlet before recording the corresponding direct release. Use one treatment or discharge path for each spent quantity. | `jrc-fdm-bref-2019` |\n| `validate_balances_and_fates` | Material, water, energy, refrigerant and rejects | Reconcile stocks, measured state, retained moisture, reject/rework history, each residual destination, water routing and utility/charge balance. Investigate unexplained differences against site measurement uncertainty. Require evidence for any transition from waste to useful material or from charge loss to elementary release. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `validate_linkage_and_completeness` | Downstream assembly and open evidence items | Check single service linkage and one count of material supply and treatment. Require native identity compatibility and compatible site records before claiming a complete dataset. Document each unresolved flow, missing quantity, omission or proxy and its coverage effect. | `unsd-cpc3-fruit-vegetable-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 211
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 43
+          text: "# Toll manufacture of frozen diced carrots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37269
+              line: 452
+              column: 1
+            end:
+              offset: 37291
+              line: 452
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_contract_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6258"
+      source_span:
+        start:
+          offset: 7439
+          line: 72
+          column: 1
+        end:
+          offset: 7963
+          line: 72
+          column: 525
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_route_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6258"
+      source_span:
+        start:
+          offset: 7964
+          line: 73
+          column: 1
+        end:
+          offset: 8442
+          line: 73
+          column: 479
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_customer_link"
+      identity_kind: "explicit"
+      unit_id: "normative_6258"
+      source_span:
+        start:
+          offset: 8443
+          line: 74
+          column: 1
+        end:
+          offset: 8918
+          line: 74
+          column: 476
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_shared_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_24389"
+      source_span:
+        start:
+          offset: 24502
+          line: 415
+          column: 1
+        end:
+          offset: 25047
+          line: 415
+          column: 546
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rework_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_24389"
+      source_span:
+        start:
+          offset: 25048
+          line: 416
+          column: 1
+        end:
+          offset: 25540
+          line: 416
+          column: 493
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_peel_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_24389"
+      source_span:
+        start:
+          offset: 25541
+          line: 417
+          column: 1
+        end:
+          offset: 26061
+          line: 417
+          column: 521
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_fee_title_route"
+      identity_kind: "explicit"
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 37364
+          line: 456
+          column: 1
+        end:
+          offset: 37724
+          line: 456
+          column: 361
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_unique_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 37725
+          line: 457
+          column: 1
+        end:
+          offset: 38165
+          line: 457
+          column: 441
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_sanitation_source"
+      identity_kind: "explicit"
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 38166
+          line: 458
+          column: 1
+        end:
+          offset: 38685
+          line: 458
+          column: 520
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_balances_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 38686
+          line: 459
+          column: 1
+        end:
+          offset: 39144
+          line: 459
+          column: 459
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_linkage_and_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 39145
+          line: 460
+          column: 1
+        end:
+          offset: 39569
+          line: 460
+          column: 425
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6258"
+      source_span:
+        start:
+          offset: 6258
+          line: 57
+          column: 1
+        end:
+          offset: 6279
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6258"
+      source_span:
+        start:
+          offset: 6307
+          line: 61
+          column: 1
+        end:
+          offset: 7366
+          line: 68
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24389"
+      source_span:
+        start:
+          offset: 24389
+          line: 411
+          column: 1
+        end:
+          offset: 24429
+          line: 411
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 37269
+          line: 452
+          column: 1
+        end:
+          offset: 37291
+          line: 452
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:dca809b0ad3e237c94c35f1830eb059cce74cbf3f9b1ad084939d276da1d1457"
+  generated_content_sha256: "sha256:d0f192d83ccd8044d0ae77ff38ff05ea8e6862ab1a28a670800a0958ca3d59c4"

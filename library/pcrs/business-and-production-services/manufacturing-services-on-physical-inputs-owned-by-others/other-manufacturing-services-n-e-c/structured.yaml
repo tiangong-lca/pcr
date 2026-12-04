@@ -1,10 +1,788 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88909"
-  title: "Other manufacturing services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c"
+  classification_refs: "CPC 3.0 88909, reference coordinate for separate service classification review"
+  covered_products: "Toll cutting and sewing of customer-owned woven outdoor fabric to make a new, detached replacement canopy made for a specified sun-parasol frame"
+  excluded_products: "Own-account goods, complete parasols, existing-cover repair, frames and their repair, attachment or installation, printing, generic covers, tents, awnings and fixed shade structures"
+  representative_product: "Fabrication service for a finished, independently accepted replacement canopy made to the customer's existing parasol frame pattern"
+  production_route: "Fabric lot receipt and custody, order-specific layout and cutting, sewing and finishing, dimensional and workmanship checks, first accepted detached release"
+  market_state: "Fee-based service complete at first documented workshop-gate acceptance and release of the detached part"
+functional_unit:
+  what: "Completed toll fabrication service for a new detached woven sun-parasol replacement canopy"
+  how_much: "Service for 1 accepted and released finished canopy"
+  how_well: "Meet the order's identified frame pattern or revision, shape, dimensions and tolerances, panel count, vents and sewn interface details where specified, and the specified fabric lot, workmanship and visual acceptance. Record the measured or observed release results."
+  how_long_or_cycle: "One closed job or traceable sublot from accepted fabric intake through first accepted physical release. Reconcile attributable setup, recuts, pre-release rework, failures and residual destinations."
+  reference_flow_link: "completed_canopy_service"
+system_boundary:
+  rules:
+    - rule_id: require_eligible_order
+      applies_to: "service order"
+      rule: "Match the fee agreement, bill or commercial record, identified incoming fabric and release records. Confirm that the fabric was customer property at intake and the newly finished canopy belonged to that customer through release. Evidence of fabric receipt or a published price alone is insufficient."
+      source_ids:
+        - unsd-cpc3-parasol-service-2025
+        - treasure-garden-replacement-canopy-2021
+        - plia-parasols-faq
+    - rule_id: bound_workshop_operations
+      applies_to: "workshop gate"
+      rule: "Include in-scope receipt and inspection, custody, staging, pattern layout, cutting, sewing, finishing, fit verification against the given pattern, final inspection, first detached release, and attributable internal handling, cleanup, recuts, rework and sorting of residues. Separate unrelated workshop activities and excluded stages, including post-release shipping preparation, transport, fitting and service-life impacts."
+      source_ids:
+        - treasure-garden-replacement-canopy-2021
+        - plia-parasols-faq
+        - plia-bespoke-parasol
+    - rule_id: separate_source_and_treatment_links
+      applies_to: "physical exchanges and own-account controls"
+      rule: "Preserve both gross custody and net cloth usage. Reconcile after-lot adjustments, including authorized transfers and stock still held. Link incoming customer cloth production and final waste treatment once each at their declared nodes. Use contract and work records to separate manufacturing services from sales of seller-owned canopies and complete parasols."
+      source_ids:
+        - unsd-cpc3-parasol-service-2025
+        - treasure-garden-replacement-canopy-2021
+boundary_abstraction:
+  declared_starting_condition: "Unused, finished woven outdoor canopy fabric received into the workshop with the customer's title and lot identified, against an approved frame-pattern specification and fee order"
+  starting_condition_role: "Customer-owned physical input from a separately accounted textile supply chain"
+  product_classification_scope: "Fee-based cutting and sewing of a newly finished detached sun-parasol canopy, separately orderable and independently accepted. Determine the service subclass separately under section 1."
+  recursive_input_rule: "Trace cut work, same-job rework and recuts as internal work in progress. Keep unused feedstock and usable returned pieces on the original lot ledger. An existing canopy used as a pattern has no material contribution to the new canopy."
+  upstream_dataset_requirement: "Link actual operator supplies, energy and its waste treatment once. In the combined assessment link the matching customer textile supply once for the mass used or lost, and link each waste treatment at the party responsible for it. Carry usable customer stock separately."
+  disclosure: "Declare fee and title evidence, site and cohort, pattern and accepted canopy IDs, inventory coverage and burden-link nodes, measured and estimated flows, cloth balance, shared-load drivers, and confirmed custody and treatment destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll fabrication service for an accepted detached woven sun-parasol replacement canopy"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "site and job or sublot"
+    - "contract and fee record"
+    - "retained title to main textile and finished canopy"
+    - "fabric lot with fibre and weave plus finish"
+    - "frame model or documented pattern and revision"
+    - "agreed geometry and panel configuration with vents and sewn interfaces where specified plus tolerances and workmanship criteria"
+    - "actual scope and production dates with cohort cutoff"
+    - "unique canopy ID with first accepted release date and receiver plus supporting record"
+    - "reconciliation of intake and stock with residuals"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_accepted_canopies
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count unique new canopies with one linked passed final inspection and one first documented physical release in the cohort. Void duplicate or superseded records. Pending or rejected units, cut panels, recuts and rework events add no reference items."
+  - id: reconcile_net_textile_mass
+    applies_to: "main cloth, accepted cloth and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh fabric net of core, wrapping and other tare in a consistent recorded condition. Weigh the cut main-cloth pieces or use traceable measured evidence that isolates main-cloth mass from thread and trim. Weigh net accepted physical assemblies separately. If mass is derived from area, use measured area and measured lot-specific mass per area under the same condition. Record method, sampling, instrument and uncertainty. Keep stock and residue masses on the same main-cloth basis."
+  - id: match_energy_intervals
+    applies_to: "in-scope equipment and shared shop power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Match actual site electricity to the work and interval included in the cohort. Preserve metered kWh and convert by 1 kWh = 3.6 MJ when the linked dataset requires MJ. Reconcile the metering hierarchy and separate unmetered estimates with their basis and uncertainty."
+process_map:
+  - id: canopy_workshop_fabrication
+    name: "Workshop custody, cutting, sewing, inspection and first release"
+    inclusion: "required"
+    inclusion_condition: "Eligible fee job with retained customer title and accepted detached canopy"
+    role: "Foreground service and distinct physical custody movements, with reconciled operation-level records"
+    quantitative_reference: "1 item of the eligible fabrication service"
+process_inventory:
+  - id: canopy_workshop_fabrication
+    label: "Workshop custody, cutting, sewing, inspection and first release"
+    inputs:
+      product:
+        - row_id: woven_canopy_fabric_in
+          role: "Customer-owned woven outdoor canopy fabric"
+          name: "Finished woven outdoor canopy fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the cloth by identified roll, fibre, weave, finish and lot. Reconcile gross custody including opening stock, receipts, uncut returns and measured closing stock. Use the customer cloth charged to fabrication including cloth lost in rejected work and discarded offcuts, with usable returns or transfers separately reconciled."
+          amount:
+            expression: "Net attributable cloth use divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - treasure-garden-replacement-canopy-2021
+                - plia-bespoke-parasol
+            ranges: []
+        - row_id: polyester_sewing_thread_in
+          role: "Polyester sewing thread"
+          name: "Polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card only when documented polyester thread is issued to the cohort. Reconcile net spool use, including attributable rework, to the site issue record. Record a different actual thread as a distinct exchange."
+          amount:
+            expression: "Net attributable thread use divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - plia-bespoke-parasol
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Where bought from the grid, record region, voltage and attributable load of cutting and sewing equipment and in-scope supporting activities. Include documented setup, idle and rework fractions. Reconcile equipment meters to the allocated part of any shop meter."
+          amount:
+            expression: "Attributable electricity divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_canopy_service
+          role: "First accepted canopy fabrication service"
+          name: "Toll fabrication service for an accepted detached woven sun-parasol replacement canopy"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link each distinct new detached canopy's first accepted physical release to the eligible fee order. This row represents the manufacture billed as a service."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-parasol-service-2025
+                - treasure-garden-replacement-canopy-2021
+            ranges: []
+        - row_id: accepted_canopy_custody_out
+          role: "Accepted new canopy handed over"
+          name: "Finished detached woven sun-parasol replacement canopy"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record physical custody handover and net canopy mass, including sewn-in ancillary inputs and excluding dispatch packaging. Trace main-cloth content separately. Link the same canopy ID to the service output and physical handover."
+          amount:
+            expression: "Sum accepted net canopy mass divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - treasure-garden-replacement-canopy-2021
+                - plia-parasols-faq
+            ranges: []
+        - row_id: unused_woven_cloth_return
+          role: "Uncut cloth returned for continued stock use"
+          name: "Unused finished woven outdoor canopy fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual custody return or authorized usable stock transfer by lot, net mass and recipient. Retain untransferred usable stock in the closing balance."
+          amount:
+            expression: "Confirmed net uncut stock returned or transferred divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - treasure-garden-replacement-canopy-2021
+            ranges: []
+        - row_id: usable_woven_remnant_out
+          role: "Usable measured cut remnant transferred"
+          name: "Reusable cut woven outdoor canopy fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record cut cloth knowingly accepted by the owner or another authorized party for a documented use. Store dimensions, composition, mass, recipient and actual destination separately from discarded pieces and main-cloth content of accepted canopies."
+          amount:
+            expression: "Net usable cut cloth transferred divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: woven_canopy_offcut_waste_out
+          role: "Woven canopy cloth offcut waste"
+          name: "Discarded woven outdoor canopy fabric offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh sorted edge trim and other discarded cut pieces of the declared cloth, including those made in failed attempts. Record who took custody for treatment and the verified treatment route. Record discarded mixed sewn assemblies separately."
+          amount:
+            expression: "Net attributable offcut waste divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: rejected_sewn_canopy_waste_out
+          role: "Discarded sewn canopy reject"
+          name: "Discarded nonconforming sewn parasol canopy"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record intact or partially sewn nonconforming canopies dispatched for treatment. Distinguish their waste mass from the main-cloth content assigned in the cloth balance. Items held for rework remain in work in progress. Keep owner-directed disposal in the same destination ledger."
+          amount:
+            expression: "Net attributable sewn canopy waste divided by the first accepted release count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_shop_loads_causally
+    applies_to: "equipment and shared shop load"
+    rule: "Use direct measurements or attributable job-level records first. Allocate shared machine loads using recorded operating time and an evidenced power or load profile, and shared auxiliary loads using a documented driver for the activity using them. Allocate a measured parent total only after accounting for directly assigned submetered loads. Match driver activity to the same interval, including jobs outside the cohort, and disclose any unsupported portion. Use a count share only after demonstrating comparable load per item in that interval."
+    source_ids: []
+  - rule_id: reconcile_rework_and_failures
+    applies_to: "production attempts, residues and held work"
+    rule: "Keep setup, failed attempts, recuts and rework with the intended eligible job or specification cohort, including closed failures of that cohort. Allocate no output count to them. Document carried work and bring earlier matched burdens into the cohort at closure. If an independently reported cohort has no accepted release, report the failed workload and totals without a per-item result."
+    source_ids: []
+  - rule_id: separate_residual_status
+    applies_to: "reusable stock, usable remnants, rejected parts and waste"
+    rule: "Keep withdrawals and returns of intact customer stock as custody movements. A separately useful cut remnant requires a documented source, recipient, specification and real use. It earns no avoided production credit by default. If a genuine joint output cannot be separated by subdivision, justify a physical relationship before considering another allocation relationship and disclose the method and sensitivity. Assign confirmed or pending treatment responsibility to residuals and account for treatment once; neither a return authorization nor recycling destination proves a co-product."
+    source_ids:
+      - unsd-cpc3-parasol-service-2025
+      - treasure-garden-replacement-canopy-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_release
+      process_id: "canopy_workshop_fabrication"
+      flow_role: "Order eligibility, final inspection and custody release"
+      record_type: "Work order, title and fee record, acceptance checklist and signed handover"
+      raw_fields: "Job and sublot; fee line and ownership terms; site; lot; frame pattern revision; dimensions and tolerances; sewn details; final inspection results; canopy ID; receiver; physical release time; cancellations and holds"
+      collection_method: "Match the signed order and bill to cloth receipts, inspection and dated handover by unique canopy ID. Check status in the release log and resolve duplication."
+      unit: "item"
+      frequency: "Each order, unit and release event"
+      temporal_coverage: "Intake to first physical release, including work spanning the cutoff"
+      site_scope: "Fabricating shop and workshop gate"
+      aggregation_rule: "Count only unique qualifying first releases in the closed cohort"
+      quality_evidence: "Linked fee and title record, approved specification, dated inspection and signed release"
+    - protocol_id: cp_cloth_balance
+      process_id: "canopy_workshop_fabrication"
+      flow_role: "Main cloth custody and consumption; physical output and transferred or returned material evidence"
+      record_type: "Site stock and cut ledger, weight tickets and lot trace"
+      raw_fields: "Lot; fibre and finish; receiving and carry dates; roll tare; gross receipt; opening and closing stock and work in progress; net cut piece mass; accepted embedded cloth and complete canopy mass; unused and usable returns; discarded cut cloth; main-cloth portion of sewn rejects"
+      collection_method: "Weigh on a checked scale or use lot-matched dimensions and measured mass per area with stated uncertainty. Reconcile cutoff stock and transfer records, including recuts, before job closure."
+      unit: "kg"
+      frequency: "Each receipt, issue, cut batch, release or disposition; every cutoff"
+      temporal_coverage: "Opening through closure and signed final stock reconciliation"
+      site_scope: "Material at in-scope shop and its recorded handover"
+      aggregation_rule: "Sum by original lot and mutually exclusive destination within the accepted cohort, keeping gross custody, effective use and net canopy mass distinct"
+      quality_evidence: "Calibrated weight or verified measured area records, verified lot matching, purchaser and recipient receipts"
+    - protocol_id: cp_shop_energy
+      process_id: "canopy_workshop_fabrication"
+      flow_role: "Equipment and shared workshop electricity"
+      record_type: "Meter/bill records, equipment log and allocation calculation"
+      raw_fields: "Meter identity and parent meter; source, region and voltage; times and readings; equipment and operating, setup and idle time; load profile; out-of-scope jobs; periods; assignments and estimates"
+      collection_method: "Match submetered or logged actual equipment use to the cohort work. For shared loads use recorded operating drivers and reconcile direct assignments and remaining meter amounts."
+      unit: "kWh"
+      frequency: "Each lot or metering interval with work logs"
+      temporal_coverage: "Matched actual work interval including setup, rework and justified common load"
+      site_scope: "Workshop, identified equipment and attributable auxiliary scope"
+      aggregation_rule: "Sum nonoverlapping attributed amounts for cohort operations and disclose measured versus estimated shares"
+      quality_evidence: "Read history, equipment time logs, load profile and parent meter balance"
+    - protocol_id: cp_shop_supplies_fate
+      process_id: "canopy_workshop_fabrication"
+      flow_role: "Thread and separately observed ancillary supplies; custody and treatment of residuals"
+      record_type: "Issue log, separate net weight ledger and transfer or treatment receipt"
+      raw_fields: "Actual item ID, material or waste specification; supplying party and owner; issue and return; tare; net mass by stream; affected job; reuse or waste status; receiving party, date and process"
+      collection_method: "Check issue and return records, verify material specification and weigh each confirmed flow. Reconcile destinations and responsibility with the recipient or treatment record."
+      unit: "kg"
+      frequency: "Each issue, return and residual handoff"
+      temporal_coverage: "Included jobs through release, with later confirmation of in-gate residual fate"
+      site_scope: "Workshop exchanges with documented external custody destinations"
+      aggregation_rule: "Aggregate attributable net supply use and outgoing amounts by verified stream and fate without overlap"
+      quality_evidence: "Lot issue tickets, weight records and authorized transfer or final treatment receipts"
+  calculation_rules:
+    - id: accepted_count
+      applies_to: "completed_canopy_service"
+      rule: "N is the number of distinct qualifying canopy IDs with passed inspection and first physical release. Join by stable ID and exclude voided and duplicate records. Select the cohort before summing activity."
+      inputs:
+        - cp_order_release
+      output: "N accepted canopy service units"
+      source_ids:
+        - unsd-cpc3-parasol-service-2025
+    - id: main_cloth_closure
+      applies_to: "Customer main cloth"
+      rule: "Opening unused cloth and work in progress plus receipts must equal closing unused cloth and work in progress plus uncut returns or transfers, usable cut cloth transferred, main cloth in accepted canopies, cloth offcut waste and main cloth in rejected assemblies. Account for segregated waste awaiting dispatch within the waste totals and carry it by fate and lot until treatment is confirmed. Internal transfers cancel. Reconcile measured differences by lot and explain against declared uncertainty. Net cloth use is the accepted embedded cloth plus attributable discarded main cloth after stock and usable transfers are reconciled. For positive net cloth use, divide the main-cloth mass in accepted canopies by net cloth use to report the cohort cloth yield. If a genuine joint use is evidenced, allocate any linked share per section 7."
+      inputs:
+        - cp_cloth_balance
+        - cp_shop_supplies_fate
+      output: "Auditable net cloth use, cloth yield when defined and separate custody totals"
+      source_ids:
+        - treasure-garden-replacement-canopy-2021
+    - id: electricity_assignment
+      applies_to: "grid_electricity_in"
+      rule: "Sum directly assigned electricity and disjoint shares of the remaining shared electricity from the same intervals. For each remaining pool multiply its electricity by the cohort driver's share of the full covered driver total. Document uncovered intervals. Apply a factor of 3.6 only for conversion from kWh to MJ."
+      inputs:
+        - cp_shop_energy
+      output: "Attributable cohort electricity"
+      source_ids: []
+    - id: inventory_per_accepted_canopy
+      applies_to: "All inventory rows"
+      rule: "For positive N, divide each attributable cohort inventory amount by N after custody, stock, work in progress, load attribution and treatment reconciliation. For N equal to zero, retain the recorded job totals and mark the normalized result unavailable. Keep the accepted service count, physical net canopy mass, reusable returns and treatment flows separate."
+      inputs:
+        - accepted_count
+        - main_cloth_closure
+        - electricity_assignment
+        - cp_shop_supplies_fate
+      output: "Per-reference inventory on the first accepted release basis"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_order_trace
+      applies_to: "Applicability and denominator"
+      requirement: "Match fee, title, physical material, specified part, acceptance and custody handover to the same order. Report repeated identifiers, replaced inspections or disputed ownership."
+      evidence: "Executed order, fee record, lot receipts, measured inspection results and signed release"
+    - id: dq_mass_and_fate
+      applies_to: "Material and residuals"
+      requirement: "Use the same recorded measurement condition and reconcile main cloth separately from installed trim or thread. Assess the discrepancy against combined uncertainty. Record actual usable return or fate and resolve unexplained deviations before issuing a dataset."
+      evidence: "Weight checks, area and lot tests where used, stock ledger, threshold rationale and receipts"
+    - id: dq_energy_coverage
+      applies_to: "Workshop utilities"
+      requirement: "Show work times and meter coverage for the same included jobs. Report exclusions, proxy sources, unmeasured periods and shared-load uncertainty. Review importance of excluded or unresolved contributions."
+      evidence: "Work tickets, meter intervals and load-driver reconciliation"
+    - id: dq_no_unfounded_defaults
+      applies_to: "Quantitative values"
+      requirement: "Report actual measured values, transparent attributed estimates, observed absence and unavailable data distinctly. Catalogue options and prices give no default mass, yield, power, treatment mix or service life."
+      evidence: "Site records, calculation and explicitly disclosed gaps"
+validation_rules:
+  - rule_id: validate_service_gate
+    applies_to: "Applicability and reference"
+    rule: "Fail applicability for missing proof of customer title through release or missing separately identifiable manufacturing fee, goods sale, an existing canopy repair, or release only after attachment to the parasol. Verify the item is a finished detached part associated with the stated frame pattern. Where a service code is required, document the separate subclass evidence or report classification as unresolved."
+    source_ids:
+      - unsd-cpc3-parasol-service-2025
+      - treasure-garden-replacement-canopy-2021
+      - plia-parasols-faq
+  - rule_id: validate_count_and_cohort
+    applies_to: "Reference and inventory denominator"
+    rule: "Recompute N from matching unique accepted and released IDs. Require a positive N for a per-item result. Reject mismatched work and gate intervals, duplicate releases and double counting of rework or any nonconforming part. Confirm that held stock and closed failures have explicit disposition."
+    source_ids: []
+  - rule_id: validate_ledger_and_inventory
+    applies_to: "Mass, electricity, and final use or treatment"
+    rule: "Reconcile cloth and work-in-progress balances, attribute meter intervals without overlap, and trace each return and waste dispatch to its verified responsibility. Detect double linkage of upstream customer material or waste treatment. Identify the actual supply and waste flows and verify count support on any service UUID before native dataset release. Mark missing or unresolved evidence and affected checks as incomplete."
+    source_ids: []
+  - rule_id: validate_comparable_use
+    applies_to: "Downstream scope"
+    rule: "Verify workshop-gate conditions, relevant fabric and frame pattern, declared allocation and output acceptance before reuse. Provide actual data coverage and missing or proxy information alongside the check findings."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Workshop-gate background service input for a comparably specified new canopy model, with customer cloth supply and downstream processes linked independently"
+  allowed_use: "Foreground service for one first accepted detached woven canopy under matching fee, title, cloth specification, frame pattern, release criteria and workshop route"
+  excluded_use: "Complete parasol footprint, repair, onsite installation, fabric production, unrelated sewn goods, canopy or frame life, and any inference of safety, durability or native dataset approval"
+  required_metadata: "All section 3 qualifiers, site and period, handoff evidence, source and treatment nodes, flow identities, cohort totals and accepted count"
+  required_quality_disclosure: "Uncertainty, measured and shared electricity, net use and stock reconciliation, treatments and data gaps, data coverage, and validation status"
+  update_trigger: "Change in contract ownership or fee, cloth or frame pattern, parts workflow, acceptance gate, inventory representativeness or treatment responsibility"
+data_sources:
+  - id: "unsd-cpc3-parasol-service-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Division 88 explanatory note](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88)"
+    used_for: "Ownership and fee conditions for identifying a toll manufacturing transaction"
+  - id: "unsd-cpc3-parasol-parts"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 38922](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38922)"
+    used_for: "General umbrella-parts goods subclass title used for comparison"
+  - id: "unsd-cpc21-parasol-parts-isic"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 2.1, printed pp. 75 and 309](https://unstats.un.org/unsd/classifications/unsdclassifications/cpcv21.pdf#page=89)"
+    used_for: "Historical 38922 correspondence to HS heading 66.03 and ISIC Rev. 4 class 3290"
+  - id: "wco-hs2022-chapter66-note2"
+    type: "official_guidance"
+    reference: "[WCO, HS 2022, Chapter 66 Note 2](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1266_2022e.pdf?la=en)"
+    used_for: "Heading 66.03 goods exclusion and separate classification of unfitted textile parts and covers"
+  - id: "unsd-cpc3-made-up-textile-services"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 88215](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88215)"
+    used_for: "Made-up textile article manufacturing service subclass for separate comparison"
+  - id: "treasure-garden-replacement-canopy-2021"
+    type: "handbook"
+    reference: "[Treasure Garden 2021 catalog, printed pp. 80–81 and 138](https://imgdataserver.com/site/docs/EX/EX2021.pdf#page=83)"
+    used_for: "Replacement-canopy-only items keyed to frame specification, including C809 for UCP409 with a customer-owned fabric option, and an order-linked fabric receipt and return workflow. Establishes the route, with fee and title subject to actual order evidence."
+  - id: "plia-parasols-faq"
+    type: "handbook"
+    reference: "[Plia Parasols, Frequently Asked Questions, replacement and bespoke canopy entries](https://pliaparasols.co.uk/pages/frequently-asked-questions)"
+    used_for: "Independent confirmation that a replacement fabric canopy can be ordered without a frame and that bespoke customer-fabric work is offered."
+  - id: "plia-bespoke-parasol"
+    type: "handbook"
+    reference: "[Plia Parasols, Bespoke Parasol](https://pliaparasols.co.uk/products/bespoke-parasol-canopy)"
+    used_for: "Customer textile selection and workshop sewing evidence in a complete-parasol offer. Relevant to operation identification only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6f50c39cfa4bd9d1f6b1bb5375e10ea4b3f7b8435ff12304da98eba728d7ccf0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7851"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7851
+          line: 61
+          column: 1
+        end:
+          offset: 10932
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Unused, finished woven outdoor canopy fabric received into the workshop with the customer's title and lot identified, against an approved frame-pattern specification and fee order |\n| starting_condition_role | Customer-owned physical input from a separately accounted textile supply chain |\n| product_classification_scope | Fee-based cutting and sewing of a newly finished detached sun-parasol canopy, separately orderable and independently accepted. Determine the service subclass separately under section 1. |\n| recursive_input_rule | Trace cut work, same-job rework and recuts as internal work in progress. Keep unused feedstock and usable returned pieces on the original lot ledger. An existing canopy used as a pattern has no material contribution to the new canopy. |\n| upstream_dataset_requirement | Link actual operator supplies, energy and its waste treatment once. In the combined assessment link the matching customer textile supply once for the mass used or lost, and link each waste treatment at the party responsible for it. Carry usable customer stock separately. |\n| disclosure | Declare fee and title evidence, site and cohort, pattern and accepted canopy IDs, inventory coverage and burden-link nodes, measured and estimated flows, cloth balance, shared-load drivers, and confirmed custody and treatment destinations. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `require_eligible_order` | service order | Match the fee agreement, bill or commercial record, identified incoming fabric and release records. Confirm that the fabric was customer property at intake and the newly finished canopy belonged to that customer through release. Evidence of fabric receipt or a published price alone is insufficient. | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq` |\n| `bound_workshop_operations` | workshop gate | Include in-scope receipt and inspection, custody, staging, pattern layout, cutting, sewing, finishing, fit verification against the given pattern, final inspection, first detached release, and attributable internal handling, cleanup, recuts, rework and sorting of residues. Separate unrelated workshop activities and excluded stages, including post-release shipping preparation, transport, fitting and service-life impacts. | `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq`; `plia-bespoke-parasol` |\n| `separate_source_and_treatment_links` | physical exchanges and own-account controls | Preserve both gross custody and net cloth usage. Reconcile after-lot adjustments, including authorized transfers and stock still held. Link incoming customer cloth production and final waste treatment once each at their declared nodes. Use contract and work records to separate manufacturing services from sales of seller-owned canopies and complete parasols. | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 274
+              line: 8
+              column: 70
+          text: "# Toll fabrication of detached woven sun-parasol replacement canopies"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7851
+              line: 61
+              column: 1
+            end:
+              offset: 7872
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19038"
+      family: "allocation"
+      span:
+        start:
+          offset: 19038
+          line: 226
+          column: 1
+        end:
+          offset: 21004
+          line: 234
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_shop_loads_causally` | equipment and shared shop load | Use direct measurements or attributable job-level records first. Allocate shared machine loads using recorded operating time and an evidenced power or load profile, and shared auxiliary loads using a documented driver for the activity using them. Allocate a measured parent total only after accounting for directly assigned submetered loads. Match driver activity to the same interval, including jobs outside the cohort, and disclose any unsupported portion. Use a count share only after demonstrating comparable load per item in that interval. | |\n| `reconcile_rework_and_failures` | production attempts, residues and held work | Keep setup, failed attempts, recuts and rework with the intended eligible job or specification cohort, including closed failures of that cohort. Allocate no output count to them. Document carried work and bring earlier matched burdens into the cohort at closure. If an independently reported cohort has no accepted release, report the failed workload and totals without a per-item result. | |\n| `separate_residual_status` | reusable stock, usable remnants, rejected parts and waste | Keep withdrawals and returns of intact customer stock as custody movements. A separately useful cut remnant requires a documented source, recipient, specification and real use. It earns no avoided production credit by default. If a genuine joint output cannot be separated by subdivision, justify a physical relationship before considering another allocation relationship and disclose the method and sensitivity. Assign confirmed or pending treatment responsibility to residuals and account for treatment once; neither a return authorization nor recycling destination proves a co-product. | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 274
+              line: 8
+              column: 70
+          text: "# Toll fabrication of detached woven sun-parasol replacement canopies"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19038
+              line: 226
+              column: 1
+            end:
+              offset: 19078
+              line: 226
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29295"
+      family: "validation"
+      span:
+        start:
+          offset: 29295
+          line: 263
+          column: 1
+        end:
+          offset: 31113
+          line: 272
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_gate` | Applicability and reference | Fail applicability for missing proof of customer title through release or missing separately identifiable manufacturing fee, goods sale, an existing canopy repair, or release only after attachment to the parasol. Verify the item is a finished detached part associated with the stated frame pattern. Where a service code is required, document the separate subclass evidence or report classification as unresolved. | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq` |\n| `validate_count_and_cohort` | Reference and inventory denominator | Recompute N from matching unique accepted and released IDs. Require a positive N for a per-item result. Reject mismatched work and gate intervals, duplicate releases and double counting of rework or any nonconforming part. Confirm that held stock and closed failures have explicit disposition. | |\n| `validate_ledger_and_inventory` | Mass, electricity, and final use or treatment | Reconcile cloth and work-in-progress balances, attribute meter intervals without overlap, and trace each return and waste dispatch to its verified responsibility. Detect double linkage of upstream customer material or waste treatment. Identify the actual supply and waste flows and verify count support on any service UUID before native dataset release. Mark missing or unresolved evidence and affected checks as incomplete. | |\n| `validate_comparable_use` | Downstream scope | Verify workshop-gate conditions, relevant fabric and frame pattern, declared allocation and output acceptance before reuse. Provide actual data coverage and missing or proxy information alongside the check findings. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 274
+              line: 8
+              column: 70
+          text: "# Toll fabrication of detached woven sun-parasol replacement canopies"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29295
+              line: 263
+              column: 1
+            end:
+              offset: 29317
+              line: 263
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "require_eligible_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7851"
+      source_span:
+        start:
+          offset: 9394
+          line: 78
+          column: 1
+        end:
+          offset: 9839
+          line: 78
+          column: 446
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_workshop_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_7851"
+      source_span:
+        start:
+          offset: 9840
+          line: 79
+          column: 1
+        end:
+          offset: 10402
+          line: 79
+          column: 563
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_source_and_treatment_links"
+      identity_kind: "explicit"
+      unit_id: "normative_7851"
+      source_span:
+        start:
+          offset: 10403
+          line: 80
+          column: 1
+        end:
+          offset: 10930
+          line: 80
+          column: 528
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_shop_loads_causally"
+      identity_kind: "explicit"
+      unit_id: "normative_19038"
+      source_span:
+        start:
+          offset: 19151
+          line: 230
+          column: 1
+        end:
+          offset: 19767
+          line: 230
+          column: 617
+    - pointer: "/allocation_rules/1"
+      rule_id: "reconcile_rework_and_failures"
+      identity_kind: "explicit"
+      unit_id: "normative_19038"
+      source_span:
+        start:
+          offset: 19768
+          line: 231
+          column: 1
+        end:
+          offset: 20242
+          line: 231
+          column: 475
+    - pointer: "/allocation_rules/2"
+      rule_id: "separate_residual_status"
+      identity_kind: "explicit"
+      unit_id: "normative_19038"
+      source_span:
+        start:
+          offset: 20243
+          line: 232
+          column: 1
+        end:
+          offset: 21002
+          line: 232
+          column: 760
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_29295"
+      source_span:
+        start:
+          offset: 29390
+          line: 267
+          column: 1
+        end:
+          offset: 29961
+          line: 267
+          column: 572
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count_and_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_29295"
+      source_span:
+        start:
+          offset: 29962
+          line: 268
+          column: 1
+        end:
+          offset: 30329
+          line: 268
+          column: 368
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_ledger_and_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_29295"
+      source_span:
+        start:
+          offset: 30330
+          line: 269
+          column: 1
+        end:
+          offset: 30842
+          line: 269
+          column: 513
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_comparable_use"
+      identity_kind: "explicit"
+      unit_id: "normative_29295"
+      source_span:
+        start:
+          offset: 30843
+          line: 270
+          column: 1
+        end:
+          offset: 31111
+          line: 270
+          column: 269
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7851"
+      source_span:
+        start:
+          offset: 7851
+          line: 61
+          column: 1
+        end:
+          offset: 7872
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7851"
+      source_span:
+        start:
+          offset: 7900
+          line: 65
+          column: 1
+        end:
+          offset: 9301
+          line: 72
+          column: 257
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19038"
+      source_span:
+        start:
+          offset: 19038
+          line: 226
+          column: 1
+        end:
+          offset: 19078
+          line: 226
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29295"
+      source_span:
+        start:
+          offset: 29295
+          line: 263
+          column: 1
+        end:
+          offset: 29317
+          line: 263
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6f50c39cfa4bd9d1f6b1bb5375e10ea4b3f7b8435ff12304da98eba728d7ccf0"
+  generated_content_sha256: "sha256:f31a8dddfc2000c43a2b58402f0f8295c35b09b2c9d5e049ffabd7d29c832f5e"

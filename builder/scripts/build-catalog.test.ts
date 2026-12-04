@@ -82,6 +82,9 @@ test("catalog generator emits the current material index and complete CPC covera
   assert.ok(materialIndex.pcrs.length > 0);
   assert.ok(materialIndex.pcrs.every((entry) => entry.status !== "scaffold"));
   assert.ok(materialIndex.pcrs.every((entry) => entry.content_maturity !== "empty_scaffold"));
+  const materialIds = new Set(materialIndex.pcrs.map((entry) => entry.id));
+  assert.ok(result.aliases.every((alias) => !materialIds.has(alias.source_pcr_id)),
+    "classification withdrawal must not retire a retained material PCR identity");
   const catalog = checkedCatalog(byPath.get("library/catalog.yaml"));
   assert.equal(
     catalog.pcr_id_aliases.path,
@@ -111,7 +114,7 @@ test("catalog generator emits the current material index and complete CPC covera
     const sourcePcrId = unknownField(leaf, "pcr_id");
     const entry = coverage.entries.find((candidate) => candidate.code === code);
     assert.ok(entry);
-    if (entry.mapping?.pcr_id === sourcePcrId) return [];
+    if (entry.mapping?.pcr_id === sourcePcrId || materialIds.has(String(sourcePcrId))) return [];
     return [{
       source_pcr_id: sourcePcrId,
       source_pcr_path: unknownField(leaf, "pcr_dir"),

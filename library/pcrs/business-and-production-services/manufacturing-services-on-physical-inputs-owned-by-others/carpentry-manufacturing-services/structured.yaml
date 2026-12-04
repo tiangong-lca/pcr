@@ -1,10 +1,1124 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88313"
-  title: "Carpentry manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.carpentry-manufacturing-services"
+  classification_refs: "CPC 3.0 Carpentry manufacturing services, narrower service scope. See manifest and unsd-cpc3-2025."
+  covered_products: "Contract manufacture of unfinished non-fire-rated solid-wood interior door leaves from customer-owned prepared rails, stiles and solid-wood floating panels."
+  excluded_products: "Own-account manufacture for door sales, rough-stock planing as a separate service, panel and veneer manufacture, finishing, composite doors, doors with fitted hardware, frames and thresholds, and site installation."
+  representative_product: "An unfinished solid-wood rail-and-stile interior door leaf made at one named factory to the customer's drawing and released under a documented inspection plan."
+  production_route: "Component identity and condition checks, in-line fitting or profiling where required, rail-and-stile assembly around the floating panels, documented joint adhesive where used, clamping and setting, unfinished surface preparation where required, inspection and first release."
+  market_state: "Completed service at first conforming factory release. The unfinished customer-owned leaf is ready for return before dispatch or downstream work."
+functional_unit:
+  what: "Complete the contracted manufacture of a customer-owned unfinished solid-wood interior door leaf."
+  how_much: "Service for one uniquely identified leaf first accepted to the declared order specification."
+  how_well: "Meet the agreed drawing, component species and grade, finished dimensions and tolerances, flatness and squareness, joint and panel fit, unfinished surface condition, and stated moisture and inspection criteria."
+  how_long_or_cycle: "From documented component intake through first conforming factory release, including attributable setup, rejected work and internal rework. No in-use service period applies."
+  reference_flow_link: "door_leaf_service"
+system_boundary:
+  rules:
+    - rule_id: b_prepared_components
+      applies_to: "door_conversion"
+      rule: "Include intake checks, in-plant moves before release, setup, trial work, and necessary in-line fitting or profiling of prepared parts. Exclude sourcing and preparation of timber, standalone planing, veneer or panel manufacture, drying, treatment, and unrelated woodworking. Verify in-line and co-located work from actual order and equipment records."
+      source_ids:
+        - unsd-cpc3-2025
+        - fpl-door-2006
+    - rule_id: b_assembly_release
+      applies_to: "door_leaf_service; accepted_leaf_return"
+      rule: "Include joint assembly and any documented adhesive use, clamping and setting, pre-release unfinished sanding or fit correction, dust extraction, inspection and rework. End at the first recorded conforming factory release before any coating, hardware fitting, packing for dispatch, installation or use."
+      source_ids:
+        - fpl-door-2006
+        - fpl-wood-adhesive-2021
+        - unsd-cpc3-installation
+    - rule_id: b_custody
+      applies_to: "wood transfers and residues"
+      rule: "Verify fee terms and continuity of customer title. Record distinct quantities and custody for accepted, unused and nonconforming returns and residuals through their measured exit, recipient or on-site treatment. Record any separately commissioned activity at its own boundary."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2008
+        - unsd-cpc3-door-goods
+    - rule_id: b_actual_exchanges
+      applies_to: "door_conversion"
+      rule: "Add each additional attributable supply, waste or environmental release separately when supported by site evidence. Include compressed-air electricity once inside the electrical boundary. For any separately purchased air or other tested utility define its own observed supply boundary. Record emission species or particle fractions and compartments separately where measured."
+      source_ids:
+        - fpl-door-2006
+        - fpl-wood-adhesive-2021
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned, conditioned solid-wood rails, stiles and floating infill panels received and checked under the factory order, ready for fitting and assembly."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower coverage of CPC 3.0 carpentry manufacturing services, limited to the specified fee-based production of the customer's non-fire-rated unfinished solid-wood interior door leaf."
+  recursive_input_rule: "Start with prepared components. Keep in-line preparation, internal rework, salvage reuse and reinspection as events within the same order or uniquely linked recipient order. Carry forward prior attributable burdens once."
+  upstream_dataset_requirement: "Connect upstream wood components to the customer's door product model and operator-purchased energy, adhesive and other attributable supplies to the conversion service. In a combined product model link both once and carry physical losses at their actual quantities."
+  disclosure: "Declare the job and ownership, intake and release gates, route and specification, material and utility measurement coverage, carry-in and carry-out work, defect and rework treatment, residual owner and downstream handoff, and departures from the prescribed route."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacture service for an accepted unfinished solid-wood interior door leaf"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "service order and fee basis"
+    - "custody and customer title for components and assembled leaf"
+    - "site and reporting dates"
+    - "component lots"
+    - species
+    - grade
+    - "actual dimensions and intake moisture"
+    - "drawing revision and door configuration"
+    - "release dimensions"
+    - tolerances
+    - grade
+    - "moisture method and basis"
+    - "unfinished condition"
+    - "interior application"
+    - "non-fire-rated scope and hardware exclusion"
+    - "first release identifier and acceptance record"
+    - "matched release cohort and stock or rework attribution"
+    - "residual owners and routes"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "door_leaf_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count unique orders and leaf identifiers with a first positive release for the specified route. Keep pre-release holds, rejected leaves and duplicate inspections out of Q. One released leaf earns one service item regardless of added work or physical mass."
+  - id: component_measurement
+    applies_to: "Net wood inputs, stocks, returns and outputs"
+    required_property_ref:
+      name: "Mass, dimensions and moisture"
+      uuid: ""
+    required_unit: "kg, mm, %"
+    rule: "Weigh net of packaging and fixtures and measure actual component dimensions at intake or issue. Match measured component species and grade to lot evidence. Document wood moisture method, dry or wet basis, representative sampling by component and lot, and applicable meter corrections. With dry-basis fraction u, oven-dry-equivalent wood mass equals wood net mass divided by (1 + u). With wet-basis fraction w, multiply wood net mass by (1 − w). Convert percentages to fractions. Apply the moisture conversion to the wood component of adhesive-bearing material using separately supported wood mass or wood-moisture evidence. [fpl-door-2006; fpl-wood-moisture-2021]"
+  - id: electrical_energy
+    applies_to: "grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Use metered interval electricity. Integrate measured power over elapsed time if a power trace is used. Convert 1 kWh to 3.6 MJ once when required and retain the source readings."
+  - id: adhesive_mass
+    applies_to: "pvac_adhesive; waste_pvac_adhesive"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use net as-supplied mass of the specified formulation from measured issues, usable returns and stock adjustments. Record formulation identity and solids fraction when a wet/solids reconciliation is needed. Retain actual condition and mass of waste. [fpl-wood-adhesive-2021]"
+  - id: matched_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Sum attributable raw quantities for the same factory and release cohort and divide once by its positive Q. Use scale data for physical transfers and residues irrespective of the item service denominator."
+process_map:
+  - id: door_conversion
+    name: "Door-leaf conversion and first factory release"
+    inclusion: "required"
+    inclusion_condition: "One site and a matched cohort under the declared specification from received components through accepted release, with distinct records for intake, operations, inspection and residuals."
+    role: "foreground"
+    quantitative_reference: "door_leaf_service"
+process_inventory:
+  - id: door_conversion
+    label: "Door-leaf conversion and first factory release"
+    inputs:
+      product:
+        - row_id: rails_in
+          role: "Prepared solid-wood door rail intake"
+          name: "Prepared solid-wood door rail"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual rail count, species, grade, component length, width and thickness, net mass and moisture at intake. Reconcile issues against the rail lot and order."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+                - fpl-wood-moisture-2021
+            ranges: []
+        - row_id: stiles_in
+          role: "Prepared solid-wood door stile intake"
+          name: "Prepared solid-wood door stile"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual stile count, species, grade, dimensions, net mass and moisture at intake. Keep stile lots traceable to the leaf or assembly batch."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+                - fpl-wood-moisture-2021
+            ranges: []
+        - row_id: panels_in
+          role: "Prepared solid-wood floating panel intake"
+          name: "Prepared solid-wood door infill panel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual panel count, species, grade, dimensions, net mass and moisture when accepted. Confirm solid-wood construction and identify the relevant order and panel lot."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+                - fpl-wood-moisture-2021
+            ranges: []
+        - row_id: grid_electricity
+          role: "Metered grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual integrated electricity for in-scope machining, assembly, clamping, extraction, inspection and attributable shared equipment. Reconcile at the supply meter and model another verified source as its own exchange."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-door-2006
+            ranges: []
+        - row_id: pvac_adhesive
+          role: "Water-based PVAc joinery adhesive"
+          name: "Water-based poly(vinyl acetate) wood adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row only when the actual product documentation confirms this formulation. Record net mass issued, usable returns, rework and rejected applications. A different documented product requires a distinct exchange. Verify the adhesive use at joints and the intended floating condition of the panel."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-wood-adhesive-2021
+            ranges: []
+        - row_id: cotton_alumina_sanding_belt
+          role: "Cotton-backed aluminium oxide sanding belt"
+          name: "Cotton-backed aluminium oxide sanding belt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual optional sanding of the matched door leaf consumes a documented cotton-backed aluminium oxide abrasive belt. Identify the whole supplied article by specification and lot and retain its abrasive, backing and bond identity. Keep verified alternative media in their own supply records."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted door-leaf count Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klingspor-ls318-jf-act
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: door_leaf_service
+          role: "Completed toll door-leaf manufacturing service"
+          name: "Toll manufacture service for an accepted unfinished solid-wood interior door leaf"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the completed fee-based service once at first conforming release, linked to the unique leaf and order. The customer-owned physical leaf has a separate custody row."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+            ranges: []
+        - row_id: accepted_leaf_return
+          role: "Accepted unfinished door leaf made available to the customer"
+          name: "Accepted unfinished solid-wood interior door leaf"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass as released, with associated dimensions, condition, mass partition evidence and the custody identifier. Collate handover evidence with the first release while leaving dispatch outside the service operations."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+            ranges: []
+        - row_id: unused_rail_return
+          role: "Unused prepared rails returned"
+          name: "Unused prepared solid-wood door rail"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile unissued or unused rails returned to the owner with receipts, issues and closing stock. Record the actual count, net mass and condition."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: unused_stile_return
+          role: "Unused prepared stiles returned"
+          name: "Unused prepared solid-wood door stile"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile unused stiles by batch and owner at handoff. Preserve net mass and observed condition separately from rails."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: unused_panel_return
+          role: "Unused prepared panels returned"
+          name: "Unused prepared solid-wood door infill panel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual unused panels returned to the owner and tie their count, net mass and condition to the panel lot ledger."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: nonconforming_leaf_return
+          role: "Assembled nonconforming leaf taken back by the owner"
+          name: "Nonconforming unfinished solid-wood interior door leaf"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure owner returns with defect disposition and actual owner acceptance for recovery or other documented use. Exclude these returns from the accepted service count. Use the applicable waste row for a discarded leaf."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+            ranges: []
+        - row_id: clean_offcut_recovery
+          role: "Clean solid-wood offcuts transferred for verified use"
+          name: "Recovered clean solid-wood offcut"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a documented material transfer with confirmed recipient and use. Track net mass, moisture and the residual owner. Stock and internal offcut reuse remain in the wood ledger."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-door-2006
+            ranges: []
+      waste:
+        - row_id: clean_offcut_waste
+          role: "Discarded clean solid-wood offcuts"
+          name: "Clean solid-wood offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh offcuts actually transferred as waste, identify moisture and confirmed treatment, and exclude the amount accounted as recovery or internal reuse."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-door-2006
+                - fpl-wood-moisture-2021
+            ranges: []
+        - row_id: captured_wood_dust_waste
+          role: "Captured clean sanding dust discarded"
+          name: "Captured clean wood sanding dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net collected clean sanding dust only if this separate waste stream exists. Use distinct exchanges for separately measured shavings or different compositions, including adhesive-bearing dust. Reconcile container stock before documenting actual waste handoff."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-door-2006
+                - fpl-wood-moisture-2021
+            ranges: []
+        - row_id: bonded_offcut_waste
+          role: "Discarded adhesive-bearing solid-wood offcuts"
+          name: "Adhesive-bearing solid-wood offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Identify the bonded offcut stream separately, weigh at the observed condition and document its treatment. Record a wood/adhesive partition only with supporting measurements or traceable component and glue records."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-door-2006
+                - fpl-wood-adhesive-2021
+            ranges: []
+        - row_id: rejected_leaf_waste
+          role: "Rejected assembled door leaves sent to waste treatment"
+          name: "Rejected unfinished solid-wood interior door leaf waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for rejected leaves actually removed as waste. Reconcile leaf identifier, disposition, weight, adhesive evidence and treatment receipt to the order. Exclude from Q."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-door-2006
+                - fpl-wood-adhesive-2021
+            ranges: []
+        - row_id: waste_pvac_adhesive
+          role: "Discarded PVAc joinery adhesive"
+          name: "Waste water-based poly(vinyl acetate) wood adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded adhesive from this formulation at documented condition and treatment. Leave adhesives retained in doors or bonded offcuts with those physical streams and record separately any evidenced glue-bearing wastewater."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-wood-adhesive-2021
+            ranges: []
+        - row_id: spent_cotton_alumina_sanding_belt
+          role: "Separately discarded cotton-backed aluminium oxide sanding belt"
+          name: "Separately discarded cotton-backed aluminium oxide sanding belt"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use verified separate net waste mass of the retired media at actual handover. Hold usable media in stock and count mixed receipts once. Do not assign the separately discarded spent belt to the clean wood residue or dust inventory."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted door-leaf count Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klingspor-ls318-jf-act
+            ranges: []
+      elementary:
+        - row_id: wood_dust_to_air
+          role: "Wood dust emitted to outdoor air"
+          name: "Wood dust to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a documented quantity actually emitted to outdoor air. State particle definition, sampling or calculation basis and operating coverage. If particle fractions are distinguished, use distinct exchanges without overlapping counted mass. Exclude captured residues."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-door-2006
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "production orders and shared utilities"
+    rule: "Directly assign measured runs, issues, setup, rework and utilities to causal orders. Submeter shared loads where possible. For remaining shared electricity use synchronized measured load and occupied demand by process state, such as branch airflow and justified electricity response for extraction. Document idle load, users and time window, reconcile assigned totals to the supply meter and report sensitivity."
+    source_ids:
+      - fpl-door-2006
+  - rule_id: a_loss_and_stock
+    applies_to: "cohort and work in progress"
+    rule: "Link prior-period WIP burdens and setup losses, replacement parts used in rework, and failed units to the causal order or a documented common production cohort. Deduct closing WIP and trace its burdens to a future release. Show an order with zero accepted output and retained burdens separately if it cannot be causally attributed to a positive cohort."
+    source_ids:
+      - fpl-door-2006
+  - rule_id: a_custody_and_residuals
+    applies_to: "processed leaf and recovered wood"
+    rule: "Attribute the contracted conversion to the service. Preserve accepted and nonconforming goods and unused components as custody transfers with no second allocation to the customer's leaf. Verify whether a recoverable stream is a transferred material, waste or independent co-product. Subdivide genuine co-product operations where possible and justify any remaining partition with evidence, preserving the underlying physical balance. Apply no assumed avoided-burden credit."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-door-goods
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_stock
+      process_id: "door_conversion"
+      flow_role: "customer material intake, stock and custody"
+      record_type: "Contract, receipts and stock movement ledger"
+      raw_fields: "Contract and fee, input and output owner, shipment and lot ID, component type, species and grade, counts, measured dimensions, gross and tare mass, moisture reading and basis, receipts, issues, returns, conversion state and opening and closing stock or WIP"
+      collection_method: "Join the signed order to received lots, calibrated scale readings, moisture and dimensional checks, and uniquely identified part movements. Record within-site changes in custody separately."
+      unit: "item, kg, mm, %"
+      frequency: "Every receipt and movement; physical reconciliation at cohort close"
+      temporal_coverage: "Matched intake and work for the release cohort including traceable carry-in and closing WIP"
+      site_scope: "Factory receiving, staging and production area"
+      aggregation_rule: "Total by order, lot, component and measured state. Reconcile net quantities and keep rework or internal reuse as linked transfers."
+      quality_evidence: "Signed work order and custody receipts, instrument records, grade evidence, movement and stock reconciliation"
+    - protocol_id: cp_release
+      process_id: "door_conversion"
+      flow_role: "accepted service count and physical leaf release"
+      record_type: "Inspection, rework and first-release register"
+      raw_fields: "Order, unique leaf ID, drawing revision, actual height, width and thickness, tolerances, flatness and squareness, joint and panel fit, grade, moisture method and readings, net mass, defect and rework status, disposition and timestamp"
+      collection_method: "Check leaf against the agreed inspection plan and measure with suitable calibrated tools. Match first authorized approval to the unique leaf record and any reinspection, later shipment or nonconforming return."
+      unit: "item, mm, kg, %"
+      frequency: "Every release event, with sampling only as agreed and documented for individual measures"
+      temporal_coverage: "All attempted and first-released leaves reconciled to the same production and release cohort"
+      site_scope: "Inspection and first release at the factory"
+      aggregation_rule: "Count each first accepted conforming leaf once. Total physical net mass separately and retain all hold and rejection results."
+      quality_evidence: "Signed release and rework register, inspection methods, tolerances, instrument calibration and sampling coverage"
+    - protocol_id: cp_operations
+      process_id: "door_conversion"
+      flow_role: "factory operation and purchased energy"
+      record_type: "Metering and job log"
+      raw_fields: "Meter identifiers and intervals, supply and branch readings, job and machine IDs, load, idle, setup, clamping and rework time, shared extraction and compressor demand indicators"
+      collection_method: "Log time-synchronized meter intervals and reconcile the electricity boundary to the total site supply. For shared loads, measure representative demand by occupied state and document the unmetered share."
+      unit: "kWh, h"
+      frequency: "Each run and metered interval including setup and idle"
+      temporal_coverage: "Entire relevant production and carry-in intervals for the matched cohort"
+      site_scope: "All attributable equipment and auxiliary branches at the declared factory"
+      aggregation_rule: "Sum direct and defensibly attributed readings per cohort once. Reconcile allocation against the measured totals."
+      quality_evidence: "Meter boundary diagram, calibration, timestamps, reconciliation, allocation uncertainties"
+    - protocol_id: cp_adhesive
+      process_id: "door_conversion"
+      flow_role: "adhesive consumption and adhesive-bearing outputs"
+      record_type: "Formulation and issue ledger"
+      raw_fields: "Supplier product and formulation, lot, solids fraction when relevant, issues and usable returns, package tare, opening and closing stock, trial losses, rework, retained solids and adhesive residue or cleaning route"
+      collection_method: "Check actual bill of materials and product documentation. Weigh batches or containers before and after issue, reconcile usable returns and spoiled material, document any partition into bonded leaves, residue and evidenced water or air transfers."
+      unit: "kg, %"
+      frequency: "Every issue, return or discard, plus stock close"
+      temporal_coverage: "All issues and rework linked to the release cohort and its WIP changes"
+      site_scope: "Assembly bench, related storage and clean-up through documented transfer"
+      aggregation_rule: "Compute net formulation used by job and keep documented residue mass and condition. Report gaps instead of assuming solids partition or equal glue application."
+      quality_evidence: "Scale checks, formulation documentation, material reconciliation and waste handover receipts"
+    - protocol_id: cp_abrasive_media
+      process_id: "door_conversion"
+      flow_role: "Abrasive media consumed and retired"
+      record_type: "Machine, purchase, stock and waste transfer records"
+      raw_fields: "Sander and job, actual fitted belt SKU, mineral/backing/bond and dimensions, issue and usable return, condition at opening and closing, observed working time and replacement, verified separate receipt and net mass"
+      collection_method: "Connect actual stock withdrawals, belt charges, maintenance and surrender receipts to the same operation. Confirm actual measured article mass and reconcile heterogeneous shared duties with documented physical support."
+      unit: "kg supplied and kg discarded, retain count or length where recorded"
+      frequency: "Each issue, change, stock cutoff and transfer"
+      temporal_coverage: "Matched cohort and documented useful-life interval for shared belts"
+      site_scope: "Included fitting or sanding and actual receiver"
+      aggregation_rule: "Allocate each whole belt's consumed share over documented use only once. Keep measured separate receiver mass disjoint from mixed waste."
+      quality_evidence: "Supplier specification, logs/stock and receiver evidence"
+    - protocol_id: cp_residuals
+      process_id: "door_conversion"
+      flow_role: "solid residuals, ownership and outdoor air"
+      record_type: "Residue movement and discharge register"
+      raw_fields: "Job and recipient, residual type, clean or adhesive-bearing state, net mass, moisture for wood, opening and closing containers, owner and disposition, return receipt, discharge compartment, measured particle definition and mass or concentration, air volume and monitored operating time"
+      collection_method: "Weigh and segregate streams at removal and reconcile stock to exit receipts. Match measured or otherwise evidenced discharge to manufacturing operations and the actual extraction route."
+      unit: "kg, %, m3, h"
+      frequency: "Every collection and exit; representative emission intervals by state"
+      temporal_coverage: "Matched cohort including stored residues and its attributable emission intervals"
+      site_scope: "Production line, extraction system, site exit and actual receiving or reporting boundary"
+      aggregation_rule: "Sum net residuals by material and verified fate. Keep captured fines and emitted dust distinct and report measurement coverage."
+      quality_evidence: "Calibrated scale and tare, handover documentation, operating and sampling logs, mass-balance residual and uncertainty"
+  calculation_rules:
+    - id: first_release_count
+      applies_to: "door_leaf_service"
+      rule: "Q equals the distinct count of leaf IDs under matched orders with a first conforming factory release for the declared specification. Reworked leaves count on their first conforming release alone. Exclude shipment repeats, unresolved holds, rejects and prior releases. Where Q is zero retain burdens against the causal order or documented loss cohort without a per-item result."
+      inputs:
+        - cp_intake_stock
+        - cp_release
+      output: "positive Q in item, or a logged zero-output cohort"
+      source_ids:
+        - unsd-cpc3-2025
+        - fpl-door-2006
+    - id: dry_wood_balance
+      applies_to: "wood transfers and wood-bearing residuals"
+      rule: "On a common dry-wood basis reconcile opening component and WIP stock plus receipts against accepted and rejected leaves or components handed back, residuals leaving custody, evidenced outdoor wood discharge and closing stock including WIP and retained residues. Track internal reuse as an offsetting movement. Separate water and adhesive mass from wood, give the supported measurement and partition for bonded leaves and mixed residues, and report unresolved balance with uncertainty."
+      inputs:
+        - cp_intake_stock
+        - cp_release
+        - cp_adhesive
+        - cp_residuals
+      output: "dry wood masses and unexplained difference in kg"
+      source_ids:
+        - fpl-door-2006
+        - fpl-wood-moisture-2021
+        - fpl-wood-adhesive-2021
+    - id: adhesive_reconciliation
+      applies_to: "pvac_adhesive; waste_pvac_adhesive"
+      rule: "Assign issued net formulation minus usable returns to the order or matched WIP and reconcile with opening stock plus receipts minus closing usable stock and separately recorded spoilage. Track material used in trials and rework once. Where reconciled on a solids basis, use evidence of actual formulation concentration and separate bonded and discarded solids from documented carrier releases."
+      inputs:
+        - cp_adhesive
+        - cp_intake_stock
+        - cp_residuals
+      output: "attributable formulation mass, evidenced partitions, and unexplained difference in kg"
+      source_ids:
+        - fpl-wood-adhesive-2021
+    - id: electricity_reconciliation
+      applies_to: "grid_electricity"
+      rule: "Sum metered direct loads and measured or justified shared load shares during the relevant states. Include attributable setup, extraction, clamping and rework. Remove submetered amounts from the shared remainder before distributing it. Verify measured and allocated totals for the same meter boundary and window."
+      inputs:
+        - cp_operations
+        - cp_release
+        - cp_intake_stock
+      output: "matched electricity total in kWh and meter reconciliation"
+      source_ids:
+        - fpl-door-2006
+    - id: calc_abrasive_lifetime
+      applies_to: "Actual sanding belt used and retired belt waste"
+      rule: "Reconcile issued belts by actual product to unused returns, unused closing stock, partly used installed stock, and verified retirement. For a shared belt with demonstrated use across orders, attribute its actual measured new mass by the documented causal share of its total supported usable work, for example matched sanding duty when comparable. Keep unresolved life and shares explicit. Use measured separate spent belt net mass at the verified handover. If the belt leaves in a mixed measured transfer, preserve the one verified mixed record. Count no emitted species from the belt's material alone. Normalize the resulting attributable raw amounts once."
+      inputs:
+        - cp_abrasive_media
+        - cp_operations
+        - cp_residuals
+      output: "Attributed supplied whole-belt kg and independently supported separate spent mass kg"
+      source_ids:
+        - klingspor-ls318-jf-act
+    - id: normalize_cohort
+      applies_to: "all inventory rows"
+      rule: "For each measured exchange with its native numerator unit, total the material or energy attributable to the matched cohort as A_i and report A_i / Q once. Carry open WIP separately and keep the service output equal to one item. Report the physical owner transfers independently of the service share."
+      inputs:
+        - first_release_count
+        - dry_wood_balance
+        - adhesive_reconciliation
+        - electricity_reconciliation
+        - cp_residuals
+      output: "exchange quantity per accepted service item"
+      source_ids:
+        - unsd-cpc3-2025
+        - fpl-door-2006
+  data_quality_requirements:
+    - id: dq_custody
+      applies_to: "Contract and transfers"
+      requirement: "Confirm the fee basis and customer’s title from prepared components through the accepted leaf. Check ownership and receiver for each return and waste or recovery exit."
+      evidence: "Signed order and custody terms, lot receipt, release approval and recipient records"
+    - id: dq_specification
+      applies_to: "Intake and release"
+      requirement: "Compare actual component and leaf dimensions, grade, species, moisture method and tolerances with the drawing and order. Audit unique first release, exclusions and disposition of damaged or rejected work."
+      evidence: "Lot grade and inspection records, instrument calibration, drawing revision and signed release register"
+    - id: dq_cohort
+      applies_to: "Matched numerators and denominator"
+      requirement: "Reproduce Q from original accepted IDs. Reconcile material, energy, rework and residual ledgers over the matching site and time coverage, including WIP and job attribution. Record measurement and allocation uncertainty."
+      evidence: "Complete attributed joins, reconciled meters and stocks, logged zero-output orders and sampling coverage"
+    - id: dq_missing
+      applies_to: "Unknown quantities and flows"
+      requirement: "Distinguish measured, calculated, estimated and missing values. Show wood and adhesive balance gaps, missing exchanges, native identity gaps, and any excluded operations with materiality assessment. Use no industry default quantities for this route."
+      evidence: "Raw logs, recipe or formulation documentation, balance residuals and measured data coverage statement"
+validation_rules:
+  - rule_id: v_route_title
+    applies_to: "applicability"
+    rule: "Verify customer ownership of the physical inputs and output, the service agreement, the specified construction and release before finishing or installation. Reject merchant output, the processing of unrelated timber and a different door configuration as evidence for this route."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2008
+      - unsd-cpc3-installation
+      - fpl-door-2006
+  - rule_id: v_count
+    applies_to: "door_leaf_service"
+    rule: "Verify that Q is positive and reproducible from unique first acceptance records and that normalized output is one item. Audit hold, reject, rework and dispatch exceptions against the order."
+    source_ids:
+      - fpl-door-2006
+      - unsd-cpc3-2025
+  - rule_id: v_material
+    applies_to: "wood and adhesive"
+    rule: "Confirm custody and separate dry-wood and adhesive ledgers. Check moisture basis, tare, stock movement, rework, transfer fate and material divides. Investigate balance deviations against documented measurement uncertainty. Retain unresolved quantities as findings."
+    source_ids:
+      - fpl-wood-moisture-2021
+      - fpl-wood-adhesive-2021
+  - rule_id: v_abrasive_media
+    applies_to: "Sanding consumables and distinct fates"
+    rule: "Verify the actual installed abrasive, issue, status and matched share. Ensure spent media and observed mixed or separately received dust and other wastes are counted only at their verified interfaces. Require independently supported outdoor emissions with matching site evidence."
+    source_ids:
+      - klingspor-ls318-jf-act
+  - rule_id: v_meters
+    applies_to: "quantity attribution"
+    rule: "Verify the matching cohort, all attributable meter coverage, shared load basis, count, and numerator conversions before issuing per-item data. Flag duplicates, gap-filled intervals, unmatched WIP, and incomplete real-world measurements or flow identities."
+    source_ids:
+      - fpl-door-2006
+published_dataset_profile:
+  dataset_role: "Secondary dataset for an applicable outsourced door-leaf conversion after site evidence and identity review."
+  downstream_use: "Link one service item to one equivalent accepted leaf in the customer's product system and retain the wood and leaf custody transfers as measured."
+  allowed_use: "One matching unfinished rail-and-stile floating-panel interior door specification, ownership condition and gate."
+  excluded_use: "Whole-door product LCA, site installation or coating, fire-rated or performance certification, other species/grades or configurations without demonstrated fit, and generic manufacturing inputs or yield estimates."
+  required_metadata: "Order and identity qualifiers, site, period, drawings and grade, gate and measurement basis, provenance for each quantity, accepted denominator with WIP and rework, allocations, ownership, and measured residual destinations."
+  required_quality_disclosure: "Measurement coverage, sampled data and uncertainty, meter and inventory reconciliation, loss and missing records, assumptions and native flow limitations. General wood processing observations are insufficient for quantitative transfer."
+  update_trigger: "Change in specification or route, owner, site, meter coverage, residue fate, data quality or supporting flow identity."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 477](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 input and output ownership and fee basis; carpentry subclass and adjacent wood routes."
+  - id: "unsd-isic4-2008"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4, paras. 139–145 and class 1622](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_4_publication_English.pdf)"
+    used_for: "Wooden doors within carpentry manufacture and the distinction between activity classification and the purchase of outsourced processing or goods."
+  - id: "unsd-cpc3-door-goods"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 wooden doors, frames and thresholds goods subclass](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/31622)"
+    used_for: "Classification of the physical door as a good separately from the fee-based service."
+  - id: "unsd-cpc3-installation"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 joinery and carpentry construction services](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/5476), [explanatory notes p. 297](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=297)"
+    used_for: "Boundary of separately supplied building-site carpentry and installation."
+  - id: "fpl-door-2006"
+    type: "literature"
+    reference: "[Hernandez and Wiemann, USDA Forest Products Laboratory FPL-GTR-167, 2006, pp. 7–8, Figs. 20 and 22](https://research.fs.usda.gov/download/treesearch/24553.pdf)"
+    used_for: "Observed solid-wood floating panels and rail-and-stile construction, unfinished condition and defect observations. Evidence of route and inspection context only."
+  - id: "fpl-wood-moisture-2021"
+    type: "handbook"
+    reference: "[Glass and Zelinka, USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, ch. 4](https://research.fs.usda.gov/treesearch/62243)"
+    used_for: "Wood moisture basis and its influence on dimensions, with the dry-basis definition for mass reconciliation."
+  - id: "fpl-wood-adhesive-2021"
+    type: "handbook"
+    reference: "[Frihart and Hunt, USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, ch. 10](https://research.fs.usda.gov/treesearch/62250)"
+    used_for: "Adhesive formulation and bond formation context for actual issue, cure and joint acceptance evidence."
+  - id: "klingspor-ls318-jf-act"
+    type: "literature"
+    reference: "[Klingspor LS 318 JF ACT, Properties and Applications](https://www.klingspor.dk/en/products/belts/ls-318-jf-act)"
+    used_for: "Manufacturer documents resin-bonded aluminium oxide on JF cotton fabric used for sanding wood doors. No amount or lifespan applies without matching use records."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:37910408f1cc83e00507b57166cb55bf882ca9cfbed6bfe24864750512227234"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7872"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7872
+          line: 62
+          column: 1
+        end:
+          offset: 11027
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned, conditioned solid-wood rails, stiles and floating infill panels received and checked under the factory order, ready for fitting and assembly. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower coverage of CPC 3.0 carpentry manufacturing services, limited to the specified fee-based production of the customer's non-fire-rated unfinished solid-wood interior door leaf. |\n| recursive_input_rule | Start with prepared components. Keep in-line preparation, internal rework, salvage reuse and reinspection as events within the same order or uniquely linked recipient order. Carry forward prior attributable burdens once. |\n| upstream_dataset_requirement | Connect upstream wood components to the customer's door product model and operator-purchased energy, adhesive and other attributable supplies to the conversion service. In a combined product model link both once and carry physical losses at their actual quantities. |\n| disclosure | Declare the job and ownership, intake and release gates, route and specification, material and utility measurement coverage, carry-in and carry-out work, defect and rework treatment, residual owner and downstream handoff, and departures from the prescribed route. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_prepared_components | door_conversion | Include intake checks, in-plant moves before release, setup, trial work, and necessary in-line fitting or profiling of prepared parts. Exclude sourcing and preparation of timber, standalone planing, veneer or panel manufacture, drying, treatment, and unrelated woodworking. Verify in-line and co-located work from actual order and equipment records. | unsd-cpc3-2025; fpl-door-2006 |\n| b_assembly_release | door_leaf_service; accepted_leaf_return | Include joint assembly and any documented adhesive use, clamping and setting, pre-release unfinished sanding or fit correction, dust extraction, inspection and rework. End at the first recorded conforming factory release before any coating, hardware fitting, packing for dispatch, installation or use. | fpl-door-2006; fpl-wood-adhesive-2021; unsd-cpc3-installation |\n| b_custody | wood transfers and residues | Verify fee terms and continuity of customer title. Record distinct quantities and custody for accepted, unused and nonconforming returns and residuals through their measured exit, recipient or on-site treatment. Record any separately commissioned activity at its own boundary. | unsd-cpc3-2025; unsd-isic4-2008; unsd-cpc3-door-goods |\n| b_actual_exchanges | door_conversion | Add each additional attributable supply, waste or environmental release separately when supported by site evidence. Include compressed-air electricity once inside the electrical boundary. For any separately purchased air or other tested utility define its own observed supply boundary. Record emission species or particle fractions and compartments separately where measured. | fpl-door-2006; fpl-wood-adhesive-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 65
+          text: "# Toll manufacture of unfinished solid-wood interior door leaves"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7872
+              line: 62
+              column: 1
+            end:
+              offset: 7893
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26695"
+      family: "allocation"
+      span:
+        start:
+          offset: 26695
+          line: 386
+          column: 1
+        end:
+          offset: 28293
+          line: 394
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | production orders and shared utilities | Directly assign measured runs, issues, setup, rework and utilities to causal orders. Submeter shared loads where possible. For remaining shared electricity use synchronized measured load and occupied demand by process state, such as branch airflow and justified electricity response for extraction. Document idle load, users and time window, reconcile assigned totals to the supply meter and report sensitivity. | fpl-door-2006 |\n| a_loss_and_stock | cohort and work in progress | Link prior-period WIP burdens and setup losses, replacement parts used in rework, and failed units to the causal order or a documented common production cohort. Deduct closing WIP and trace its burdens to a future release. Show an order with zero accepted output and retained burdens separately if it cannot be causally attributed to a positive cohort. | fpl-door-2006 |\n| a_custody_and_residuals | processed leaf and recovered wood | Attribute the contracted conversion to the service. Preserve accepted and nonconforming goods and unused components as custody transfers with no second allocation to the customer's leaf. Verify whether a recoverable stream is a transferred material, waste or independent co-product. Subdivide genuine co-product operations where possible and justify any remaining partition with evidence, preserving the underlying physical balance. Apply no assumed avoided-burden credit. | unsd-cpc3-2025; unsd-cpc3-door-goods |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 65
+          text: "# Toll manufacture of unfinished solid-wood interior door leaves"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26695
+              line: 386
+              column: 1
+            end:
+              offset: 26735
+              line: 386
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40517"
+      family: "validation"
+      span:
+        start:
+          offset: 40517
+          line: 429
+          column: 1
+        end:
+          offset: 42287
+          line: 439
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_route_title | applicability | Verify customer ownership of the physical inputs and output, the service agreement, the specified construction and release before finishing or installation. Reject merchant output, the processing of unrelated timber and a different door configuration as evidence for this route. | unsd-cpc3-2025; unsd-isic4-2008; unsd-cpc3-installation; fpl-door-2006 |\n| v_count | door_leaf_service | Verify that Q is positive and reproducible from unique first acceptance records and that normalized output is one item. Audit hold, reject, rework and dispatch exceptions against the order. | fpl-door-2006; unsd-cpc3-2025 |\n| v_material | wood and adhesive | Confirm custody and separate dry-wood and adhesive ledgers. Check moisture basis, tare, stock movement, rework, transfer fate and material divides. Investigate balance deviations against documented measurement uncertainty. Retain unresolved quantities as findings. | fpl-wood-moisture-2021; fpl-wood-adhesive-2021 |\n| v_abrasive_media | Sanding consumables and distinct fates | Verify the actual installed abrasive, issue, status and matched share. Ensure spent media and observed mixed or separately received dust and other wastes are counted only at their verified interfaces. Require independently supported outdoor emissions with matching site evidence. | klingspor-ls318-jf-act |\n| v_meters | quantity attribution | Verify the matching cohort, all attributable meter coverage, shared load basis, count, and numerator conversions before issuing per-item data. Flag duplicates, gap-filled intervals, unmatched WIP, and incomplete real-world measurements or flow identities. | fpl-door-2006 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 65
+          text: "# Toll manufacture of unfinished solid-wood interior door leaves"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40517
+              line: 429
+              column: 1
+            end:
+              offset: 40539
+              line: 429
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_prepared_components"
+      identity_kind: "explicit"
+      unit_id: "normative_7872"
+      source_span:
+        start:
+          offset: 9327
+          line: 77
+          column: 1
+        end:
+          offset: 9754
+          line: 77
+          column: 428
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_assembly_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7872"
+      source_span:
+        start:
+          offset: 9755
+          line: 78
+          column: 1
+        end:
+          offset: 10187
+          line: 78
+          column: 433
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7872"
+      source_span:
+        start:
+          offset: 10188
+          line: 79
+          column: 1
+        end:
+          offset: 10566
+          line: 79
+          column: 379
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_7872"
+      source_span:
+        start:
+          offset: 10567
+          line: 80
+          column: 1
+        end:
+          offset: 11025
+          line: 80
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_26695"
+      source_span:
+        start:
+          offset: 26808
+          line: 390
+          column: 1
+        end:
+          offset: 27291
+          line: 390
+          column: 484
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_loss_and_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_26695"
+      source_span:
+        start:
+          offset: 27292
+          line: 391
+          column: 1
+        end:
+          offset: 27713
+          line: 391
+          column: 422
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody_and_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_26695"
+      source_span:
+        start:
+          offset: 27714
+          line: 392
+          column: 1
+        end:
+          offset: 28291
+          line: 392
+          column: 578
+    - pointer: "/validation_rules/0"
+      rule_id: "v_route_title"
+      identity_kind: "explicit"
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 40612
+          line: 433
+          column: 1
+        end:
+          offset: 40999
+          line: 433
+          column: 388
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 41000
+          line: 434
+          column: 1
+        end:
+          offset: 41255
+          line: 434
+          column: 256
+    - pointer: "/validation_rules/2"
+      rule_id: "v_material"
+      identity_kind: "explicit"
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 41256
+          line: 435
+          column: 1
+        end:
+          offset: 41606
+          line: 435
+          column: 351
+    - pointer: "/validation_rules/3"
+      rule_id: "v_abrasive_media"
+      identity_kind: "explicit"
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 41607
+          line: 436
+          column: 1
+        end:
+          offset: 41975
+          line: 436
+          column: 369
+    - pointer: "/validation_rules/4"
+      rule_id: "v_meters"
+      identity_kind: "explicit"
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 41976
+          line: 437
+          column: 1
+        end:
+          offset: 42285
+          line: 437
+          column: 310
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7872"
+      source_span:
+        start:
+          offset: 7872
+          line: 62
+          column: 1
+        end:
+          offset: 7893
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7872"
+      source_span:
+        start:
+          offset: 7921
+          line: 66
+          column: 1
+        end:
+          offset: 9254
+          line: 73
+          column: 281
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26695"
+      source_span:
+        start:
+          offset: 26695
+          line: 386
+          column: 1
+        end:
+          offset: 26735
+          line: 386
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 40517
+          line: 429
+          column: 1
+        end:
+          offset: 40539
+          line: 429
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:37910408f1cc83e00507b57166cb55bf882ca9cfbed6bfe24864750512227234"
+  generated_content_sha256: "sha256:d953199e75316f14074d4098c86a15a7929d11f9c21eb0631a87cdc24289f9a5"

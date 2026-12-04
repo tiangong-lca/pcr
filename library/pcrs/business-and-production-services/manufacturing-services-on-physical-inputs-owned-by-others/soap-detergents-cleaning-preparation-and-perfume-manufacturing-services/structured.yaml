@@ -1,10 +1,934 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88426"
-  title: "Soap, detergents, cleaning preparation and perfume manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.soap-detergents-cleaning-preparation-and-perfume-manufacturing-services"
+  classification_refs: "CPC 3.0 detergent manufacturing services, narrower. See the manifest and canonical mapping for the classification relation."
+  covered_products: "Paid blending of previously manufactured customer-owned principal physical inputs into one grade of ordinary water-based, non-disinfectant household liquid laundry detergent. Include primary packing only under the same conversion order."
+  excluded_products: "Own-account goods, initial manufacture of principal inputs, packing-only orders, cleaning services, soap, fragrances, other cleaner or detergent forms, disinfectant, pesticidal, medical or biological products and post-release lifecycle activities."
+  representative_product: "Conversion service for one customer-owned grade of finished household liquid laundry detergent at first conforming factory release."
+  production_route: "Segregated receipt, physical blending, inspection, attributable in-scope rework and first release in bulk or after integrated filling and primary packing."
+  market_state: "Approved liquid at first documented conforming factory release under customer title, measured at the actual release condition before outbound loading or shipment."
+functional_unit:
+  what: "Deliver the contracted conversion service for the customer through the first documented conforming factory release of the specified finished liquid."
+  how_much: "Service corresponding to 1 kg of first released net whole liquid at its measured release condition, excluding all packaging and vessel tare."
+  how_well: "Meet the approved order specification for the one declared household grade and the applicable acceptance criteria. Record the specification revision and actual condition, test methods, results, disposition and release authorization."
+  how_long_or_cycle: "From factory receipt to first conforming release for the same order cohort, including attributable setup, cleanout, sampling, in-scope rework and treatment of its residuals. Track later waste-treatment evidence back to the cohort."
+  reference_flow_link: "laundry_detergent_toll_service"
+system_boundary:
+  rules:
+    - rule_id: b_eligibility
+      applies_to: "order and custody"
+      rule: "Verify that the same order establishes continuous customer title to principal inputs and finished liquid, independent evidence of the actual conversion fee and lot genealogy through first conforming factory release authorized by the customer or its designated release authority. Identify every procured input and its responsibility. Processor custody, damage liability, transit risk and fee-only accounting do not establish title. Separate later transport and other bundled non-conversion activities with attributable records. A downstream acceptance alone cannot establish the factory gate."
+      source_ids:
+        - unsd-cpc3-2025
+        - jahen-szse-2020
+    - rule_id: b_work
+      applies_to: "factory activities"
+      rule: "Include attributable receipt and handling, blending, sampling, quality authorization, eligible in-order rework, changeover and cleanout, residual treatment, and primary filling and packing when included in the same order before release. Record every material auxiliary operation. Add each verified additional preparation, utility carrier, packaging component, waste and substance-specific elementary emission as its own exchange where present. Exclude outbound logistics, retail and product use."
+      source_ids:
+        - jahen-szse-2020
+        - aise-hdll-2019
+        - jrc-hdll-pilot
+    - rule_id: b_primary
+      applies_to: "owner and contractor models"
+      rule: "Keep the service quantity and material movement distinct. Document the owner-supplied material and component movements even if their upstream production is modelled by the owner. Attach operator-attributable utility, material and treatment burdens once. Reconcile responsibilities and provider boundaries before linking either model."
+      source_ids:
+        - unsd-cpc3-2025
+        - ec-pef-2021
+    - rule_id: b_fate
+      applies_to: "liquid, pack and wastewater endpoints"
+      rule: "Follow pre-release rejects, unused inputs, cleanout liquid and failed components to internal recovery, held stock, customer transfer, treatment or an actual direct outlet. Segregate concentrated residuals from rinse water when their fates differ. Sewer or tanker transfer is a waste exchange with a provider; model onsite treatment and independently measured or validly quantified outlet emissions where they occur. Trace each named substance, incident or routine sampling window, medium and receiving compartment. Count downstream provider removals and emissions once within that provider boundary."
+      source_ids:
+        - aise-hdll-2019
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Existing, identified, segregated customer-owned principal inputs at factory receipt, and customer-owned primary components for any integrated filling and packing. Capture input state, custody and qualifying carry-in with its accumulated burdens."
+  starting_condition_role: "Foreground receipt-to-first-conforming-release manufacturing service. Link attributable cleanout and residual treatment to the responsible cohort even when its records arrive after release."
+  product_classification_scope: "One paid conversion route for ordinary water-based household liquid laundry detergent within the detergent service subclass. The physical detergent is a separate goods identity."
+  recursive_input_rule: "Same-order unreleased rework and recirculation stay in the corresponding lot ledger and cancel as internal transfers. Upstream manufacture of each received material stays upstream. A returned previously released lot cannot re-enter the release denominator."
+  upstream_dataset_requirement: "Select actual provider-compatible datasets once for contractor-borne goods, utilities and waste treatment. Preserve owner-supplied inputs and packaging in the physical ledger. Link their production burdens once in the owner model, or use a coordinated linked model with equivalent single ownership of those burdens."
+  disclosure: "Declare title and custody, fee and scope, grade, actual pack or bulk release, site and period, verification of first release, measured condition and mass, stock and carryover, and responsibility, geography and coverage for each utility, waste contractor and direct outlet."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll blending service for first released household liquid laundry detergent"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "actual conversion fee and separated non-conversion charges"
+    - "continuing customer title to principal inputs and finished liquid"
+    - "manufacturing site and line"
+    - "reporting interval and order identifiers"
+    - "eligible input condition and lot genealogy"
+    - "one household grade and specification revision"
+    - "bulk or integrated packing"
+    - "release criteria"
+    - "test methods and measured liquid condition"
+    - "unique authorization at first factory release"
+    - "calibrated net liquid mass and tare"
+    - "stock and rework continuity"
+    - "site utility and residual fate coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use 1 kg of whole net liquid at first conforming factory release. Derive the cohort total Q from calibrated net weights or from calibrated gross weights less the measured actual empty vessel or all packaging tare for the same accepted mass. Count first-release lots or disjoint accepted sublots once."
+  - id: compatible_mass
+    applies_to: "release and liquid ledger"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Prefer weighing. If only a measured liquid volume is available, convert it with a measured density for the same lot or validated represented liquid at the corresponding temperature. Retain instrument, method, temperature and uncertainty. Invoice tonnage, nominal fill volumes, active matter, dry mass and shipment records cannot substitute for the measured whole net mass at this gate."
+  - id: separate_numerators
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Keep aggregate receipts, water, power, package and residual numerators in their own units. Express electricity in kWh or convert it using 1 kWh = 3.6 MJ once. Perform cohort assignment before dividing an exchange total once by Q in kg using c_normalize."
+process_map:
+  - id: toll_conversion
+    name: "Receipt, conversion and first factory release"
+    inclusion: "required"
+    inclusion_condition: "Eligible fee-only order with identified customer materials and verified first release. Include pre-release filling only within contract scope."
+    role: "Complete factory service inventory with operations separated in site ledgers"
+    quantitative_reference: "laundry_detergent_toll_service"
+process_inventory:
+  - id: toll_conversion
+    label: "Receipt, conversion and first factory release"
+    inputs:
+      product:
+        - row_id: principal_base
+          role: "Receipt of customer-owned detergent base"
+          name: "Customer-owned liquid laundry detergent base"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this representative physical input only where it matches an actual received preparation. Identify each separately received preparation by lot and physical state before summing its own weighed net receipt."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jahen-szse-2020
+                - aise-hdll-2019
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased electricity"
+          name: "Grid electricity supplied to the conversion line"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Calculate nonoverlapping electricity attributed to the order, including attributable starting, blending, quality, filling and cleaning loads. Preserve the actual supply point and meter boundary."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aise-hdll-2019
+                - ec-pef-2021
+            ranges: []
+        - row_id: service_water
+          role: "Metered factory water input"
+          name: "Supplied process water at factory inlet"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Track source-specific supplied water once. Record separate metered incorporation and cleaning uses within the common-supply ledger, and add separate inlet rows where the actual supply sources differ."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aise-hdll-2019
+            ranges: []
+        - row_id: primary_bottle_body
+          role: "Integrated bottle body input"
+          name: "Customer-owned empty detergent bottle body"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only if charged as part of the same order scope and used for filling before release. Record the actual material and size, tare, quantity and disposition, and connect separate component rows for the rest of the pack."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jahen-szse-2020
+                - aise-hdll-2019
+            ranges: []
+        - row_id: primary_bottle_cap
+          role: "Integrated bottle cap input"
+          name: "Customer-owned detergent bottle cap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the cap independently when present in the integrated pack, with actual material, mass, lot and disposition."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jahen-szse-2020
+                - aise-hdll-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: laundry_detergent_toll_service
+          role: "Quantitative reference service"
+          name: "Toll blending service for first released household liquid laundry detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Quantify the fee-only service by the net mass of the first conforming factory release of the owner’s liquid. The mass expresses service throughput."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - jahen-szse-2020
+            ranges: []
+        - row_id: released_owner_detergent
+          role: "First released customer material"
+          name: "Liquid Detergent"
+          flow_type: "product"
+          flow_ref:
+            uuid: "c1214ed0-28a4-4273-a8c9-a4f29351747a"
+          property_unit: "Mass / kg"
+          description: "Record the physical liquid released to the customer’s account at this gate. Match any later physical handover in the custody ledger without adding another release output. The generic native product identity applies to the physical liquid only. Suitability of the grade, no disinfectant claim, actual condition, packing and title come from the order and release evidence."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - unsd-cpc3-35322
+                - jahen-szse-2020
+            ranges: []
+        - row_id: unused_base_return
+          role: "Unused base returned to the owner"
+          name: "Unused customer-owned liquid laundry detergent base"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When returned unused and still a product, identify the original lot and weigh the net return. Exclude it from first-release mass."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jahen-szse-2020
+            ranges: []
+        - row_id: reject_liquid_return
+          role: "Off-grade liquid returned as material"
+          name: "Off-grade household liquid laundry detergent returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record pre-release off-grade liquid only when the owner confirms receipt as a material. If sent as waste, record its waste transfer instead. Exclude off-grade liquid from first-release mass."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jahen-szse-2020
+                - ec-pef-2021
+            ranges: []
+      waste:
+        - row_id: discarded_detergent_liquid
+          role: "Discarded off-grade liquid"
+          name: "Rejected liquid laundry detergent sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record disposed pre-release off-grade liquid separately from internally reworked stock, non-waste customer returns and dilute factory rinse effluent."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aise-hdll-2019
+                - ec-pef-2021
+            ranges: []
+        - row_id: discarded_bottle_body
+          role: "Discarded bottle body"
+          name: "Rejected empty detergent bottle body sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only discarded bottle bodies at their verified material and treatment destination. Add each additional discarded packaging component as a separate exchange."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aise-hdll-2019
+                - ec-pef-2021
+            ranges: []
+        - row_id: transferred_cleanout_liquid
+          role: "Transferred equipment cleanout wastewater"
+          name: "Liquid-detergent equipment rinse wastewater sent to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Quantify wastewater at the actual sewer or treatment transfer. Keep each disjoint outlet, effluent characteristics, onsite treatment and provider scope traceable."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aise-hdll-2019
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "matched line and shared operations"
+    rule: "Attribute dedicated meter intervals, materials, treatment transfers and lot records directly. After reconciling overlapping parent and submeter readings, allocate shared remainders with measured or validated causal drivers such as equipment load integrated across operating states, metered volume or attributable cleanout events. Include all served operations in the driver denominator, document residual unallocated loads and test material uncertainty. Leave a material unassignable share open for review. The fee and finished-goods value cannot replace physical evidence for utility allocation."
+    source_ids:
+      - ec-pef-2021
+      - jahen-szse-2020
+  - rule_id: a_rework
+    applies_to: "rejects, stock and changeover"
+    rule: "Keep rework inside the original eligible order before first release. Retain its incremental utility, water and treatment burdens. Assign lot-specific setup, cleanout and failed attempts to the responsible release cohort when traceable. Carry quantities and associated exchange vectors for other or unreleased lots with those lots. Close permanently failed orders with their measured losses and burdens in a separate zero-output account. Do not silently distribute failed orders to unrelated released grades or divide by zero."
+    source_ids:
+      - ec-pef-2021
+      - aise-hdll-2019
+  - rule_id: a_outputs
+    applies_to: "customer goods and residues"
+    rule: "The released liquid is a customer material output linked to the custody ledger with no second service burden. Returned owned feed or rejected material is a recorded physical movement. Waste recovery alone earns no substitution credit. If a separately marketable coproduct actually arises, review scope and allocation with justified evidence before using the dataset."
+    source_ids:
+      - unsd-cpc3-2025
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_custody
+      process_id: "toll_conversion"
+      flow_role: "Service, ownership and receipt evidence"
+      record_type: "Order, fee, title and intake ledger"
+      raw_fields: "Site and line, signed order, invoiced conversion fee and bundled charges, principal material and finished title terms, purchaser and custodian, receipt lot and material state, components, calibrated net receipt and timestamps"
+      collection_method: "Link independent fee and title documents to the signed order and reconcile client and contractor records to the same intake, movement and release lots. Separate post-gate delivery terms and actual activity records."
+      unit: "kg, actual invoiced currency"
+      frequency: "Each order, receipt, ownership or custody event"
+      temporal_coverage: "Entire lot lineage and linked payment and custody events"
+      site_scope: "Site intake, controlled storage and order records"
+      aggregation_rule: "Aggregate attributable net receipts by actual preparation and lot. Keep packaging and charges in separate fields."
+      quality_evidence: "Signed order, independent title and fee evidence, matched weigh tickets and lot genealogy"
+    - protocol_id: cp_release
+      process_id: "toll_conversion"
+      flow_role: "Accepted whole-liquid mass"
+      record_type: "Release, acceptance and tared weighing ledger"
+      raw_fields: "Grade, specification revision, bulk or packing variant, release criterion and test result, actual liquid condition and temperature, lot or nonoverlapping sublot, release time and authority, earlier release status, gross and tare or calibrated net, conversion evidence if used, packing scope"
+      collection_method: "Reconcile technical approval and order status with calibrated weights and same-lot actual tare. Where using measured volume, verify measured density and matching temperature. Confirm the first authorized factory gate event before outbound loading. Sum the net first conforming release of each traceable lot or disjoint sublot once for the same grade and bulk or packing variant."
+      unit: "kg, m3, kg/m3, degrees Celsius"
+      frequency: "Each measured and tested lot or accepted sublot at release"
+      temporal_coverage: "Release window and complete prior event history for selected lots"
+      site_scope: "Site release point, scales and quality records"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration and tare tickets, applicable density record, signed test results and timestamped release disposition"
+    - protocol_id: cp_utilities
+      process_id: "toll_conversion"
+      flow_role: "Electricity and factory water"
+      record_type: "Site meters, supply records and operations ledger"
+      raw_fields: "Supply source, parent and child meters, time intervals, opening and closing readings, unit, line activity and load, water purpose, shared driver, responsible cohort"
+      collection_method: "Reconcile utility supply totals and disjoint submeters and match to logs. Distinguish actual intake from separately observed incorporation and wash use within the same water balance. Integrate measured power over actual durations only when needed."
+      unit: "kWh, kW, h, m3"
+      frequency: "Each meter interval and operating state or cleanout event"
+      temporal_coverage: "Site meter intervals covering the complete cohort, earlier accruals and matched stock changes"
+      site_scope: "Line equipment, ancillary and site supply meters"
+      aggregation_rule: "Sum nonoverlapping attributable amounts, carrying earlier burdens with the cohort. Assign shared remainder once and retain any unresolved amount."
+      quality_evidence: "Meter map, calibration, operating logs, supply reconciliation and supported allocation basis"
+    - protocol_id: cp_stock_packing
+      process_id: "toll_conversion"
+      flow_role: "Stock, rework, physical transfers and packaging"
+      record_type: "Physical balances and movement ledger"
+      raw_fields: "Opening and closing raw and work-in-progress stock, lot and parent lot, net liquid amounts, transfers, samples, rejected quantity and disposition, package component counts and tare, accumulated exchange vectors, pack variant"
+      collection_method: "Trace holds, splits and same-order rework by batch. Weigh liquid separately from component quantities, and reconcile component receipts, returns, samples, fitted units and rejects by actual component."
+      unit: "kg, component count"
+      frequency: "Each movement or return and opening and closing count"
+      temporal_coverage: "Full cohort and period boundary inventories"
+      site_scope: "Storage and conversion line, packing point and on-site hold areas"
+      aggregation_rule: "Reconcile liquid and each pack component separately. Cancel internal movements and keep amounts and accumulated burdens with held stock."
+      quality_evidence: "Batch trace and calibrated weights, packaging count and tare checks, dated inventory and inventory burden ledger"
+    - protocol_id: cp_residual_fates
+      process_id: "toll_conversion"
+      flow_role: "Waste transfer and direct emissions"
+      record_type: "Waste transfer, treatment and outlet ledger"
+      raw_fields: "Source lot or responsible cleanout, segregated residual type, waste quantity, characteristics and route, discharge flow, named pollutant and concentration or measured load, date, method, detection limit, outlet, receiving medium, receiver acceptance and provider scope"
+      collection_method: "Reconcile containment and external transfers using calibrated measurements and receiving records. Link applicable flow and sampling intervals at the actual direct outlet. Review treatment boundaries, background signals and detection limits."
+      unit: "kg, m3, kg/m3"
+      frequency: "Each separately tracked event or quantified outlet interval"
+      temporal_coverage: "Cohort-attributable events, including later treatment proof"
+      site_scope: "Factory cleanout, segregation and onsite treatment, outfalls and custody handover"
+      aggregation_rule: "Sum disjoint quantities per actual fate and independently quantified emission. Keep waste-provider and direct-outlet boundaries distinct."
+      quality_evidence: "Waste receipts and treatment confirmation, sampling methods and complete outlet and interval coverage"
+  calculation_rules:
+    - id: c_gate_net
+      applies_to: "laundry_detergent_toll_service, released_owner_detergent"
+      rule: "Q is the sum of net whole-liquid mass from unique first qualifying releases linked to one grade, one bulk or primary packing variant and eligible orders. Use actual measured net or gross less corresponding actual tare. If converted from volume, net mass equals measured liquid volume multiplied by density at the matching temperature after unit reconciliation. Require finite positive Q."
+      inputs:
+        - cp_order_custody
+        - cp_release
+        - cp_stock_packing
+      output: "Matched first-release Q in kg"
+      source_ids:
+        - jahen-szse-2020
+    - id: c_stock_close
+      applies_to: "liquid and each packaging component"
+      rule: "For the matched cohort, compare opening stock plus receipts and actual liquid incorporation with closing stock, accepted transfers, other transfers, consumption where appropriate, samples, and quantified residual fates. For the pack balance, count fitted components as leaving stock, including components on accepted units. Compare packaging in component counts or mass with verified same-component conversion. Carry opening and closing burdens by lot. Attribute cleaning water and effluent separately from product mass or reconcile explicitly with a common mass basis. Report the residual difference and measurement uncertainty. Avoid counting internal rework, spills or recovered material twice."
+      inputs:
+        - cp_order_custody
+        - cp_release
+        - cp_utilities
+        - cp_stock_packing
+        - cp_residual_fates
+      output: "Liquid and component closure, dispositions, carryover and uncertainty"
+      source_ids:
+        - aise-hdll-2019
+        - ec-pef-2021
+    - id: c_utility_total
+      applies_to: "grid_electricity, service_water"
+      rule: "Add disjoint direct measurements and the attributable share of reconciled common supply. A shared pool's attributable portion equals the measured remainder times the matched driver share over the full served pool. Where already measured as electricity, do not multiply by time. Keep incorporation and cleaning water separate in the use ledger and reconcile both to intake."
+      inputs:
+        - cp_utilities
+        - cp_stock_packing
+      output: "Attributable electricity and water in their reporting units"
+      source_ids:
+        - aise-hdll-2019
+        - ec-pef-2021
+    - id: c_fate_totals
+      applies_to: "waste transfers and direct outlet emissions"
+      rule: "Sum net quantities by actual fate. Where concentration is used for a direct measured pollutant, multiply representative concentration by the linked discharged volume over the same interval and convert to mass using compatible units. Avoid multiplying a reported integrated load. Keep diagnostic aggregate properties in the evidence ledger and do not report them as separate substance emissions unless supported by the applicable inventory method."
+      inputs:
+        - cp_residual_fates
+      output: "Separate waste exchanges and substantiated substance loads by medium"
+      source_ids:
+        - ec-pef-2021
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "After reconciliation and assignment, A_i is the total attributable amount of exchange i. Divide A_i by Q once. The service and released liquid each use Q as their measured numerator for their respective roles. The latter is counted only in the physical balance. Retain the row's own numerator unit."
+      inputs:
+        - cp_release
+        - c_gate_net
+        - c_stock_close
+        - c_utility_total
+        - c_fate_totals
+      output: "Exchange quantity per 1 kg reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_order
+      applies_to: "conversion eligibility"
+      requirement: "Verify the actual fee independently of custody and continuous title for inputs and finished liquid. Record purchased auxiliary supplies and isolate post-gate charges and operations that are bundled."
+      evidence: "Signed terms, matched actual invoices and records of physical custody, charge scope and title"
+    - id: dq_release
+      applies_to: "reference mass and grade"
+      requirement: "Require positive matched net mass, one specification revision and one bulk or primary packing variant for the cohort, documented actual liquid condition and first factory release authorization. Reconcile scales, tare or density with the same lot and check for duplicate or overlapping releases."
+      evidence: "Calibration, scale records, tare or density proof, tests and first-release authorization"
+    - id: dq_balance
+      applies_to: "physical and utility coverage"
+      requirement: "Preserve stock and accumulated burdens by lot. Review unbalanced liquid and pack totals against measurement uncertainty, verify disjoint meter boundaries and justify shared drivers. Retain unreleased lot and failed order records."
+      evidence: "On-site inventory counts, reconciled stock and submeter ledgers, evidence of residue and quantified measurement uncertainty"
+    - id: dq_fates
+      applies_to: "treatment, discharge and completeness"
+      requirement: "Verify actual waste destination, provider service limits and direct outlet evidence. Mark unsupported coverage incomplete and leave missing quantities unfilled. Record justified nondetect treatment with measurement method and detection limit."
+      evidence: "Receipt and treatment records, outlet flow and sampling logs, scope and support for zero or absence"
+validation_rules:
+  - rule_id: v_eligibility
+    applies_to: "study scope and service eligibility"
+    rule: "Reject paid but out-of-scope activity, own-account product or evidence of processor ownership of a principal input or the finished liquid. Hold the model incomplete if order, actual fee, continuing title, matching material genealogy or factory release evidence is missing. Document the kind of packaging included."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-35322
+      - unsd-isic4-2023
+      - jahen-szse-2020
+  - rule_id: v_mass
+    applies_to: "laundry_detergent_toll_service"
+    rule: "Require the sole quantitative reference to be 1 kg of service throughput based on finite positive Q of conforming net liquid. Verify first releases and actual condition, lot tests, calibrated values, measured tare and unit compatibility. The separately identified customer material output uses the same net quantity. Verify that a later physical handover did not change the release amount or create another release event."
+    source_ids:
+      - jahen-szse-2020
+  - rule_id: v_cohort
+    applies_to: "stocks, utilities and residuals"
+    rule: "Verify input, custody transfer, residual, package, meter and treatment linkage to the same cohort. Check opening and closing amounts and burdens, rejected material, internal rework, and zero-output disposition. Keep missing major burdens and unexplained imbalances outside claims of complete coverage."
+    source_ids:
+      - aise-hdll-2019
+      - ec-pef-2021
+  - rule_id: v_overlap
+    applies_to: "supply, service, owner and treatment models"
+    rule: "Verify link coverage for actual supply, operator work and waste treatment. Check the client's purchased preparations and packaging are burdened once. For each waste and emission verify fate, destination and whether the chosen provider already carries the burden. Include any actual additional material exchange, or record incomplete coverage."
+    source_ids:
+      - ec-pef-2021
+      - unsd-cpc3-2025
+  - rule_id: v_limits
+    applies_to: "approval and transferability"
+    rule: "Report performed and skipped checks, unsupported quantity and flow identities, provider compatibility and limits. Confirm that no pilot default, aggregate cradle-to-grave dataset, commercial fee or reported shipment quantity substitutes for measured foreground observations."
+    source_ids:
+      - jahen-szse-2020
+      - aise-hdll-2019
+      - jrc-hdll-pilot
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Integrate the independently qualified site conversion contribution in the customer model with single attribution of each owner-supplied input, package, utility and treatment burden."
+  allowed_use: "An eligible paid conversion order with a comparable one-grade liquid state, process stages, first factory release, bulk or packing variant, units, site or representative production region, and time period."
+  excluded_use: "Whole detergent product footprint, equivalent cleaning outcomes or use per wash, product claims, own-account goods, other formulation or packing routes, or post-gate transport or use."
+  required_metadata: "Order and release scope, actual fee and title basis, quantified net mass and tare, liquid grade and condition, site and time, integrated package type, custody, meter coverage, responsibilities, stock and residual fate."
+  required_quality_disclosure: "Measurement uncertainty and balance differences, shared attribution, meter and outlet coverage, current compatible native flows and provider links, missing or excluded datasets and justified zeros. Public sources give no cohort-specific inventory ranges for inputs, yield, electricity, water, packing losses or wastewater."
+  update_trigger: "Fees, procurement or title, grade or conversion route, part of packing covered, first-release rule, mass or tare method, utility or waste provider, or actual treatment or outfall changes."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 478](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Subclass 88426, Division 88's third-party physical input and output ownership boundary and service fee valuation."
+  - id: "unsd-cpc3-35322"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 subclass 35322](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/35322)"
+    used_for: "The separate detergent and washing preparation goods identity."
+  - id: "unsd-isic4-2023"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 2023](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2023)"
+    used_for: "Activity classification for manufacture of liquid washing preparations and detergents."
+  - id: "jahen-szse-2020"
+    type: "literature"
+    reference: "[Jahen Household Products, response to Shenzhen Stock Exchange review inquiries, printed pp. 65–67, 70, 79 and 115](https://reportdocs.static.szse.cn/UpFiles/rasinfodisc/RAS_00017497C650C63FEF9F2048C944383F.pdf)"
+    used_for: "First-party record of fulfilled fee-only liquid detergent orders with principal inputs and packaging supplied by the customer, separate soap procurement and separately described transport risk."
+  - id: "aise-hdll-2019"
+    type: "method_factor"
+    reference: "[A.I.S.E., final pilot PEFCR for household heavy duty liquid laundry detergents, v1.2, September 2019, sections VI.1 and VI.3–VI.6](https://www.detergentseurope.eu/wp-content/uploads/2026/06/aise-pef-category-rules.pdf)"
+    used_for: "Historical product study context for factory mixing, power and water, packaging, distribution and waste boundaries. Supplies no defaults or compliance basis for this service."
+  - id: "jrc-hdll-pilot"
+    type: "dataset"
+    reference: "[European Commission Joint Research Centre, household heavy duty liquid laundry detergent representative product, EF 2.0](https://eplca.jrc.ec.europa.eu/EF-node/showProcess.xhtml?stock=EF2_0_representative_products&uuid=2ad6f995-9032-4480-83aa-4ce379fbeaec&version=01.01.000)"
+    used_for: "Illustrates a distinct aggregated European market product with a full lifecycle and use-phase reference. No values from this dataset are adopted."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "General inventory coverage and subdivision before supported physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:798e53f30061ad29e6ee70f05cdd4fc47c6c41a9decf26bf4745b8e2f3266c5b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7801"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7801
+          line: 60
+          column: 1
+        end:
+          offset: 11952
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing, identified, segregated customer-owned principal inputs at factory receipt, and customer-owned primary components for any integrated filling and packing. Capture input state, custody and qualifying carry-in with its accumulated burdens. |\n| starting_condition_role | Foreground receipt-to-first-conforming-release manufacturing service. Link attributable cleanout and residual treatment to the responsible cohort even when its records arrive after release. |\n| product_classification_scope | One paid conversion route for ordinary water-based household liquid laundry detergent within the detergent service subclass. The physical detergent is a separate goods identity. |\n| recursive_input_rule | Same-order unreleased rework and recirculation stay in the corresponding lot ledger and cancel as internal transfers. Upstream manufacture of each received material stays upstream. A returned previously released lot cannot re-enter the release denominator. |\n| upstream_dataset_requirement | Select actual provider-compatible datasets once for contractor-borne goods, utilities and waste treatment. Preserve owner-supplied inputs and packaging in the physical ledger. Link their production burdens once in the owner model, or use a coordinated linked model with equivalent single ownership of those burdens. |\n| disclosure | Declare title and custody, fee and scope, grade, actual pack or bulk release, site and period, verification of first release, measured condition and mass, stock and carryover, and responsibility, geography and coverage for each utility, waste contractor and direct outlet. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_eligibility | order and custody | Verify that the same order establishes continuous customer title to principal inputs and finished liquid, independent evidence of the actual conversion fee and lot genealogy through first conforming factory release authorized by the customer or its designated release authority. Identify every procured input and its responsibility. Processor custody, damage liability, transit risk and fee-only accounting do not establish title. Separate later transport and other bundled non-conversion activities with attributable records. A downstream acceptance alone cannot establish the factory gate. | unsd-cpc3-2025; jahen-szse-2020 |\n| b_work | factory activities | Include attributable receipt and handling, blending, sampling, quality authorization, eligible in-order rework, changeover and cleanout, residual treatment, and primary filling and packing when included in the same order before release. Record every material auxiliary operation. Add each verified additional preparation, utility carrier, packaging component, waste and substance-specific elementary emission as its own exchange where present. Exclude outbound logistics, retail and product use. | jahen-szse-2020; aise-hdll-2019; jrc-hdll-pilot |\n| b_primary | owner and contractor models | Keep the service quantity and material movement distinct. Document the owner-supplied material and component movements even if their upstream production is modelled by the owner. Attach operator-attributable utility, material and treatment burdens once. Reconcile responsibilities and provider boundaries before linking either model. | unsd-cpc3-2025; ec-pef-2021 |\n| b_fate | liquid, pack and wastewater endpoints | Follow pre-release rejects, unused inputs, cleanout liquid and failed components to internal recovery, held stock, customer transfer, treatment or an actual direct outlet. Segregate concentrated residuals from rinse water when their fates differ. Sewer or tanker transfer is a waste exchange with a provider; model onsite treatment and independently measured or validly quantified outlet emissions where they occur. Trace each named substance, incident or routine sampling window, medium and receiving compartment. Count downstream provider removals and emissions once within that provider boundary. | aise-hdll-2019; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 9
+              column: 1
+            end:
+              offset: 337
+              line: 9
+              column: 57
+          text: "# Toll manufacture of household liquid laundry detergent"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7801
+              line: 60
+              column: 1
+            end:
+              offset: 7822
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21533"
+      family: "allocation"
+      span:
+        start:
+          offset: 21533
+          line: 273
+          column: 1
+        end:
+          offset: 23395
+          line: 283
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n### Allocation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | matched line and shared operations | Attribute dedicated meter intervals, materials, treatment transfers and lot records directly. After reconciling overlapping parent and submeter readings, allocate shared remainders with measured or validated causal drivers such as equipment load integrated across operating states, metered volume or attributable cleanout events. Include all served operations in the driver denominator, document residual unallocated loads and test material uncertainty. Leave a material unassignable share open for review. The fee and finished-goods value cannot replace physical evidence for utility allocation. | ec-pef-2021; jahen-szse-2020 |\n| a_rework | rejects, stock and changeover | Keep rework inside the original eligible order before first release. Retain its incremental utility, water and treatment burdens. Assign lot-specific setup, cleanout and failed attempts to the responsible release cohort when traceable. Carry quantities and associated exchange vectors for other or unreleased lots with those lots. Close permanently failed orders with their measured losses and burdens in a separate zero-output account. Do not silently distribute failed orders to unrelated released grades or divide by zero. | ec-pef-2021; aise-hdll-2019 |\n| a_outputs | customer goods and residues | The released liquid is a customer material output linked to the custody ledger with no second service burden. Returned owned feed or rejected material is a recorded physical movement. Waste recovery alone earns no substitution credit. If a separately marketable coproduct actually arises, review scope and allocation with justified evidence before using the dataset. | unsd-cpc3-2025; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 9
+              column: 1
+            end:
+              offset: 337
+              line: 9
+              column: 57
+          text: "# Toll manufacture of household liquid laundry detergent"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21533
+              line: 273
+              column: 1
+            end:
+              offset: 21573
+              line: 273
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34041"
+      family: "validation"
+      span:
+        start:
+          offset: 34041
+          line: 316
+          column: 1
+        end:
+          offset: 36250
+          line: 326
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | study scope and service eligibility | Reject paid but out-of-scope activity, own-account product or evidence of processor ownership of a principal input or the finished liquid. Hold the model incomplete if order, actual fee, continuing title, matching material genealogy or factory release evidence is missing. Document the kind of packaging included. | unsd-cpc3-2025; unsd-cpc3-35322; unsd-isic4-2023; jahen-szse-2020 |\n| v_mass | laundry_detergent_toll_service | Require the sole quantitative reference to be 1 kg of service throughput based on finite positive Q of conforming net liquid. Verify first releases and actual condition, lot tests, calibrated values, measured tare and unit compatibility. The separately identified customer material output uses the same net quantity. Verify that a later physical handover did not change the release amount or create another release event. | jahen-szse-2020 |\n| v_cohort | stocks, utilities and residuals | Verify input, custody transfer, residual, package, meter and treatment linkage to the same cohort. Check opening and closing amounts and burdens, rejected material, internal rework, and zero-output disposition. Keep missing major burdens and unexplained imbalances outside claims of complete coverage. | aise-hdll-2019; ec-pef-2021 |\n| v_overlap | supply, service, owner and treatment models | Verify link coverage for actual supply, operator work and waste treatment. Check the client's purchased preparations and packaging are burdened once. For each waste and emission verify fate, destination and whether the chosen provider already carries the burden. Include any actual additional material exchange, or record incomplete coverage. | ec-pef-2021; unsd-cpc3-2025 |\n| v_limits | approval and transferability | Report performed and skipped checks, unsupported quantity and flow identities, provider compatibility and limits. Confirm that no pilot default, aggregate cradle-to-grave dataset, commercial fee or reported shipment quantity substitutes for measured foreground observations. | jahen-szse-2020; aise-hdll-2019; jrc-hdll-pilot |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 9
+              column: 1
+            end:
+              offset: 337
+              line: 9
+              column: 57
+          text: "# Toll manufacture of household liquid laundry detergent"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34041
+              line: 316
+              column: 1
+            end:
+              offset: 34063
+              line: 316
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_7801"
+      source_span:
+        start:
+          offset: 9612
+          line: 77
+          column: 1
+        end:
+          offset: 10277
+          line: 77
+          column: 666
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7801"
+      source_span:
+        start:
+          offset: 10278
+          line: 78
+          column: 1
+        end:
+          offset: 10857
+          line: 78
+          column: 580
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_primary"
+      identity_kind: "explicit"
+      unit_id: "normative_7801"
+      source_span:
+        start:
+          offset: 10858
+          line: 79
+          column: 1
+        end:
+          offset: 11267
+          line: 79
+          column: 410
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7801"
+      source_span:
+        start:
+          offset: 11268
+          line: 80
+          column: 1
+        end:
+          offset: 11950
+          line: 80
+          column: 683
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21533"
+      source_span:
+        start:
+          offset: 21668
+          line: 279
+          column: 1
+        end:
+          offset: 22347
+          line: 279
+          column: 680
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_21533"
+      source_span:
+        start:
+          offset: 22348
+          line: 280
+          column: 1
+        end:
+          offset: 22950
+          line: 280
+          column: 603
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_21533"
+      source_span:
+        start:
+          offset: 22951
+          line: 281
+          column: 1
+        end:
+          offset: 23393
+          line: 281
+          column: 443
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_34041"
+      source_span:
+        start:
+          offset: 34136
+          line: 320
+          column: 1
+        end:
+          offset: 34575
+          line: 320
+          column: 440
+    - pointer: "/validation_rules/1"
+      rule_id: "v_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_34041"
+      source_span:
+        start:
+          offset: 34576
+          line: 321
+          column: 1
+        end:
+          offset: 35061
+          line: 321
+          column: 486
+    - pointer: "/validation_rules/2"
+      rule_id: "v_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_34041"
+      source_span:
+        start:
+          offset: 35062
+          line: 322
+          column: 1
+        end:
+          offset: 35442
+          line: 322
+          column: 381
+    - pointer: "/validation_rules/3"
+      rule_id: "v_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_34041"
+      source_span:
+        start:
+          offset: 35443
+          line: 323
+          column: 1
+        end:
+          offset: 35877
+          line: 323
+          column: 435
+    - pointer: "/validation_rules/4"
+      rule_id: "v_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_34041"
+      source_span:
+        start:
+          offset: 35878
+          line: 324
+          column: 1
+        end:
+          offset: 36248
+          line: 324
+          column: 371
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7801"
+      source_span:
+        start:
+          offset: 7801
+          line: 60
+          column: 1
+        end:
+          offset: 7822
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7801"
+      source_span:
+        start:
+          offset: 7850
+          line: 64
+          column: 1
+        end:
+          offset: 9519
+          line: 71
+          column: 290
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21533"
+      source_span:
+        start:
+          offset: 21533
+          line: 273
+          column: 1
+        end:
+          offset: 21573
+          line: 273
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34041"
+      source_span:
+        start:
+          offset: 34041
+          line: 316
+          column: 1
+        end:
+          offset: 34063
+          line: 316
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:798e53f30061ad29e6ee70f05cdd4fc47c6c41a9decf26bf4745b8e2f3266c5b"
+  generated_content_sha256: "sha256:c2e167b3fae0a25a824d1675d8f3e86981c8cad971f8b28072174e7208a98222"

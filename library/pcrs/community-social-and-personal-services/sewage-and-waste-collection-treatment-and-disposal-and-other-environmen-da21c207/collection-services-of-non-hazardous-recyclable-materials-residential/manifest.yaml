@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-non-hazardous-recyclable-materials-residential
 title:
-  en-US: "Collection services of non-hazardous recyclable materials, residential"
-  zh-CN: null
-status: scaffold
+  en-US: Scheduled single-stream curbside collection of household dry recyclables
+  zh-CN: 居民干式可回收物定期路边单流收集服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,92 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94221"
-    title: "Collection services of non-hazardous recyclable materials, residential"
-    mapping_type: exact
+    title: Collection services of non-hazardous recyclable materials, residential
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: >-
+      No native product flow has been verified for the scheduled residential single-stream
+      curbside collection service quantified by net accepted kilograms as received. The physical collected
+      waste, a sorted material, a vehicle-distance service and a waste treatment service cannot establish this
+      product flow. Mass and its kg unit group were independently verified from native source records.
+  measurement_support:
+    status: verified_original_xml
+    source: "tiangong-lca/data@a55b302e1ca1bf190e4c412c74e046e2d54d32f6"
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    flow_property_sha256: 8fed3fee7b905fe5eb1099880810842f32226966bad658cf25c4be49581e5eb4
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    unit_group_sha256: 588d32266c1de508bf38129d5de8aac10bfe96f19c90e129ab76d6e3f5a8a8d3
+    verified_chain: Mass references Units of mass, whose reference unit is entry 0, kg, with a factor of 1.0.
+  unresolved_range_evidence:
+    - "diesel needs reconciled purchases and stocks, measured fossil diesel burn and independently attributable unburned loss volume and fate by cohort."
+    - "provider_hdpe_recycling_cart needs actual assembly model, deployed count, documented useful cart-days, route shares and verified scope inclusion."
+    - "road_diesel_co needs actual engine/control evidence and mode-specific outlet measurements or matching CO rate basis."
+    - "road_diesel_nox needs a documented species and NO2-equivalent definition and matching vehicle, mode and control measurements or factors."
+    - "road_diesel_so2 needs actual sulfur grade and burned volume with a valid gaseous sulfur split or a matched gaseous SO2 measurement."
+    - "road_diesel_pm25 needs matched outlet PM2.5 mass including sizing and filterable or condensable coverage."
+    - "road_diesel_nh3 needs documented actual exhaust control and covered modes with measured or matched NH3 emissions."
+    - "road_brake_wear_pm25 needs actual braking duty, wheel/vehicle configuration and compatible airborne PM2.5 measurement or rate."
+    - "road_tire_wear_pm25 needs actual driving and tire configuration plus compatible airborne PM2.5 measurement or rate."
+  unresolved_flow_identities:
+    - row_id: diesel
+      name: Fossil diesel fuel for on-road trucks
+      reason: No native product readback for the supplied fossil diesel grade and its reference property, unit and supplier boundary.
+    - row_id: curbside_stream
+      name: Curbside commingled household dry recyclable waste at pickup
+      reason: No native waste flow readback matching the unsorted dry residential set-out stream and pickup state as received.
+    - row_id: reference_product
+      name: Scheduled single-stream curbside collection service for household dry recyclables
+      reason: No native product flow readback matching the completed collection service and accepted net mass basis.
+    - row_id: gate_stream
+      name: Accepted commingled household dry recyclable waste at receiving gate
+      reason: No native waste flow readback matching the accepted, unsorted single stream and first-receiver gate.
+    - row_id: rejected_stream
+      name: Rejected commingled household dry recyclable waste at separate outlet
+      reason: No native waste flow readback matching the rejected stream's verified composition, state and separate receiver.
+    - row_id: fossil_co2
+      name: Fossil carbon dioxide to air
+      reason: No native elementary flow readback confirming fossil carbon dioxide and the applicable air compartment.
+    - row_id: fossil_ch4
+      name: Fossil methane to air
+      reason: No native elementary flow readback confirming fossil methane and the applicable air compartment.
+    - row_id: n2o
+      name: Nitrous oxide to air
+      reason: No native elementary flow readback confirming nitrous oxide and the applicable air compartment.
+    - row_id: "provider_hdpe_recycling_cart"
+      name: "Provider-supplied HDPE recycling cart"
+      reason: "No native item flow and linked dataset readback for the verified provider-owned HDPE-body cart assembly."
+    - row_id: "road_diesel_co"
+      name: "Carbon monoxide from collection vehicle exhaust"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+    - row_id: "road_diesel_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+    - row_id: "road_diesel_so2"
+      name: "Sulfur dioxide from collection vehicle exhaust"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+    - row_id: "road_diesel_pm25"
+      name: "PM2.5 from collection vehicle exhaust"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+    - row_id: "road_diesel_nh3"
+      name: "Ammonia from collection road vehicle exhaust"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+    - row_id: "road_brake_wear_pm25"
+      name: "Airborne PM2.5 from truck brake wear"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+    - row_id: "road_tire_wear_pm25"
+      name: "Airborne PM2.5 from truck tire wear"
+      reason: "No native elementary flow readback for this source-specific pollutant mass and air compartment."
+updated_at_utc: "2026-12-04T19:28:24Z"

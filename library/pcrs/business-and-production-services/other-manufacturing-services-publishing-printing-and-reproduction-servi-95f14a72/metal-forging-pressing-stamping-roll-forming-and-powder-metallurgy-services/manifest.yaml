@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.metal-forging-pressing-stamping-roll-forming-and-powder-metallurgy-services
 title:
-  en-US: "Metal forging, pressing, stamping, roll forming and powder metallurgy services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract cold stamping of aluminium sheet into intermediate blanks"
+  zh-CN: "铝板冷冲压中间坯件代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,60 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "89330"
     title: "Metal forging, pressing, stamping, roll forming and powder metallurgy services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 89330 narrower subset: fee-based cold press stamping from a drawing of customer-owned uncoated wrought aluminium sheet into an unmachined intermediate blank, unidentifiable by future use, through first documented acceptance. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm a native contract cold-stamping service flow and compatibility with the verified Number of items property and Item(s) unit. The customer-owned blank is a different physical flow."
+  unresolved_quantity_evidence:
+    - "Collect matched inspection and custody, calibrated sheet and metal balance, interval electricity, tooling inventory and usable-life, actual oil if used, rework and residual fate records. The published aluminium prototype cases support evidence design and supply no transferable quantities or ranges for this service."
+  unresolved_inventory_flow_candidates:
+    - row_id: aluminium_sheet_received
+      candidate: "Uncoated wrought aluminium sheet"
+      rejection_reason: "Verify the native uncoated wrought sheet identity for the actual alloy, temper and incoming sheet condition with mass support."
+    - row_id: unused_aluminium_sheet_return
+      candidate: "Unused uncoated wrought aluminium sheet"
+      rejection_reason: "Verify the original sheet identity, unissued return state and native mass property."
+    - row_id: grid_electricity_input
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the native energy flow and provider for the measured site's actual grid area, supply voltage and period."
+    - row_id: cold_stamping_die_set
+      candidate: "Cold stamping die set"
+      rejection_reason: "Verify a native cold-stamping die set that supports count and matched supplier coverage for the actual tooling. Substantiate refurbishment as a separately covered provider activity when applicable."
+    - row_id: mineral_stamping_oil_input
+      candidate: "Mineral-based stamping oil"
+      rejection_reason: "Verify the named lubricant grade or formulation, fluid identity and native mass property against actual supplier and site records."
+    - row_id: accepted_cold_stamping_service
+      candidate: "Contract cold stamping service for an accepted aluminium intermediate blank"
+      rejection_reason: "Verify a native fee-based cold-stamping service flow with Number of items support. The blank is customer material and cannot supply the service identity."
+    - row_id: accepted_aluminium_blank_custody
+      candidate: "Accepted unmachined stamped aluminium blank"
+      rejection_reason: "Verify the actual unfinished, unmachined intermediate and its native mass property. Keep the physical transfer distinct from the quantitative service reference."
+    - row_id: nonconforming_blank_customer_return
+      candidate: "Nonconforming stamped aluminium blank returned as property"
+      rejection_reason: "Verify a native mass flow for the documented returned nonconforming material as customer property and confirm it has not been transferred as waste."
+    - row_id: usable_offcut_customer_return
+      candidate: "Usable stamped aluminium sheet offcut"
+      rejection_reason: "Verify native mass support for the documented usable offcut and actual customer custody. Demonstrate that the offcut remains usable material and distinguish it from waste."
+    - row_id: aluminium_stamping_offcut_waste
+      candidate: "Waste aluminium stamping offcut"
+      rejection_reason: "Verify the matching scrap identity by actual alloy family, contamination, transfer status, destination and native mass property."
+    - row_id: rejected_aluminium_blank_waste
+      candidate: "Discarded nonconforming stamped aluminium blank"
+      rejection_reason: "Verify the native rejected blank waste identity and mass property against actual waste status, material and receiver, without substituting accepted product."
+    - row_id: used_mineral_stamping_oil_waste
+      candidate: "Separately collected used mineral-based stamping oil"
+      rejection_reason: "Verify the actual spent oil grade and waste identity, native mass property and authorized recipient from transfer documentation."

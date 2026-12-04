@@ -1,10 +1,1214 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88511"
-  title: "Tyre manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.tyre-manufacturing-services"
+  classification_refs: "See the manifest and canonical classification mapping for this narrower service scope."
+  covered_products: "Fee-based cold-pre-cure retreading for one declared commercial truck or bus pneumatic road tyre type using the customer's own used casing."
+  excluded_products: "New tyres, mould-cure work, vendor or exchange casings, finished tyre sales, separate repair or regrooving, wheel work, external carriage and vehicle use."
+  representative_product: "One accepted workshop retread service on the same customer-owned casing."
+  production_route: "Custody receipt and screen → buff and inspect → permitted integral repair where needed → fit pre-cured tread with uncured cushion gum → cure under pressure in an envelope → finish, inspect and hand back."
+  market_state: "Unmounted finished retread accepted and handed back at the workshop gate under the retreading order."
+functional_unit:
+  what: "Complete a paid cold-pre-cure retread and return the same customer-owned casing as an accepted finished commercial pneumatic road tyre."
+  how_much: "One completed service for one casing of the declared tyre type."
+  how_well: "The uniquely identified retread passes the order-specific condition, configuration and finish checks against the applicable acceptance specification."
+  how_long_or_cycle: "One qualifying order and first accepted workshop handback for each qualifying casing in that order."
+  reference_flow_link: "retread_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_title
+      applies_to: "casing and fee"
+      rule: "Verify retained customer title through intake, work and handback. Match charges to the qualifying activity and separate bundled services. Keep the returned physical tyre identifiable as a custody movement. Where an exchange would double count inherited burdens, preserve the count and mass in the linked custody ledger and place the casing's inherited burdens in the owner model once."
+      source_ids:
+        - unsd-cpc-2025
+        - miami-dade-retread-2014
+        - washington-michelin-2021
+        - wake-county-retread-2026
+    - rule_id: boundary_gate
+      applies_to: "workshop activities"
+      rule: "Include intake screening, holding and handling, preparation and qualifying integral repair, tread building, enveloping and curing, finishing, checks, rework, handback and attributable control and segregation. Link treatment caused by this work once. Carry work held after workshop release as custody with its burdens through handback."
+      source_ids:
+        - bandag-process
+        - washington-michelin-2021
+        - wake-county-retread-2026
+    - rule_id: boundary_streams
+      applies_to: "physical flows and destinations"
+      rule: "Track each actual supplier material or utility, non-waste return, authorized discarded casing, captured solid residual and released substance separately. Record the applicable status and destination at each handoff. Demonstrate actual absence before recording a zero."
+      source_ids:
+        - bandag-process
+        - washington-michelin-2021
+boundary_abstraction:
+  declared_starting_condition: "Documented workshop custody of identified previously used, unmounted non-waste casings submitted for screening by their owner under an eligible order. Record intake condition and disposition."
+  starting_condition_role: "Customer material in temporary custody. Record physical quantities, condition and title. Attribute inherited casing burdens in the linked owner model under its declared method."
+  product_classification_scope: "Paid cold-pre-cure transformation and first accepted workshop handback for one declared commercial road tyre type."
+  recursive_input_rule: "Track internal movements, failed attempts and rework by casing and order. If bought processing forms part of the order, require continuous custody, an identified received state and an upstream activity split without overlap. A bought finished retread or exchanged casing requires another method."
+  upstream_dataset_requirement: "Link actual provider materials, utilities and treatments to matched datasets. Identify where owner-side casing production and prior use burdens are modelled and apply those inherited burdens once in the coupled model."
+  disclosure: "Declare the gate, qualified type, ownership, charge scope, actual materials and supplies, cohort and carryover, allocation, reject and residual fates, recipient and data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Customer-owned commercial road tyre cold retreading service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "workshop and period"
+    - "job and charge scope"
+    - "input and output title and casing ID"
+    - "vehicle application"
+    - size
+    - construction
+    - fitment
+    - "load index"
+    - "speed symbol and specified tread"
+    - "received condition and known casing history"
+    - "actual cold-pre-cure route"
+    - "inspection and cure and handback evidence"
+    - "intake and rejected casing disposition"
+    - "opening and closing carryover"
+    - "burden assignment and coverage gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_service
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct casing and eligible order once at first accepted workshop handback. Repeated signoffs, rejects, replacements, uncollected work and invoice entries alone yield no service count."
+  - id: measure_rubber
+    applies_to: "casing and material balance"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Keep count and mass distinct. Weigh the casing and finished return in matching unmounted states without rim, envelope or tare. Weigh additions and removed streams for the matched order. Use mass for physical reconciliation."
+  - id: convert_electricity
+    applies_to: "attributable electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Keep raw kWh, supply, meter and interval. Convert reconciled attributable electricity at 1 kWh = 3.6 MJ. Keep distinct energy supplies separate. Before binding route_electricity to a native exchange, verify the selected flow's declared property slot and document how its amount basis and unit preserve the attributable metered electrical energy. Retain the native property identity and leave the binding unresolved until compatibility is verified."
+process_map:
+  - id: cold_retread
+    name: "Workshop cold retreading and handback"
+    inclusion: "required"
+    inclusion_condition: "Eligible fee-based order, one declared type and continuous customer casing identity and title."
+    role: "Consolidated workshop inventory with stage-specific activity, custody, material, utility and reject ledgers."
+    quantitative_reference: "per 1 item reference flow"
+process_inventory:
+  - id: cold_retread
+    label: "Workshop cold retreading and handback"
+    inputs:
+      product:
+        - row_id: casing_in
+          role: "Customer-owned used pneumatic tyre casing"
+          name: "Customer-owned used pneumatic tyre casing"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count each uniquely tagged eligible-order receipt once, including casings that fail screening. Use the verified owner status and history."
+          amount:
+            expression: "Distinct casing receipts attributed to the cohort in item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - washington-michelin-2021
+                - wake-county-retread-2026
+            ranges: []
+        - row_id: precured_tread
+          role: "Pre-cured rubber tread strip"
+          name: "Pre-cured rubber tread strip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual tread grade and supplier lot and weigh the net quantity used. Include attributable trimming and material charged to unsuccessful builds."
+          amount:
+            expression: "Net verified tread use in kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bandag-process
+            ranges: []
+        - row_id: cushion_gum
+          role: "Uncured retreading cushion gum"
+          name: "Uncured retreading cushion gum"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record stock issue by formulation and weigh net use for bonding and for integral filling with the same material, including attributable losses."
+          amount:
+            expression: "Net verified cushion gum use in kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bandag-process
+            ranges: []
+        - row_id: repair_patch
+          role: "Reinforced tyre casing repair patch"
+          name: "Reinforced tyre casing repair patch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only when the actual retread includes this integral patch. Identify the patch type and actual mass, excluding separately sold repairs."
+          amount:
+            expression: "Net verified patch use in kg when used"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unece-r109-2026
+            ranges: []
+        - row_id: rubber_cement
+          role: "Formulated rubber retreading cement"
+          name: "Formulated rubber retreading cement"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only when the specified cement is actually applied. Trace the product formulation and stock-adjusted mass. Track any evidenced constituent releases separately."
+          amount:
+            expression: "Net verified cement use in kg when used"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - michelin-retread-process
+                - unece-r109-2026
+            ranges: []
+        - row_id: curing_envelope
+          role: "Reusable rubber curing envelope"
+          name: "Reusable rubber curing envelope"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record workshop use where applicable. Track purchased envelopes by lot, cycles and retirement, and assign their supply to actual use with a verified life record. Moves and cleaning between cycles do not consume another envelope."
+          amount:
+            expression: "Attributed envelope use from actual turns in item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bandag-process
+                - ec-pef-2021
+            ranges: []
+        - row_id: route_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use readings for actually grid-supplied buffing, building, vacuum and air, curing, inspection, extraction and handling loads. Include assigned idle and failed-cycle use and reconcile shared feeders. Separate any non-grid supplies."
+          amount:
+            expression: "Attributed measured electricity in MJ"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bandag-process
+                - ec-pef-2021
+            ranges: []
+        - row_id: natural_gas
+          role: "Natural gas"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Match metered gas to actual in-boundary firing intervals for the eligible cure equipment. Keep measured or supplied fuel conditions and the supplier calorific basis. Reconcile other metered loads and any unburned quantities separately. Electricity or externally supplied heat has no on-site natural gas combustion exchange. Apply the fuel and combustion coverage rule in calc_cure_flue_air."
+          amount:
+            expression: "Attributed natural gas in MJ when used"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: retread_service
+          role: "Customer-owned commercial road tyre cold retreading service"
+          name: "Customer-owned commercial road tyre cold retreading service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record a qualifying service when the finished original casing first passes acceptance and is transferred at the workshop gate. Link the same tag and order through both events."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - miami-dade-retread-2014
+                - washington-michelin-2021
+                - wake-county-retread-2026
+            ranges: []
+        - row_id: retread_casing_return
+          role: "Customer-owned finished retreaded pneumatic tyre"
+          name: "Customer-owned finished retreaded pneumatic tyre"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the same unmounted physical casing once as a custody return, with net mass in the supporting ledger. Preserve this evidence even when the physical flow is represented by a linked custody ledger to avoid burden duplication."
+          amount:
+            expression: "Accepted physical custody returns in item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - washington-michelin-2021
+                - wake-county-retread-2026
+            ranges: []
+        - row_id: rejected_casing_return
+          role: "Rejected used pneumatic casing returned to its owner"
+          name: "Rejected used pneumatic casing returned to its owner"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for a rejected casing physically returned without a waste handoff. Track the failed stage, reason and signed return. Link any later owner-side disposition separately."
+          amount:
+            expression: "Distinct rejected custody returns in item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - washington-michelin-2021
+                - wake-county-retread-2026
+            ranges: []
+      waste:
+        - row_id: authorized_casing_discard
+          role: "Discarded rejected pneumatic tyre casing"
+          name: "Discarded rejected pneumatic tyre casing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only after actual authorized waste handoff under the service order. Record unique tag and tare-corrected mass for authorized discard and verify treatment. Use a separate outcome from non-waste return."
+          amount:
+            expression: "Weighed authorized discarded casings in kg when present"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - wake-county-retread-2026
+            ranges: []
+        - row_id: captured_buffings
+          role: "Captured waste tyre buffing rubber"
+          name: "Captured waste tyre buffing rubber"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh segregated worn tread buffings and associated collected solids net of bins. Identify each captured stream and use only the actual waste or verified product fate. Keep both binned and extraction-collected material out of the measured filterable release to air. Where the material is a verified separately marketed product, use its actual product identity and residual allocation rule."
+          amount:
+            expression: "Weighed buffings routed as waste in kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bandag-process
+                - ec-pef-2021
+            ranges: []
+        - row_id: precured_tread_offcuts
+          role: "Waste pre-cured rubber tread offcuts"
+          name: "Waste pre-cured rubber tread offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Keep offcuts of new pre-cured tread separate from removed old tread and from any verified usable offcuts kept in stock. Weigh the scrap at segregation."
+          amount:
+            expression: "Weighed waste tread offcuts in kg when present"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bandag-process
+            ranges: []
+        - row_id: retired_curing_envelope_waste
+          role: "Retired rubber curing envelope waste"
+          name: "Retired rubber curing envelope waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actually retired, identified rubber envelopes transferred as managed waste. Track tagged envelope history, actual retirement, tared discarded mass and first receiver. Keep repairable envelopes, usable spares and pending material on their actual stock or custody records. Attribute only the use-related share of a measured retirement where the envelope served several matched cohorts."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retired_envelope
+              source_ids:
+                - bandag-process
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        - row_id: direct_fossil_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for the fossil fraction of attributable fuel actually fired in workshop equipment for the matched cure activity. Verify fuel identity and carbon origin, and quantify the fossil release under cp_cure_flue_air. If verified biogenic carbon contributes, record the supported release separately with its actual origin. Use the supplying dataset for upstream fuel supply and apply the recorded combustion coverage once."
+          amount:
+            expression: "Measured or supported direct fossil carbon dioxide in kg when present"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_fossil_ch4
+          role: "Methane, fossil, to air"
+          name: "Methane, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record attributable fossil natural gas fired in the workshop, including documented startup or shutdown where covered. Metered supply leakage and process chemicals are separate sources."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record measured or defensibly estimated N2O from the actual in-boundary fired equipment and operating state."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_nox
+          role: "Nitrogen oxides as NO2 to air"
+          name: "Nitrogen oxides as NO2 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record applicable measured or factor-supported NOx on the explicitly reported NO2 mass basis. An aggregate reported this way is a single exchange."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_co
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record cO from in-boundary combustion under measured or matched equipment and operating conditions."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_so2
+          role: "Sulfur dioxide to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record applicable verified combustion SO2, based on site measurement or a justified method using the actual fuel sulfur and source conditions. Resolve unknown sulfur or emission coverage explicitly."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: released_buffing_filterable_pm
+          role: "Filterable particulate matter from retread buffing to air"
+          name: "Filterable particulate matter from retread buffing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for filterable particulate that actually reaches external air from the measured buffing operation after any installed control. Keep ducted and independently quantified fugitive releases traceable and distinct. Binned buffings and collector residues go to their recorded material fates. Assign a particle size fraction only to a matching, measured fraction."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_buffing_pm
+              source_ids:
+                - us-epa-retread-buffing
+                - us-epa-method-5
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "order activity and shared loads"
+    rule: "Directly assign measured inputs and loads by order. Subdivide meters before attributing shared energy. Use evidenced physical drivers, such as occupied chamber positions and time for comparable simultaneous loads after checking loading and energy response, or measured machine draw and recorded runtime. Assign startup, standby, compressor and extraction energy to the causal jobs or a documented common pool. Reconcile shares and show sensitivity for material shared loads."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: allocate_failure
+    applies_to: "rejects, holds and rework"
+    rule: "Retain all attributable screening, preparation, material losses, curing and repeat work, including failed attempts. Assign unavoidable common losses across a homogeneous completed cohort when causal evidence supports it. Carry held orders with their attributable quantities. Keep a separate activity ledger and withhold normalization if no services qualify."
+    source_ids:
+      - washington-michelin-2021
+      - wake-county-retread-2026
+      - ec-pef-2021
+  - rule_id: allocate_fates
+    applies_to: "custody and residuals"
+    rule: "Physical returns of customer-owned casings receive no separate service count or co-product allocation. Assign residual treatment and authorized discard to the generating activity. If recovered rubber is independently marketed, document title, status, recipient and value, subdivide where possible and use a defensible physical relationship or justified alternative if multifunctionality remains. Apply the study recycling convention once. Avoid default avoided-product credits."
+    source_ids:
+      - unsd-cpc-2025
+      - washington-michelin-2021
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "cold_retread"
+      flow_role: "Order scope, intake and closure"
+      record_type: "custody_and_order_ledger"
+      raw_fields: "site, order, fee scope, title terms, casing tag, type and condition, owner, movement status, timestamp, WIP carry"
+      collection_method: "Scan or transcribe the unique casing tag. Match the order and title to receipt and every terminal movement. Retain hold and reject records."
+      unit: "item"
+      frequency: "per casing receipt and movement, plus period close"
+      temporal_coverage: "opening custody through handback or other closure, including carry-in and carry-out"
+      site_scope: "receipt, staging, WIP and handback"
+      aggregation_rule: "Count distinct casing and order keys by exclusive outcome, retaining event histories."
+      quality_evidence: "order, charge and title evidence, tags, signed movement and opening and closing registers"
+    - protocol_id: cp_acceptance
+      process_id: "cold_retread"
+      flow_role: "First accepted service and matching physical return"
+      record_type: "inspection_and_handback_record"
+      raw_fields: "order, tag, specification, screening, repairs, cure cycle and batch, test and result, final release, acceptance and handback times, signer, reject reason"
+      collection_method: "Link screening, cure, checks and first acceptance to signed same-casing workshop transfer. Reconcile later reversals before retaining eligibility."
+      unit: "item"
+      frequency: "each check and first eligible handback or rejection"
+      temporal_coverage: "all attempts through first accepted handback or closure for the same order"
+      site_scope: "inspection, curing and agreed workshop gate"
+      aggregation_rule: "Count distinct qualifying handbacks. Keep failed, canceled and held work with activity records."
+      quality_evidence: "qualifying specification, signed acceptance and custody, tests and correction history"
+    - protocol_id: cp_material
+      process_id: "cold_retread"
+      flow_role: "Net casing and added material masses"
+      record_type: "weigh_and_stock_record"
+      raw_fields: "tag, incoming and finished net mass, supplier, lot, formulation, issue, unused return, stock change, scale, tare, timestamp"
+      collection_method: "Weigh unmounted casing and retread on calibrated equipment and verify net use by lot with issue, unused stock and residual measurements."
+      unit: "kg"
+      frequency: "per casing movement, material lot issue and period close"
+      temporal_coverage: "matched jobs including material and WIP carry"
+      site_scope: "intake, stores, build stations and handback"
+      aggregation_rule: "Close stock, additions and removal by material and casing before cohort normalization."
+      quality_evidence: "calibration and tare, stock ledger, supplier and lot records, linked custody and fates"
+    - protocol_id: cp_utility
+      process_id: "cold_retread"
+      flow_role: "Electricity, process heat and shared activity"
+      record_type: "meter_and_cycle_record"
+      raw_fields: "supply, meter relationship, readings and interval, machine draw, startup and idle, cure load, occupied positions and duration, tags, orders"
+      collection_method: "Read meters by interval and compare submeter sums and the site totals. Match curing and auxiliary loads to production logs. Measure each fuel separately and retain its conversion basis."
+      unit: "kWh, MJ, m3 where applicable, h"
+      frequency: "per meter interval and cure cycle, with period reconciliation"
+      temporal_coverage: "attributable operation and control through handback, including carry"
+      site_scope: "retreading line plus common air, extraction and heat"
+      aggregation_rule: "Assign disjoint direct and supported shared loads and reconcile failed cycles and any unassigned loads."
+      quality_evidence: "calibration and meter logs, invoices, batch and runtime records, tested physical drivers"
+    - protocol_id: cp_envelope
+      process_id: "cold_retread"
+      flow_role: "Reusable curing envelope service"
+      record_type: "equipment_custody_record"
+      raw_fields: "envelope tag and batch, purchase quantity, commissioning and retirement dates, actual load and cycle, reuse, discard and destination"
+      collection_method: "Track actual cycles by envelope and link occupancy to job and batch. Use verified historical completed cycles of the same envelope type and conditions for open envelopes, and reconcile estimates as verified service histories mature."
+      unit: "item, cycle"
+      frequency: "each use, inventory close and retirement"
+      temporal_coverage: "attributable use across opening and closing envelope stock"
+      site_scope: "curing and envelope storage and cleanup"
+      aggregation_rule: "Assign the purchased envelope supply by attributable use cycles over supported service cycles. Reconcile remaining uses and record end-of-life treatment separately."
+      quality_evidence: "purchase and asset register, matched cure logs, retirement and receiving receipts"
+    - protocol_id: cp_cure_flue_air
+      process_id: "cold_retread"
+      flow_role: "Attributable fuel fired and resulting emissions"
+      record_type: "Firing and meter log, supply specification, source test or documented factor register"
+      raw_fields: "Equipment and meter ID, fuel and carbon origin, volume reference conditions or calorific basis, active firing intervals, failed runs and idling, source and control state, measured species or applicable factor, units and background coverage"
+      collection_method: "Match active firing and fuel to the same cure cohort. Obtain attributable measured outlet mass or use a compatible fuel-based calculation. Verify background coverage and preserve gas supply, flue gas and separate heat supplies on their own boundaries."
+      unit: "kg, MJ or metered gas volume"
+      frequency: "Each firing and testing interval by equipment and operating state"
+      temporal_coverage: "Matched workshop activity and cohort cutoffs"
+      site_scope: "Fuel supply meter, fired equipment and actual release point"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Meter and fuel evidence, run and control logs, source measurement or documented factor fit and coverage"
+    - protocol_id: cp_buffing_pm
+      process_id: "cold_retread"
+      flow_role: "Filterable particulate from buffing to outside air"
+      record_type: "Operation, extraction, capture and outlet test records"
+      raw_fields: "Buffing activity, casing or interval ID, control and bypass state, duct ID, matched concentration and gas flow basis, size or measured fraction, uncertainty and test limits, documented fugitive source and separately captured mass"
+      collection_method: "Use an applicable site test at the external outlet after any control. Pair concentration with actual gas volume for the same conditions. Measure applicable fugitive emissions separately by a suitable method and capture removed solids on stock and fate records."
+      unit: "kg, mg/m3, m3/h, h"
+      frequency: "Each applicable source, representative operating state and matched interval"
+      temporal_coverage: "Same buffing and extraction windows and verified casing cohort"
+      site_scope: "Buffing station, actual external air outlets and separately evidenced fugitive points"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Matched outlet testing, coverage and detection limits, equipment and control logs and weighed captured solids"
+    - protocol_id: cp_retired_envelope
+      process_id: "cold_retread"
+      flow_role: "Actual waste from reusable curing envelopes"
+      record_type: "Tagged equipment history, weighing and first disposition receipt"
+      raw_fields: "Tag, type, lot, commissioning and retirement, full service cycles and attributable job cycles, opening and closing state, net discarded mass, date and receiver"
+      collection_method: "Link retired envelope mass and recipient to the tagged actual life history. Continue tracking in stock until handoff and distinguish repair or reissue from actual waste."
+      unit: "kg, cycle"
+      frequency: "Every actual retirement and documented transfer"
+      temporal_coverage: "Matched use history and actual disposition"
+      site_scope: "Envelope register, workshop stock and first receiver"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Tag, verified cycle history, scale and tare, disposition and receiving records"
+    - protocol_id: cp_fate
+      process_id: "cold_retread"
+      flow_role: "Reject, residual and release fates"
+      record_type: "segregation_and_fate_record"
+      raw_fields: "material or species, tag or batch, count or mass, cause, authorization, status, capture, movement ID, recipient, release method and medium"
+      collection_method: "Count rejected tags and weigh separate buffings and trimmings net of containers. Confirm discard by authorized transfer and recipient. Measure releases or retain supported species-specific estimates separately from captures."
+      unit: "item for casings, kg for materials and releases"
+      frequency: "each reject, movement, measurement and external handoff"
+      temporal_coverage: "matched jobs and documented treatment"
+      site_scope: "workshop and first verified external destination"
+      aggregation_rule: "Close each physical fate and control pathway once. Retain uncertainties and unresolved quantities separately."
+      quality_evidence: "reject and signed return records, weights, receiving and treatment records, release and capture evidence"
+  calculation_rules:
+    - id: close_casing
+      applies_to: "custody and denominator"
+      rule: "Opening custody plus unique new receipts must equal first accepted same-casing handbacks plus rejected returns plus authorized discard or other separately documented closures plus closing custody. Use mutually exclusive outcomes. Set N to distinct qualifying same-casing first accepted handbacks for the declared type and gate. Resolve duplicated, canceled, substituted and outstanding work without increasing N."
+      inputs:
+        - cp_custody
+        - cp_acceptance
+        - cp_fate
+      output: "reconciled casing ledger and completed count N"
+      source_ids:
+        - washington-michelin-2021
+        - wake-county-retread-2026
+    - id: normalize_inventory
+      applies_to: "all non-reference exchanges"
+      rule: "For each exchange separately, add traced opening activity to measured or attributed new quantities for the cohort including eligible failed attempts. Withhold closing carryover and exclude unrelated assignments. Cancel internal moves. Divide the resulting cohort quantity by positive N once. Withhold normalization if N is zero or material closure or attribution is unresolved."
+      inputs:
+        - cp_custody
+        - cp_acceptance
+        - cp_material
+        - cp_utility
+        - cp_envelope
+        - cp_fate
+      output: "exchange amount per 1 item reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: share_supply
+      applies_to: "electricity and process heat"
+      rule: "For each disjoint interval and supply subtract separately assigned direct metering from the encompassing pool. Assign the remainder using each activity's evidenced physical driver divided by the sum for all causal activities, including other orders. Reconcile shares and any unassigned load, accounting for idle and failed cycles. Convert electricity after attribution."
+      inputs:
+        - cp_utility
+        - cp_acceptance
+        - cp_custody
+      output: "attributed supply quantity per interval"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_cure_flue_air
+      applies_to: "On-site fossil CO2 and applicable natural gas combustion species"
+      rule: "Use site release mass or multiply active matched fuel consumption by a documented factor covering the actual equipment, fuel, control and state. Match factor and fuel units, including calorific or standard volume basis, and reconcile pilot, failed and shared firing on the same meter. Subdivide compatible site sources where metered. Use upstream-only gas supply with independently inventoried combustion, or use verified gas-use background for the same covered species. Never add both for the same coverage. Follow positive N for normalization and disclose unsupported source, state or species coverage."
+      inputs:
+        - cp_cure_flue_air
+        - cp_utility
+        - cp_acceptance
+      output: "kg of each supported combustion species per reference flow"
+      source_ids:
+        - us-epa-ap42-1-4-gas
+        - ec-pef-2021
+    - id: calc_buffing_pm
+      applies_to: "released_buffing_filterable_pm"
+      rule: "Use direct emitted mass, or sum matched measured concentration in mg/m3 times actual discharged gas volume in m3 on the same reference conditions and multiply by 10^-6 for kg. Add separately quantified and nonoverlapping fugitive mass if applicable and divide by positive N. Do not reapply capture or control efficiency to a post-control measurement. Keep collected buffings out of the air mass."
+      inputs:
+        - cp_buffing_pm
+        - cp_fate
+        - cp_acceptance
+      output: "kg filterable particulate to air per reference flow"
+      source_ids:
+        - us-epa-retread-buffing
+        - us-epa-method-5
+    - id: calc_retired_envelope_mass
+      applies_to: "retired_curing_envelope_waste"
+      rule: "For each actual retired envelope with verified waste handoff, multiply its measured net waste mass by cohort-attributable service cycles divided by its verified total actual service cycles before retirement. Carry unidentified life or disposal open. Close the attributed masses to the actual measured retirement once across relevant cohorts. Divide attributable waste by positive N."
+      inputs:
+        - cp_retired_envelope
+        - cp_envelope
+        - cp_acceptance
+      output: "kg retired envelope waste per reference flow"
+      source_ids:
+        - bandag-process
+        - ec-pef-2021
+    - id: assign_envelope
+      applies_to: "reusable envelope supply"
+      rule: "For each envelope type, divide attributable uses by verified total actual or supported service cycles per envelope. Sum the attributed envelope quantities and pass the cohort total to normalize_inventory. Document estimated remaining uses and reconcile premature failures."
+      inputs:
+        - cp_envelope
+        - cp_acceptance
+      output: "attributed envelope quantity before cohort normalization"
+      source_ids:
+        - bandag-process
+        - ec-pef-2021
+    - id: reconcile_material
+      applies_to: "casing, materials and separated streams"
+      rule: "Reconcile opening stock and WIP plus new receipts with closing stock and WIP, unused returns, incorporated materials and evidenced residuals and releases. Compare incoming casing plus net applied materials with finished or rejected body mass, removed streams and evidenced releases. Use consistent net masses and a tolerance justified by measurement uncertainty. Retain unexplained differences as gaps."
+      inputs:
+        - cp_material
+        - cp_custody
+        - cp_acceptance
+        - cp_fate
+      output: "stock, casing and residual balance with uncertainty"
+      source_ids:
+        - bandag-process
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: quality_identity
+      applies_to: "title, gate and first acceptance"
+      requirement: "Link order, owner, casing tag, received condition, cure cycle, inspection, first acceptance and signed same-casing return. Declare the specification governing the order. Keep ownership and service charges separately identifiable."
+      evidence: "title terms, work order, fee records, custody register, cure history, signed QA and return or reject records"
+    - id: quality_inventory
+      applies_to: "material, energy and residual evidence"
+      requirement: "Disclose measured coverage, period, actual site and supplies, scale limits, tare, meter hierarchy, uncertainty, residual fate and cut-off, and sensitivity of shared loads. Separate evidence gaps from supported zeros."
+      evidence: "calibration, invoice and raw measurements, batch records, supplier data, balances and receiving evidence"
+    - id: quality_native
+      applies_to: "exchange identity and background fit"
+      requirement: "Verify distinct native product, waste and release identities and required property references. Verify the service's items compatibility and the actual geography, technology and provider of each background link. Identify affected scope for unresolved links."
+      evidence: "native direct-read records, supplier evidence and background provenance"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "ownership, fee and route"
+    rule: "Confirm retained title of casing and returned tyre, actual service fee, pre-cured tread and uncured bonding on one commercial road tyre type, the workshop gate and a defensible split of bundled work. Flag vendor substitution, ambiguous title or a gate following external transport."
+    source_ids:
+      - unsd-cpc-2025
+      - unsd-isic4-2211
+      - miami-dade-retread-2014
+      - washington-michelin-2021
+      - wake-county-retread-2026
+  - rule_id: validate_count
+    applies_to: "reference and outcome"
+    rule: "Match the single 1 item service output to retread_service. Reproduce positive N from first accepted same-casing handbacks and check exclusive receipts, returns, discard and closing states against opening balances. Repeated passes, holds and substitution produce no additional qualifying completion."
+    source_ids:
+      - washington-michelin-2021
+      - wake-county-retread-2026
+  - rule_id: validate_amounts
+    applies_to: "foreground inventory"
+    rule: "Trace quantities to evidence. Reconcile stage, meter and material ledgers and check one cohort and denominator. Include attributable losses, failed and repeat cycles, holding and residual treatment and count each captured stream, release and inherited burden once. Report discrepancies and affected scope."
+    source_ids:
+      - bandag-process
+      - ec-pef-2021
+  - rule_id: validate_firing_buffing_and_envelope
+    applies_to: "Actual firing, buffing release and retirement"
+    rule: "Confirm equipment and fuel actually fired, covered intervals and exclusive background coverage. Verify each combustion species, measured buffing fraction and post-control boundary. Check captured waste, released mass, held envelopes, and actual retirement and receiver on distinct records. Retain unmeasured applicable releases and unresolved retirement as evidence gaps."
+    source_ids:
+      - us-epa-ap42-1-4-gas
+      - us-epa-retread-buffing
+      - bandag-process
+  - rule_id: validate_claims
+    applies_to: "qualification and reuse"
+    rule: "Report performed and skipped checks, completeness, limitations and unsupported links. An unresolved material identity, title, denominator, attribution or treatment path precludes a complete inventory claim. Acceptance records establish the service event. Regulatory approval, comparative tyre safety, mileage, lifetime and avoided replacement require separate evidence."
+    source_ids:
+      - wake-county-retread-2026
+      - unece-r109-2026
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Workshop cold-pre-cure service inventory within a matching owner fleet or tyre product model."
+  allowed_use: "One qualifying retread service with the specified type, title retention, matching acceptance and plant handback, including attributable workshop treatment. Pair with the customer casing model as applicable."
+  excluded_use: "Standalone manufactured tyre supply, casing exchange or sale, hot retreading, mounting, transport, rolling resistance, mileage, life or avoided-new-tyre claims."
+  required_metadata: "Site and period, one tyre type, fee scope and title evidence, casing and order criteria, route and acceptance specification, matched intake, rejection and return totals, WIP cut-off, actual utilities, destinations and status of custody and waste movements."
+  required_quality_disclosure: "Data coverage and gaps, representativeness, custody and inherited burden assignment, measurement and balance uncertainty, allocation and sensitivity, and utility and treatment evidence."
+  update_trigger: "Recheck after changes in title, type, acceptance gate or specification, inputs, utilities, equipment, allocation, treatment, cut-off or coverage."
+data_sources:
+  - id: "unsd-cpc-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, pp. 473 and 479. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Subclass and Division 88 treatment of outsourcing, input and output title, and fees."
+  - id: "unsd-isic4-2211"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, ISIC Revision 4, class 2211. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2211"
+    used_for: "Includes rebuilding and retreading as manufacture and distinguishes tyre repair, fitting and replacement."
+  - id: "miami-dade-retread-2014"
+    type: "official_guidance"
+    reference: "Miami-Dade County, award sheet 8889-1/24, §7, Group 2, Services A and C, p. 4. https://www.miamidade.gov/apps/isd/StratProc/ProcurementNAS/pdf_files/8889124/8889124_14.pdf"
+    used_for: "Award sheet distinguishes county and vendor casings for pre-cured cap work and lists repair separately."
+  - id: "washington-michelin-2021"
+    type: "official_guidance"
+    reference: "Washington Department of Enterprise Services and Michelin, Master Contract 04020, §5.3 and Exhibit A, p. 16. https://apps.des.wa.gov/contracting/04020c.Michelin.pdf"
+    used_for: "Purchaser retains title to casings and receives documented rejects. The wider bundle also distinguishes acceptance from payment."
+  - id: "wake-county-retread-2026"
+    type: "official_guidance"
+    reference: "Wake County Public Schools IFB 251-26-270, pp. 7–9, official North Carolina eVP copy. https://evp.nc.gov/_entity/annotation/68eb25e3-6307-f111-8407-001dd80bcb64/863ea987-6d3e-ed11-9daf-001dd805ec0b?t=1772236800254"
+    used_for: "Solicitation specifies pre-cure and tracked return by original tag. It also addresses rejects, distinct charges and contract-specific substitution."
+  - id: "bandag-process"
+    type: "handbook"
+    reference: "Bandag, The Bandag Retreading Process, steps 1–7. https://www.bandag.eu/en/why-retread/the-bandag-retreading-process"
+    used_for: "Primary description of inspection, buffing, repair, pre-cured tread and uncured bonding, enveloped cure and checks."
+  - id: "michelin-retread-process"
+    type: "handbook"
+    reference: "Michelin Commercial Tyres Australia, Retread tyre Technologies, steps 3–9. https://business.michelin.com.au/tyres/retreading-service/what-is-retread"
+    used_for: "Independent manufacturer evidence for cement where used, preformed tread, envelope curing and final inspection. No supplier performance or savings claims adopted."
+  - id: "unece-r109-2026"
+    type: "standard"
+    reference: "UN Regulation No. 109, commercial vehicle retreaded pneumatic tyres, EU published text 2026/308, §§2–3 and 6. http://data.europa.eu/eli/reg/2026/308/oj"
+    used_for: "Example of a market-specific specification for marking, inspection and conformity evidence. Apply the specification governing the actual order and jurisdiction."
+  - id: "us-epa-ap42-1-4-gas"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4 Natural Gas Combustion, §1.4.2 and Tables 1.4-1 and 1.4-2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)"
+    used_for: "Natural gas boiler and furnace emissions, species and mass reporting bases, and the importance of applicable equipment and controls."
+  - id: "us-epa-retread-buffing"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §4.12 emission factor documentation, §3.4.3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RGEV.TXT)"
+    used_for: "Primary retread buffing source test describes solid rubber particles and the collection device and outlet. Use actual site data for quantities."
+  - id: "us-epa-method-5"
+    type: "official_guidance"
+    reference: "[US EPA, Method 5, §§ 1 and 2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf)"
+    used_for: "Example of a stationary-source filterable particulate method where demonstrated applicable to the actual outlet and level."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I, §§4.2 and 4.5. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Inventory and multifunctionality guidance, including subdivision and physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:12b6e96e6beb5eac637bef567f03fe4fd5e6f095f5c5b13cb78d33f18e267ee3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6429"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6429
+          line: 59
+          column: 1
+        end:
+          offset: 9265
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented workshop custody of identified previously used, unmounted non-waste casings submitted for screening by their owner under an eligible order. Record intake condition and disposition. |\n| starting_condition_role | Customer material in temporary custody. Record physical quantities, condition and title. Attribute inherited casing burdens in the linked owner model under its declared method. |\n| product_classification_scope | Paid cold-pre-cure transformation and first accepted workshop handback for one declared commercial road tyre type. |\n| recursive_input_rule | Track internal movements, failed attempts and rework by casing and order. If bought processing forms part of the order, require continuous custody, an identified received state and an upstream activity split without overlap. A bought finished retread or exchanged casing requires another method. |\n| upstream_dataset_requirement | Link actual provider materials, utilities and treatments to matched datasets. Identify where owner-side casing production and prior use burdens are modelled and apply those inherited burdens once in the coupled model. |\n| disclosure | Declare the gate, qualified type, ownership, charge scope, actual materials and supplies, cohort and carryover, allocation, reject and residual fates, recipient and data gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_title | casing and fee | Verify retained customer title through intake, work and handback. Match charges to the qualifying activity and separate bundled services. Keep the returned physical tyre identifiable as a custody movement. Where an exchange would double count inherited burdens, preserve the count and mass in the linked custody ledger and place the casing's inherited burdens in the owner model once. | unsd-cpc-2025, miami-dade-retread-2014, washington-michelin-2021, wake-county-retread-2026 |\n| boundary_gate | workshop activities | Include intake screening, holding and handling, preparation and qualifying integral repair, tread building, enveloping and curing, finishing, checks, rework, handback and attributable control and segregation. Link treatment caused by this work once. Carry work held after workshop release as custody with its burdens through handback. | bandag-process, washington-michelin-2021, wake-county-retread-2026 |\n| boundary_streams | physical flows and destinations | Track each actual supplier material or utility, non-waste return, authorized discarded casing, captured solid residual and released substance separately. Record the applicable status and destination at each handoff. Demonstrate actual absence before recording a zero. | bandag-process, washington-michelin-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 264
+              line: 8
+              column: 67
+          text: "# Cold retreading service for customer-owned commercial road tyres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6429
+              line: 59
+              column: 1
+            end:
+              offset: 6450
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25146"
+      family: "allocation"
+      span:
+        start:
+          offset: 25146
+          line: 418
+          column: 1
+        end:
+          offset: 26858
+          line: 426
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_direct | order activity and shared loads | Directly assign measured inputs and loads by order. Subdivide meters before attributing shared energy. Use evidenced physical drivers, such as occupied chamber positions and time for comparable simultaneous loads after checking loading and energy response, or measured machine draw and recorded runtime. Assign startup, standby, compressor and extraction energy to the causal jobs or a documented common pool. Reconcile shares and show sensitivity for material shared loads. | ec-pef-2021 |\n| allocate_failure | rejects, holds and rework | Retain all attributable screening, preparation, material losses, curing and repeat work, including failed attempts. Assign unavoidable common losses across a homogeneous completed cohort when causal evidence supports it. Carry held orders with their attributable quantities. Keep a separate activity ledger and withhold normalization if no services qualify. | washington-michelin-2021, wake-county-retread-2026, ec-pef-2021 |\n| allocate_fates | custody and residuals | Physical returns of customer-owned casings receive no separate service count or co-product allocation. Assign residual treatment and authorized discard to the generating activity. If recovered rubber is independently marketed, document title, status, recipient and value, subdivide where possible and use a defensible physical relationship or justified alternative if multifunctionality remains. Apply the study recycling convention once. Avoid default avoided-product credits. | unsd-cpc-2025, washington-michelin-2021, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 264
+              line: 8
+              column: 67
+          text: "# Cold retreading service for customer-owned commercial road tyres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25146
+              line: 418
+              column: 1
+            end:
+              offset: 25186
+              line: 418
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40967"
+      family: "validation"
+      span:
+        start:
+          offset: 40967
+          line: 463
+          column: 1
+        end:
+          offset: 43269
+          line: 473
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | ownership, fee and route | Confirm retained title of casing and returned tyre, actual service fee, pre-cured tread and uncured bonding on one commercial road tyre type, the workshop gate and a defensible split of bundled work. Flag vendor substitution, ambiguous title or a gate following external transport. | unsd-cpc-2025, unsd-isic4-2211, miami-dade-retread-2014, washington-michelin-2021, wake-county-retread-2026 |\n| validate_count | reference and outcome | Match the single 1 item service output to retread_service. Reproduce positive N from first accepted same-casing handbacks and check exclusive receipts, returns, discard and closing states against opening balances. Repeated passes, holds and substitution produce no additional qualifying completion. | washington-michelin-2021, wake-county-retread-2026 |\n| validate_amounts | foreground inventory | Trace quantities to evidence. Reconcile stage, meter and material ledgers and check one cohort and denominator. Include attributable losses, failed and repeat cycles, holding and residual treatment and count each captured stream, release and inherited burden once. Report discrepancies and affected scope. | bandag-process, ec-pef-2021 |\n| validate_firing_buffing_and_envelope | Actual firing, buffing release and retirement | Confirm equipment and fuel actually fired, covered intervals and exclusive background coverage. Verify each combustion species, measured buffing fraction and post-control boundary. Check captured waste, released mass, held envelopes, and actual retirement and receiver on distinct records. Retain unmeasured applicable releases and unresolved retirement as evidence gaps. | us-epa-ap42-1-4-gas, us-epa-retread-buffing, bandag-process |\n| validate_claims | qualification and reuse | Report performed and skipped checks, completeness, limitations and unsupported links. An unresolved material identity, title, denominator, attribution or treatment path precludes a complete inventory claim. Acceptance records establish the service event. Regulatory approval, comparative tyre safety, mileage, lifetime and avoided replacement require separate evidence. | wake-county-retread-2026, unece-r109-2026 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 264
+              line: 8
+              column: 67
+          text: "# Cold retreading service for customer-owned commercial road tyres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40967
+              line: 463
+              column: 1
+            end:
+              offset: 40989
+              line: 463
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6429"
+      source_span:
+        start:
+          offset: 7934
+          line: 74
+          column: 1
+        end:
+          offset: 8449
+          line: 74
+          column: 516
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6429"
+      source_span:
+        start:
+          offset: 8450
+          line: 75
+          column: 1
+        end:
+          offset: 8895
+          line: 75
+          column: 446
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_streams"
+      identity_kind: "explicit"
+      unit_id: "normative_6429"
+      source_span:
+        start:
+          offset: 8896
+          line: 76
+          column: 1
+        end:
+          offset: 9263
+          line: 76
+          column: 368
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_25146"
+      source_span:
+        start:
+          offset: 25259
+          line: 422
+          column: 1
+        end:
+          offset: 25803
+          line: 422
+          column: 545
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_25146"
+      source_span:
+        start:
+          offset: 25804
+          line: 423
+          column: 1
+        end:
+          offset: 26278
+          line: 423
+          column: 475
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_25146"
+      source_span:
+        start:
+          offset: 26279
+          line: 424
+          column: 1
+        end:
+          offset: 26856
+          line: 424
+          column: 578
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 41062
+          line: 467
+          column: 1
+        end:
+          offset: 41501
+          line: 467
+          column: 440
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 41502
+          line: 468
+          column: 1
+        end:
+          offset: 41898
+          line: 468
+          column: 397
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_amounts"
+      identity_kind: "explicit"
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 41899
+          line: 469
+          column: 1
+        end:
+          offset: 42280
+          line: 469
+          column: 382
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_firing_buffing_and_envelope"
+      identity_kind: "explicit"
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 42281
+          line: 470
+          column: 1
+        end:
+          offset: 42805
+          line: 470
+          column: 525
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 42806
+          line: 471
+          column: 1
+        end:
+          offset: 43267
+          line: 471
+          column: 462
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6429"
+      source_span:
+        start:
+          offset: 6429
+          line: 59
+          column: 1
+        end:
+          offset: 6450
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6429"
+      source_span:
+        start:
+          offset: 6478
+          line: 63
+          column: 1
+        end:
+          offset: 7861
+          line: 70
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25146"
+      source_span:
+        start:
+          offset: 25146
+          line: 418
+          column: 1
+        end:
+          offset: 25186
+          line: 418
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 40967
+          line: 463
+          column: 1
+        end:
+          offset: 40989
+          line: 463
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:12b6e96e6beb5eac637bef567f03fe4fd5e6f095f5c5b13cb78d33f18e267ee3"
+  generated_content_sha256: "sha256:d14411431bc1680df4fcb822cb1790b06cb97102c8114692cfbd6b44c4cedfa2"

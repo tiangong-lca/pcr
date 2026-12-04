@@ -1,10 +1,1037 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88773"
-  title: "Metallurgy machinery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.metallurgy-machinery-manufacturing-services"
+  classification_refs: "CPC 3.0 88773, narrower. CPC 44320 describes the physical article and ISIC Rev.4 2823 describes the activity."
+  covered_products: "Paid first completion of one new dedicated cast-iron work roll for a civil metal rolling mill on a customer's own near-net new roll blank."
+  excluded_products: "Goods sale, generic shafts or blanks, back-up and paper rolls, used roll repair or regrinding, inspection- or treatment-only work, complete mill supply, installation and metal rolling output."
+  representative_product: "One accepted dedicated work-roll manufacturing service with matching release and customer custody record for one complete new roll."
+  production_route: "Recorded external custody issue, attributed workshop conversion, acceptance, and handback to the customer."
+  market_state: "Separate work fee for the accepted conversion with title continuously held by the customer."
+functional_unit:
+  what: "Complete a new dedicated metal rolling mill work roll from a customer-owned new cast-iron blank under a paid work order."
+  how_much: "1 item of accepted manufacturing service linked to one complete newly released work roll."
+  how_well: "The signed acceptance identifies the roll and records release as a complete article for the documented fitment category and revision."
+  how_long_or_cycle: "One order-linked workshop cycle from documented blank custody to first accepted handback, including attributable corrections before release."
+  reference_flow_link: "roll_manufacture_service_out"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "Facility boundaries alone do not distinguish employer-owned production from work commissioned to an outside contractor. Compare the transaction documents and meter footprints before applying the following rules."
+      source_ids: []
+    - rule_id: b_title_and_fee
+      applies_to: "scope at receipt and handback"
+      rule: "Match external-to-provider title of the issued near-net blank and new article through both gates against a distinct conversion charge for the same contract. A customer drawing, presence at a buyer site, or description of the article in a quote does not establish title or an earned fee."
+      source_ids:
+        - unsd-cpc-explanatory-2025
+        - kuzocm-upper-roll-2025
+    - rule_id: b_workshop_gate
+      applies_to: "attributable site inventory"
+      rule: "Include receiving, attributed shop conversion and support, acceptance, corrective work before release, attributable residue handling, and any required handback protection within the custody interval. End at signed accepted workshop release to customer custody. Exclude incoming blank manufacture, external freight, mill installation and later use. Record third-party treatment separately at the transfer point."
+      source_ids:
+        - kuzocm-upper-roll-2025
+        - eu-pef-2021
+    - rule_id: b_finished_state
+      applies_to: "eligibility on release"
+      rule: "Require records proving new blank intake and a complete new dedicated work roll at handback. Exclude generic or incomplete blanks, a previously released roll under recutting, and a partially completed roll that still needs separate article-defining work. If a contract bundles manufacture and repair, apply only to the separately charged and physically attributable new-roll scope."
+      source_ids:
+        - india-dgtr-rolls-2003
+        - kuzocm-combined-rolls-2025
+        - amr-recut-bids-2023
+    - rule_id: b_site_exchanges
+      applies_to: "intake, retention, external discharge"
+      rule: "Add one atomic exchange per evidenced flow, including each actual energy or material input, residue and emitted species. Classify captured material sent for treatment separately from a measured boundary emission. Mark an exchange absent only with evidence. Preserve unresolved items and withhold complete-inventory status when material data are missing."
+      source_ids:
+        - epa-metal-working
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Traceable new near-net cast-iron roll blank issued from the customer's own stock against the fee-bearing work order, with recorded new state at custody."
+  starting_condition_role: "Customer material entering documented provider custody and the attributed environmental inventory boundary."
+  product_classification_scope: "First completed workshop toll manufacture of a new dedicated cast-iron work roll for a civil metal rolling mill."
+  recursive_input_rule: "Track the same identified blank and work in progress through internal moves, correction and holds. Cancel internal transfers from the consolidated gate inventory."
+  upstream_dataset_requirement: "The customer's system links the actual incoming blank manufacture and inbound transport once. Link purchased foreground inputs and environmental treatment to compatible providers separately, with original geography, period and unit."
+  disclosure: "Declare both gates and custodians, matched period, actual scope, segregated utilities, rejects and residues, external provider links, and any unresolved evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacturing service for a new dedicated metal rolling mill work roll"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Fee line and contract scope"
+    - "owner and provider roles across both gates"
+    - "traceable blank and roll identifiers"
+    - "new input and complete new article states"
+    - "work-roll fitment category and revision"
+    - "site and reporting dates"
+    - "accepted release and custody handback"
+    - "dispositions and environmental attribution."
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted
+    applies_to: "service reference output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each first accepted workshop handback once using the order and unique roll identifier. Deduplicate inspection and billing entries. Exclude rejections, unusable partial completion, and pending release."
+  - id: custody_net_mass
+    applies_to: "customer-owned roll metal and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh using traceable calibrated records with tare. Reconcile accepted article mass separately from packaging and segregated residue. Subtract liquid or other material from a wet weighed residue only when independently quantified on the same sample or load and link both records."
+  - id: electric_unit
+    applies_to: "workshop alternating-current electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Preserve metered interval energy and the supply boundary. When required, convert 1 kWh to 3.6 MJ once."
+process_map:
+  - id: roll_workshop
+    name: "Workshop custody, conversion and first release"
+    inclusion: "required"
+    inclusion_condition: "One bounded order cohort with traceable initial issue and first accepted handback plus attributable environmental records."
+    role: "foreground"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: roll_workshop
+    label: "Workshop custody, conversion and first release"
+    inputs:
+      product:
+        - row_id: roll_blank_in
+          role: "Customer-owned blank entering custody"
+          name: "New near-net cast-iron work-roll blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This input identifies the customer's stock issue. Its prior production belongs to the customer's linked goods system."
+          amount:
+            expression: "Traceable net received blank mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - kuzocm-upper-roll-2025
+            ranges: []
+        - row_id: workshop_electricity_in
+          role: "Workshop electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record only electricity attributed to the eligible cohort. Verify supply and market with the meter boundary, including if the supply is provided by the customer."
+          amount:
+            expression: "Total measured and physically attributed electrical energy per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: roll_manufacture_service_out
+          role: "Delivered toll manufacturing service"
+          name: "Toll manufacturing service for a new dedicated metal rolling mill work roll"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The paid conversion is the quantitative reference. Match each service item to one first accepted, identified roll. Record the physical article separately in the custody ledger."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-explanatory-2025
+                - kuzocm-upper-roll-2025
+            ranges: []
+        - row_id: accepted_work_roll_custody_out
+          role: "Accepted new roll handed back"
+          name: "Complete new cast-iron metal rolling mill work roll"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the customer's complete article after acceptance outside the service quantity. Keep this entry in the physical reconciliation ledger."
+          amount:
+            expression: "Net mass of the identified accepted work roll handed back per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-structure-2025
+                - gp-metal-mill-rolls
+            ranges: []
+        - row_id: unused_roll_blank_return
+          role: "Unused blank returned in customer custody"
+          name: "Unused near-net cast-iron work-roll blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where an issued blank leaves unworked, match the original blank identifier to the return. Keep count and physical custody separate from accepted release and scrap."
+          amount:
+            expression: "Recorded net mass of unworked blanks returned per reference flow where present."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: rejected_work_roll_custody_out
+          role: "Rejected work roll returned to the customer"
+          name: "Rejected intact cast-iron work roll"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a rejected roll returned intact under the customer's custody while the customer retains disposition. The unresolved rejection contributes no accepted service item. A formally documented waste transfer uses the waste row."
+          amount:
+            expression: "Recorded net mass of intact rejected rolls returned under customer custody per reference flow where present."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        - row_id: cast_iron_chips_waste
+          role: "Cast-iron chips sent to a documented receiver"
+          name: "Waste cast-iron chips"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for cast-iron chips segregated by material and managed as waste. Disclose weighing basis and independently track any entrained liquid. Sale or return of a demonstrable separate product requires a different role and review."
+          amount:
+            expression: "Net measured mass of segregated waste cast-iron chips per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-metal-working
+            ranges: []
+        - row_id: rejected_work_roll_waste
+          role: "Rejected roll transferred as waste"
+          name: "Discarded cast-iron work roll"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified rejected cast-iron roll documented as an intact waste transfer. A held or returned rejected article remains tracked in its own custody state until actual disposition."
+          amount:
+            expression: "Net measured waste mass of rejected intact rolls per reference flow where present."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Apply the allocations below after identifying the service cohort and closing the custody ledger. Evidence for one site's arrangement cannot set a default for another site."
+    source_ids: []
+  - rule_id: a_direct_first
+    applies_to: "metered and recorded site loads"
+    rule: "Assign disjoint direct records first. For a remaining common measured pool, use a documented physical driver that tracks consumption across every user over the same period. Reconcile direct and attributed totals to the parent measurement and show any idle or unassigned balance. A fee share or roll mass alone is insufficient."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: a_reject_and_correction
+    applies_to: "related rejects, corrections and open work"
+    rule: "Attribute work and residues from evidenced failed attempts and corrections to the same accepted order cohort. Keep open work with its originating order for the subsequent close. Record zero accepted services for a failed-only order and assess its burdens separately unless a traceable link to an accepted order is established."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: a_custody_and_fate
+    applies_to: "retained title and residue"
+    rule: "Treat the physical roll handback as a customer custody transfer. Assign no illustrative share of service burden to it as a saleable co-product. Keep residual custody and treatment documented even if the material has salvage value. If a genuine independent co-product is established, document its role, receiver, and study allocation rule before claiming a complete result. Do not book assumed recycling savings."
+    source_ids:
+      - unsd-cpc-explanatory-2025
+      - epa-metal-working
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_work_order
+      process_id: "roll_workshop"
+      flow_role: "Service eligibility and accepted count"
+      record_type: "Contract, itemized invoice and custody records"
+      raw_fields: "Order and work line, owner, provider, blank ID and intake state, linked roll ID and fitment revision, gate timestamps, acceptance status, custody recipient"
+      collection_method: "Match initial blank issue, fee record and first signed release for each physical roll. Record exceptions independently."
+      unit: "item"
+      frequency: "Each issue and release"
+      temporal_coverage: "Closed cohort from first receipt through accepted handback"
+      site_scope: "Actual contractor workshop or bounded contractor area at buyer site"
+      aggregation_rule: "Count distinct accepted service items in the matched closed cohort."
+      quality_evidence: "Signed gates, linked input and roll identifiers, itemized fee and title clauses"
+    - protocol_id: cp_roll_metal
+      process_id: "roll_workshop"
+      flow_role: "Metal custody and reconciliation"
+      record_type: "Calibrated weigh tickets and inventory records"
+      raw_fields: "Order and lot, article state, weighed mass and tare, retained and returned material, separate stock periods, measured uncertainty"
+      collection_method: "Link intake, return and release weigh tickets to the same custody ledger. Distinguish net article or metal from packaging, entrained liquid and separately classified residues."
+      unit: "kg"
+      frequency: "Each transfer and stock close"
+      temporal_coverage: "Matches order receipt and close, including documented prior work in progress"
+      site_scope: "Segregated stock and gate weighing records"
+      aggregation_rule: "Reconcile opening stock, receipts, article releases, returns, measured residues and closing stock by order."
+      quality_evidence: "Calibration, paired gross and tare, custody records and documented mass residual"
+    - protocol_id: cp_workshop_energy
+      process_id: "roll_workshop"
+      flow_role: "Electrical energy"
+      record_type: "Meter hierarchy and interval readings"
+      raw_fields: "Meter, parent meter, supply class, geography, interval, measured kWh, order and full served population, physical driver, uncertainty"
+      collection_method: "Match meters and account for direct and shared loads once. Use direct meter data or a defensible driver for the remaining measured pool."
+      unit: "kWh"
+      frequency: "Each matched meter interval"
+      temporal_coverage: "Same workshop intervals contributing to the closed cohort"
+      site_scope: "Contractor-attributed loads and attributable site support"
+      aggregation_rule: "Sum disjoint attributable energy before dividing by accepted cohort count. Keep unresolved energy as a data gap."
+      quality_evidence: "Meter records, reconciliation, served-population log and supply record"
+    - protocol_id: cp_disposition
+      process_id: "roll_workshop"
+      flow_role: "Measured residues and direct releases"
+      record_type: "Waste manifest, material register and environmental monitoring"
+      raw_fields: "Cohort, stream, mass and tare or species quantity, compartment, held stock, ownership and fate, receiver, measurement method"
+      collection_method: "Trace each actual segregated stream to its disposition and measurement. Use separately documented environmental records for direct releases."
+      unit: "Recorded native unit by atomic stream"
+      frequency: "Each transfer and monitored interval"
+      temporal_coverage: "Cohort interval, with open stocks carried separately"
+      site_scope: "Workshop and recorded first transfer receiver"
+      aggregation_rule: "Sum distinct quantities by specific flow and fate, without counting a physical transfer as a direct release."
+      quality_evidence: "Matched manifest, calibrated mass, sampling or permit record, custody handoff"
+  calculation_rules:
+    - id: c_accepted_count
+      applies_to: "roll_manufacture_service_out"
+      rule: "N is the number of unique first accepted and handed-back rolls on proven eligible work lines. Exclude incomplete, held and rejected articles and duplicated records. Require N greater than zero for a normalized dataset."
+      inputs:
+        - cp_work_order
+      output: "N accepted service items"
+      source_ids:
+        - unsd-cpc-explanatory-2025
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable cohort total by the same N. The service row is N divided by N. Preserve original measurement and the numerator unit for each row."
+      inputs:
+        - cp_work_order
+        - cp_roll_metal
+        - cp_workshop_energy
+        - cp_disposition
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: c_metal_closure
+      applies_to: "roll_blank_in, accepted_work_roll_custody_out, unused_roll_blank_return, rejected_work_roll_custody_out, cast_iron_chips_waste, rejected_work_roll_waste"
+      rule: "On a consistent net-metal basis, subtract accepted, unused returned, rejected returned, waste, other measured metal releases and closing stock from the sum of opening stock and issued metal. Compare the residual with documented measurement uncertainty. Keep liquids separate."
+      inputs:
+        - cp_roll_metal
+        - cp_disposition
+      output: "Unexplained net-metal difference in kg and its uncertainty"
+      source_ids:
+        - epa-metal-working
+        - eu-pef-2021
+    - id: c_meter_remainder
+      applies_to: "workshop_electricity_in"
+      rule: "From the common measured total subtract already assigned direct measurements. Multiply the nonnegative remainder by the order's physical-driver share of the full matched pool. Add the disjoint direct quantity. Disclose and resolve any unmatched remainder before claiming completeness."
+      inputs:
+        - cp_workshop_energy
+        - cp_work_order
+      output: "Attributable cohort electricity in kWh"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: q_order
+      applies_to: "service eligibility"
+      requirement: "Match the new starting blank and complete roll to one priced work line and verify continuous customer ownership and signed first handback. Unresolved title, starting condition, charge, or completeness disqualifies the order from this inventory."
+      evidence: "Contract, fee line, material custody and signed acceptance"
+    - id: q_quantity
+      applies_to: "denominator and every attributed exchange"
+      requirement: "Use actual records representing the same closed cohort of identified work. Report measurement coverage and uncertainty, including any temporary open allocations. A proxy for throughput, yield, or a commercial offer cannot substitute for site evidence."
+      evidence: "Accepted count, reconciled meter and scale records, stock bridging and quality notes"
+    - id: q_native
+      applies_to: "identities, omissions and external links"
+      requirement: "Verify each native flow type, definition, property, unit and study-specific provider or receiver before assigning an exchange link. Preserve unresolved evidence and distinguish it from documented absence."
+      evidence: "Native readback, environmental records and actual provider and receiver correspondence"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Use these rules to decide whether a data package represents the same scoped service. A checked measurement relationship by itself establishes neither article applicability nor inventory completeness."
+    source_ids: []
+  - rule_id: v_eligible
+    applies_to: "contract and gate"
+    rule: "Require same-order new-blank provenance, retained title, separate paid work, and first signed completion and handback of the dedicated work roll. Fail eligibility on a supplier goods purchase, previous roll service, incomplete output, or unknown ownership."
+    source_ids:
+      - unsd-cpc-explanatory-2025
+      - kuzocm-upper-roll-2025
+      - kuzocm-combined-rolls-2025
+  - rule_id: v_count
+    applies_to: "reference and cohort"
+    rule: "Require one service item per qualifying first handback and verified positive cohort count. Check every normalized numerator uses that denominator with a consistent period, independently of the physical mass."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: v_reconcile
+    applies_to: "mass, energy and dispositions"
+    rule: "Reject negative or duplicated quantities. Require net-metal closure within evidenced uncertainty, direct and shared energy reconciliation, and one documented fate per measured transfer. Report measured release separately from wastes and retained custody."
+    source_ids:
+      - epa-metal-working
+      - eu-pef-2021
+  - rule_id: v_completion_claim
+    applies_to: "dataset limits"
+    rule: "Disclose actual omissions and unresolved native or provider links, plus whether the customer links its blank inventory separately. An unresolved material gap rules out a complete result. No unearned service item, implicit credit or anonymous industry mean is permitted."
+    source_ids:
+      - unsd-cpc-explanatory-2025
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "Gate-to-gate foreground of a bounded work-roll toll manufacturing service, with a separate material custody ledger."
+  downstream_use: "secondary_dataset or background_dataset only for a confirmed comparable customer work order with complete eligible evidence and verified compatible links."
+  allowed_use: "Add site-attributed service inventory once to the matching customer's supplied-blank and finished-article system."
+  excluded_use: "Full cradle-to-gate roll goods, rolled metal output, repair service, generic shaft or blank work, and cross-site estimates lacking comparable eligibility and physical evidence."
+  required_metadata: "Site and period, contract model and fee link, blank and roll identity and state, title and gates, accepted count, meter boundaries, waste fate and link evidence."
+  required_quality_disclosure: "Report unresolved identities, missing measured flows, shared-load method, mass residual and uncertainty, and any incomplete upstream or downstream links. No public source establishes an attributable numeric default."
+  update_trigger: "Different site, custody or fee model, material or article state, changed acceptance gate, load attribution, residue fate or native links requires reassessment."
+data_sources:
+  - id: "unsd-cpc-explanatory-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership, consideration and 88773 service scope."
+  - id: "unsd-cpc-structure-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Structure, 30 June 2025, 44320](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Structure_30Jun2025.csv)"
+    used_for: "Goods classification of the physical article."
+  - id: "unsd-isic-2823"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev.4 class 2823](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2823)"
+    used_for: "Includes manufacture of metal rolling mills and their rolls."
+  - id: "india-dgtr-rolls-2003"
+    type: "official_guidance"
+    reference: "[Government of India, Final Findings of 2 July 2003, section C.4(ii)–(iii)](https://dgtr.gov.in/sites/default/files/2024-06/Final-Finding_8.pdf)"
+    used_for: "Distinct finished article and blank. Goods supply is separate context."
+  - id: "cma-ampco-akers-2016"
+    type: "official_guidance"
+    reference: "[UK CMA, Ampco-Pittsburgh/Åkers, §§25–30](https://assets.publishing.service.gov.uk/media/5704d9bd40f0b6038500004b/Decision_160226_-_AmpcoAkers.pdf)"
+    used_for: "Actual commercial work-roll categories and custom manufacture."
+  - id: "gp-metal-mill-rolls"
+    type: "extension_guidance"
+    reference: "[Gontermann-Peipers, Rolls product portfolio, Work Rolls](https://www.gontermann-peipers.de/en/rolls/)"
+    used_for: "First-party commercial manufacture and distinct work-roll article category."
+  - id: "kuzocm-upper-roll-2025"
+    type: "extension_guidance"
+    reference: "[KÜZOCM, Tender.Pro procurement notice 1040850, 6 May 2025, first item and payment conditions](https://www.komtender.ru/tender/2316417706)"
+    used_for: "Buyer-authored notice reproduced in the linked original export. Single upper roll from buyer blank with request for conformity records. No award or executed release evidenced."
+  - id: "kuzocm-combined-rolls-2025"
+    type: "extension_guidance"
+    reference: "[KÜZOCM, Tender.Pro procurement notice 1017928, 13 March 2025, first item](https://www.komtender.ru/tender/2351027508)"
+    used_for: "Buyer-authored notice reproduced in the linked original export. Distinguishes new upper work from work on an existing lower roll in the combined scope of the requested offer."
+  - id: "amr-work-roll-bids-2023"
+    type: "extension_guidance"
+    reference: "[AMR, B2B-Center notice 3468400, 23 October 2023](https://www.b2b-center.ru/market/view.html?id=3468400)"
+    used_for: "Solicitation of work-roll manufacture from a toll blank and quoted work consideration. Archive reports zero bids."
+  - id: "amr-recut-bids-2023"
+    type: "extension_guidance"
+    reference: "[AMR, B2B-Center notice 3478505, 1 November 2023](https://www.b2b-center.ru/market/view.html?id=3478505)"
+    used_for: "Related recutting solicitation. An order description alone leaves the new-blank condition unverified."
+  - id: "breitenbach-contract-machining"
+    type: "extension_guidance"
+    reference: "[Breitenbach, Contract Machining, Partial and Complete Manufacturing](https://www.breitenbach.de/en/turning)"
+    used_for: "General offer for complete machining with customer blanks."
+  - id: "epa-metal-working"
+    type: "official_guidance"
+    reference: "[US EPA, Guide to Industrial Assessments for Pollution Prevention and Energy Efficiency, §§5.4.1–5.4.2](https://www.epa.gov/system/files/documents/2021-07/pretreatment_industrial_assessments.pdf)"
+    used_for: "Contract shop context, separate waste and measured environmental inventory categories, without quantity defaults."
+  - id: "eu-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§3.2, 4.2, 4.5–4.6](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32021H2279)"
+    used_for: "General foreground inventory, subdivision, physical attribution and data quality methods."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4e1d991fdc86705aad940346941945b2af29d172f28021ed5b763f1252cbb29e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6860"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6860
+          line: 61
+          column: 1
+        end:
+          offset: 10203
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable new near-net cast-iron roll blank issued from the customer's own stock against the fee-bearing work order, with recorded new state at custody. |\n| starting_condition_role | Customer material entering documented provider custody and the attributed environmental inventory boundary. |\n| product_classification_scope | First completed workshop toll manufacture of a new dedicated cast-iron work roll for a civil metal rolling mill. |\n| recursive_input_rule | Track the same identified blank and work in progress through internal moves, correction and holds. Cancel internal transfers from the consolidated gate inventory. |\n| upstream_dataset_requirement | The customer's system links the actual incoming blank manufacture and inbound transport once. Link purchased foreground inputs and environmental treatment to compatible providers separately, with original geography, period and unit. |\n| disclosure | Declare both gates and custodians, matched period, actual scope, segregated utilities, rejects and residues, external provider links, and any unresolved evidence. |\n\nFacility boundaries alone do not distinguish employer-owned production from work commissioned to an outside contractor. Compare the transaction documents and meter footprints before applying the following rules.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_title_and_fee | scope at receipt and handback | Match external-to-provider title of the issued near-net blank and new article through both gates against a distinct conversion charge for the same contract. A customer drawing, presence at a buyer site, or description of the article in a quote does not establish title or an earned fee. | `unsd-cpc-explanatory-2025`, `kuzocm-upper-roll-2025` |\n| b_workshop_gate | attributable site inventory | Include receiving, attributed shop conversion and support, acceptance, corrective work before release, attributable residue handling, and any required handback protection within the custody interval. End at signed accepted workshop release to customer custody. Exclude incoming blank manufacture, external freight, mill installation and later use. Record third-party treatment separately at the transfer point. | `kuzocm-upper-roll-2025`, `eu-pef-2021` |\n| b_finished_state | eligibility on release | Require records proving new blank intake and a complete new dedicated work roll at handback. Exclude generic or incomplete blanks, a previously released roll under recutting, and a partially completed roll that still needs separate article-defining work. If a contract bundles manufacture and repair, apply only to the separately charged and physically attributable new-roll scope. | `india-dgtr-rolls-2003`, `kuzocm-combined-rolls-2025`, `amr-recut-bids-2023` |\n| b_site_exchanges | intake, retention, external discharge | Add one atomic exchange per evidenced flow, including each actual energy or material input, residue and emitted species. Classify captured material sent for treatment separately from a measured boundary emission. Mark an exchange absent only with evidence. Preserve unresolved items and withhold complete-inventory status when material data are missing. | `epa-metal-working`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 57
+          text: "# Toll manufacture of a new metal rolling mill work roll"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6860
+              line: 61
+              column: 1
+            end:
+              offset: 6881
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16653"
+      family: "allocation"
+      span:
+        start:
+          offset: 16653
+          line: 217
+          column: 1
+        end:
+          offset: 18288
+          line: 227
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nApply the allocations below after identifying the service cohort and closing the custody ledger. Evidence for one site's arrangement cannot set a default for another site.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_first | metered and recorded site loads | Assign disjoint direct records first. For a remaining common measured pool, use a documented physical driver that tracks consumption across every user over the same period. Reconcile direct and attributed totals to the parent measurement and show any idle or unassigned balance. A fee share or roll mass alone is insufficient. | `eu-pef-2021` |\n| a_reject_and_correction | related rejects, corrections and open work | Attribute work and residues from evidenced failed attempts and corrections to the same accepted order cohort. Keep open work with its originating order for the subsequent close. Record zero accepted services for a failed-only order and assess its burdens separately unless a traceable link to an accepted order is established. | `eu-pef-2021` |\n| a_custody_and_fate | retained title and residue | Treat the physical roll handback as a customer custody transfer. Assign no illustrative share of service burden to it as a saleable co-product. Keep residual custody and treatment documented even if the material has salvage value. If a genuine independent co-product is established, document its role, receiver, and study allocation rule before claiming a complete result. Do not book assumed recycling savings. | `unsd-cpc-explanatory-2025`, `epa-metal-working`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 57
+          text: "# Toll manufacture of a new metal rolling mill work roll"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16653
+              line: 217
+              column: 1
+            end:
+              offset: 16693
+              line: 217
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24651"
+      family: "validation"
+      span:
+        start:
+          offset: 24651
+          line: 255
+          column: 1
+        end:
+          offset: 26288
+          line: 266
+          column: 1
+      markdown: "## 9. Validation Rules\n\nUse these rules to decide whether a data package represents the same scoped service. A checked measurement relationship by itself establishes neither article applicability nor inventory completeness.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible | contract and gate | Require same-order new-blank provenance, retained title, separate paid work, and first signed completion and handback of the dedicated work roll. Fail eligibility on a supplier goods purchase, previous roll service, incomplete output, or unknown ownership. | `unsd-cpc-explanatory-2025`, `kuzocm-upper-roll-2025`, `kuzocm-combined-rolls-2025` |\n| v_count | reference and cohort | Require one service item per qualifying first handback and verified positive cohort count. Check every normalized numerator uses that denominator with a consistent period, independently of the physical mass. | `eu-pef-2021` |\n| v_reconcile | mass, energy and dispositions | Reject negative or duplicated quantities. Require net-metal closure within evidenced uncertainty, direct and shared energy reconciliation, and one documented fate per measured transfer. Report measured release separately from wastes and retained custody. | `epa-metal-working`, `eu-pef-2021` |\n| v_completion_claim | dataset limits | Disclose actual omissions and unresolved native or provider links, plus whether the customer links its blank inventory separately. An unresolved material gap rules out a complete result. No unearned service item, implicit credit or anonymous industry mean is permitted. | `unsd-cpc-explanatory-2025`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 57
+          text: "# Toll manufacture of a new metal rolling mill work roll"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24651
+              line: 255
+              column: 1
+            end:
+              offset: 24673
+              line: 255
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 8053
+          line: 74
+          column: 1
+        end:
+          offset: 8264
+          line: 74
+          column: 212
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_title_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 8337
+          line: 78
+          column: 1
+        end:
+          offset: 8733
+          line: 78
+          column: 397
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_workshop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 8734
+          line: 79
+          column: 1
+        end:
+          offset: 9238
+          line: 79
+          column: 505
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_finished_state"
+      identity_kind: "explicit"
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 9239
+          line: 80
+          column: 1
+        end:
+          offset: 9747
+          line: 80
+          column: 509
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_site_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 9748
+          line: 81
+          column: 1
+        end:
+          offset: 10201
+          line: 81
+          column: 454
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 16695
+          line: 219
+          column: 1
+        end:
+          offset: 16866
+          line: 219
+          column: 172
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 16939
+          line: 223
+          column: 1
+        end:
+          offset: 17336
+          line: 223
+          column: 398
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_reject_and_correction"
+      identity_kind: "explicit"
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 17337
+          line: 224
+          column: 1
+        end:
+          offset: 17754
+          line: 224
+          column: 418
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_custody_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 17755
+          line: 225
+          column: 1
+        end:
+          offset: 18286
+          line: 225
+          column: 532
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 24675
+          line: 257
+          column: 1
+        end:
+          offset: 24874
+          line: 257
+          column: 200
+    - pointer: "/validation_rules/1"
+      rule_id: "v_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 24947
+          line: 261
+          column: 1
+        end:
+          offset: 25326
+          line: 261
+          column: 380
+    - pointer: "/validation_rules/2"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 25327
+          line: 262
+          column: 1
+        end:
+          offset: 25587
+          line: 262
+          column: 261
+    - pointer: "/validation_rules/3"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 25588
+          line: 263
+          column: 1
+        end:
+          offset: 25929
+          line: 263
+          column: 342
+    - pointer: "/validation_rules/4"
+      rule_id: "v_completion_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 25930
+          line: 264
+          column: 1
+        end:
+          offset: 26286
+          line: 264
+          column: 357
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 6860
+          line: 61
+          column: 1
+        end:
+          offset: 6881
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 6909
+          line: 65
+          column: 1
+        end:
+          offset: 8051
+          line: 72
+          column: 180
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 8053
+          line: 74
+          column: 1
+        end:
+          offset: 8264
+          line: 74
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 8337
+          line: 78
+          column: 1
+        end:
+          offset: 8733
+          line: 78
+          column: 397
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 8734
+          line: 79
+          column: 1
+        end:
+          offset: 9238
+          line: 79
+          column: 505
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 9239
+          line: 80
+          column: 1
+        end:
+          offset: 9747
+          line: 80
+          column: 509
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_6860"
+      source_span:
+        start:
+          offset: 9748
+          line: 81
+          column: 1
+        end:
+          offset: 10201
+          line: 81
+          column: 454
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 16653
+          line: 217
+          column: 1
+        end:
+          offset: 16693
+          line: 217
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 16695
+          line: 219
+          column: 1
+        end:
+          offset: 16866
+          line: 219
+          column: 172
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 16939
+          line: 223
+          column: 1
+        end:
+          offset: 17336
+          line: 223
+          column: 398
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 17337
+          line: 224
+          column: 1
+        end:
+          offset: 17754
+          line: 224
+          column: 418
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_16653"
+      source_span:
+        start:
+          offset: 17755
+          line: 225
+          column: 1
+        end:
+          offset: 18286
+          line: 225
+          column: 532
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 24651
+          line: 255
+          column: 1
+        end:
+          offset: 24673
+          line: 255
+          column: 23
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 24675
+          line: 257
+          column: 1
+        end:
+          offset: 24874
+          line: 257
+          column: 200
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 24947
+          line: 261
+          column: 1
+        end:
+          offset: 25326
+          line: 261
+          column: 380
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 25327
+          line: 262
+          column: 1
+        end:
+          offset: 25587
+          line: 262
+          column: 261
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 25588
+          line: 263
+          column: 1
+        end:
+          offset: 25929
+          line: 263
+          column: 342
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_24651"
+      source_span:
+        start:
+          offset: 25930
+          line: 264
+          column: 1
+        end:
+          offset: 26286
+          line: 264
+          column: 357
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4e1d991fdc86705aad940346941945b2af29d172f28021ed5b763f1252cbb29e"
+  generated_content_sha256: "sha256:17033145f5ad2991b8dba99f40d658d8e500d5bf896ff44fded40fdde9f5c5c8"

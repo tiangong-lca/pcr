@@ -1,10 +1,996 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88219"
-  title: "Other textile manufacturing services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-textile-manufacturing-services-n-e-c"
+  classification_refs: "CPC 3.0 Other textile manufacturing services n.e.c., narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Toll dry airlay and mechanical needle punching of customer-owned flax staple, followed by winding and first release of one agreed uncoated, unlaminated textile roll grade."
+  excluded_products: "Own-account nonwoven goods, primary crop and fibre processing, paper and wood-pulp stock, woven and knitted fabrics, felt floor coverings and rugs, wadding, sanitary and medical products, fibre blends, thermal or adhesive bonding, wet forming, later finishing or converting to finished articles."
+  representative_product: "Paid production of a specified binder-free, dry-airlaid and needle-punched flax textile roll stock on an identified line."
+  production_route: "Receive prepared flax staple, open and feed, form by dry airlay, mechanically needle punch, edge trim and wind, inspect and release."
+  market_state: "Completed toll service at first qualified release, with customer-owned textile identified and available for handback."
+functional_unit:
+  what: "Perform the ordered dry airlay and needle punching service on customer-owned flax staple through first qualified roll release."
+  how_much: "Service for 1 kg net accepted flax nonwoven at the documented conditioned release basis. Exclude cores, wraps and other tare, and unaccepted material."
+  how_well: "Meet the order's stated composition, bonding form, usable width, grammage and web-integrity or defect acceptance criteria, using the specified test and conditioning records. [iso-9073-1; iso-139]"
+  how_long_or_cycle: "From receipt of prepared staple through first qualified release of the traced production cohort, including attributable setup, trials and rework before release."
+  reference_flow_link: "flax_airlay_service"
+system_boundary:
+  rules:
+    - rule_id: b_route
+      applies_to: "flax_airlay"
+      rule: "Include at-site receipt and issue, opening and feeding, pneumatic web formation, needle punching, edge trimming, winding, quality sampling and conditioning, and internal material collection used through first qualified release. Include actual equipment and ancillary use, including extraction or filtered collection where present. Record additional applicable boundary exchanges separately by substance or commodity."
+      source_ids:
+        - cormatex-airlay
+        - hysek-flax-2016
+        - shadhin-flax-roll-2021
+    - rule_id: b_title
+      applies_to: "material custody"
+      rule: "Verify customer title to supplied staple and produced textile using terms and signed custody records linked to the fee order. Keep customer material transfers distinct from the service exchange. Use upstream staple production once in the linked product model and include attributable staple losses."
+      source_ids:
+        - unsd-cpc3-2025
+        - green-fox-toll
+    - rule_id: b_gate
+      applies_to: "flax_airlay_service"
+      rule: "Stop at first positive contractual release. Preserve the roll-to-handback linkage when physical pickup follows release. Carry opening work in process with its attributable material, energy and waste, and hold closing work in process for its eventual release cohort. Record later shipment or repeat inspection without adding another service quantity."
+      source_ids: []
+    - rule_id: b_scope
+      applies_to: "flax_roll_transfer"
+      rule: "Use the declared mechanically bonded stock grade. Exclude upstream crop and fibre preparation, storage and transport after release, later cutting to shape, lamination, moulding and manufacture of finished articles. Ordinary edge trim and winding to the accepted textile width remain inside the gate."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic-other-textiles
+        - iso-9092
+boundary_abstraction:
+  declared_starting_condition: "Prepared customer-owned flax textile staple received against a fee order at the toll site. Identify lots, custody, measured net quantity, condition and fibre grade."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower coverage of other textile manufacturing services on physical inputs owned by others, limited to the specified dry-airlaid and needle-punched flax roll grade and release gate."
+  recursive_input_rule: "Received ready-to-open staple is upstream material. Internal web, rework and same-cohort recirculation remain within this service with carried material and burden. Subsequent conversion is a separate stage."
+  upstream_dataset_requirement: "Trace customer-owned fibre as a custody input and keep a separate material inventory. In a linked roll model include the owner's actual flax production and preparation, ingress transport and attributable fibre losses once, and include actual supplier burdens for processor utilities and consumables once."
+  disclosure: "Report the fee and title boundary, declared grade and textile basis, actual equipment and meter perimeter, conditioning, first release and any lag to custody transfer, WIP, unresolved differences and evidenced destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll dry airlay and needle punching service for accepted flax nonwoven rolls"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "commissioning order and fee basis"
+    - "customer ownership of staple and rolls"
+    - "site and line with release window and linked production and roll keys"
+    - "ready-to-open flax staple grade and composition"
+    - "dry airlay and binder-free mechanical needle punching"
+    - "first release status and specification revision"
+    - "collected gross and tare basis"
+    - "actual release conditioning and moisture evidence"
+    - "usable width and length or area with measured grammage and sampling basis"
+    - "defect disposition with rework and WIP"
+    - "equipment and utility attribution"
+    - "residual destinations and owner-model boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use direct calibrated net textile mass at first qualified release. Subtract actual core, wrap and other tare from gross mass. Record actual conditioning protocol or agreed state, temperature and relative humidity, equilibration evidence as required by the release specification, and measured moisture or documented sampling evidence for that state. Keep the declared conditioned kg basis."
+  - id: roll_geometry
+    applies_to: "flax_roll_transfer"
+    required_property_ref:
+      name: "Area and mass per unit area"
+      uuid: ""
+    required_unit: "m; m²; g/m²"
+    rule: "Use measured usable width and length on the accepted span or measured area by segment when width varies. Use measured grammage with traceable sampling and conditioning. Cross-check roll mass with matching area and grammage after aligning measurement states. Resolve material differences before use. [iso-9073-1; iso-139]"
+  - id: fiber_balance
+    applies_to: "material reconciliation"
+    required_property_ref:
+      name: "Mass and moisture fraction"
+      uuid: ""
+    required_unit: "kg; kg/kg"
+    rule: "For a separate fibre balance, align fibre fractions to a common moisture basis using paired observations and their uncertainties. Distinguish wet-basis moisture from dry-basis regain. Retain the conditioned reference mass."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Sum net first-accepted textile mass as positive Q for one matched order-grade, site, route and release cohort. Divide attributed totals by Q once. Keep produced, released and dispatched mass distinguishable and reconcile stock and carry-in or carry-out before normalizing."
+process_map:
+  - id: flax_airlay
+    name: "Toll dry airlay, needle punching and flax roll release"
+    inclusion: "required"
+    inclusion_condition: "One identified line and matched release cohort with stage records for opening and forming, bonding, roll acceptance, utility use and residual disposition."
+    role: "foreground"
+    quantitative_reference: "flax_airlay_service"
+process_inventory:
+  - id: flax_airlay
+    label: "Toll dry airlay, needle punching and flax roll release"
+    inputs:
+      product:
+        - row_id: flax_feed
+          role: "Customer-supplied textile staple"
+          name: "Ready-to-open flax textile staple"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record prepared flax staple in the material ledger with net receipts, issues, usable returns and stock changes, and link the attributable input to the accepted cohort. Apply actual moisture accounting. Internal re-feed stays in the conversion ledger."
+          amount:
+            expression: "Attributable flax input / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-fox-toll
+                - hysek-flax-2016
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: grid_electricity
+          role: "Electricity drawn from the site grid supply"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual grid-supplied electricity assigned to the matched line, extraction, winding, inspection and conditioning. Include attributable setup, idle demand and rework. Identify other energy supplies separately when present."
+          amount:
+            expression: "Attributed grid electricity / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cormatex-airlay
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: paperboard_core
+          role: "Paperboard core used at release"
+          name: "Paperboard roll core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When this core is used, trace issues, reuse and losses or transfer to the customer. Report the attributable paperboard core separately from net textile."
+          amount:
+            expression: "Attributable paperboard core consumption / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: steel_needle
+          role: "Needle-punch tooling consumption"
+          name: "Steel needle for needle punching"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When steel needles are consumed, use the installed tool and replacement records and measured or verified mass for that actual part. Assign shared tooling use across its evidenced service window."
+          amount:
+            expression: "Attributable steel needle consumption / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cormatex-airlay
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: flax_airlay_service
+          role: "Qualified toll service"
+          name: "Toll dry airlay and needle punching service for accepted flax nonwoven rolls"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the sole quantitative reference. Its unit is kg of first-accepted net textile at the documented conditioned basis for the order."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - green-fox-toll
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: flax_roll_transfer
+          role: "Accepted flax roll stock returned to the owner"
+          name: "Dry-airlaid needle-punched flax nonwoven roll stock"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical return against the first released roll and owner. Its net textile basis is Q for the cohort, even when handback comes later. Keep cores and wraps in separate material records."
+          amount:
+            expression: "Q / Q as physical custody transfer"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-nonwovens
+                - green-fox-toll
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: unused_flax_return
+          role: "Usable unused fibre returned"
+          name: "Usable unused flax textile staple"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When unused prepared flax can be returned, record weighed material as a separate owner transfer with lot and destination. Carry retained stock in the stock ledger."
+          amount:
+            expression: "Attributable returned staple mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-fox-toll
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: flax_trim
+          role: "Segregated nonwoven edge trim"
+          name: "Waste needle-punched flax nonwoven edge trim"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When trimmed web leaves the line as waste, weigh the segregated edge trim and obtain its receiver and fate record. Track trim re-fed under the same order internally, with rework burden."
+          amount:
+            expression: "Attributable external trim waste / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cormatex-airlay
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: rejected_flax_web
+          role: "Discarded off-specification flax web"
+          name: "Waste off-specification needle-punched flax web"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use final disposition and measured net mass for discarded trial web and rejected rolls. Keep rework, held stock and customer-directed returns identifiable. Assign a separate custody or co-product record to any returned or separately marketed off-grade stock."
+          amount:
+            expression: "Attributable rejected web sent to waste management / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: captured_flax_fines
+          role: "Captured flax fibre fines"
+          name: "Captured flax fibre fines"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When extraction or equipment cleanout yields segregated flax fines, record the collected mass, source and verified destination. Use independent source evidence under c_flax_air_release for any separate outdoor release after controls."
+          amount:
+            expression: "Attributable captured fines sent to waste management / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cormatex-airlay
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: spent_steel_needle
+          role: "Discarded needle-punch needle"
+          name: "Waste steel needle from needle punching"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If collected for disposal or recovery, match the actual steel needle scrap to issued tooling, change records, weights and receipt of the waste."
+          amount:
+            expression: "Attributable discarded steel needle mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        - row_id: flax_filterable_particulate_to_air
+          role: "Filterable flax-process particulate to outdoor air"
+          name: "Filterable particulate matter to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for verified outdoor release from actual opening, airlay formation, needle punching or edge trimming. Record the outlet after any installed controls or the evidenced fugitive source, the reported particle fraction and receiving outdoor air."
+          amount:
+            expression: "Divide attributable net outdoor release mass by the same cohort's positive first-accepted net conditioned roll mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_flax_air_release
+              source_ids:
+                - cormatex-airlay
+                - hysek-flax-2016
+                - hse-textile-dust
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "flax_airlay"
+    rule: "Subdivide by meter, line and order records first. Assign attributable setup, trials, stoppages and rework including failed runs to the order that caused them, including intervals with no accepted mass. Keep remaining WIP amounts and associated burdens linked to later release."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "grid_electricity"
+    rule: "Use synchronized direct readings where possible. For shared fans, extraction or room services use an evidenced physical driver such as metered branch demand or actual run time multiplied by measured load for each operating state. Include all served lines and attributable idle, reconcile the shares to measured supply and disclose uncertainty and unassigned energy."
+    source_ids:
+      - cormatex-airlay
+      - jrc-ilcd-2010
+  - rule_id: a_custody
+    applies_to: "flax_roll_transfer; unused_flax_return"
+    rule: "Customer custody transfers carry material quantities. Keep service impacts with the service while linking actual material production and losses once in the owner's product system. Service fee and material value establish accounting context, with no fee-based allocation to customer material."
+    source_ids:
+      - unsd-cpc3-2025
+      - green-fox-toll
+  - rule_id: a_fate
+    applies_to: "external residuals"
+    rule: "Report actual documented receipt and treatment, recovery or return. A residual with an independent commercial function requires specific ownership, specification and fate evidence and review of subdivision or justified allocation before use. Do not assume displacement, avoided disposal or carbon storage from flax content or a claimed recycling destination."
+    source_ids:
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "flax_airlay"
+      flow_role: "custody and prepared fibre"
+      record_type: "signed order, weigh and stock records"
+      raw_fields: "Order, fee, owner of inputs and output, lot ID, specification, gross and actual tare, moisture basis, received, issued, returned and stock masses, run and roll IDs, opening and closing WIP and carried quantities and burdens"
+      collection_method: "Join signed terms and custody tickets to scale, stock, job and WIP logs"
+      unit: "kg; kg/kg"
+      frequency: "Each movement, job and period close"
+      temporal_coverage: "All events and carry-in that feed the release cohort"
+      site_scope: "Receiving and storage within the toll site through handback linkage"
+      aggregation_rule: "Reconcile issues, returns and opening and closing stock by lot and state. Count each boundary crossing once"
+      quality_evidence: "Signed order, calibrated scale, stock journal and traced run records"
+    - protocol_id: cp_release
+      process_id: "flax_airlay"
+      flow_role: "first roll acceptance and textile mass"
+      record_type: "roll, test and release ledger"
+      raw_fields: "Roll and segment IDs, order, batch, first release timestamp, gross and tare, actual conditioning state, moisture evidence, usable length and width or measured area, sampled grammage, test method and conditions, defects, disposition and release approval"
+      collection_method: "Weigh complete rolls or separately weighed eligible segments, trace any actual tare, sample grammage by identified method, record measured geometry and reconcile deviations in usable width versus weighed textile, retain release and retest history"
+      unit: "kg; m; m²; g/m²; kg/kg"
+      frequency: "Each roll or accepted segment and specified test sampling"
+      temporal_coverage: "All releases in the declared window and the history of their runs and retests"
+      site_scope: "Winding, laboratory and release scales at the toll site"
+      aggregation_rule: "Count the first accepted mass of eligible rolls or segments once. Keep a linked geometry check for the same material and state"
+      quality_evidence: "Scale calibration, conditioning and laboratory records, specification revision and signed release"
+    - protocol_id: cp_equipment
+      process_id: "flax_airlay"
+      flow_role: "equipment and utility attribution"
+      record_type: "equipment, operation and meter logs"
+      raw_fields: "Line and stage ID, actual forming and bonding equipment, run and idle intervals, job IDs, meter boundary and IDs, timed kWh, load by operating state, shared users, upstream supply and any additional utility and consumption"
+      collection_method: "Match time-stamped job events to submeter and supply readings and verify dedicated and shared equipment coverage"
+      unit: "kWh; kW; h; recorded units for additional exchanges"
+      frequency: "By available meter interval and job event"
+      temporal_coverage: "Setup, production, failed attempts, rework and attributable support for the same cohort"
+      site_scope: "Opening, forming, punching, extraction, trimming, winding, testing and release support used at site"
+      aggregation_rule: "Reconcile direct and apportioned amounts by non-overlapping meter boundaries and keep any unresolved residual visible"
+      quality_evidence: "Equipment lists and run logs, meter map and calibration, time alignment and supply reconciliation"
+    - protocol_id: cp_disposition
+      process_id: "flax_airlay"
+      flow_role: "trials, rejects and residual fate"
+      record_type: "material and disposition register"
+      raw_fields: "Lot, roll, trial or rework ID, stream and composition, gross and tare, net mass, moisture observations, internal return or external outlet, owner, receiver and destination, treatment evidence, any measured discharge"
+      collection_method: "Weigh segregated edge trim, off-spec web and collected fines. Track re-feed and reruns by linked ID. Record external moves against receipts or manifests with independent evidence for any measured release"
+      unit: "kg; kg/kg"
+      frequency: "Each residual event, return, external transfer and period close"
+      temporal_coverage: "Complete matched cohort, including held material and final fate evidence when available"
+      site_scope: "Line, collection equipment and first custody transfer to each documented outlet"
+      aggregation_rule: "Separate internal re-feed, retained inventory, customer returns and external treatment. Count final external movement once"
+      quality_evidence: "Weigh tickets, rework history, destination receipt and treatment or release documentation"
+    - protocol_id: cp_consumables
+      process_id: "flax_airlay"
+      flow_role: "cores and tooling used through release"
+      record_type: "issue, lifetime use and take-back logs"
+      raw_fields: "Core identifiers, material, net mass and actual reuse or transfer, needle part and material, measured part mass, installation and retirement dates, jobs served, spent needle mass and receiver"
+      collection_method: "Join issue and service life records to attributable jobs and shipment or treatment receipts"
+      unit: "kg; item; h"
+      frequency: "Per issue, replacement, release, disposal and period close"
+      temporal_coverage: "All jobs served by shared tooling covering the release cohort"
+      site_scope: "Winding and needle-punch stations through tracked transfer"
+      aggregation_rule: "Attribute consumption from actual inventory change and use history, keeping core tare and spent needle output separate"
+      quality_evidence: "Supplier identity, issue and recovery logs, actual weights and receiver receipts"
+    - protocol_id: cp_flax_air_release
+      process_id: "flax_airlay"
+      flow_role: "Actual environmental particulate release from airlay"
+      record_type: "Equipment and duct map, operating logs, sampling and capture ledger"
+      raw_fields: "stage, cohort and interval, outdoor outlet or fugitive source, return air and capture paths, operation and controls, particle fraction and method, detection limit, measured mass or paired concentration, reference flow and runtime, capture and fate"
+      collection_method: "Verify environmental discharge from actual duct and operating records. Pair observed mass or concentration, flow and time by representative conditions and reconcile capture, return air and common branches."
+      unit: "kg with original concentration, gas flow and operating time"
+      frequency: "Each representative operating state and change in control"
+      temporal_coverage: "Matched qualified release cohort"
+      site_scope: "Covered flax stages, installed controls and actual outdoor outlet or fugitive source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual paths, site monitoring, fraction and detection basis, capture and allocation evidence"
+  calculation_rules:
+    - id: c_release_mass
+      applies_to: "flax_airlay_service"
+      rule: "For each accepted roll or physically segregated accepted segment, subtract observed total tare from gross weight at the documented release condition. Sum unique first-accepted net quantities to obtain positive Q. Exclude failed or held segments until qualifying release."
+      inputs:
+        - cp_order
+        - cp_release
+      output: "Q in kg conditioned net textile and its roll keys"
+      source_ids:
+        - iso-139
+    - id: c_area_check
+      applies_to: "flax_roll_transfer"
+      rule: "For a constant-width accepted span, area equals measured usable width times measured length in metres. Sum measured segment areas where width varies. Multiply matched segment area by representative measured grammage in g/m² divided by 1000 to obtain a check in kg. Compare with direct net mass only on the same material and condition, retaining differences and sampling uncertainty."
+      inputs:
+        - cp_release
+      output: "Area and independent mass cross-check for each usable roll or segment"
+      source_ids:
+        - iso-9073-1
+        - iso-139
+    - id: c_fibre
+      applies_to: "fibre mass reconciliation"
+      rule: "For wet-basis measured moisture fraction w, scale observed mass by (1 − w) to compare fibre dry matter. If moisture is recorded as dry-basis regain r, divide observed mass by (1 + r). On the common basis compare newly attributed staple entering the cohort plus opening WIP with accepted textile, unused or off-grade transfers as applicable, collected and measured external losses and closing WIP. Keep residuals visible. Internal return stays in the ledger and is excluded from net external flows."
+      inputs:
+        - cp_order
+        - cp_release
+        - cp_disposition
+      output: "Cohort material reconciliation and residual with uncertainty"
+      source_ids: []
+    - id: c_power
+      applies_to: "grid_electricity"
+      rule: "Sum dedicated metered kWh and each compatible interval's shared grid kWh times the attributable driver divided by the sum of that driver for all users. Use measured state loads and actual duration where that driver is supported. Trace zero-driver idle through documented attribution and retain unsupported amounts for review."
+      inputs:
+        - cp_order
+        - cp_equipment
+      output: "Attributed grid kWh and meter closure"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide attributable A_i in its recorded unit by Q in kg after matching the cohort and reconciling evidence. Keep Q and unnormalized A_i. The physical roll transfer uses Q as its numerator and the service amount stays fixed at 1 kg."
+      inputs:
+        - cp_order
+        - cp_release
+        - cp_equipment
+        - cp_disposition
+        - cp_consumables
+      output: "Service inventory quantities and separately auditable custody"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_flax_air_release
+      applies_to: "flax_filterable_particulate_to_air"
+      rule: "For each verified outdoor source, fraction and interval use measured net mass or multiply representative concentration (mg/m³) by compatible flow (m³/h), operating hours and 0.000001 for kg. Match dry or wet and reference temperature and pressure bases. Estimates require matching stage, control state, particle fraction and an evidenced environmental path. Sum disjoint channelled and fugitive loads only. Keep return air and collected fines for reuse or waste outside the outdoor load, and avoid adding nested fractions. Do not infer releases from indoor dust or a fibre balance residual. Distinguish unmeasured, nondetect and verified absence. Normalize under c_normalize with positive Q of the same cohort."
+      inputs:
+        - cp_flax_air_release
+        - cp_equipment
+        - cp_disposition
+        - c_release_mass
+      output: "Attributable kg of outdoor release by actual path and particle fraction"
+      source_ids:
+        - cormatex-airlay
+        - hysek-flax-2016
+        - hse-textile-dust
+  data_quality_requirements:
+    - id: dq_fit
+      applies_to: "order and grade"
+      requirement: "Demonstrate fee service and customer title throughout; verify dry airlay, mechanical needle punching without added binder and the stated flax grade from actual site records."
+      evidence: "Signed contract and custody records, actual line and work-order records and fibre specification"
+    - id: dq_condition
+      applies_to: "flax_roll_transfer"
+      requirement: "Trace actual conditioned release mass and tare, evidence of moisture and the method and condition for aligned grammage and dimension checks. Record the release specification, sampling coverage, measurements and uncertainty before judging a material discrepancy."
+      evidence: "Calibration, conditioning and moisture logs, roll and test records, signed approval"
+    - id: dq_coverage
+      applies_to: "cohort and equipment"
+      requirement: "Match all runs, failed runs, rework, WIP, utilities and accepted rolls to the same cohort. Justify allocation, and disclose unmatched energy, stock or material with its quality implications. Use measured evidence for actual energy, yield and reject rates."
+      evidence: "Order links, event and meter logs, WIP ledger, source totals and uncertainty"
+    - id: dq_fate
+      applies_to: "residuals and emissions"
+      requirement: "Require signed or measured evidence for each reported destination and independently evidenced release. Treat a material fate or quantity without evidence as unresolved and disclose its effect on completeness."
+      evidence: "Weigh and transfer tickets, recipient or treatment evidence and measurement record when applicable"
+validation_rules:
+  - rule_id: v_applicability
+    applies_to: "dataset"
+    rule: "Require documented toll fee, customer title to staple and textile, prepared flax feed, dry web formation and binder-free needle punching, and the first accepted textile roll gate. An own-account sale, flooring product, paper or wood-pulp stock, wadding, sanitary article, or later converted product is outside the scope."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-nonwovens
+      - unsd-isic-other-textiles
+      - green-fox-toll
+  - rule_id: v_reference
+    applies_to: "flax_airlay_service"
+    rule: "Confirm one service reference of 1 kg, positive direct-weighed conditioned Q, and all qualifiers. Reject gross, invoice, scheduled or dispatch mass and unaccepted or duplicate releases as the denominator. Review a same-basis geometry and grammage difference beyond justified measurement uncertainty."
+    source_ids:
+      - iso-9073-1
+      - iso-139
+  - rule_id: v_reconcile
+    applies_to: "material and utilities"
+    rule: "Verify matching order, site, grade, equipment and release cohort, reconcile stock and WIP on a common basis, and require explained or explicitly unresolved fibre and meter differences. Verify rework and internal recovery are not boundary inputs or outputs and no owner material or utility supplier burden is linked twice."
+    source_ids:
+      - unsd-cpc3-2025
+  - rule_id: v_outlet
+    applies_to: "residues and emissions"
+    rule: "Check trim, rejected web and captured fines against distinct records and actual dispositions. Require specific monitoring or traceable site evidence before claiming any released mass. Review unsubstantiated substitutions, emission factors, yields or recovery credits."
+    source_ids: []
+  - rule_id: v_native
+    applies_to: "service and exchange identities"
+    rule: "Review unresolved identities and compatibility before using native links or claiming dataset completion. Require evidence for equivalent grade, release condition and allocation before comparative use."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use an independently qualified toll contribution in a linked model of the owner's flax roll stock, with actual upstream material and later stages accounted separately."
+  allowed_use: "Same prepared input, dry airlay, mechanical bonding, textile grade, conditioned release basis and gate, with comparable site, period and utility boundary."
+  excluded_use: "Full roll product dataset, paper, carpet, wadding, finished items, other bonding routes, industry-default performance and unverified cross-grade comparison."
+  required_metadata: "Reference qualifiers, signed title and order, gate and release chronology, grade and condition, actual material linkage, utility coverage and recorded disposition."
+  required_quality_disclosure: "Report evidence coverage, uncertainty, unresolved identities and scientific review, material and energy residuals, allocation and fate completeness. The cited sources supply no representative site-specific ranges for energy, yield, moisture or waste."
+  update_trigger: "Change in title arrangement, fibre or grade, forming or bonding route, gate or conditioning, meter perimeter, allocation basis, sourcing or documented waste fate."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473 and 476; [service subclass](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88219)"
+    used_for: "Division 88 fee and ownership and residual textile manufacturing service scope."
+  - id: "unsd-cpc3-nonwovens"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Nonwovens goods subclass](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/27922)"
+    used_for: "Separate nonwoven goods identity for the physical textile."
+  - id: "unsd-isic-other-textiles"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 1399](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1399) and [Rev. 5 class 1399](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2095/1399)"
+    used_for: "Rev. 4 correspondence used as historical corroboration, and Rev. 5 express inclusion of nonwoven manufacture. Flooring and wadding exclusions support the narrower textile scope."
+  - id: "green-fox-toll"
+    type: "handbook"
+    reference: "[Green Fox Manufacturing FAQ, toll processing](https://mfg.greenfoxcompanies.com/faqs)"
+    used_for: "First-party evidence of customer-supplied fibres and retention of title to inputs and product."
+  - id: "green-fox-airlay"
+    type: "handbook"
+    reference: "[Green Fox Manufacturing, airlaid manufacturing and capabilities](https://mfg.greenfoxcompanies.com/airlaid-manufacturing)"
+    used_for: "First-party evidence of flax-capable Cormatex airlay and separate toll offering."
+  - id: "cormatex-airlay"
+    type: "handbook"
+    reference: "[Cormatex Lap Formair H](https://cormatex.it/en/machinery/lap-formair-h/) and [airlay line and bonding equipment](https://cormatex.it/en/lines/airlay-line-needle-punching-and-thermobonding/)"
+    used_for: "Manufacturer evidence of dry aerodynamic formation and subsequent needle punching as a bonding route. Equipment and collection boundaries are verified at the site."
+  - id: "hse-textile-dust"
+    type: "official_guidance"
+    reference: "[UK Health and Safety Executive, textile dust and control measures](https://www.hse.gov.uk/textiles/dust.htm)"
+    used_for: "Context for verifying capture and local extraction. Occupational results do not quantify environmental discharge."
+  - id: "hysek-flax-2016"
+    type: "literature"
+    reference: "[Hýsek, Wimmer and Böhm, Optimal Processing of Flax and Hemp Fibre Nonwovens, 2016](https://bioresources.cnr.ncsu.edu/resources/optimal-processing-of-flax-and-hemp-fibre-nonwovens/)"
+    used_for: "Experimental evidence of air laying and needle punching prepared flax fibre. No test settings or performance values are adopted."
+  - id: "shadhin-flax-roll-2021"
+    type: "literature"
+    reference: "[Md. Shadhin, Comparative Evaluation of Flax, Cattail, and Hemp Fiber Composites, University of Manitoba, 2021](https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/3b2ca836-d53e-434b-b77b-e4e84c1d15fe/content), § 3.2.1, p. 30"
+    used_for: "Pilot evidence of air laying, needle punching and winding flax nonwoven into textile rolls."
+  - id: "iso-9092"
+    type: "standard"
+    reference: "[ISO 9092:2026, Nonwovens vocabulary](https://www.iso.org/standard/90537.html), § 3"
+    used_for: "Textile nonwoven identity and distinctions from paper-making and other materials."
+  - id: "iso-9073-1"
+    type: "standard"
+    reference: "[ISO 9073-1:2023, Nonwovens mass per unit area](https://www.iso.org/standard/83590.html?browse=tc)"
+    used_for: "Measurement and reporting of sampled areal mass used in the roll cross-check."
+  - id: "iso-139"
+    type: "standard"
+    reference: "[ISO 139:2005, Textiles, standard atmospheres for conditioning and testing](https://committee.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/03/51/35179.html)"
+    used_for: "Condition reporting and alignment of textile test and release observations."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission Joint Research Centre, ILCD Handbook, General guide for LCA, detailed guidance](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), §§ 7.4.2.6–7.4.2.9 and 7.9.2–7.9.3"
+    used_for: "Relating measured inputs and outputs to the reference flow, operating-condition coverage, subdivision and physical attribution."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:cfde2f906dde9cefcd6840743d48ace31a53307d5912293612b731eab8442d24"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7359"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7359
+          line: 59
+          column: 1
+        end:
+          offset: 10440
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared customer-owned flax textile staple received against a fee order at the toll site. Identify lots, custody, measured net quantity, condition and fibre grade. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower coverage of other textile manufacturing services on physical inputs owned by others, limited to the specified dry-airlaid and needle-punched flax roll grade and release gate. |\n| recursive_input_rule | Received ready-to-open staple is upstream material. Internal web, rework and same-cohort recirculation remain within this service with carried material and burden. Subsequent conversion is a separate stage. |\n| upstream_dataset_requirement | Trace customer-owned fibre as a custody input and keep a separate material inventory. In a linked roll model include the owner's actual flax production and preparation, ingress transport and attributable fibre losses once, and include actual supplier burdens for processor utilities and consumables once. |\n| disclosure | Report the fee and title boundary, declared grade and textile basis, actual equipment and meter perimeter, conditioning, first release and any lag to custody transfer, WIP, unresolved differences and evidenced destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | flax_airlay | Include at-site receipt and issue, opening and feeding, pneumatic web formation, needle punching, edge trimming, winding, quality sampling and conditioning, and internal material collection used through first qualified release. Include actual equipment and ancillary use, including extraction or filtered collection where present. Record additional applicable boundary exchanges separately by substance or commodity. | cormatex-airlay; hysek-flax-2016; shadhin-flax-roll-2021 |\n| b_title | material custody | Verify customer title to supplied staple and produced textile using terms and signed custody records linked to the fee order. Keep customer material transfers distinct from the service exchange. Use upstream staple production once in the linked product model and include attributable staple losses. | unsd-cpc3-2025; green-fox-toll |\n| b_gate | flax_airlay_service | Stop at first positive contractual release. Preserve the roll-to-handback linkage when physical pickup follows release. Carry opening work in process with its attributable material, energy and waste, and hold closing work in process for its eventual release cohort. Record later shipment or repeat inspection without adding another service quantity. | |\n| b_scope | flax_roll_transfer | Use the declared mechanically bonded stock grade. Exclude upstream crop and fibre preparation, storage and transport after release, later cutting to shape, lamination, moulding and manufacture of finished articles. Ordinary edge trim and winding to the accepted textile width remain inside the gate. | unsd-cpc3-2025; unsd-isic-other-textiles; iso-9092 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 308
+              line: 9
+              column: 57
+          text: "# Toll airlay and needle punching of flax nonwoven rolls"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7359
+              line: 59
+              column: 1
+            end:
+              offset: 7380
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19619"
+      family: "allocation"
+      span:
+        start:
+          offset: 19619
+          line: 270
+          column: 1
+        end:
+          offset: 21279
+          line: 279
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | flax_airlay | Subdivide by meter, line and order records first. Assign attributable setup, trials, stoppages and rework including failed runs to the order that caused them, including intervals with no accepted mass. Keep remaining WIP amounts and associated burdens linked to later release. | jrc-ilcd-2010 |\n| a_shared | grid_electricity | Use synchronized direct readings where possible. For shared fans, extraction or room services use an evidenced physical driver such as metered branch demand or actual run time multiplied by measured load for each operating state. Include all served lines and attributable idle, reconcile the shares to measured supply and disclose uncertainty and unassigned energy. | cormatex-airlay; jrc-ilcd-2010 |\n| a_custody | flax_roll_transfer; unused_flax_return | Customer custody transfers carry material quantities. Keep service impacts with the service while linking actual material production and losses once in the owner's product system. Service fee and material value establish accounting context, with no fee-based allocation to customer material. | unsd-cpc3-2025; green-fox-toll |\n| a_fate | external residuals | Report actual documented receipt and treatment, recovery or return. A residual with an independent commercial function requires specific ownership, specification and fate evidence and review of subdivision or justified allocation before use. Do not assume displacement, avoided disposal or carbon storage from flax content or a claimed recycling destination. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 308
+              line: 9
+              column: 57
+          text: "# Toll airlay and needle punching of flax nonwoven rolls"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19619
+              line: 270
+              column: 1
+            end:
+              offset: 19659
+              line: 270
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32490"
+      family: "validation"
+      span:
+        start:
+          offset: 32490
+          line: 314
+          column: 1
+        end:
+          offset: 34325
+          line: 324
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | dataset | Require documented toll fee, customer title to staple and textile, prepared flax feed, dry web formation and binder-free needle punching, and the first accepted textile roll gate. An own-account sale, flooring product, paper or wood-pulp stock, wadding, sanitary article, or later converted product is outside the scope. | unsd-cpc3-2025; unsd-cpc3-nonwovens; unsd-isic-other-textiles; green-fox-toll |\n| v_reference | flax_airlay_service | Confirm one service reference of 1 kg, positive direct-weighed conditioned Q, and all qualifiers. Reject gross, invoice, scheduled or dispatch mass and unaccepted or duplicate releases as the denominator. Review a same-basis geometry and grammage difference beyond justified measurement uncertainty. | iso-9073-1; iso-139 |\n| v_reconcile | material and utilities | Verify matching order, site, grade, equipment and release cohort, reconcile stock and WIP on a common basis, and require explained or explicitly unresolved fibre and meter differences. Verify rework and internal recovery are not boundary inputs or outputs and no owner material or utility supplier burden is linked twice. | unsd-cpc3-2025 |\n| v_outlet | residues and emissions | Check trim, rejected web and captured fines against distinct records and actual dispositions. Require specific monitoring or traceable site evidence before claiming any released mass. Review unsubstantiated substitutions, emission factors, yields or recovery credits. | |\n| v_native | service and exchange identities | Review unresolved identities and compatibility before using native links or claiming dataset completion. Require evidence for equivalent grade, release condition and allocation before comparative use. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 308
+              line: 9
+              column: 57
+          text: "# Toll airlay and needle punching of flax nonwoven rolls"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32490
+              line: 314
+              column: 1
+            end:
+              offset: 32512
+              line: 314
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_7359"
+      source_span:
+        start:
+          offset: 8795
+          line: 74
+          column: 1
+        end:
+          offset: 9298
+          line: 74
+          column: 504
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_title"
+      identity_kind: "explicit"
+      unit_id: "normative_7359"
+      source_span:
+        start:
+          offset: 9299
+          line: 75
+          column: 1
+        end:
+          offset: 9663
+          line: 75
+          column: 365
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7359"
+      source_span:
+        start:
+          offset: 9664
+          line: 76
+          column: 1
+        end:
+          offset: 10050
+          line: 76
+          column: 387
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7359"
+      source_span:
+        start:
+          offset: 10051
+          line: 77
+          column: 1
+        end:
+          offset: 10438
+          line: 77
+          column: 388
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19619"
+      source_span:
+        start:
+          offset: 19732
+          line: 274
+          column: 1
+        end:
+          offset: 20053
+          line: 274
+          column: 322
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_19619"
+      source_span:
+        start:
+          offset: 20054
+          line: 275
+          column: 1
+        end:
+          offset: 20486
+          line: 275
+          column: 433
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_19619"
+      source_span:
+        start:
+          offset: 20487
+          line: 276
+          column: 1
+        end:
+          offset: 20868
+          line: 276
+          column: 382
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_19619"
+      source_span:
+        start:
+          offset: 20869
+          line: 277
+          column: 1
+        end:
+          offset: 21277
+          line: 277
+          column: 409
+    - pointer: "/validation_rules/0"
+      rule_id: "v_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_32490"
+      source_span:
+        start:
+          offset: 32585
+          line: 318
+          column: 1
+        end:
+          offset: 33017
+          line: 318
+          column: 433
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_32490"
+      source_span:
+        start:
+          offset: 33018
+          line: 319
+          column: 1
+        end:
+          offset: 33379
+          line: 319
+          column: 362
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_32490"
+      source_span:
+        start:
+          offset: 33380
+          line: 320
+          column: 1
+        end:
+          offset: 33761
+          line: 320
+          column: 382
+    - pointer: "/validation_rules/3"
+      rule_id: "v_outlet"
+      identity_kind: "explicit"
+      unit_id: "normative_32490"
+      source_span:
+        start:
+          offset: 33762
+          line: 321
+          column: 1
+        end:
+          offset: 34071
+          line: 321
+          column: 310
+    - pointer: "/validation_rules/4"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_32490"
+      source_span:
+        start:
+          offset: 34072
+          line: 322
+          column: 1
+        end:
+          offset: 34323
+          line: 322
+          column: 252
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7359"
+      source_span:
+        start:
+          offset: 7359
+          line: 59
+          column: 1
+        end:
+          offset: 7380
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7359"
+      source_span:
+        start:
+          offset: 7408
+          line: 63
+          column: 1
+        end:
+          offset: 8722
+          line: 70
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19619"
+      source_span:
+        start:
+          offset: 19619
+          line: 270
+          column: 1
+        end:
+          offset: 19659
+          line: 270
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32490"
+      source_span:
+        start:
+          offset: 32490
+          line: 314
+          column: 1
+        end:
+          offset: 32512
+          line: 314
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:cfde2f906dde9cefcd6840743d48ace31a53307d5912293612b731eab8442d24"
+  generated_content_sha256: "sha256:e886c876e946b6bc41c99492c97522e4284e55a082bf87b1a78b224797e51eb8"

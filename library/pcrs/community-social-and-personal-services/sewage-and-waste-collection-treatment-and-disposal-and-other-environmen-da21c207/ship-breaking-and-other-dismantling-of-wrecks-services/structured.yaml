@@ -1,10 +1,1356 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94312"
-  title: "Ship-breaking and other dismantling of wrecks services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.ship-breaking-and-other-dismantling-of-wrecks-services"
+  classification_refs: "CPC 3.0 94312, narrower"
+  covered_products: "Land-based fee dismantling and material separation for one approved, surrendered conventional GFRP-hull recreational vessel"
+  excluded_products: "In-water salvage and sinking, pre-acceptance collection and transport, independent staging or preconditioning, standalone engine or trailer dismantling, downstream facility operations, dismantling for resale of reusable articles, and other hull materials or commercial ship classes"
+  representative_product: "Completed dismantling service for one accepted conventional GFRP-hull recreational boat with declared hull size class and components"
+  production_route: "Authorized land-site acceptance, provider dismantling and material separation, documented first receiver transfer for each stream and accepted closeout"
+  market_state: "Service delivered under an order to the commissioning customer or program"
+functional_unit:
+  what: "Deliver land-based dismantling and material separation for one authorized surrendered conventional GFRP-hull recreational vessel."
+  how_much: "One accepted and completed vessel item. The count derives from its unique registered vessel identifier tied to one closed service order."
+  how_well: "Match surrender and authorization to the vessel, verify completed dismantling and closeout, and reconcile component fate, measured stream masses and the first authorized receiver's receipts."
+  how_long_or_cycle: "One service cycle from the dated land-site acceptance through the final documented stream handoff and accepted service closeout. Both must be complete."
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: custody_perimeter
+      applies_to: "provider-responsible movements"
+      rule: "The physical perimeter and contracted responsibility must both be documented. For each stream, follow custody to the first authorized external receiver. Include provider-responsible, in-contract movement to that handoff when supported by measured job or cohort records. If a separate receiver or carrier takes custody at the site gate, end the service at that documented handoff and record onward movement separately."
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - sc-dhec-vtip-award-2024
+        - noaa-rimta-vessel-materials
+    - rule_id: accept_authorized_vessel
+      applies_to: "service start"
+      rule: "Require a surrender record, rights or authorization for the identified vessel, its acceptance date at the dismantling site, recorded custody and a baseline component inventory. Treat earlier pickup, towing, staging, and separately sold abatement or preconditioning as distinct services. Disclose what was absent at acceptance and the supporting record."
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - sc-dhec-vtip-award-2024
+        - noaa-rimta-vessel-materials
+    - rule_id: include_site_work
+      applies_to: "in-scope operations"
+      rule: "Include measured onsite activity attributable to dismantling, separation, integrated handling, incident response or repeat work when recorded for the same order, and closeout. Include separately identified onsite service residuals and direct releases when supported. Preserve in-contract handoff activity separately from dismantling in the activity ledger."
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - noaa-rimta-vessel-materials
+    - rule_id: first_receiver_gate
+      applies_to: "material handoff"
+      rule: "Use the dated acceptance receipt, stream identity, measured mass and authorized recipient to close each transfer. An authorization or destination proposal alone does not prove an actual transfer or final treatment. Link further treatment or transport only in separate downstream models with explicit interface and verified evidence."
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - scdes-vtip-outcomes
+    - rule_id: separate_other_services
+      applies_to: "scope exclusions"
+      rule: "Exclude independent transport, abatement, preparation or facility operation contracts, mere storage, marine recovery, sinking, and wreck dismantling to obtain items for retail or wholesale sale. Do not use this PCR to supply a proxy for any such service."
+      source_ids:
+        - unsd-cpc30-2025
+        - sc-dhec-vtip-bid-2024
+        - sc-dhec-vtip-award-2024
+    - rule_id: separate_vessel_residues_and_power
+      applies_to: "vessel-origin fluids, site machinery and carrier"
+      rule: "Count only vessel fluids present at documented site acceptance and removed under the same dismantling scope. Record distinct retained tank, engine oil and bilge streams where individually managed. Separately account for onsite machinery fuel and any required first-handoff movement from purchased carriers. Use supply-only fuel with directly modelled operations; remove a site or contractor activity from separate modelling only to the extent a full-use provider inventory actually includes it. Exclude voyage, towing, separately performed preparation and downstream processing."
+      source_ids:
+        - noaa-rimta-vessel-materials
+        - basel-ship-dismantling-technical
+        - epa-mobile-ghg
+boundary_abstraction:
+  declared_starting_condition: "One authorized and already surrendered end-of-life recreational vessel with conventional GFRP hull, physically accepted at the land site with documented vessel identity, net mass, custody and retained components."
+  starting_condition_role: "Customer article entering as a recorded waste transfer and the object of the paid service. Ownership or custody changes follow the surrender and service documents."
+  product_classification_scope: "Narrower scope of CPC 3.0 94312 for land-based dismantling and material separation of the defined vessel."
+  recursive_input_rule: "Record the accepted vessel once at intake with prior activities disclosed. Do not link it back to the dismantling service or add a second whole-vessel manufacturing or use burden at this gate."
+  upstream_dataset_requirement: "Use actual foreground purchases and appropriate upstream datasets for consumed onsite inputs. If the study extends to manufacture, vessel use, pre-acceptance transport, or separately commissioned preparation, represent them in separate verified modules with explicit interface and duplicate-burden checks."
+  disclosure: "Report legal custody and physical handoff, what was already removed, onboard components, any ancillary site activity, attributable transfer logistics, verified first receivers and the separate downstream system."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Land-based dismantling service for a surrendered fiberglass recreational vessel"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "service order and pseudonymized vessel key traceable to registration"
+    - "hull material and build"
+    - "length overall and hull size class"
+    - "vessel class and recorded acceptance condition"
+    - "included components and pre-acceptance exclusions"
+    - "named site and reporting period"
+    - "authorized surrender and signed acceptance and custody changes"
+    - "closeout evidence"
+    - "measured net stream masses with vessel or qualifying cohort linkage and first receiver receipts"
+    - "realized route and destination for each component and material stream"
+reference_flows:
+  []
+measurement_rules:
+  - id: completed_vessel_item
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one distinct registered vessel only after its order has an accepted closeout and every in-scope stream has a first-receiver record. Repeat work and split loads retain the same vessel key."
+  - id: vessel_and_stream_mass
+    applies_to: "surrender transfer and material outputs"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured net intake mass and measured net mass per stream in the same boundary. Record scale, gross, tare, time and vessel or cohort key. Document moisture or other changes relevant to reconciliation. Convert recorded volume to mass only with traceable stream-specific density and stated conditions."
+  - id: energy_quantity
+    applies_to: "purchased electricity and on-site fuel"
+    required_property_ref:
+      name: "Energy or volume as recorded for the individual input"
+      uuid: ""
+    required_unit: "kWh for grid electricity, L for diesel"
+    rule: "Use event-window meter readings or supported job-level consumption records. Preserve the quantity and unit of each energy carrier separately. If reported in MJ, convert electrical kWh with 3.6 MJ/kWh and avoid duplicate energy entries."
+process_map:
+  - id: vessel_dismantling
+    name: "Accepted land-based vessel dismantling"
+    inclusion: "required"
+    inclusion_condition: "Authorized GFRP recreational vessel accepted and fully closed with documented stream handoffs"
+    role: "foreground service process"
+    quantitative_reference: "reference_product"
+process_inventory:
+  - id: vessel_dismantling
+    label: "Accepted land-based vessel dismantling"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record measured purchased electricity attributable to this order or the matched equipment accounting window."
+          amount:
+            expression: "Record measured purchased electricity attributable to this order or the matched equipment accounting window. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+            ranges: []
+        - row_id: equipment_diesel
+          role: "Diesel fuel supplied to onsite equipment"
+          name: "Diesel fuel supplied to onsite equipment"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record only supplied diesel attributable to actual in-scope equipment and use compatible supply-only background. Verify grade and stock-adjusted quantity independently of combustion and vessel fuel removal."
+          amount:
+            expression: "Reconciled attributable onsite diesel supply in L divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-mobile-ghg
+                - epa-stationary-ghg
+            ranges: []
+        - row_id: polypropylene_oil_cleanup_pad
+          role: "Polypropylene oil sorbent pad for dismantling cleanup"
+          name: "Polypropylene oil sorbent pad for dismantling cleanup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for actual separately recorded oil-sorbent pads with verified polypropylene composition and issue for this in-scope job. Record clean dry net mass and close unused returns or stock. Record other actual supplies individually."
+          amount:
+            expression: "Attributed stock-adjusted dry supplied pad mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_removed_fluids
+              source_ids:
+                - epa-sorbent-guidance-2024
+                - noaa-rimta-vessel-materials
+            ranges: []
+        - row_id: purchased_outbound_haul
+          role: "Contracted road freight service for first-receiver handoff"
+          name: "Contracted road freight service for first-receiver handoff"
+          flow_type: "product"
+          property_unit: "Mass-distance / t·km"
+          description: "Use documented payload and loaded distance only for a third-party shipment attributable to the provider's in-scope handoff. Record vehicle, actual route and empty travel separately for coverage."
+          amount:
+            expression: "Use documented payload and loaded distance only for a third-party shipment attributable to the provider's in-scope handoff. Record vehicle, actual route and empty travel separately for coverage. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+                - sc-dhec-vtip-award-2024
+                - noaa-rimta-vessel-materials
+            ranges: []
+      waste:
+        - row_id: surrendered_vessel
+          role: "Surrendered conventional GFRP-hull recreational vessel"
+          name: "Surrendered conventional GFRP-hull recreational vessel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the measured net intake mass of the authorized article and its included components once. Exclude the trailer and anything removed before acceptance."
+          amount:
+            expression: "Record the measured net intake mass of the authorized article and its included components once. Exclude the trailer and anything removed before acceptance. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-2025
+                - sc-dhec-vtip-bid-2024
+                - noaa-rimta-vessel-materials
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Land-based dismantling service for a surrendered fiberglass recreational vessel"
+          name: "Land-based dismantling service for a surrendered fiberglass recreational vessel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "A completed and accepted service order earns one vessel item after all first-receiver handoffs."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-2025
+                - sc-dhec-vtip-bid-2024
+                - sc-dhec-vtip-award-2024
+                - scdes-vtip-outcomes
+            ranges: []
+      waste:
+        - row_id: gfrp_hull_waste
+          role: "Separated GFRP hull material classified as waste"
+          name: "Separated GFRP hull material classified as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net measured mass and the signed first-receiver transfer. Report landfill or any different ultimate fate only with actual fate evidence."
+          amount:
+            expression: "Record net measured mass and the signed first-receiver transfer. Report landfill or any different ultimate fate only with actual fate evidence. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+                - scdes-vtip-outcomes
+                - noaa-rimta-vessel-materials
+            ranges: []
+        - row_id: carbon_steel_scrap
+          role: "Separated carbon steel scrap classified as waste"
+          name: "Separated carbon steel scrap classified as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured net mass on a receipt identifying carbon steel. Use this row only for a verified material grade and waste status. The pilot's aggregate metal total cannot establish a composition."
+          amount:
+            expression: "Record measured net mass on a receipt identifying carbon steel. Use this row only for a verified material grade and waste status. The pilot's aggregate metal total cannot establish a composition. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+                - scdes-vtip-outcomes
+                - noaa-rimta-vessel-materials
+            ranges: []
+        - row_id: aluminum_scrap
+          role: "Separated aluminum alloy scrap classified as waste"
+          name: "Separated aluminum alloy scrap classified as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net measured mass only when the aluminum alloy stream and waste status are confirmed and traced to the actual receiver."
+          amount:
+            expression: "Record net measured mass only when the aluminum alloy stream and waste status are confirmed and traced to the actual receiver. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+                - scdes-vtip-outcomes
+                - noaa-rimta-vessel-materials
+            ranges: []
+        - row_id: spent_engine_oil
+          role: "Waste engine lubricating oil from the accepted vessel"
+          name: "Waste engine lubricating oil from the accepted vessel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where present at acceptance, record measured net mass and the actual stream-specific custody receipt. Do not infer this quantity from aggregate fuel and oil figures."
+          amount:
+            expression: "Where present at acceptance, record measured net mass and the actual stream-specific custody receipt. Do not infer this quantity from aggregate fuel and oil figures. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+                - scdes-vtip-outcomes
+            ranges: []
+        - row_id: lead_acid_battery
+          role: "Spent lead-acid starter battery from the accepted vessel"
+          name: "Spent lead-acid starter battery from the accepted vessel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When the chemistry and stream status are documented, record the measured net mass and trace the separate receiver receipt."
+          amount:
+            expression: "When the chemistry and stream status are documented, record the measured net mass and trace the separate receiver receipt. Apply the per-completed-item rule to evidence-backed quantities."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sc-dhec-vtip-bid-2024
+                - noaa-rimta-vessel-materials
+            ranges: []
+        - row_id: waste_residual_vessel_diesel
+          role: "Waste residual marine diesel from the accepted vessel"
+          name: "Waste residual marine diesel from the accepted vessel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for residual tank or fuel-line diesel accepted as part of the vessel, separated onsite under the dismantling order and transferred to a documented receiver as a distinct waste. Verify the actual grade or identity and net liquid mass. Another fuel grade requires its actual compatible identity. Keep operator fuel, spent lubricating oil and oily bilge distinct."
+          amount:
+            expression: "Attributable net mass actually transferred for the completed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_removed_fluids
+              source_ids:
+                - noaa-rimta-vessel-materials
+                - basel-ship-dismantling-technical
+            ranges: []
+        - row_id: waste_oily_bilge_water
+          role: "Waste oily bilge water from the accepted vessel"
+          name: "Waste oily bilge water from the accepted vessel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an independently identified oily bilge water stream actually captured and sent to the first authorized receiver. Confirm material condition from the actual records. A documented combined pump-out is one waste exchange of its actual composition and net mass. Record added wash liquid separately in the physical balance; neither water nor oil is counted again as a separate transfer from the same mixture."
+          amount:
+            expression: "Attributable net mass actually transferred for the completed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_removed_fluids
+              source_ids:
+                - noaa-rimta-vessel-materials
+                - basel-ship-dismantling-technical
+            ranges: []
+        - row_id: waste_oily_polypropylene_pad
+          role: "Oil-contaminated polypropylene sorbent pad waste"
+          name: "Oil-contaminated polypropylene sorbent pad waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately managed waste pads from recorded dismantling or attributable cleanup. Weigh net wet transferred material and verify the actual first receiver; subtract container tare and keep separately recovered free liquid and retained waste stock distinct. Combined pad and other waste is a single actual material flow."
+          amount:
+            expression: "Attributable net mass actually transferred for the completed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_removed_fluids
+              source_ids:
+                - epa-sorbent-guidance-2024
+                - noaa-rimta-vessel-materials
+            ranges: []
+        - row_id: captured_gfrp_hull_fines_waste
+          role: "Separately transferred dry GFRP hull fines waste"
+          name: "Separately transferred dry GFRP hull fines waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately captured dry hull-cutting fines actually transferred as a distinct waste. Verify material origin, measured net weight and actual receiving route. If mixed inseparably with general hull material, abrasive or filter material, account for the actual combined handoff once and use independently verified component quantities only for vessel closure."
+          amount:
+            expression: "Attributable net mass actually transferred for the completed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_particles
+              source_ids:
+                - noaa-rimta-vessel-materials
+                - niosh-monark-composite-dust
+            ranges: []
+      elementary:
+        - row_id: fossil_carbon_dioxide
+          role: "Fossil carbon dioxide released to air by onsite diesel equipment"
+          name: "Fossil carbon dioxide released to air by onsite diesel equipment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report qualified fossil CO2 from actual onsite machinery combustion with matched exhaust or fuel-origin and net burn evidence. Preserve method and air compartment, and disclose unresolved values."
+          amount:
+            expression: "Attributed fossil carbon dioxide actually emitted from qualified onsite machinery, in kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-mobile-ghg
+                - epa-stationary-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: dismantling_exhaust_biogenic_co2
+          role: "Biogenic carbon dioxide from onsite dismantling equipment exhaust to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: dismantling_exhaust_ch4
+          role: "Methane from onsite dismantling equipment exhaust to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: dismantling_exhaust_n2o
+          role: "Nitrous oxide from onsite dismantling equipment exhaust to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurements or a method compatible with the actual nonroad or stationary unit and fuel. The EPA nonroad compression-ignition factors cited for local pollutants do not establish N2O. Keep an uncovered amount unresolved."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: dismantling_exhaust_co
+          role: "Carbon monoxide from onsite dismantling equipment exhaust to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: dismantling_exhaust_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from onsite dismantling equipment exhaust to air"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: dismantling_exhaust_so2
+          role: "Sulfur dioxide from onsite dismantling equipment exhaust to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: dismantling_exhaust_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from onsite dismantling equipment exhaust to air"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice."
+          amount:
+            expression: "Attributable emitted mass divided by the verified completed vessel count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_engines
+              source_ids:
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: gfrp_hull_particulate_air
+          role: "Identified glass-fiber-reinforced hull particulate to air"
+          name: "Identified glass-fiber-reinforced hull particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for verified GFRP hull particulate from qualifying dry cutting or breakup that crosses an actual environmental-air interface, after any controls in use. Require an independently verified size and material fraction compatible with the chosen elementary exchange. Keep capture, recirculated indoor dust, other compositions and nested size fractions disjoint. Do not infer release, fiber size or chemical composition from the whole hull, an occupational measurement or a collected waste mass."
+          amount:
+            expression: "Attributable identified material-specific particulate mass actually released to environmental air divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_dismantling_particles
+              source_ids:
+                - noaa-rimta-vessel-materials
+                - niosh-monark-composite-dust
+            ranges: []
+allocation_rules:
+  - rule_id: direct_job_assignment
+    applies_to: "measured provider operations"
+    rule: "Assign direct consumption, releases, transfers and repeat-work records to the originating work order. Use the same eligible site, evidence window, hull class and realized route for the numerator and denominator of any cohort value. Keep rejected, incomplete, unrelated and separately paid work identifiable and reconcile their resource use separately."
+    source_ids:
+      - sc-dhec-vtip-bid-2024
+      - scdes-vtip-outcomes
+  - rule_id: shared_resource_driver
+    applies_to: "shared site intervals and handoff records"
+    rule: "Resolve the meter or consignment to the same documented activities before calculating a per-item result. Use directly measured subperiods first. For an irreducibly shared equipment interval, use documented attributable active equipment time for the same equipment and operating mode only if it represents consumption and includes all users of that interval. For an inseparable mixed material load with unknown vessel attribution or mixed fate, obtain vessel or eligible-cohort weights and receiver records from the original evidence or withhold the per-item dataset. Do not allocate a broken group by vessel count, revenue, hull length, or an assumed split."
+    source_ids:
+      - sc-dhec-vtip-bid-2024
+      - scdes-vtip-outcomes
+  - rule_id: retain_no_substitution
+    applies_to: "recovered material and residual outputs"
+    rule: "Keep paid dismantling as the sole reference output. Record separated scrap or residual streams with measured mass, status, custody and fate. Do not model them as additional dismantling services or award avoided virgin production or treatment credits. If separately contracted product recovery is present, isolate that activity with its own data or reject comparability."
+    source_ids:
+      - unsd-cpc30-2025
+      - scdes-vtip-outcomes
+      - noaa-rimta-vessel-materials
+  - rule_id: disclose_downstream_allocation
+    applies_to: "linked downstream studies"
+    rule: "The allocation rules cover a service dataset ending at first transfer. A broader study that models downstream recovery separately must document its own treatment and allocation choices and preserve the service inventory without crediting a planned outlet."
+    source_ids:
+      - scdes-vtip-outcomes
+      - noaa-rimta-vessel-materials
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_vessel_order
+      process_id: "vessel_dismantling"
+      flow_role: "authorized acceptance, retained components and completed item"
+      record_type: "controlled order and closeout record"
+      raw_fields: "vessel key and registration linkage, surrender and scope ID, authorizer, intake and custody timestamps, length overall, hull build and size class, retained and previously removed components, closeout signoff"
+      collection_method: "Match surrender, registered vessel, site acceptance, component baseline and closure to one order. Track any reopening against the original order."
+      unit: "item"
+      frequency: "each acceptance, custody event, and closure"
+      temporal_coverage: "from documented acceptance to signed closure and last receiver confirmation"
+      site_scope: "designated land site and accepted receiver interface"
+      aggregation_rule: "One row per unique registered vessel with complete closeout and handoff. Preserve open or rejected orders in a separate status column."
+      quality_evidence: "authorization, receiving record, closeout signoff and duplicate-identifier review"
+    - protocol_id: cp_vessel_mass
+      process_id: "vessel_dismantling"
+      flow_role: "input material custody and net mass"
+      record_type: "calibrated scale intake record"
+      raw_fields: "vessel key, lot ID, intake condition, time, instrument ID, scale resolution, gross and tare, net mass, excluded trailer, mass uncertainty"
+      collection_method: "Match calibrated-scale gross and tare records for the same measurement condition and document included components."
+      unit: "kg"
+      frequency: "each vessel at acceptance"
+      temporal_coverage: "intake timestamp matched to the order"
+      site_scope: "land-site acceptance gate"
+      aggregation_rule: "Sum net measured intake only over the same eligible vessels as the output ledger."
+      quality_evidence: "scale tickets, calibration status, tare check and acceptance match"
+    - protocol_id: cp_job_activity
+      process_id: "vessel_dismantling"
+      flow_role: "electricity, onsite diesel, direct environmental releases and rework"
+      record_type: "meter, operation and activity record"
+      raw_fields: "order or pool key, site and equipment ID, meter endpoints, metered electricity, identified diesel volume, device state and active time, ancillary material identity, issued and returned mass, mass attributable to the work order, release measurement or activity data and emission method, unit, time, reason for repeated work"
+      collection_method: "Reconcile interval meters, dispensing and material-issue records with operation logs, invoices and attribution. Record each energy carrier, each material used or added and each measured or calculated release separately."
+      unit: "kWh, L or kg by record"
+      frequency: "each metered interval, fuel charge, material issuance, release event or rework"
+      temporal_coverage: "matching service window including repeated work and excluded work sharing a pool"
+      site_scope: "provider site and in-contract operations for which the provider records direct use"
+      aggregation_rule: "Preserve direct job quantities. Reconcile shared pools before dividing any supported cohort total by the completed vessel count."
+      quality_evidence: "original meter data, equipment, consumption and material-issue logs, allocation fractions, method and applicable direct-release evidence"
+    - protocol_id: cp_first_transfer
+      process_id: "vessel_dismantling"
+      flow_role: "weighed component and material fate by receiver"
+      record_type: "scale ticket, custody record and receiver receipt"
+      raw_fields: "stream and component ID, vessel or cohort and consignment IDs, actual material class and waste or product status, date, gross and tare, net mass, recipient and authorization, custody signature, declared route, actual acceptance and verified downstream disposition if known"
+      collection_method: "Join measured rows to signed first-receiver receipts using shipment and stream IDs. Review component ledger against every transfer. Keep proposed and realized routes separate."
+      unit: "kg"
+      frequency: "every separated stream and transfer, including rejection or redelivery"
+      temporal_coverage: "separation through final signed handoff with later evidence dated separately"
+      site_scope: "provider site through first authorized receiver"
+      aggregation_rule: "Sum actual accepted masses for the same stream, vessel or justified cohort and route. Preserve rejected loads and link any final transfer without double counting."
+      quality_evidence: "scale and calibration record, authorized receiver receipt, signed custody record, actual fate documentation when available"
+    - protocol_id: cp_provider_handoff
+      process_id: "vessel_dismantling"
+      flow_role: "contracted transfer movement"
+      record_type: "dispatch and activity record"
+      raw_fields: "order and load IDs, stream, responsibility, equipment, measured payload, origin and gate, loaded distance, empty travel and coverage, activity date, delivery receipt"
+      collection_method: "Match work order, dispatch and receipt to the first documented handoff. Identify own fuel records separately from purchased carrier activity."
+      unit: "kg, km, t·km or L by record"
+      frequency: "each in-contract shipment"
+      temporal_coverage: "acceptance through first authorized receiver transfer"
+      site_scope: "contracted site gate to receiver gate or other documented first handoff"
+      aggregation_rule: "Use only attributable in-scope activity. Do not count carrier fuel again if it is already included in the external transport dataset."
+      quality_evidence: "billing scope, trip records, payload ticket, vehicle and receiver evidence"
+    - protocol_id: cp_vessel_removed_fluids
+      process_id: "vessel_dismantling"
+      flow_role: "Accepted vessel fluids, cleanup supplies and actual first handoffs"
+      record_type: "Intake condition, tank/bilge, material issue and custody ledger"
+      raw_fields: "vessel/order, source tank or bilge, accepted versus already removed, grade evidence, source and recipient volumes and mass, density where needed, container tare, separately issued pad or other supply, reused stock, actual mixed and distinct wastes, and environmental pathway or unresolved balance"
+      collection_method: "Match recorded residual material to accepted inventory and measured onsite removal. Record actual first receiver and net mass. Do not recreate discrete outputs from a mixed pump-out, or use contained volume or a sheen alone as an environmental release."
+      unit: "kg net by material; L or m3 for retained, with supported density where used"
+      frequency: "each onboard check, fluid or pad movement, issue, stock cutoff and handoff"
+      temporal_coverage: "accepted order through its first receiver, including traced carryover"
+      site_scope: "provider site, onboard sources and actual first recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "source identification, measured or supported quantity, compositions, tare, receiver, uncertainties"
+    - protocol_id: cp_dismantling_engines
+      process_id: "vessel_dismantling"
+      flow_role: "Attributable machinery fuel and exhaust"
+      record_type: "Equipment activity, fuel stocks and site exhaust"
+      raw_fields: "order and pool, equipment and engine IDs, actual category, model year or technology tier, rating and load, grade, biofraction and sulfur, duty, starts, idle and active work, control and regeneration status, meter basis and return, actual burns, stock changes and evidenced nonburn losses, gas measurements and emitting compartment, provider coverage"
+      collection_method: "Distinguish onsite mobile nonroad equipment, independently powered pumps or verified stationary equipment. Classify separately and match actual duty and verified factor or direct measurement. Divide shared activity using measured mode-specific work or time when comparable. Reconcile vehicle/carrier sources separately from site equipment."
+      unit: "L or kg fuel, h, verified work units, emitted kg by pollutant"
+      frequency: "each identifiable work, fuel or measurement interval"
+      temporal_coverage: "same accepted order and attributable onsite work including rework"
+      site_scope: "actual facility equipment and environmental outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter and grade records, source tests or factor applicability and boundary, overlap check and uncertainty"
+    - protocol_id: cp_dismantling_particles
+      process_id: "vessel_dismantling"
+      flow_role: "GFRP fines and actual ambient particle releases"
+      record_type: "Cutting/breakup, capture, monitoring and waste records"
+      raw_fields: "accepted hull ID and composition, process and intervals, control and outdoor outlet, PM fraction, sample method and verified GFRP coverage, concentration and matched gas volume, capture or recirculation, dry net captured mass and receiving record"
+      collection_method: "Distinguish cutting or crushing operations and actual emitted particle fraction. Use compatible measurements at the environmental boundary and match shared collection and outlet coverage and route. Describe any unverified composition or discharge."
+      unit: "kg or mass concentration and compatible volume"
+      frequency: "each monitored operation and first waste handoff"
+      temporal_coverage: "matching completed order and closure inventory"
+      site_scope: "source, retained capture, environmental interface and recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "primary process and sampling evidence, calibrated measurements, separate fates and documented fraction basis"
+  calculation_rules:
+    - id: eligible_count
+      applies_to: "reference_product"
+      rule: "N is the count of distinct vessel keys satisfying both accepted closeout and documented first receipt for each stream within the defined eligible cohort. For a single qualifying service N = 1. Keep incomplete, reopened and excluded jobs outside the denominator with their own activity records."
+      inputs:
+        - cp_vessel_order
+        - cp_first_transfer
+      output: "eligible completed vessel count N"
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - scdes-vtip-outcomes
+    - id: accountable_provider_activity
+      applies_to: "provider inventory"
+      rule: "Use measured order activity first. For a shared equipment interval with the same verified operating mode, assign interval total multiplied by attributable active time divided by total active time across all actual users. Require a closed pool and comparable usage. Preserve carrier service separately from provider fuel."
+      inputs:
+        - cp_vessel_order
+        - cp_job_activity
+        - cp_provider_handoff
+      output: "measured or evidence-attributed exchange quantities by work order"
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - sc-dhec-vtip-award-2024
+    - id: net_stream_and_fate
+      applies_to: "intake and material outputs"
+      rule: "Net mass equals measured gross minus tare. Sum a stream by vessel or reconciled cohort and first-receiver route. Identify pending, rejected and newly accepted loads. A supported final mass counts once even if the load was transferred more than once."
+      inputs:
+        - cp_vessel_mass
+        - cp_first_transfer
+      output: "measured net kg per distinct stream and actual fate record"
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - scdes-vtip-outcomes
+    - id: provider_payload_distance
+      applies_to: "purchased_outbound_haul"
+      rule: "For a documented in-scope purchased carrier load, multiply attributable payload kg divided by 1000 by actual loaded km. Preserve empty movement and disclose whether the linked transport dataset represents it. Withhold the value for an unattributable load."
+      inputs:
+        - cp_provider_handoff
+        - cp_first_transfer
+      output: "attributable t·km by matched third-party shipment"
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - sc-dhec-vtip-award-2024
+    - id: material_reconciliation
+      applies_to: "vessel material accounting"
+      rule: "On the same vessel or cohort basis, compare intake net mass plus attributable physical additions such as cleanup media or incorporated liquid with disjoint accepted material outputs, measured material losses and net stock change. Exclude purchased machinery fuel and exhaust from the vessel-origin materials balance. Disclose documented condition changes and measurement uncertainty. Investigate a remaining difference before classifying the inventory as complete."
+      inputs:
+        - cp_vessel_mass
+        - cp_first_transfer
+        - cp_job_activity
+      output: "reconciled kg and residual difference with explanation"
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - scdes-vtip-outcomes
+    - id: reconcile_vessel_fluids
+      applies_to: "accepted tank, bilge and documented response streams"
+      rule: "Record pump-out quantity from net weighed containers or compatible measured volume and density. Match vessel, retained stock, tank or bilge, removal event and actual receiver to the same order. Reconcile collected quantities, material retained in the accepted vessel or onsite stock, mixed transferred waste, separately reported additions such as wash water or pads, and independently supported losses. Record a mixed consignment once and any known constituents as balance evidence only. Preserve the distinct spent lubricant and fuel handoffs when physically separate. For documented uncontained releases use the identified species and measured or supported actual receiving compartment and transported mass, without assuming that contained waste is released."
+      inputs:
+        - cp_vessel_removed_fluids
+        - cp_first_transfer
+        - cp_vessel_mass
+        - cp_job_activity
+      output: "Net attributable quantities and fate by distinct source before per_completed_item"
+      source_ids:
+        - noaa-rimta-vessel-materials
+        - basel-ship-dismantling-technical
+    - id: reconcile_dismantling_fuel
+      applies_to: "directly modelled onsite fuel supply and burn"
+      rule: "For each grade and matched equipment period reconcile opening usable stock plus receipts to closing usable stock, returns and transfers out, measured burn, documented noncombustion loss and any unknown difference. Cancel internal movement. Supply equals attributable burn plus documented attributable unburned loss once, excluding usable fuel carried or returned. Record actual loss fate separately. Never use drained vessel fuel, outbound carrier fuel or unassigned tank loss as fuel-burn activity for onsite equipment. Use actual combustion and compatible mass/volume/density or NCV changes only where the factor requires them."
+      inputs:
+        - cp_dismantling_engines
+        - cp_job_activity
+        - cp_provider_handoff
+      output: "Attributed supplied and burned fuel by grade in original units with distinct loss fates"
+      source_ids:
+        - epa-mobile-ghg
+        - epa-stationary-ghg
+    - id: calculate_dismantling_exhaust
+      applies_to: "direct machinery exhaust"
+      rule: "For each actual engine, pollutant and disjoint duty interval use measured exhaust mass, representative concentration times compatible discharged gas volume, or documented matching activity times applicable factor. Check engine category, year or tier, rating, fuel, load, starts, controls and actual operational coverage. Use measured burn for a fuel-based factor or independently verified work/load and time for a work-based factor. Select the documented nonroad or stationary category; do not substitute road fleet or vessel propulsion factors. Split fossil and biogenic carbon by verified fuel carbon origin. Match NOx reporting and particle-size scopes without overlapping constituents, and keep hull particles distinct from exhaust."
+      inputs:
+        - cp_dismantling_engines
+        - reconcile_dismantling_fuel
+      output: "Attributed actual pollutant mass before per_completed_item"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-nonroad-ci-exhaust
+        - epa-mobile-ghg
+        - epa-stationary-ghg
+    - id: calculate_hull_particulate
+      applies_to: "captured and environmentally emitted GFRP fines"
+      rule: "Use measured net mass for transferred segregated fines. For actual outdoor air, use validated material-specific mass or compatible material-specific concentration times discharged air volume for a matched interval. Preserve measurement and particle-size basis and attribute a shared outlet only with a physically supported complete pool. Count components of an already reported composite waste only in physical closure, and keep captured fractions apart from actual releases. Do not treat added abrasive, room-air concentration or an unexplained balance as emitted hull particles."
+      inputs:
+        - cp_dismantling_particles
+        - cp_first_transfer
+      output: "Attributed disjoint hull fines waste and GFRP ambient particulate kg before per_completed_item"
+      source_ids:
+        - noaa-rimta-vessel-materials
+        - niosh-monark-composite-dust
+    - id: per_completed_item
+      applies_to: "material and operational inventory"
+      rule: "For one qualifying work order retain its measured quantities. For a matched cohort with N greater than zero, divide each separately validated net stream or attributed activity total for that cohort by N. Stratify distinct vessel classes, conditions and realized routes. Keep numerators in their own units and preserve stream custody."
+      inputs:
+        - eligible_count
+        - accountable_provider_activity
+        - net_stream_and_fate
+        - provider_payload_distance
+        - material_reconciliation
+        - reconcile_vessel_fluids
+        - reconcile_dismantling_fuel
+        - calculate_dismantling_exhaust
+        - calculate_hull_particulate
+      output: "exchange quantity per reference flow in its own unit, or missing status"
+      source_ids:
+        - sc-dhec-vtip-bid-2024
+        - scdes-vtip-outcomes
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "surrendered vessel and completed order"
+      requirement: "Require traced ownership or authorization, legal custody and physical acceptance plus completed closeout and dated receipts. Retain a controlled mapping between public alias and legal vessel ID."
+      evidence: "authorization, registration linkage, site acceptance, closeout signoff and first-receiver receipts"
+    - id: dq_measurement
+      applies_to: "consumed inputs, stream masses and direct emissions"
+      requirement: "Prefer calibrated meter and weighing records. Preserve original units, tare, uncertainty, lot and equipment attribution, and method and inputs for any calculated emission. Use evidence of confirmed absence for non-applicability. Flag unmeasured exchange quantities and releases independently."
+      evidence: "calibration, original tickets, attribution records and closeout quality log"
+    - id: dq_fate
+      applies_to: "recipient and component ledger"
+      requirement: "Match each component to a specifically identified stream or a documented earlier exclusion. Preserve signed first receipt by material, and independently disclose whether subsequent treatment is confirmed or unknown."
+      evidence: "baseline list, transfer tickets, receiver authorization and receipt, confirmed treatment record where available"
+    - id: dq_cohort
+      applies_to: "matched vessels and inventory pools"
+      requirement: "Record how site, dates, hull class, component and acceptance conditions, actual route and completed orders match each exchange numerator. Disclose excluded jobs and unallocated quantities. Withhold unmatched groups."
+      evidence: "scope register, meter pool reconciliation, job and stream identifiers, reviewed denominator"
+    - id: dq_identity
+      applies_to: "TIDAS or other native exchange binding"
+      requirement: "Require direct verification of actual service and atomic exchange identities and their supported property and unit group before binding. Require row-level review of data gaps and completeness as submitted."
+      evidence: "native records, flow identity decisions and reviewed coverage record"
+validation_rules:
+  - rule_id: withhold_incomplete
+    applies_to: "dataset completeness"
+    rule: "Apply these checks to the service dataset. Withhold a completed dataset when required measurements, cohort links, or first-receiver custody are missing or contradictory."
+    source_ids:
+      - sc-dhec-vtip-bid-2024
+      - scdes-vtip-outcomes
+  - rule_id: verify_unique_reference
+    applies_to: "count and functional qualifiers"
+    rule: "Match each counted item to one verified registration key, surrender and site acceptance, one qualifying closed order and the last in-scope receipt. Reject duplicate IDs, reopened orders without final closure, pre-acceptance items, standalone motors and orders chiefly for storage or resale."
+    source_ids:
+      - unsd-cpc30-2025
+      - sc-dhec-vtip-bid-2024
+  - rule_id: verify_actual_fate
+    applies_to: "every material and component stream"
+    rule: "Cross-check the stream ticket, net mass, dates, vessel or cohort key and signed first-receiver receipt. Distinguish receipt status, confirmed ultimate fate and unresolved onward fate. Reject recycling claims supported only by a proposal or material recoverability."
+    source_ids:
+      - sc-dhec-vtip-bid-2024
+      - scdes-vtip-outcomes
+      - noaa-rimta-vessel-materials
+  - rule_id: verify_mass_and_matching
+    applies_to: "balances and per-item inventory"
+    rule: "Reconcile intake, attributed added materials where relevant, transferred streams, documented stock or mass changes, and applicable measured losses on matched boundaries. Require supported scale uncertainty and investigate unexplained mass differences. Reconcile each allocation pool including excluded jobs, check energy and mass units separately, and withhold results when mixed lots cannot be reconciled."
+    source_ids:
+      - sc-dhec-vtip-bid-2024
+      - scdes-vtip-outcomes
+  - rule_id: verify_no_duplicate_burden
+    applies_to: "provider datasets and external services"
+    rule: "Trace outsourced activity, purchased inputs, matched custody handoffs and downstream links to a single ledger location. Reject counting the surrendered vessel as service output, adding its manufacture again at intake, or including a receiver's treatment under both the provider order and downstream module. Report unmeasured emissions and material-flow identity gaps, withhold native exchange validation until identities are verified, and give incomplete coverage explicitly."
+    source_ids:
+      - sc-dhec-vtip-award-2024
+      - noaa-rimta-vessel-materials
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Connect as a documented provider service in a wider recreational vessel end-of-life model, with separate model links for prior transport or preparation and for each receiver's onward activity."
+  allowed_use: "Site-specific assessment and qualified comparison among equivalent authorized, handed-over GFRP recreational vessels with matched hull class, component condition, provider boundary and actual fate pattern."
+  excluded_use: "Whole lifecycle, general vessel dismantling average, hull-processing or landfill-operation dataset, assumed recovery or recycling credits, standalone motor jobs, and proxy for marine salvage or resale."
+  required_metadata: "Land site and dates, one item basis and cohort size, hull class and length, intake condition, retained components, linked order and eligibility fields, custody gates, segregated prior activities, signed closeout, measured energy and mass, component fate and receiver evidence."
+  required_quality_disclosure: "Direct versus shared activity, cohort coverage and exclusions, raw unit conversion, scale uncertainty and mass balance, known versus unknown subsequent fate, unmatched lots, direct emission gaps, native flow identity gaps and limits on transferability."
+  update_trigger: "A change in site, hull class, acceptance or handoff gate, equipment or energy supply, component configuration, receiver or realized fate, or a revised supported allocation basis."
+data_sources:
+  - id: "unsd-cpc30-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, pp. 514–515, subclass 94312](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=514)"
+    used_for: "Classification inclusion, retail and wholesale exclusions, and narrower relation."
+  - id: "sc-dhec-vtip-bid-2024"
+    type: "standard"
+    reference: "[South Carolina DHEC Invitation for Bid 5400026443, scope §§3.1, 3.5–3.6 and records §§3.13.2–3.13.4](https://apps.sceis.sc.gov/SCSolicitationWeb/attachmentDisplay.do?attachName=Solicitation&attachType=PDF&dateModified=02%2F09%2F2024+02%3A55%3A07+PM&phioClass=BBP_P_DOC&phioObject=005056AC2E171EEEB1F09F2F25252C47&solicitNumber=5400026443&type=S#page=17)"
+    used_for: "Separate service lots, physical operations, individual vessel evidence and receiver tickets. The PCR adds measured matched-boundary data requirements."
+  - id: "sc-dhec-vtip-award-2024"
+    type: "official_guidance"
+    reference: "[South Carolina DHEC award notice for 5400026443, March 26, 2024, pp. 1–2](https://apps.sceis.sc.gov/SCContractWeb/attachmentDisplay.do?attachname=Intent+to+Award.pdf&objecttype=BBP_P_DOC&objectyr=00&objectno=005056AC2E171EEEBAF3AD6BDE2FAC4B&attachType=PDF)"
+    used_for: "Contract 4400034359 awards Lot 3 dismantling to Colle Corporation. Contract 4400034358 identifies the separately awarded lots."
+  - id: "scdes-vtip-outcomes"
+    type: "official_guidance"
+    reference: "[South Carolina Coastal Management Program Assessment and Strategy 2026–2030, p. 5, Marine Debris](https://des.sc.gov/sites/des/files/Documents/BCM/CS/BCM_Section_309_for_2026-2030_FINAL.pdf#page=5)"
+    used_for: "Completed 2024 pilot, fiberglass change order and realized disposition, reported metal recycling, and limits of program aggregates."
+  - id: "noaa-rimta-vessel-materials"
+    type: "handbook"
+    reference: "[RIMTA End-of-Life Vessel Material Management Guide, NOAA Marine Debris Program, PDF pp. 5, 8, 10–11](https://marinedebris-dev.orr.noaa.gov/live/s3fs-public/publications-files/RIMTA-End-of-Life-Vessel-Material-Management-Guide.pdf#page=5)"
+    used_for: "Recreational vessel intake checks for tank contents and oily standing water, pre-arrival pump-out distinction and actual equipment options for separation. No occurrence, applicable supplier grade or emissions amount is implied for any job."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-nonroad-ci-exhaust"
+    type: "method_factor"
+    reference: "[U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated."
+  - id: "epa-stationary-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Stationary Combustion Sources, §§2 and 3](https://www.epa.gov/sites/default/files/2020-12/documents/stationaryemissions.pdf)"
+    used_for: "Methods for verified stationary combustion, distinct from mobile nonroad engines or the vessel's own propulsion. No factor is established for the modeled site."
+  - id: "basel-ship-dismantling-technical"
+    type: "official_guidance"
+    reference: "[Basel Convention, Technical Guidelines for the Environmentally Sound Management of the Full and Partial Dismantling of Ships, PDF p. 49](https://www.brsmeas.org/Resources/Shared/scripts/appPubKit/docs/04a-BaselConvention-TechnicalGuidelinesShipsDismantling.English.pdf#page=49)"
+    used_for: "Supports segregation of residual tank fuel and bilge streams in general ship dismantling. Does not establish fuel grade, quantity, method or occurrence for an accepted recreational vessel."
+  - id: "epa-sorbent-guidance-2024"
+    type: "official_guidance"
+    reference: "[U.S. EPA, NCP Product Schedule and Sorbent Product List guidance, ch. 5, PDF p. 31](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31)"
+    used_for: "Identifies polypropylene as one possible sorbent composition. Actual product and use are site-specific."
+  - id: "niosh-monark-composite-dust"
+    type: "literature"
+    reference: "[NIOSH, HHE 86-0441-1913, MonArk Boat Company, PDF p. 7](https://www.cdc.gov/niosh/hhe/reports/pdfs/1986-0441-1913.pdf#page=7)"
+    used_for: "First-party evaluation supports particulate formation when cured composite material is abraded in a related boat operation. Occupational data do not establish dismantling outlet material or mass."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:58bf5bfdb3782795aabd0290920e9fe880e32c7bcc797739ae2a7671b97137e6"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6652"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6652
+          line: 59
+          column: 1
+        end:
+          offset: 11209
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One authorized and already surrendered end-of-life recreational vessel with conventional GFRP hull, physically accepted at the land site with documented vessel identity, net mass, custody and retained components. |\n| starting_condition_role | Customer article entering as a recorded waste transfer and the object of the paid service. Ownership or custody changes follow the surrender and service documents. |\n| product_classification_scope | Narrower scope of CPC 3.0 94312 for land-based dismantling and material separation of the defined vessel. |\n| recursive_input_rule | Record the accepted vessel once at intake with prior activities disclosed. Do not link it back to the dismantling service or add a second whole-vessel manufacturing or use burden at this gate. |\n| upstream_dataset_requirement | Use actual foreground purchases and appropriate upstream datasets for consumed onsite inputs. If the study extends to manufacture, vessel use, pre-acceptance transport, or separately commissioned preparation, represent them in separate verified modules with explicit interface and duplicate-burden checks. |\n| disclosure | Report legal custody and physical handoff, what was already removed, onboard components, any ancillary site activity, attributable transfer logistics, verified first receivers and the separate downstream system. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| custody_perimeter | provider-responsible movements | The physical perimeter and contracted responsibility must both be documented. For each stream, follow custody to the first authorized external receiver. Include provider-responsible, in-contract movement to that handoff when supported by measured job or cohort records. If a separate receiver or carrier takes custody at the site gate, end the service at that documented handoff and record onward movement separately. | sc-dhec-vtip-bid-2024, sc-dhec-vtip-award-2024, noaa-rimta-vessel-materials |\n| accept_authorized_vessel | service start | Require a surrender record, rights or authorization for the identified vessel, its acceptance date at the dismantling site, recorded custody and a baseline component inventory. Treat earlier pickup, towing, staging, and separately sold abatement or preconditioning as distinct services. Disclose what was absent at acceptance and the supporting record. | sc-dhec-vtip-bid-2024, sc-dhec-vtip-award-2024, noaa-rimta-vessel-materials |\n| include_site_work | in-scope operations | Include measured onsite activity attributable to dismantling, separation, integrated handling, incident response or repeat work when recorded for the same order, and closeout. Include separately identified onsite service residuals and direct releases when supported. Preserve in-contract handoff activity separately from dismantling in the activity ledger. | sc-dhec-vtip-bid-2024, noaa-rimta-vessel-materials |\n| first_receiver_gate | material handoff | Use the dated acceptance receipt, stream identity, measured mass and authorized recipient to close each transfer. An authorization or destination proposal alone does not prove an actual transfer or final treatment. Link further treatment or transport only in separate downstream models with explicit interface and verified evidence. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |\n| separate_other_services | scope exclusions | Exclude independent transport, abatement, preparation or facility operation contracts, mere storage, marine recovery, sinking, and wreck dismantling to obtain items for retail or wholesale sale. Do not use this PCR to supply a proxy for any such service. | unsd-cpc30-2025, sc-dhec-vtip-bid-2024, sc-dhec-vtip-award-2024 |\n| separate_vessel_residues_and_power | vessel-origin fluids, site machinery and carrier | Count only vessel fluids present at documented site acceptance and removed under the same dismantling scope. Record distinct retained tank, engine oil and bilge streams where individually managed. Separately account for onsite machinery fuel and any required first-handoff movement from purchased carriers. Use supply-only fuel with directly modelled operations; remove a site or contractor activity from separate modelling only to the extent a full-use provider inventory actually includes it. Exclude voyage, towing, separately performed preparation and downstream processing. | noaa-rimta-vessel-materials, basel-ship-dismantling-technical, epa-mobile-ghg |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 72
+          text: "# Land-based dismantling of surrendered fiberglass recreational vessels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6652
+              line: 59
+              column: 1
+            end:
+              offset: 6673
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34145"
+      family: "allocation"
+      span:
+        start:
+          offset: 34145
+          line: 467
+          column: 1
+        end:
+          offset: 36372
+          line: 476
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_job_assignment | measured provider operations | Assign direct consumption, releases, transfers and repeat-work records to the originating work order. Use the same eligible site, evidence window, hull class and realized route for the numerator and denominator of any cohort value. Keep rejected, incomplete, unrelated and separately paid work identifiable and reconcile their resource use separately. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |\n| shared_resource_driver | shared site intervals and handoff records | Resolve the meter or consignment to the same documented activities before calculating a per-item result. Use directly measured subperiods first. For an irreducibly shared equipment interval, use documented attributable active equipment time for the same equipment and operating mode only if it represents consumption and includes all users of that interval. For an inseparable mixed material load with unknown vessel attribution or mixed fate, obtain vessel or eligible-cohort weights and receiver records from the original evidence or withhold the per-item dataset. Do not allocate a broken group by vessel count, revenue, hull length, or an assumed split. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |\n| retain_no_substitution | recovered material and residual outputs | Keep paid dismantling as the sole reference output. Record separated scrap or residual streams with measured mass, status, custody and fate. Do not model them as additional dismantling services or award avoided virgin production or treatment credits. If separately contracted product recovery is present, isolate that activity with its own data or reject comparability. | unsd-cpc30-2025, scdes-vtip-outcomes, noaa-rimta-vessel-materials |\n| disclose_downstream_allocation | linked downstream studies | The allocation rules cover a service dataset ending at first transfer. A broader study that models downstream recovery separately must document its own treatment and allocation choices and preserve the service inventory without crediting a planned outlet. | scdes-vtip-outcomes, noaa-rimta-vessel-materials |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 72
+          text: "# Land-based dismantling of surrendered fiberglass recreational vessels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34145
+              line: 467
+              column: 1
+            end:
+              offset: 34185
+              line: 467
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_54311"
+      family: "validation"
+      span:
+        start:
+          offset: 54311
+          line: 518
+          column: 1
+        end:
+          offset: 56592
+          line: 528
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| withhold_incomplete | dataset completeness | Apply these checks to the service dataset. Withhold a completed dataset when required measurements, cohort links, or first-receiver custody are missing or contradictory. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |\n| verify_unique_reference | count and functional qualifiers | Match each counted item to one verified registration key, surrender and site acceptance, one qualifying closed order and the last in-scope receipt. Reject duplicate IDs, reopened orders without final closure, pre-acceptance items, standalone motors and orders chiefly for storage or resale. | unsd-cpc30-2025, sc-dhec-vtip-bid-2024 |\n| verify_actual_fate | every material and component stream | Cross-check the stream ticket, net mass, dates, vessel or cohort key and signed first-receiver receipt. Distinguish receipt status, confirmed ultimate fate and unresolved onward fate. Reject recycling claims supported only by a proposal or material recoverability. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes, noaa-rimta-vessel-materials |\n| verify_mass_and_matching | balances and per-item inventory | Reconcile intake, attributed added materials where relevant, transferred streams, documented stock or mass changes, and applicable measured losses on matched boundaries. Require supported scale uncertainty and investigate unexplained mass differences. Reconcile each allocation pool including excluded jobs, check energy and mass units separately, and withhold results when mixed lots cannot be reconciled. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |\n| verify_no_duplicate_burden | provider datasets and external services | Trace outsourced activity, purchased inputs, matched custody handoffs and downstream links to a single ledger location. Reject counting the surrendered vessel as service output, adding its manufacture again at intake, or including a receiver's treatment under both the provider order and downstream module. Report unmeasured emissions and material-flow identity gaps, withhold native exchange validation until identities are verified, and give incomplete coverage explicitly. | sc-dhec-vtip-award-2024, noaa-rimta-vessel-materials |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 72
+          text: "# Land-based dismantling of surrendered fiberglass recreational vessels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 54311
+              line: 518
+              column: 1
+            end:
+              offset: 54333
+              line: 518
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_perimeter"
+      identity_kind: "explicit"
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 8177
+          line: 74
+          column: 1
+        end:
+          offset: 8729
+          line: 74
+          column: 553
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "accept_authorized_vessel"
+      identity_kind: "explicit"
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 8730
+          line: 75
+          column: 1
+        end:
+          offset: 9207
+          line: 75
+          column: 478
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "include_site_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 9208
+          line: 76
+          column: 1
+        end:
+          offset: 9663
+          line: 76
+          column: 456
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "first_receiver_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 9664
+          line: 77
+          column: 1
+        end:
+          offset: 10086
+          line: 77
+          column: 423
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "separate_other_services"
+      identity_kind: "explicit"
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 10087
+          line: 78
+          column: 1
+        end:
+          offset: 10456
+          line: 78
+          column: 370
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "separate_vessel_residues_and_power"
+      identity_kind: "explicit"
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 10457
+          line: 79
+          column: 1
+        end:
+          offset: 11207
+          line: 79
+          column: 751
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_job_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_34145"
+      source_span:
+        start:
+          offset: 34258
+          line: 471
+          column: 1
+        end:
+          offset: 34713
+          line: 471
+          column: 456
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_resource_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_34145"
+      source_span:
+        start:
+          offset: 34714
+          line: 472
+          column: 1
+        end:
+          offset: 35489
+          line: 472
+          column: 776
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_no_substitution"
+      identity_kind: "explicit"
+      unit_id: "normative_34145"
+      source_span:
+        start:
+          offset: 35490
+          line: 473
+          column: 1
+        end:
+          offset: 35998
+          line: 473
+          column: 509
+    - pointer: "/allocation_rules/3"
+      rule_id: "disclose_downstream_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_34145"
+      source_span:
+        start:
+          offset: 35999
+          line: 474
+          column: 1
+        end:
+          offset: 36370
+          line: 474
+          column: 372
+    - pointer: "/validation_rules/0"
+      rule_id: "withhold_incomplete"
+      identity_kind: "explicit"
+      unit_id: "normative_54311"
+      source_span:
+        start:
+          offset: 54406
+          line: 522
+          column: 1
+        end:
+          offset: 54669
+          line: 522
+          column: 264
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_unique_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_54311"
+      source_span:
+        start:
+          offset: 54670
+          line: 523
+          column: 1
+        end:
+          offset: 55065
+          line: 523
+          column: 396
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_actual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_54311"
+      source_span:
+        start:
+          offset: 55066
+          line: 524
+          column: 1
+        end:
+          offset: 55467
+          line: 524
+          column: 402
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_mass_and_matching"
+      identity_kind: "explicit"
+      unit_id: "normative_54311"
+      source_span:
+        start:
+          offset: 55468
+          line: 525
+          column: 1
+        end:
+          offset: 55984
+          line: 525
+          column: 517
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_no_duplicate_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_54311"
+      source_span:
+        start:
+          offset: 55985
+          line: 526
+          column: 1
+        end:
+          offset: 56590
+          line: 526
+          column: 606
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 6652
+          line: 59
+          column: 1
+        end:
+          offset: 6673
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6652"
+      source_span:
+        start:
+          offset: 6701
+          line: 63
+          column: 1
+        end:
+          offset: 8104
+          line: 70
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34145"
+      source_span:
+        start:
+          offset: 34145
+          line: 467
+          column: 1
+        end:
+          offset: 34185
+          line: 467
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_54311"
+      source_span:
+        start:
+          offset: 54311
+          line: 518
+          column: 1
+        end:
+          offset: 54333
+          line: 518
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:58bf5bfdb3782795aabd0290920e9fe880e32c7bcc797739ae2a7671b97137e6"
+  generated_content_sha256: "sha256:b73979d5d2e72eda0a00ce37a58457846f91e2b69a75b96c34e2194bd2b4a55f"

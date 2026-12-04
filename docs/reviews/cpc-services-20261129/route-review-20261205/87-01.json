@@ -1,0 +1,295 @@
+[
+  {
+    "code": "87110",
+    "route": "Paid same-store restoration of passive running gear on an identified customer-owned fabricated-steel supermarket cart. First passing rolling/safety check and authorized same-cart handoff; failed and scrapped carts contribute realized work only.",
+    "keyInputs": "cart_for_repair is temporary custody; replacement_wheel, replacement_caster, replacement_axle and replacement_bearing cover alternatives without counting embedded components twice.",
+    "auxiliaries": "dispatch_diesel, dispatch_petrol, dispatch_charging and repair_electricity cover observed dispatch or tool energy. cp_site_energy records manual-only cases and shared support loads. Additional measured packing and cleaning supplies have a generic separate-exchange hook; fleet washing and electronic containment work excluded.",
+    "wastes": "removed_wheel, removed_caster, ferrous_part_scrap and terminal_cart_waste have disjoint receiving fates. cart_returned_failed is a held custody transfer, with no replacement product or scrap credit.",
+    "directEmissions": "dispatch_fossil_co2, dispatch_methane and dispatch_nitrous_oxide handle part of conditional road combustion. No separate biogenic CO2 for actual blends; other material exhaust is only a general add-when-observed instruction. No tailpipe in the demonstrated battery-electric or no-dispatch branches. No routine repair-site stack for passive wheel work.",
+    "collectionCalculation": "cp_order_gate, cp_parts, cp_dispatch, cp_site_energy and cp_residuals feed positive accepted N via count_accepted_carts and normalize_actual_exchanges. dispatch_share reconciles route totals, causal allocation and full-vehicle coverage; EN/ZH and projection carry the same fuel and GHG rows. cp_dispatch requires compatible factors but does not explicitly capture carbon origin, model year/control and exhaust-phase factors, or fuel loss versus burned fuel.",
+    "sources": [
+      {
+        "id": "casterhq-onsite-wheel-caster-repair",
+        "url": "https://casterhq.com/pages/shopping-cart-wheel-caster-repair",
+        "locator": "What we fix; Per caster, quoted before work starts (lines 309–338)",
+        "judgment": "Primary provider confirms on-site wheel/caster/bearing/axle work and separately itemized parts. Per-caster pricing and anti-theft work do not determine PCR output."
+      },
+      {
+        "id": "carriage-trade-shopping-cart-service",
+        "url": "https://www.carriage-trade.com/cart-service.html",
+        "locator": "Full Service and Repair Service (lines 39–48)",
+        "judgment": "Distinguishes withdrawn-cart repair with safety inspection and return from fleet washing and cart recovery."
+      },
+      {
+        "id": "epa-mobile-combustion-2023-supplement",
+        "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+        "locator": "§1 Biofuels; §§2–3 Eq. 1–4; §4.1 and factors subsection",
+        "judgment": "Supports actual fuel-stock and loss reconciliation, separate carbon origins and vehicle-matched non-CO2 calculation. Corporate US defaults are inapplicable without PCR-route evidence."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Distinct fossil/biogenic and factor/amount rules materially affect a route already represented as primary fuel and tailpipe. Present GHG Protocol citation lacks the combustion specifics.",
+    "proposedChanges": [
+      "Add conditional biogenic CO2 and concrete material road-tailpipe species cards when supported. Match actual gasoline/ethanol or diesel/biodiesel blend, carbon origin, vehicle class, year, control, drive/starts/idle and geography.",
+      "Make dispatch_diesel and dispatch_petrol supply quantities equal attributable burned fuel plus documented net losses. Keep non-combustion loss fate separate and consume fuel-only in exhaust calculation. Link calculation and checks to cp_dispatch and original N; prohibit overlap with complete transport operation."
+    ],
+    "evidenceGaps": [
+      "Actual dispatch vehicles, fuel blends, pollutant factors, loss quantities/fates and native identities remain site/equipment-dependent."
+    ]
+  },
+  {
+    "code": "87120",
+    "route": "Separately paid on-site replacement of a worn paper-feed roller on one dedicated copier, affected-path standalone copy test and authorized same-unit handback.",
+    "keyInputs": "replacement_feed_roller is net kg installed or consumed after returns, separately from owner asset and normal copying.",
+    "auxiliaries": "technician_van_travel apportions actual approach/return/repeat km. site_test_electricity, test_copy_paper, test_black_toner plus corrugated_kit_carton and kit_polyethylene_bag cover process media and packaging. Attributable supply freight is in cp_transport.",
+    "wastes": "discarded_feed_roller, discarded_test_copy_paper, discarded_kit_carton and discarded_polyethylene_bag are actual fates. Return/core and held stock are distinct. No whole copier disposal or entire toner cartridge is implied by measured toner consumed in tests.",
+    "directEmissions": "Vehicle-km may use compatible complete van modelling; cp_transport expressly also permits alternative raw fuel or charging, which currently lacks direct-emission cards/method. Brief electrophotographic checks have conditional model-specific ozone, particles and possible individual VOC emissions, with only a generic direct-release hook in the inventory.",
+    "collectionCalculation": "cp_job_gate counts positive N. cp_transport covers route shares; cp_parts reconciles issued/returned stock; cp_check uses measured kWh or device state power×time, sheet area×basis weight and sourced toner use; cp_residual tracks fate. Chinese and projection retain core contrast between route-km and raw vehicle mode. cp_check lacks modality, observation/mass basis and phase records for assessing direct copy-test emissions.",
+    "sources": [
+      {
+        "id": "technical-office-solutions-ricoh",
+        "url": "https://www.technicalofficesolutions.com/ricoh.html",
+        "locator": "Fees For Ricoh Copier & Printer Repairs, lines 180–187",
+        "judgment": "Primary provider confirms paid on-site job, service-vehicle spares including rollers, repeat visits even with no billed journey, no emissions factors."
+      },
+      {
+        "id": "ricoh-hk-maintenance-terms",
+        "url": "https://www.ricoh.com.hk/en/support/-/media/rhk/files/warranties/general-maintenance-service-agreement.pdf",
+        "locator": "Clauses 2 and 8 claimed by PCR",
+        "judgment": "Browser retrieval failed and direct public retrieval returned HTTP 403. This review did not verify the clauses."
+      },
+      {
+        "id": "uba-office-device-chamber-2009-supplement",
+        "url": "https://www.umweltbundesamt.de/system/files/medien/publikation/long/3807.pdf#page=140",
+        "locator": "Test methods, emission chamber preparation and simultaneous sampling",
+        "judgment": "Primary chamber-report methodology supports judging toner/paper/machine-specific VOC, dust and ozone. Its certified/product run and room concentrations provide no default repair-check mass or exterior flow."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "An admitted fuel route lacks its tailpipe path and repeat powered copy checks warrant a specific applicability/evidence hook rather than a generic unknown release note.",
+    "proposedChanges": [
+      "In cp_transport retain complete compatible vehicle-km as one choice; if raw fuel is modelled, add atomic actual supply, direct road exhaust and stock/loss reconciliation without double counting. For electric travel retain charging and loss coverage once.",
+      "Add conditional test-stage direct-exhaust assessment to cp_check and site check: model/toner/paper/phase and actual test activity, device-specific measured or applicable factor masses per N, receiving boundary, separate identified species and particle basis, no indoor-concentration or ultrafine counts interpreted as emitted mass."
+    ],
+    "evidenceGaps": [
+      "No specific accepted office-copier cohort with attributable road fuel, native flow or repair-check direct emission quantities. OEM acceptance clauses require independent source access."
+    ]
+  },
+  {
+    "code": "87130",
+    "route": "Authorized workshop exchange of the confirmed failed internal complete PSU of a customer-owned Dell OptiPlex Tower 7020 for a compatible new module, successful checks and same-desktop handback.",
+    "keyInputs": "replacement_psu consumes actual installed plus irreversibly consumed trial units, net of unused returns. Existing desktop remains custody and customer drop-off/pickup outside stated gate.",
+    "auxiliaries": "workshop_electricity includes matched diagnosis, operating/test and repeat loads plus nonoverlapping shared facility pools. replacement_carton only if separately supplied. Supplier freight/other observed supply is included with disclosed coverage; no presumed PCB solder, solvent or coolant for complete module exchange.",
+    "wastes": "discarded_psu and discarded_carton use net measured actual waste by separate route; customer/supplier return and held stock are tracked independently, with workshop carton waste counted even when carton production is bundled.",
+    "directEmissions": "N/A for the specified electrically powered dry complete-module exchange and hardware tests. Metered grid is upstream, dismantling/board solder, combustion and cooling-fluid servicing are outside this route. Record observed additional workshop supplies separately if applicable.",
+    "collectionCalculation": "cp_repair joins confirmed fault, authorized event and same-asset acceptance. cp_parts links module compatibility and trials; cp_energy reconciles event and remaining facility meter pool; cp_disposition links stock/receiver. Per accepted event N. Chinese and projection carry the same boundaries, module and reject/waste assumptions.",
+    "sources": [
+      {
+        "id": "dell-7020-owner-manual",
+        "url": "https://www.dell.com/support/product-details/en-us/product/optiplex-7020t-desktop/resources/manuals",
+        "locator": "Manuals & Documents; OptiPlex Tower 7020 Owner’s Manual entry",
+        "judgment": "Official model family manual covers hardware replacement; source listing declares no service-event kWh."
+      },
+      {
+        "id": "dell-7020-hardware-diagnostics",
+        "url": "https://www.dell.com/support/manuals/en-us/optiplex-7020t-desktop/optiplex-tower-7020-owners-manual/dell-supportassist-pre-boot-system-performance-check-diagnostics?guid=guid-ee9a5d95-88be-4ee7-983e-d97c680bdecd&lang=en-us",
+        "locator": "SupportAssist pre-boot diagnostics, test selection and results (lines 219–225)",
+        "judgment": "Official model-specific instructions support running/repeating hardware diagnostics and retaining results; return acceptance remains event-specific."
+      },
+      {
+        "id": "dell-psu-bist",
+        "url": "https://www.dell.com/support/kbdoc/en-us/000125179/how-to-run-a-power-supply-unit-self-test-on-a-dell-desktop-or-all-in-one-computer",
+        "locator": "Run the Self-Test – PSU variants, lines 115–138",
+        "judgment": "Indicator and fan test address module power and can be repeated; insufficient as the sole full-system handback proof."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "Principal part, field electricity, attributable supplier travel, scoped waste and actual acceptance already covered. No routine direct-release mechanism established for the bounded exchange.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "Native module and waste identity, measured event loads and actual embodied supplier/packaging/waste routes are specific to a completed cohort."
+    ]
+  },
+  {
+    "code": "87141",
+    "route": "Workshop drain/refill SAE 0W-20 bulk oil, spin-on filter and new drain washer on a specified non-hybrid gasoline passenger car; oil-level/leak checks and accepted handback, not customer travel or off-scope maintenance.",
+    "keyInputs": "fresh_oil uses actual dispensing and attributable losses, with observed density for mass conversion. new_filter and new_washer are consumed counts after returns; nominal refill is only a configuration check.",
+    "auxiliaries": "workshop_electricity, service_gasoline, dry_wipe and filter_carton cover direct bay power, actual incremental car-engine operation, wiping and unbundled packaging. Bundled carton supply is disclosed.",
+    "wastes": "used_oil, used_filter, used_washer, oily_wipe and filter_carton_waste record actual net transfers. Free oil drained from the filter enters the liquid stream once; residual contamination stays with the measured filter/wipe according to actual drainage and handling.",
+    "directEmissions": "fossil_co2, biogenic_co2, methane, nitrous_oxide and carbon_monoxide are conditional on service-induced mode and evidence. Additional material species must be identified separately; unexplained oil/fuel differences do not create an assumed emission. Distance-only factors cannot represent stationary operation.",
+    "collectionCalculation": "cp_order links rework and unique accepted outcome to positive N. cp_oil uses tare/density/stock, cp_parts follows issues, cp_energy reconciles meters, cp_engine and cp_exhaust join actual starts/idle/movement and matched measured species or factor, cp_waste reconciles receiver stock. EN/ZH and projection preserve both CO2 origins and the explicit stationary factor restriction.",
+    "sources": [
+      {
+        "id": "honda-civic-2022-oil",
+        "url": "https://techinfo.honda.com/rjanisis/pubs/om/ah/at202222iom/enu/details/131229047-13568.html",
+        "locator": "Honda 2022 Civic Sedan web manual, Changing the Engine Oil and Oil Filter; corresponding PDF pp. 664–666 not directly accessible through browser fetch",
+        "judgment": "Official web original confirms sump drain, new washer, filter, refill and engine-on check. No service-induced fuel or emission amount; use the matched 2.0 L configuration."
+      },
+      {
+        "id": "epa-used-oil",
+        "url": "https://www.epa.gov/hw/managing-used-oil-answers-frequent-questions-businesses",
+        "locator": "How Should My Business Manage Used Oil Filters? and filter regulation examples",
+        "judgment": "Separates drained used liquid from drained filter and supports fate-specific evidence. The US regulatory example does not set universal treatment or drain practice."
+      },
+      {
+        "id": "epa-moves-idling",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AKJW.txt",
+        "locator": "§4.14.1–4.14.2 Off-Network Idle",
+        "judgment": "Confirms special activity treatment for off-network idle. Its regional scope does not automatically yield a shop-, engine- or CO-specific factor."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "Unlike the road-van cases, the exact primary-service combustion route already has both carbon origins, CH4/N2O/CO, mode-specific activity and species method, a bound source-use caveat and gap disclosure. Primary parts and all demonstrated material wastes already have actual collection.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "Case-specific engine phase, fuel carbon origin and source-specific CO/other material pollutant methods, stock and residue fates. No transferable per-change amount established by Honda or EPA."
+    ]
+  },
+  {
+    "code": "87142",
+    "route": "Fee-based in-shop replacement of one compatible worn front-disc pad set on a customer-owned road motorcycle, accepted and same-asset returned after documented verification that requires neither its own powertrain nor a road test.",
+    "keyInputs": "motorcycle_in/out are custody only; new_pad_set uses actual compatible set issues and returns, including consumed rejected or repeat sets. Pads for another disc or caliper/rotor/hydraulic repair excluded.",
+    "auxiliaries": "bay_electricity and test_electricity split loads without duplicate circuits; clean_wipe_in is dry cellulose, with actual cleaning formulation added independently if used. Incoming carton included in part data or separately when evidenced under part_supply_once.",
+    "wastes": "removed_pads_return distinguished from worn_pad_waste; reject_pad_waste, used_wipe_waste and carton_waste have actual holders, documented custody or tared masses and receiver. Captured debris is residual, and independently emitted material is classified by actual release evidence.",
+    "directEmissions": "No engine/exhaust in the scoped stationary or externally powered verification. Abrasion dust during handling/test and release of a cleaning formulation are conditional on actual method, capture and identified species evidence; section 6 already explicitly distinguishes actual elementary releases from transferred constituents. No vehicle-mile brake wear default.",
+    "collectionCalculation": "cp_intake/parts/bay_meter/check/test_meter/release/residual track awarded job, actual modules/materials and benchmark method, allowable power source and positive accepted N. cp_check records source/procedure/mode and rejects road tests, cp_test_meter splits test energy. calc_residual_balance conserves returns and net waste. Chinese and projection agree on the engine-off route and residual rows.",
+    "sources": [
+      {
+        "id": "honda-cb500f-2019-pads",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.2019_31mkpb00_cb500f.pdf",
+        "locator": "Printed p. 92, Inspecting the Brake Pads",
+        "judgment": "Model-specific front/rear and wear-indicator criteria, plus paired pad replacement. The owner manual does not define workshop verification or material mass."
+      },
+      {
+        "id": "honda-cb500x-parts-catalogue",
+        "url": "https://boonsiewhonda.com.my/wp-content/uploads/2023/08/CB500XAN-Parts-Catalogue-2022.pdf",
+        "locator": "F-12 and F-12-1, printed pp. 102-103, item 2 and separate caliper subassemblies",
+        "judgment": "Manufacturer model variants and pad-kit scope are distinguished from full caliper. Apply compatibility to actual part/variant."
+      },
+      {
+        "id": "dvsa-motorcycle-brakes",
+        "url": "https://www.gov.uk/guidance/mot-inspection-manual-for-motorcycles/1-brakes",
+        "locator": "§1.1.13 Brake linings and pads and §1.2 Brake performance and efficiency",
+        "judgment": "Separates pad condition and test method. This inspection source does not establish equivalence of all powered or stationary verification routes for this narrower repair."
+      },
+      {
+        "id": "osha-brake-work-dust-supplement",
+        "url": "https://obis.osha.gov/dts/shib/shib072606.html",
+        "locator": "Control measures for automotive brake and clutch repair",
+        "judgment": "Demonstrates distinction between accumulated dust and effective capture/wet methods in the stated occupational context. Gives neither a universal motorcycle emission nor asbestos content assumption."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "The exact route excludes combustion or on-road wear and provides method-, material- and fate-specific conditional records for observed cleaner, packing, debris or emissions. No cited source establishes material uncaptured releases for this normal scoped cohort.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "Site should resolve actual brake wear debris, cleaner identity and capture versus emission where used or observed, plus variant/market bench eligibility and receiver evidence."
+    ]
+  },
+  {
+    "code": "87143",
+    "route": "Paid fixed-shop exchange of one damaged composite dry-van semitrailer sidewall panel, the existing trailer retained by its owner and accepted after the scoped job. Adjacent structure repairs and new vehicle manufacture outside the gate.",
+    "keyInputs": "new_composite_panel and new_aluminum_rivet cover installed or consumed items, including cutoffs and repairs, without existing-trailer manufacture. Actual XPO route uses foam/PVC tape and may reuse seam strips; material/spec observability exceeds the stated deck.",
+    "auxiliaries": "polyurethane_sealant is conditional and appropriate for identified urethane caulk. shop_grid_electricity records tools and allocated bay shared demand, but OEM pneumatic drill/chisel/rivet equipment requires identifying compressed-air source and allocation or purchased air without double counting. XPO additionally identifies foam and PVC tape, surface cleanup and conditional reinstatement trim/tape; explicit incoming packaging absent.",
+    "wastes": "discarded_original_panel, discarded_new_offcut and discarded_aluminum_rivet handle bulk panel and metal but cannot reliably represent drill shavings, scraped cured sealant, wiped debris or packaging. cp_fate has generic material identity and destination and does not excuse gaps.",
+    "directEmissions": "cp_fate can record measured species/compartment but no source-specific path for drilling/sawing escaped dust separate from collected shavings, or volatile species from actual sealant/cleaner if material. No absolute release default follows from solid debris or SDS composition. Pneumatic tools do not imply on-site combustion unless actual compressor supply does.",
+    "collectionCalculation": "cp_order checks same trailer, settlement/scope and unique accepted N; cp_material/cp_energy/cp_fate/cp_external account for net supplies, electricity, destination and external burden. EN/ZH and projection agree on exactly the four current product inputs and three waste cards. Add use- and fate-specific numerators and process energy coverage before dividing by original N.",
+    "sources": [
+      {
+        "id": "xpo-composite-panel-2019",
+        "url": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10159496-0001.pdf",
+        "locator": "ERP-SW01, p. 1 Tools and Equipment, pp. 2–4 removal and Cleaning and Preparing the Panel Opening, p. 6 Complete the Repair",
+        "judgment": "OEM primary procedure actually identifies pneumatic work, urethane caulk, foam/PVC tape, scraped adhesive/sealant, drill shavings and removed debris. Provides no site quantities and does not justify counting damaged adjacent structures."
+      },
+      {
+        "id": "iloca-sidewall-service",
+        "url": "https://semitrailers.net/service/",
+        "locator": "Bulging Sidewall Repair service example",
+        "judgment": "Primary commercial route corroboration only. No matched panel identifier, acceptance, consumption or mass factor."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The original cited manufacturer procedure documents several material/tool and residue pathway hooks that the current generic clauses do not operationalize. Distinct supply, scrap and potential release pathways affect the inventory.",
+    "proposedChanges": [
+      "Add conditional atomic foam seam tape and PVC tape inputs, actual verified reused or replaced trim and consumed wipes/containers with matched residue exchanges. Use OEM tool lists and dimensions as route evidence only.",
+      "Extend cp_energy and cp_external for actual compressed air by verified pressure/quantity or allocated compressor electricity, never duplicate within existing meter pools. Attribute fuels and direct exhaust only if an observed local combustion supply is in scope.",
+      "Distinguish collected scrap, drill shavings, scraped sealant and wiping/packaging waste from evidenced escaped size-specific particles and named volatile species. Extend cp_fate for measurement or compatible phase-specific factor, material/SDS, capture venue and actual compartment with no assumed fractions."
+    ],
+    "evidenceGaps": [
+      "Actual foam and tape chemistry, carrier/product boundaries, compressor source/load, sealant/wipe quantities, collection and escape evidence and treatment/native identities require the matched owner/shop job."
+    ]
+  },
+  {
+    "code": "87149",
+    "route": "Separately paid mobile field repair of one exterior weather-exclusion hatch assembly on an identified existing empty nonpressurized covered dry-bulk rail hopper; assembly-specific passing inspection and first authorized same-car release at the worksite. Excludes outlet-gate, cargo/cleaning, pressure, running-gear and structural work.",
+    "keyInputs": "new_hatch_cover, new_hatch_seal and new_hatch_fastener cover actual compatible material consumption including retries and net returns. Existing car/component retained versus new equivalent component is not a manufactured-car output.",
+    "auxiliaries": "site_grid_electricity, cellulose_wipe and service_van_travel represent actual grid/load and road logistics. Aggregate mobile van km can link verified complete vehicle operation. Alternate raw operational input is allowed through cp_actual_flows but lacks concrete fuel/charge and direct fixture. discarded_cover_carton records a physical corrugated package with supply coverage disclosure; no dedicated incoming carton input where part data exclude it.",
+    "wastes": "discarded_hatch_cover, discarded_hatch_seal, discarded_hatch_fastener, discarded_wipe and discarded_cover_carton already use actual net receiving/custody fates. Preserve owner-return and hold stock separately; do not infer dry-bulk cargo waste or pressure wash from a mixed comparator invoice.",
+    "directEmissions": "No default worksite exhaust for mechanical repair using documented grid/manual routes, nor duplicate foreground tailpipe with complete service_van_travel data. Direct road and possible field power combustion remain evidence-triggered alternative branches. cp_actual_flows generic release ledger lacks road-vs-generator factor applicability, fuel-origin split and captured-loss/air balance for those branches.",
+    "collectionCalculation": "cp_job, cp_material, cp_energy, cp_travel, cp_fate, cp_actual_flows and cp_provider join source, job, amount and receiving evidence. accepted_count uses positive one-car/assembly/event N, attributed_travel reconciles shared and return physical shares across all jobs and chooses complete linked activity or primary inputs and direct emissions. Chinese and projection preserve the choice and absent specific cards.",
+    "sources": [
+      {
+        "id": "ksd-grain-hopper-repairs-2017",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ksd-2_14-cv-02589/pdf/USCOURTS-ksd-2_14-cv-02589-3.pdf",
+        "locator": "Doc. 244, printed pp. 13–14 (paid invoices), 52–54 (later itemization problem)",
+        "judgment": "Primary record corroborates paid mixed work, including hatch covers and a mobile crew, and demonstrates why bundled fees and nonmatched exposure are insufficient for the exact hatch service."
+      },
+      {
+        "id": "arr-mobile-hopper-hatches",
+        "url": "https://www.americanrailcarrepair.com/",
+        "locator": "Our Services, On-Site Repairs and Maintenance / General Repairs & Replacements, lines 17–35",
+        "judgment": "Primary provider explicitly transports crew/parts/tools and offers hatch-cover work. Does not give powertrain, attempted activities, join to acceptance or fleet factors."
+      },
+      {
+        "id": "sec-acf-ari-repair-2015",
+        "url": "https://www.sec.gov/Archives/edgar/data/1344596/000134459615000032/ex-102acfrepairservicesagr.htm",
+        "locator": "§2, design/BRC/purchasing support and materials clause (line 36)",
+        "judgment": "Commercial original establishes third-party materials and billing records, with no quantities or shop-specific technique."
+      },
+      {
+        "id": "epa-mobile-combustion-2023-supplement",
+        "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+        "locator": "§1 biofuels, §3 Eq. 4 road activity, §4.1 fuel reconciliation",
+        "judgment": "Supports a conditional direct van pathway after matching fleet and actual activity. Does not establish a van fuel type or substantiate portable generator factors."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Mobile travel is a defining route and the current text permits a raw fuel and direct-release alternative. The bare actual-flow fallback misses a bounded direct method and upstream packaging linkage where supplied separately.",
+    "proposedChanges": [
+      "Retain verified complete van operation or add observed actual route fuel/charge and atomic matched road-tailpipe exchanges, with carbon origins and model year, engine controls, phases and region. Use burned quantity for emissions and account for cohort-attributable supply losses and actual fate once. Continue disclosing only deidentified aggregate travel.",
+      "Add optional unbundled corrugated carton supply with net mass, actual supplier boundary and separate disposition. In cp_actual_flows distinguish evidenced site power sources, with a verified device-specific method for any local fuel and exhaust; do not presume generator or any vehicle fuel."
+    ],
+    "evidenceGaps": [
+      "No joined qualifying one-hatch field event in the public examples; actual powertrain, fuel, field power source, site supplies, measured/emission-factor masses and native links remain unresolved."
+    ]
+  },
+  {
+    "code": "87151",
+    "route": "Independent workshop exchange of confirmed failed household electric washer drain pump, no drying function, with passed drain/leak/required model-specific checks and release of the same customer-owned machine.",
+    "keyInputs": "replacement_pump captures verified actual compatible assembly, new or recovered and replacements consumed in rework; unused returns and pre-existing appliance manufacture/customer travel are outside the service burden.",
+    "auxiliaries": "workshop_electricity is metered effective repair/check load plus non-overlapping site share. test_tap_water contains actual supplied water including repeats; other water, parts such as a separate gasket, and separate pump_carton supply have specific applicability/supplier coverage, with no default detergent, refrigerant or procedure loads.",
+    "wastes": "removed_pump_waste and pump_carton_waste reconcile net disposal versus custody/returns and packaging provider scope. repair_wastewater is an actual managed sewer transfer in m3, with differing routes separate and no bypassing receiving system treatment.",
+    "directEmissions": "No routine air combustion or refrigerant circuit in the bounded electric repair/check. Only actual evidence of direct environmental discharge from the checked procedure justifies separate species/compartment elementary flow. Evidence of an untreated transfer, measured sewer volume or residual liquid alone is insufficient.",
+    "collectionCalculation": "cp_order joins diagnosis, compatible fitting, checks and accepted same-machine release. cp_parts/utility/residual records support pump/stock, metered electricity, and observed supply/collection. liquid_reconciliation uses measured L-to-m3 conversion or separate intake liquid, retained liquid, collected spills and actual other effects. cohort_normalization uses positive matched released-event N, retains linked rework and reports out-of-cohort unsuccessful jobs separately. EN/ZH and projection retain managed wastewater and check logic.",
+    "sources": [
+      {
+        "id": "eu-washer-ecodesign-2019",
+        "url": "https://eur-lex.europa.eu/eli/reg/2019/2023/oj/eng/pdf#page=14",
+        "locator": "Official Journal L315/298–299, Annex II §8(1)(a) and (3); original HTML returned only a minimal page",
+        "judgment": "Verified official PDF lists pumps among spares for professional repairers and supports applicability of manufacturer repair information. Standard programme parameters are not repair-test amounts."
+      },
+      {
+        "id": "jrc-washer-repairability-2019",
+        "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC114337/jrc114337_report_repair_scoring_system_final_report_v3.2_pubsy_clean.pdf",
+        "locator": "PDF p.119, lines 4777–4787, examples of pump and piping failures",
+        "judgment": "Original extracted passage distinguishes drain-pump failure/leak from pipe and hose faults; insufficient to infer event quantities, method settings or material loss. Follow-up direct page retrieval intermittently failed."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "Part supply, distinct meter and water balance, same-machine service handoff and verified managed wastewater/residual pathways address the evidenced route. No unconditional detergents or environmental releases warranted.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "No real workshop cohort volumes, drain-media composition or actual supplier/receiver and native identities. Any extra diagnostic media, discharge species or terminal failure burden needs its own observed evidence and declared study scope."
+    ]
+  }
+]

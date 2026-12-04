@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.jewellery-manufacturing-services
 title:
-  en-US: "Jewellery manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract manufacture of a plain yellow-gold wedding band from customer-owned gold"
+  zh-CN: "以客户自有黄金制作素面黄金婚戒的委托加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,74 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88902"
     title: "Jewellery manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Limited to separately paid manufacture of one new plain solid stone-free yellow-gold wedding band from segregated, identified compatible gold already owned by the customer, through first accepted workshop handback with continuous customer title. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify a dedicated native service product flow supports Number of items and the Item(s) unit group for one completion per first accepted handback. The physical band is a separate measured goods transfer."
+  unresolved_inventory_flows:
+    - row_id: stock_alloy_intake
+      candidate: "Compatible solid yellow-gold alloy stock"
+      rejection_reason: "Verify a native flow for compatible solid yellow-gold alloy stock and its Mass / kg basis."
+    - row_id: old_jewellery_intake
+      candidate: "Compatible unmounted yellow-gold jewellery feed"
+      rejection_reason: "Verify a native flow for identifiable solid old gold jewellery accepted as feed and its Mass / kg basis."
+    - row_id: workshop_electricity
+      candidate: "Purchased grid electricity"
+      rejection_reason: "Identify the site's actual electricity supply and verify the native flow property, unit and amount basis before binding. Keep the native property identity. If the native flow has only Net calorific value, require evidence that its exchange amount represents the same delivered electrical energy before mapping the metered Energy quantity. A shared unit group establishes unit conversion only."
+    - row_id: polishing_cotton
+      candidate: "Cotton polishing wheel"
+      rejection_reason: "Verify native identity for the observed cotton polishing wheel and its Mass / kg basis."
+    - row_id: band_manufacturing_service
+      candidate: "Contract manufacture of a plain yellow-gold wedding band from customer-owned gold"
+      rejection_reason: "Verify a dedicated service output and Item(s) compatibility. The physical jewellery flow identifies only the separate goods transfer."
+    - row_id: finished_band_custody
+      candidate: "Finished solid yellow-gold wedding band"
+      rejection_reason: "Verify a goods flow compatible with the actual band and its Mass / kg basis for the physical transfer."
+    - row_id: unused_alloy_return
+      candidate: "Unused solid yellow-gold alloy stock returned to the customer"
+      rejection_reason: "Verify native material identity and Mass / kg support for the documented customer custody return."
+    - row_id: recovered_solid_return
+      candidate: "Recovered solid yellow-gold fabrication offcut returned to the customer"
+      rejection_reason: "Verify a native identity for the recovered solid alloy and its Mass / kg custody transfer basis."
+    - row_id: captured_dust_return
+      candidate: "Gold-bearing polishing dust returned to the customer"
+      rejection_reason: "Verify a native flow for the actual dust returned to customer custody and its Mass / kg basis."
+    - row_id: captured_polishing_dust
+      candidate: "Gold-bearing polishing dust sent for external treatment"
+      rejection_reason: "Verify the native waste flow and Mass / kg basis for the actual captured dust and documented treatment."
+    - row_id: rejected_band_treatment
+      candidate: "Rejected yellow-gold band sent for external treatment"
+      rejection_reason: "Verify the native waste flow and Mass / kg basis for the rejected item and documented fate."
+    - row_id: jewellery_polishing_compound_bar_in
+      candidate: "Jewellery polishing-compound bar"
+      rejection_reason: "Verify the actual supplier formulation and form, separate draw, mass support and compatible native identity."
+    - row_id: spent_jewellery_polishing_compound_waste
+      candidate: "Spent jewellery polishing compound waste"
+      rejection_reason: "Verify actual separate weighed waste composition, treatment-facing identity and recipient."
+    - row_id: spent_band_polishing_rinse_waste
+      candidate: "Spent aqueous cleanup liquid from yellow-gold band polishing"
+      rejection_reason: "Verify actual separately transferred cleaner/rinse, composition and contained Au evidence when claimed, net measurement and destination."
+    - row_id: band_polishing_filterable_pm10_air
+      candidate: "Filterable PM10 from yellow-gold band polishing to air"
+      rejection_reason: "Verify attributable actual outdoor release, size basis, native identity and compartment. No release range established."
+    - row_id: band_polishing_particulate_gold_air
+      candidate: "Particulate gold as Au to air"
+      rejection_reason: "Verify actual outlet-representative assay, compatible fraction and native identity, compartment and amount evidence. No release range established."
+    - row_id: spent_polishing_cotton
+      candidate: "Spent cotton polishing wheel"
+      rejection_reason: "Verify a native waste flow and Mass / kg basis for the actual spent cotton wheel and recorded fate."

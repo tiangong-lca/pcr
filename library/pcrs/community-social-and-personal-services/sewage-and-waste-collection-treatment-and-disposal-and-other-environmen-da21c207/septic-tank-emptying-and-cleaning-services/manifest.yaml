@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.septic-tank-emptying-and-cleaning-services
 title:
-  en-US: "Septic tank emptying and cleaning services"
-  zh-CN: null
-status: scaffold
+  en-US: "Residential septic tank emptying and cleaning by tanker"
+  zh-CN: "住宅化粪池槽罐车抽排与清洁服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "community-social-and-personal-services"
 modules:
@@ -28,10 +28,91 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94120"
     title: "Septic tank emptying and cleaning services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reference_output_rows:
+      - emptying_service
+    support_review:
+      status: confirmed_volume_support
+      flow_property_uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+      unit_group_uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+      reference_unit: m3
+      evidence_path: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+      evidence_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    service_volume_linkage: pending_service_flow_readback
+    resolution_rule: "Confirm the exact residential tank service product and its native quantitative reference linkage to the confirmed Volume property and m3 unit. A physical septage waste flow cannot serve as this product output."
+  unresolved_flow_identities:
+    - row_id: road_diesel
+      reason: "Confirm the direct-read flow for road diesel fuel and its compatible volume property and L unit."
+    - row_id: potable_water
+      reason: "Confirm the direct-read flow for potable tap water and its compatible volume property and m3 unit."
+    - row_id: reclaimed_water
+      reason: "Confirm the direct-read flow for reclaimed water and its compatible volume property and m3 unit."
+    - row_id: diesel_exhaust_fluid
+      reason: "Confirm the direct-read flow for aqueous urea solution for diesel exhaust aftertreatment and its compatible mass property and kg unit."
+    - row_id: cellulose_sorbent
+      reason: "Confirm the direct-read flow for cellulose absorbent and its compatible mass property and kg unit."
+    - row_id: collected_septage
+      reason: "Confirm the direct-read flow for original residential septic tank septage and its compatible volume property and m3 unit."
+    - row_id: emptying_service
+      reason: "Confirm the native service product and its exact volume linkage to the m3 quantitative reference."
+    - row_id: accepted_septage
+      reason: "Confirm the direct-read flow for delivered residential septic tank septage and its compatible volume property and m3 unit, with matching waste state and receiving linkage."
+    - row_id: other_septage_handoff
+      reason: "Confirm the direct-read flow for unaccepted residential septic tank septage and its compatible volume property and m3 unit, with matching waste state and receiving linkage."
+    - row_id: aqueous_rinsate
+      reason: "Confirm the direct-read flow for septage-contaminated tanker washwater and its compatible volume property and m3 unit, with matching waste state and receiving linkage."
+    - row_id: spent_cellulose
+      reason: "Confirm the direct-read flow for septage-contaminated cellulose absorbent and its compatible mass property and kg unit, with matching waste state and receiving linkage."
+    - row_id: fossil_co2_air
+      reason: "Confirm the direct-read flow for carbon dioxide, fossil, to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: biogenic_co2_air
+      reason: "Confirm the direct-read flow for carbon dioxide, biogenic, to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: methane_air
+      reason: "Confirm the direct-read flow for methane to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: n2o_air
+      reason: "Confirm the direct-read flow for nitrous oxide to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: no_air
+      reason: "Confirm the direct-read flow for nitric oxide to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: no2_air
+      reason: "Confirm the direct-read flow for nitrogen dioxide to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: pm25_air
+      reason: "Confirm the direct-read flow for combustion particulate matter of aerodynamic diameter up to 2.5 micrometres to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: co_air
+      reason: "Confirm the direct-read flow for carbon monoxide to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: h2s_air
+      reason: "Confirm the direct-read flow for hydrogen sulfide to air and its compatible mass property and kg unit, with matching substance basis and receiving air compartment."
+    - row_id: "independent_pump_diesel"
+      name: "Diesel supplied to a separate tanker pump engine"
+      reason: "Actual supplied grade and native fuel-volume linkage for the independent pump are unverified."
+    - row_id: "urea_derived_co2_air"
+      name: "Carbon dioxide from consumed exhaust urea solution"
+      reason: "Compatible reagent-derived elemental flow and verified urea carbon origin and air compartment are unverified."
+    - row_id: "sulfur_dioxide_air"
+      name: "Sulfur dioxide from covered diesel exhaust"
+      reason: "Native SO2 identity, actual gaseous sulfur basis and compatible air compartment are unverified."
+    - row_id: "nox_as_no2_air"
+      name: "Aggregate exhaust nitrogen oxides as nitrogen dioxide equivalent"
+      reason: "Compatible native NOx aggregate on verified NO2-equivalent convention and applicable air compartment are unverified."
+  unresolved_range_evidence:
+    - "road_diesel needs matched grades, running and pump burn, actual stock and separately evidenced unburned loss coverage through accepted original volume."
+    - "diesel_exhaust_fluid needs actual labelled solution strength, stock, direct use and nonconverted solution records associated with the accepted original volume."
+    - "independent_pump_diesel needs documented independent engine, grade and net attributable burn, documented losses and scope of fuel supplier, tied to accepted original volume."
+    - "urea_derived_co2_air needs actual consumed aftertreatment solution, urea mass fraction or independently resolved reagent release, excluded overlaps and accepted original volume."
+    - "sulfur_dioxide_air needs matched actual gaseous SO2 measurement or actual fuel sulfur, burn and source/duty-specific partition or factor, and accepted original volume."
+    - "nox_as_no2_air needs source-qualified actual aggregate and included species, nonoverlapping duty and reporting coverage and accepted original volume."
+    - "Representative matched dispatch and acceptance records and route-specific fuel, utility and release measurements or evaluated factors are required before setting transferable intensity ranges."
+updated_at_utc: "2026-12-04T19:11:34Z"

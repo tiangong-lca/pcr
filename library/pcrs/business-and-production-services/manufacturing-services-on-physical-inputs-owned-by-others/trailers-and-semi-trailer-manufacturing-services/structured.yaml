@@ -1,10 +1,872 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88812"
-  title: "Trailers and semi-trailer manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.trailers-and-semi-trailer-manufacturing-services"
+  classification_refs: "CPC 3.0 88812, narrower paid factory manufacture of complete new fixed-deck tractor-drawn dry-cargo trailers"
+  covered_products: "Workshop conversion of an unused principal-owned trailer chassis frame or prepared chassis-frame stock to a new complete non-self-propelled fixed-deck dry-cargo trailer"
+  excluded_products: "Standalone frames, bodies or parts, provider-owned trailer sales, tow vehicle bundles, semi-trailers, self-loading or self-unloading equipment, tank trailers, repair and use"
+  representative_product: "One identified fixed-deck dry-cargo trailer with a complete chassis, running gear and load deck, returned without the tractor"
+  production_route: "Same-order custody receipt, frame and cargo platform work, integration, applicable finishing, inspection and correction, first accepted factory handback"
+  market_state: "Completed paid conversion service at first accepted handback of the principal-owned complete new trailer"
+functional_unit:
+  what: "Contract manufacture and first accepted factory handback of a new complete fixed-deck tractor-drawn dry-cargo trailer from principal-owned stock"
+  how_much: "1 item of accepted manufacturing service"
+  how_well: "Complete agreed trailer configuration, identified to the order and accepted under its documented factory release criteria"
+  how_long_or_cycle: "One workshop cycle from receipt of qualifying principal stock to first accepted physical handback"
+  reference_flow_link: "trailer_manufacturing_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_order_eligibility
+      applies_to: "each converted trailer"
+      rule: "Match the retained-title principal structure, fee line, complete unpowered trailer and accepted handback in one order. Ownership of drawings or minor parts alone does not establish physical-input eligibility. Exclude body-only sales and towing-vehicle bundles."
+      source_ids:
+        - unsd-cpc3-trailer-services
+        - unsd-cpc3-trailer-goods
+        - cegat-ramakrishna-trailers-1998
+        - gstc-adithya-job-work-2021
+    - rule_id: boundary_actual_work
+      applies_to: "workshop manufacturing foreground"
+      rule: "Include attributable receipt, handling, assembly and relevant fabrication and factory finish, plus inspection, pre-acceptance correction and residual handling in this order. Keep upstream principal-stock manufacture, off-site transport, registration, use, and post-handoff work outside this workshop gate."
+      source_ids:
+        - unsd-isic4-trailers
+        - sonalika-fixed-deck-trailer
+        - eu-pef-method-2021
+    - rule_id: boundary_custody_and_service
+      applies_to: "factory release and handback"
+      rule: "Close at first accepted physical handback of the complete trailer for the same order. Record the physical transfer separately in the principal custody ledger. Use it as a linked material handoff rather than a second valued output, burden or service count."
+      source_ids:
+        - unsd-cpc3-trailer-services
+        - gstc-adithya-job-work-2021
+boundary_abstraction:
+  declared_starting_condition: "Documented receipt into the workshop's physical custody of unused identified principal-owned trailer chassis frame or prepared chassis-frame stock for an identified order"
+  starting_condition_role: "Physical entry of the principal's structural inputs into the outsourced conversion foreground"
+  product_classification_scope: "Separately charged conversion completed at the first accepted physical handback of one new fixed-deck dry-cargo trailer, without the tractor"
+  recursive_input_rule: "Trace internal issues, returns, held work and corrections by order and lot. Cancel internal transfers at the consolidated shop boundary. Record actual external transfers on the corresponding custody or waste ledger."
+  upstream_dataset_requirement: "The linked principal product system accounts for upstream production of its materials once. Account for actual service-provider supplies and authorized waste treatment once. Declare each linkage and avoid booking the same material burden to both systems."
+  disclosure: "Site and period, configuration and incoming condition, fee and title evidence, acceptance and handback, utility and waste coverage, allocation trails, cutoffs and missing data"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract manufacturing service for a new fixed-deck tractor-drawn cargo trailer"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Principal and workshop roles"
+    - "order and separately payable conversion fee"
+    - "title through first handback"
+    - "incoming stock type and identifiers"
+    - "finished trailer identifier and configuration revision"
+    - "fixed deck and separate tractor"
+    - "site and cohort dates"
+    - "acceptance and physical custody evidence"
+    - "correction and residual responsibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_trailer_release
+    applies_to: "reference service and custody handback"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each complete new trailer with its first accepted handback once by unique identifier. Count a trailer accepted after in-scope correction once. Exclude repeats, unfinished stock, holds, final rejects and post-acceptance returns."
+  - id: measure_stock_and_fates
+    applies_to: "input, custody and residual reconciliation"
+    required_property_ref:
+      name: "Number of items or mass according to exchange"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Reconcile identifiable parts by count and specification. Use measured net mass after tare for weighed inputs, installed material balance where available and treatment flows. Keep each measurement in its native unit. Mass, fee, time and parts counts do not convert to service items."
+  - id: meter_site_energy
+    applies_to: "attributable workshop electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Record kWh with the meter hierarchy and exact intervals. Where needed, convert the same energy with 1 kWh = 3.6 MJ. Include purchased electricity for internal compressed air once."
+process_map:
+  - id: trailer_custody
+    name: "Principal stock receipt and custody"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying cohort"
+    role: "Contract, input identity, issue and actual return"
+    quantitative_reference: "1 item reference flow"
+  - id: trailer_conversion
+    name: "Workshop manufacture and correction"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying cohort"
+    role: "Attributable assembly, fabrication, applicable finish, electricity, inputs and pre-acceptance correction"
+    quantitative_reference: "1 item reference flow"
+  - id: trailer_handoff
+    name: "First accepted release and residual disposition"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying cohort"
+    role: "Acceptance, custody handback and residual destination evidence"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: trailer_custody
+    label: "Principal stock receipt and custody"
+    inputs:
+      product:
+        - row_id: trailer_frame_in
+          role: "Unused steel trailer chassis frame"
+          name: "Unused steel trailer chassis frame"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count separately identified incoming principal-owned frames. Join source lot, issue and return records to the order. Use the structural stock card for loose material that has yet to form a frame."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sonalika-fixed-deck-trailer
+            ranges: []
+        - row_id: frame_steel_section_in
+          role: "Carbon steel section for the trailer chassis frame"
+          name: "Carbon steel section for the trailer chassis frame"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the principal issues this structural stock, measure received and incorporated mass by specification. Count material already in a received frame only with that frame."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cegat-ramakrishna-trailers-1998
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_frame_return
+          role: "Unused steel trailer chassis frame returned to principal"
+          name: "Unused steel trailer chassis frame returned to principal"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count conforming unused frames actually handed back to the principal and trace retained frames in closing stock."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-trailer-services
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: trailer_conversion
+    label: "Workshop manufacture and correction"
+    inputs:
+      product:
+        - row_id: deck_steel_sheet_in
+          role: "Carbon steel sheet for the cargo deck"
+          name: "Carbon steel sheet for the cargo deck"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual attributable net mass. Record grade, gauge and whether the sheet was issued by the principal or purchased by the workshop. Record offcuts separately."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sonalika-fixed-deck-trailer
+            ranges: []
+        - row_id: trailer_axle_in
+          role: "Unpowered trailer axle assembly"
+          name: "Unpowered trailer axle assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count separately issued unpowered axle assemblies by specification. Account for an axle already contained within an incoming frame with the frame receipt."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sonalika-fixed-deck-trailer
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable metered grid electricity including line use and measured common support allocations. Reconcile parent and subsidiary meters."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trailer_handoff
+    label: "First accepted release and residual disposition"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: trailer_manufacturing_service_out
+          role: "Contract manufacturing service for a new fixed-deck tractor-drawn cargo trailer"
+          name: "Contract manufacturing service for a new fixed-deck tractor-drawn cargo trailer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one service item when the same order verifies a separate fee and first acceptance and handback of the complete trailer."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-trailer-services
+            ranges: []
+        - row_id: accepted_trailer_custody_out
+          role: "Accepted new fixed-deck tractor-drawn cargo trailer"
+          name: "Accepted new fixed-deck tractor-drawn cargo trailer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record physical custody handback in its own ledger, linked to the same acceptance. Count the burden and billable service once."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-trailer-goods
+            ranges: []
+      waste:
+        - row_id: steel_offcut_waste
+          role: "Discarded carbon steel offcut"
+          name: "Discarded carbon steel offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for measured separated carbon steel actually sent for treatment. Record ownership and authorized destination. Keep conforming stock returned for reuse in the custody ledger."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: rejected_intact_trailer_waste
+          role: "Discarded intact fixed-deck trailer"
+          name: "Discarded intact fixed-deck trailer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when an unsuccessful trailer actually goes intact to treatment with the principal's authorization. Count its intact mass once at this gate."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_and_shared
+    applies_to: "combined shop operations and utilities"
+    rule: "Prefer direct measurement or process subdivision. Allocate residual shared loads only with a measured physical driver suited to the load, such as machine-on duration at comparable draw or metered branch use. Check the whole metered group and disclose other jobs and unassigned fractions. Fees, accepted trailer counts across dissimilar routes and gross trailer masses do not establish an energy driver."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: retain_pre_release_losses
+    applies_to: "rejects and correction"
+    rule: "Retain attributable in-scope losses, energy and repeat work in the cohort numerator and count a successfully corrected trailer once at first acceptance. Keep stock pending release traceable across period cutoffs. A cohort with no first accepted handback cannot support a service unit result."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: distinguish_fates
+    applies_to: "unused returns, separated scrap and actual co-products"
+    rule: "Keep unused conforming owner returns as custody transfers. Record waste and any documented co-product separately by material, title and destination. Apply the study's stated recycling or co-product approach once and disclose any allocation or credit; a scrap invoice alone does not justify an environmental credit."
+    source_ids:
+      - unsd-cpc3-trailer-services
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: tr_order_title_fee
+      process_id: "trailer_custody"
+      flow_role: "Route eligibility"
+      record_type: "Contract and issue record"
+      raw_fields: "order, specification revision, principal and workshop, title clause and dates, structural material IDs, fee line"
+      collection_method: "Cross-read signed terms with dispatch, receiving and invoicing records, retaining the same order keys"
+      unit: "record"
+      frequency: "Each order and amendment"
+      temporal_coverage: "Before material issue through first handback"
+      site_scope: "Identified workshop and principal contract"
+      aggregation_rule: "Verify each order separately before cohort inclusion"
+      quality_evidence: "Signed terms, bill of materials, receipt and fee evidence"
+    - protocol_id: tr_stock_and_custody
+      process_id: "trailer_custody"
+      flow_role: "Structural and incorporated materials"
+      record_type: "Stock movement ledger"
+      raw_fields: "material specification, owner, lot, opening, receipts, installation, return, loss, closing and tare"
+      collection_method: "Verify counts from stock records and use calibrated net weights for weighed exchanges"
+      unit: "item, kg"
+      frequency: "Each event and both stock cutoffs"
+      temporal_coverage: "Matched accepted cohort with traceable work in progress"
+      site_scope: "Workshop custody, fabrication and staging"
+      aggregation_rule: "Reconcile by material, owner and unit without mixing count and mass"
+      quality_evidence: "Count records, calibrated scale, bill of materials and signed returns"
+    - protocol_id: tr_shop_electricity
+      process_id: "trailer_conversion"
+      flow_role: "Attributed electricity"
+      record_type: "Meter and work record"
+      raw_fields: "meter and parent, time and unit, line and job IDs, direct intervals, physical activity driver and shared readings"
+      collection_method: "Read meter increments and record matched shop activity and actual shared driver"
+      unit: "kWh, MJ"
+      frequency: "Each shift or shorter interval when needed"
+      temporal_coverage: "Exact utility windows reconciled to matched orders and cutoffs"
+      site_scope: "Line and documented shared workshop equipment"
+      aggregation_rule: "Sum attributed direct and shared power once"
+      quality_evidence: "Meter and supplier evidence, activity log and reconciliation"
+    - protocol_id: tr_work_and_disposition
+      process_id: "trailer_handoff"
+      flow_role: "Corrections, returns and residual destinations"
+      record_type: "Nonconformance and disposition ledger"
+      raw_fields: "order, serial or lot, event, prior and final status, material, mass, recipient, treatment and authorization"
+      collection_method: "Follow affected stock and trailer identifiers to actual corrections, returns, retained stock or treatment"
+      unit: "record, item, kg"
+      frequency: "Each event and disposition"
+      temporal_coverage: "Receipt through first accepted release or recorded terminal fate"
+      site_scope: "Workshop and linked receivers"
+      aggregation_rule: "Assign each observed event once to the matching order and distinguish materials and fates"
+      quality_evidence: "Defect history, return signatures, waste records and measured amounts"
+    - protocol_id: tr_first_handoff
+      process_id: "trailer_handoff"
+      flow_role: "Accepted service denominator"
+      record_type: "Gate and handback ledger"
+      raw_fields: "serial or nonoverlapping batch, trailer type and revision, order, completeness, acceptance date, custody date, recipient and fee reference"
+      collection_method: "Reconcile controlled inspection release with first physical handback and the eligible contract"
+      unit: "item"
+      frequency: "Each trailer or unambiguous nonoverlapping batch"
+      temporal_coverage: "Same closed cohort as activity, material and waste records"
+      site_scope: "Eligible workshop and factory handoff"
+      aggregation_rule: "Count distinct first accepted handbacks once"
+      quality_evidence: "Factory release and signed or electronically controlled handover records"
+  calculation_rules:
+    - id: tr_calc_accept_count
+      applies_to: "trailer_manufacturing_service_out"
+      rule: "N is the number of unique first accepted and handed-back complete trailers in the eligible matched cohort. Require N greater than zero. Deduplicate multiple checks, invoices and movements for the same trailer."
+      inputs:
+        - tr_order_title_fee
+        - tr_first_handoff
+        - tr_work_and_disposition
+      output: "Accepted service count N in item"
+      source_ids:
+        - unsd-cpc3-trailer-services
+        - gstc-adithya-job-work-2021
+    - id: tr_calc_material_balance
+      applies_to: "actual custody and incorporated materials"
+      rule: "Per identified material and owner on one measurement basis, opening plus external receipts equals incorporated quantity that leaves the cohort plus unused external returns plus documented loss or other external fate plus closing stock including work in progress. Cancel internal issues and returns. Keep the finished article count separate from its constituents and resolve unexplained differences."
+      inputs:
+        - tr_stock_and_custody
+        - tr_work_and_disposition
+        - tr_first_handoff
+      output: "Reconciled material and fate quantities in their original units"
+      source_ids:
+        - eu-pef-method-2021
+    - id: tr_calc_energy
+      applies_to: "direct and shared electricity"
+      rule: "Divide attributable direct kWh plus the cohort's assigned share of separately metered shared kWh by N. Derive the assigned share from cohort driver divided by all corresponding driver use over the same interval. Require a positive shared-driver denominator and reconcile all assigned and unassigned shares to measured load. Convert to MJ only as 3.6 times kWh."
+      inputs:
+        - tr_shop_electricity
+        - tr_first_handoff
+      output: "kWh per reference flow, or equivalent MJ per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: tr_calc_exchange
+      applies_to: "each observed ancillary input, residual or emission"
+      rule: "Divide its attributable measured or explicitly substantiated cohort total by the same positive N. Preserve its identity, unit and fate. Retain attributed losses and pre-acceptance correction in the numerator."
+      inputs:
+        - tr_stock_and_custody
+        - tr_work_and_disposition
+        - tr_first_handoff
+      output: "One attributable exchange amount per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: tr_dq_order_scope
+      applies_to: "every eligible order"
+      requirement: "Confirm physical structural stock, continuous title, distinct fee and accepted handback for the same documented configuration. Treat incomplete title or gate evidence as inconclusive."
+      evidence: "Signed contract, material receipts, specified incoming state and complete output, fee invoice and handback"
+    - id: tr_dq_matching
+      applies_to: "cohort and measurements"
+      requirement: "Match site, configuration, incoming condition, work intervals, metering, stock cutoffs, release and residual records. Explain changes in work in progress and substantiate any allocation."
+      evidence: "Site ledger joins, metering and scale records, documented reconciliation tolerances and activity drivers"
+    - id: tr_dq_fates_gaps
+      applies_to: "actual flows and completeness"
+      requirement: "Report actual handling and environmental destinations, unverified native flow identities, unmeasured exchanges and uncertainty. Record verified no-event cases as such. The public examples supply no attributable foreground quantity ranges for this service."
+      evidence: "Custody and treatment receipts, metering completeness and gap assessment"
+validation_rules:
+  - rule_id: tr_validate_ownership_gate
+    applies_to: "applicability"
+    rule: "Check a new complete fixed-deck dry-cargo trailer separate from its tractor, the principal's identified structural stock and continuing title, the independent conversion fee and the first accepted physical handback for the same order. Missing evidence leaves applicability inconclusive."
+    source_ids:
+      - unsd-cpc3-trailer-services
+      - unsd-cpc3-trailer-goods
+      - cegat-ramakrishna-trailers-1998
+      - gstc-adithya-job-work-2021
+  - rule_id: tr_validate_unit
+    applies_to: "service denominator"
+    rule: "Verify that 1 item is the only reference flow. Independently reproduce N from accepted handbacks, check that all quantities use the same positive N and ensure that the physical handback and corrected units do not increase the service count twice."
+    source_ids:
+      - unsd-cpc3-trailer-services
+      - eu-pef-method-2021
+  - rule_id: tr_validate_closed_ledger
+    applies_to: "mass, counts, utilities and actual fates"
+    rule: "Reproduce the material and utility reconciliations within documented measurement tolerances. Check nonnegative normalized quantities, matching stock cutoffs, no parallel allocation to the principal and workshop of the same upstream burden, and no unsubstantiated waste treatment or offset."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: tr_validate_limits
+    applies_to: "data package evidence"
+    rule: "Report completed, skipped and inconclusive checks. Require separately verified compatible native identities before linking service and physical exchange rows. Foreground evidence is required for measured values and the method does not establish product performance or conformity."
+    source_ids:
+      - unsd-isic4-trailers
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "Site-specific foreground for one separately paid manufacture and first accepted handback of a new fixed-deck dry-cargo trailer"
+  downstream_use: "Link once to the principal's matching product system with its own upstream material production and post-handoff activities"
+  allowed_use: "Retrospective inventory and comparisons of compatible configurations, cohort, ownership, processes and factory endpoint"
+  excluded_use: "Complete trailer life-cycle claims, provider-owned goods, prime-mover combinations or technically distinct trailers, repair, transport, engineering or conformity approval, and estimated foreground data presented as observations"
+  required_metadata: "Order, fee and title evidence, incoming material condition and identifiers, configuration, site and dates, acceptance and custody, correction, metering, allocation, material quantities and residual destinations"
+  required_quality_disclosure: "Missing native exchange IDs, unsupported quantities, verified absences, measured uncertainty, exclusions and treatment assumptions"
+  update_trigger: "Changes in stock form or title, fee arrangement, trailer configuration, gate, site activity, metering, allocation or residual fate"
+data_sources:
+  - id: "unsd-cpc3-trailer-services"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 484](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=484)"
+    used_for: "Division 88 requirements for ownership and service fee and the 88812 trailer service boundary"
+  - id: "unsd-cpc3-trailer-goods"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, pp. 230 and 272, subclasses 44160, 49229 and 49232](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=272)"
+    used_for: "Physical distinction among self-loading or self-unloading agricultural trailers, whole cargo trailers and incomplete parts"
+  - id: "unsd-isic4-trailers"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, class 2920 explanatory note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2920)"
+    used_for: "Manufacture of trailers and distinction from other transport equipment activities"
+  - id: "unsd-isic4-agricultural-machinery"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, class 2821 explanatory note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2821)"
+    used_for: "Separate activity for self-loading or self-unloading agricultural trailers"
+  - id: "cegat-ramakrishna-trailers-1998"
+    type: "official_guidance"
+    reference: "[Customs, Excise and Gold Tribunal, Ramakrishna Industries v. Commissioner, 6 January 1998, paras. 2–3, 5 and 9, full decision text](https://indiankanoon.org/doc/1090889/)"
+    used_for: "Actual tractor-drawn trailer job-work, examined buyer-supplied material and separate job charges, and limits of the disclosed order facts"
+  - id: "gstc-adithya-job-work-2021"
+    type: "official_guidance"
+    reference: "[Uttar Pradesh AAAR, Adithya Automotive Applications, Order 19/2021–22, 25 November 2021, paras. 2 and 12–15 and operative order](https://gstcouncil.gov.in/sites/default/files/2024-02/up_aaar_19_2021-22_25.11.2021_aaapl.pdf)"
+    used_for: "Retained-title vehicle body work scenario and explicit inclusion of trailers in the commercial scope. The cited documents do not identify the fixed-deck trailer transaction."
+  - id: "sonalika-fixed-deck-trailer"
+    type: "literature"
+    reference: "[Sonalika, Tractor Trailer, product description and technical specification](https://international.sonalika.com/product/trailer/)"
+    used_for: "Independent first-party distinction between complete fixed-deck and tipping tractor trailers and identification of their physical assemblies"
+  - id: "eu-pef-method-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279 Annex I, Product Environmental Footprint method](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Site inventory quality, physical subdivision and allocation, and recycling boundary documentation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e489d88512b404f4c63234e979363a4e9826315beb405f5a219b57c6e5d32328"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7235"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7235
+          line: 59
+          column: 1
+        end:
+          offset: 9897
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented receipt into the workshop's physical custody of unused identified principal-owned trailer chassis frame or prepared chassis-frame stock for an identified order |\n| starting_condition_role | Physical entry of the principal's structural inputs into the outsourced conversion foreground |\n| product_classification_scope | Separately charged conversion completed at the first accepted physical handback of one new fixed-deck dry-cargo trailer, without the tractor |\n| recursive_input_rule | Trace internal issues, returns, held work and corrections by order and lot. Cancel internal transfers at the consolidated shop boundary. Record actual external transfers on the corresponding custody or waste ledger. |\n| upstream_dataset_requirement | The linked principal product system accounts for upstream production of its materials once. Account for actual service-provider supplies and authorized waste treatment once. Declare each linkage and avoid booking the same material burden to both systems. |\n| disclosure | Site and period, configuration and incoming condition, fee and title evidence, acceptance and handback, utility and waste coverage, allocation trails, cutoffs and missing data |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_order_eligibility` | each converted trailer | Match the retained-title principal structure, fee line, complete unpowered trailer and accepted handback in one order. Ownership of drawings or minor parts alone does not establish physical-input eligibility. Exclude body-only sales and towing-vehicle bundles. | `unsd-cpc3-trailer-services`; `unsd-cpc3-trailer-goods`; `cegat-ramakrishna-trailers-1998`; `gstc-adithya-job-work-2021` |\n| `boundary_actual_work` | workshop manufacturing foreground | Include attributable receipt, handling, assembly and relevant fabrication and factory finish, plus inspection, pre-acceptance correction and residual handling in this order. Keep upstream principal-stock manufacture, off-site transport, registration, use, and post-handoff work outside this workshop gate. | `unsd-isic4-trailers`; `sonalika-fixed-deck-trailer`; `eu-pef-method-2021` |\n| `boundary_custody_and_service` | factory release and handback | Close at first accepted physical handback of the complete trailer for the same order. Record the physical transfer separately in the principal custody ledger. Use it as a linked material handoff rather than a second valued output, burden or service count. | `unsd-cpc3-trailer-services`; `gstc-adithya-job-work-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 70
+          text: "# Contract manufacture of new fixed-deck tractor-drawn cargo trailers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7235
+              line: 59
+              column: 1
+            end:
+              offset: 7256
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18038"
+      family: "allocation"
+      span:
+        start:
+          offset: 18038
+          line: 254
+          column: 1
+        end:
+          offset: 19479
+          line: 262
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_and_shared` | combined shop operations and utilities | Prefer direct measurement or process subdivision. Allocate residual shared loads only with a measured physical driver suited to the load, such as machine-on duration at comparable draw or metered branch use. Check the whole metered group and disclose other jobs and unassigned fractions. Fees, accepted trailer counts across dissimilar routes and gross trailer masses do not establish an energy driver. | `eu-pef-method-2021` |\n| `retain_pre_release_losses` | rejects and correction | Retain attributable in-scope losses, energy and repeat work in the cohort numerator and count a successfully corrected trailer once at first acceptance. Keep stock pending release traceable across period cutoffs. A cohort with no first accepted handback cannot support a service unit result. | `eu-pef-method-2021` |\n| `distinguish_fates` | unused returns, separated scrap and actual co-products | Keep unused conforming owner returns as custody transfers. Record waste and any documented co-product separately by material, title and destination. Apply the study's stated recycling or co-product approach once and disclose any allocation or credit; a scrap invoice alone does not justify an environmental credit. | `unsd-cpc3-trailer-services`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 70
+          text: "# Contract manufacture of new fixed-deck tractor-drawn cargo trailers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18038
+              line: 254
+              column: 1
+            end:
+              offset: 18078
+              line: 254
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26223"
+      family: "validation"
+      span:
+        start:
+          offset: 26223
+          line: 291
+          column: 1
+        end:
+          offset: 27894
+          line: 300
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `tr_validate_ownership_gate` | applicability | Check a new complete fixed-deck dry-cargo trailer separate from its tractor, the principal's identified structural stock and continuing title, the independent conversion fee and the first accepted physical handback for the same order. Missing evidence leaves applicability inconclusive. | `unsd-cpc3-trailer-services`; `unsd-cpc3-trailer-goods`; `cegat-ramakrishna-trailers-1998`; `gstc-adithya-job-work-2021` |\n| `tr_validate_unit` | service denominator | Verify that 1 item is the only reference flow. Independently reproduce N from accepted handbacks, check that all quantities use the same positive N and ensure that the physical handback and corrected units do not increase the service count twice. | `unsd-cpc3-trailer-services`; `eu-pef-method-2021` |\n| `tr_validate_closed_ledger` | mass, counts, utilities and actual fates | Reproduce the material and utility reconciliations within documented measurement tolerances. Check nonnegative normalized quantities, matching stock cutoffs, no parallel allocation to the principal and workshop of the same upstream burden, and no unsubstantiated waste treatment or offset. | `eu-pef-method-2021` |\n| `tr_validate_limits` | data package evidence | Report completed, skipped and inconclusive checks. Require separately verified compatible native identities before linking service and physical exchange rows. Foreground evidence is required for measured values and the method does not establish product performance or conformity. | `unsd-isic4-trailers`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 70
+          text: "# Contract manufacture of new fixed-deck tractor-drawn cargo trailers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26223
+              line: 291
+              column: 1
+            end:
+              offset: 26245
+              line: 291
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_order_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_7235"
+      source_span:
+        start:
+          offset: 8619
+          line: 74
+          column: 1
+        end:
+          offset: 9062
+          line: 74
+          column: 444
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_actual_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7235"
+      source_span:
+        start:
+          offset: 9063
+          line: 75
+          column: 1
+        end:
+          offset: 9510
+          line: 75
+          column: 448
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_custody_and_service"
+      identity_kind: "explicit"
+      unit_id: "normative_7235"
+      source_span:
+        start:
+          offset: 9511
+          line: 76
+          column: 1
+        end:
+          offset: 9895
+          line: 76
+          column: 385
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18038"
+      source_span:
+        start:
+          offset: 18151
+          line: 258
+          column: 1
+        end:
+          offset: 18652
+          line: 258
+          column: 502
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_pre_release_losses"
+      identity_kind: "explicit"
+      unit_id: "normative_18038"
+      source_span:
+        start:
+          offset: 18653
+          line: 259
+          column: 1
+        end:
+          offset: 19026
+          line: 259
+          column: 374
+    - pointer: "/allocation_rules/2"
+      rule_id: "distinguish_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_18038"
+      source_span:
+        start:
+          offset: 19027
+          line: 260
+          column: 1
+        end:
+          offset: 19477
+          line: 260
+          column: 451
+    - pointer: "/validation_rules/0"
+      rule_id: "tr_validate_ownership_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_26223"
+      source_span:
+        start:
+          offset: 26318
+          line: 295
+          column: 1
+        end:
+          offset: 26778
+          line: 295
+          column: 461
+    - pointer: "/validation_rules/1"
+      rule_id: "tr_validate_unit"
+      identity_kind: "explicit"
+      unit_id: "normative_26223"
+      source_span:
+        start:
+          offset: 26779
+          line: 296
+          column: 1
+        end:
+          offset: 27125
+          line: 296
+          column: 347
+    - pointer: "/validation_rules/2"
+      rule_id: "tr_validate_closed_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_26223"
+      source_span:
+        start:
+          offset: 27126
+          line: 297
+          column: 1
+        end:
+          offset: 27515
+          line: 297
+          column: 390
+    - pointer: "/validation_rules/3"
+      rule_id: "tr_validate_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_26223"
+      source_span:
+        start:
+          offset: 27516
+          line: 298
+          column: 1
+        end:
+          offset: 27892
+          line: 298
+          column: 377
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7235"
+      source_span:
+        start:
+          offset: 7235
+          line: 59
+          column: 1
+        end:
+          offset: 7256
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7235"
+      source_span:
+        start:
+          offset: 7284
+          line: 63
+          column: 1
+        end:
+          offset: 8546
+          line: 70
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18038"
+      source_span:
+        start:
+          offset: 18038
+          line: 254
+          column: 1
+        end:
+          offset: 18078
+          line: 254
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26223"
+      source_span:
+        start:
+          offset: 26223
+          line: 291
+          column: 1
+        end:
+          offset: 26245
+          line: 291
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e489d88512b404f4c63234e979363a4e9826315beb405f5a219b57c6e5d32328"
+  generated_content_sha256: "sha256:6f4617737227bb99e5d48a42a9e6873349609dd13e461611f29f308a58ef5f3e"

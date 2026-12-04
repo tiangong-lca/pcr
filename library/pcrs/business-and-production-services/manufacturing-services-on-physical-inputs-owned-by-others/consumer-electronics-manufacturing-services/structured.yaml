@@ -1,10 +1,1097 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88744"
-  title: "Consumer electronics manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.consumer-electronics-manufacturing-services"
+  classification_refs: "CPC 3.0 88744, narrower. Use the fee, title, physical input and first release conditions in section 1."
+  covered_products: "Paid manufacture at a fixed workshop of a complete, new, standalone, non-networked home tube headphone amplifier from an already acquired, unstarted kit held in continuing customer ownership"
+  excluded_products: "Own-account goods, bundled procurement, partly built kits, previously completed articles, repairs, upgrades, board-only work, standalone examination, installation and downstream use"
+  representative_product: "Workshop assembly service measured by one newly accepted complete tube headphone amplifier of the declared model and configuration"
+  production_route: "Identified physical intake, workshop manufacture, integral conformance closure and handback to the existing owner"
+  market_state: "Completed fee-based conversion at first documented acceptance and handback at the workshop gate"
+functional_unit:
+  what: "First completed fee-based manufacture, measured by one conforming new standalone home tube headphone amplifier assembled from an unstarted owner-supplied kit"
+  how_much: "1 accepted complete amplifier handed back to the same owner"
+  how_well: "Match the as-ordered complete configuration and record the applicable inspection or integral acceptance criteria, result and sign-off for that completed unit."
+  how_long_or_cycle: "One service cycle from physical intake and acceptance into custody through first conforming acceptance and handback at the workshop gate, including attributable correction before first release"
+  reference_flow_link: "completed_amplifier_assembly"
+system_boundary:
+  rules:
+    - rule_id: boundary_paid_owner_conversion
+      applies_to: "agreement, intake and gate release"
+      rule: "Link the separate paid service, prior kit ownership, unstarted intake, continuing title and acceptance with handback to the same client or its representative to the same order and physical identifier. Keep longer-term storage, outside transport and goods purchase separate."
+      source_ids:
+        - unsd-cpc3-amplifier-services-2025
+        - bottlehead-assembly-fee
+        - headampbuilder-completed-service
+    - rule_id: boundary_workshop_operations
+      applies_to: "included stages"
+      rule: "Include intake checks and short staging, job setup, physical manufacture, inspection and integral conformance checking, documented pre-release correction and retest, on-site packaging, staging for handback and residual handling up to the gate. Include attributable workshop support and disclose coverage of equipment and infrastructure under the study's system boundary."
+      source_ids:
+        - bottlehead-build-gallery
+        - secret-chord-build-service
+        - eu-pef-method-2021
+    - rule_id: boundary_cohort_close
+      applies_to: "cohort and first release"
+      rule: "Define the cohort by one site, declared configuration and job-entry window. Follow the cohort to a declared closure cut and reconcile each job to passed-and-handed-back, held, rejected, owner return or treatment. Carry actual attributable same-cohort correction and failed-attempt resources and disclose any open work and its burden. Segregate separately commissioned work."
+      source_ids:
+        - unsd-cpc3-amplifier-services-2025
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "An identified physical, unstarted kit previously acquired by the client and accepted into custody at the fixed workshop for the declared configuration on a separate fee order"
+  starting_condition_role: "Customer-property intake after upstream manufacture and procurement of the kit"
+  product_classification_scope: "Fee-based first manufacture of the complete new home tube headphone amplifier under continuing owner title through documented first acceptance and handback"
+  recursive_input_rule: "Cancel duplicate internal transfers. Classify repeats and pre-release corrections as internal job events. Carry separately identified unused parts and finished or rejected hardware crossing the gate under the actual custody or waste status."
+  upstream_dataset_requirement: "Link the service's consumed electricity, workshop-supplied inputs and applicable residual treatment once. The owner goods model adds independently made kit and principal components, plus applicable off-site logistics, once and connects the matched service inventory."
+  disclosure: "Declare the fee and continuing title evidence, site and gate, kit variant, matched cohort and closure cut, actual workbench and acceptance energy coverage, component tracing, packaging, rework, residual responsibility and burden ownership. Explain material gaps and the infrastructure treatment."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Assembly service for a conforming new customer-owned home tube headphone amplifier"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "workshop site and geography"
+    - "reporting dates and matched cohort"
+    - "order identifier and unit identifier"
+    - "declared kit model and revision with its ordered configuration"
+    - "dated proof of prior acquisition and unstarted physical receipt"
+    - "continuing client title to principal inputs and completed article"
+    - "separate paid conversion fee"
+    - "acceptance criteria reference and first conforming result"
+    - "release timestamp and authorized recipient"
+    - "applicable rework and the disposition of stock and residuals"
+    - "coverage of measured and allocated workshop loads"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_handback
+    applies_to: "service and accepted custody release"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Join the unique job and unit identifier to the first documented pass and handback at the gate. Count each qualifying unit once. Multiple checks, corrections and test events add no items. Held, rejected and unreleased units contribute zero items to the service count."
+  - id: measure_by_component
+    applies_to: "customer property, additions, packaging and residuals"
+    required_property_ref:
+      name: "Number of items or mass"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Reconcile discrete components by exact part identity and lot in count. Record bulk supplies, packaging and residuals by separately tared net mass. Convert a count to mass only with measured net mass for the same specification, condition and lot or a documented representative sample; disclose sampling and keep the original count."
+  - id: measure_workshop_electricity
+    applies_to: "electricity and meter hierarchy"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Record actual workbench and integral acceptance energy in kWh over the matched job intervals. Retain original readings and the meter hierarchy. Multiply kWh by 3.6 if exporting MJ."
+process_map:
+  - id: owner_kit_intake
+    name: "Owner-kit intake and custody"
+    inclusion: "required"
+    inclusion_condition: "All eligible jobs"
+    role: "Verify and trace each actual physical component received from the owner."
+    quantitative_reference: "1 item reference flow"
+  - id: amplifier_workshop
+    name: "Workshop manufacture and acceptance"
+    inclusion: "required"
+    inclusion_condition: "All eligible jobs"
+    role: "Account for attributable manufacture, integral checks, corrections and residuals."
+    quantitative_reference: "1 item reference flow"
+  - id: gate_handback
+    name: "Packaging, first accepted handback and fate reconciliation"
+    inclusion: "required"
+    inclusion_condition: "All eligible jobs"
+    role: "Evidence service output, physical return and disposition."
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: owner_kit_intake
+    label: "Owner-kit intake and custody"
+    inputs:
+      product:
+        - row_id: owner_signal_tube
+          role: "Customer-owned small-signal vacuum tube"
+          name: "Customer-owned small-signal vacuum tube"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count this part by actual specification and lot when physically received for the declared variant. Carry the originating job ID on any fitted, rejected or returned piece."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - bottlehead-crack-kit
+            ranges: []
+        - row_id: owner_output_tube
+          role: "Customer-owned output vacuum tube"
+          name: "Customer-owned output vacuum tube"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the received output tube independently of the small-signal tube. Apply the identified part and lot to every custody movement and correction."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - bottlehead-crack-kit
+            ranges: []
+        - row_id: owner_power_transformer
+          role: "Customer-owned mains power transformer"
+          name: "Customer-owned mains power transformer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the separately recorded receipt of this transformer for the job. Trace any unused or rejected piece by the same component identity."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - bottlehead-crack-kit
+            ranges: []
+        - row_id: owner_chassis_plate
+          role: "Customer-owned aluminum chassis plate"
+          name: "Customer-owned aluminum chassis plate"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for a confirmed aluminum plate of the actual received kit. Count the plate independently of both the nonmetallic base and the finished amplifier."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - bottlehead-crack-kit
+            ranges: []
+        - row_id: owner_wooden_base
+          role: "Customer-owned wooden amplifier base"
+          name: "Customer-owned wooden amplifier base"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the identifiable wooden base supplied with the kit if present. Report the actual input state and follow the job's physical disposition record."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - bottlehead-crack-kit
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_tube_return
+          role: "Unused customer-owned output vacuum tube returned to owner"
+          name: "Unused customer-owned output vacuum tube returned to owner"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record unused conforming pieces that cross the gate back to the owner under the release record. Keep other returned components in their own rows."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-amplifier-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: amplifier_workshop
+    label: "Workshop manufacture and acceptance"
+    inputs:
+      product:
+        - row_id: workshop_grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Where the site uses this supply, measure actual bench demand, integral acceptance, attributable corrections and shared workshop support for the matched order intervals. Preserve the grid region and remove duplicate meter coverage."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: tin_silver_copper_solder_wire
+          role: "Tin–silver–copper solder wire"
+          name: "Tin–silver–copper solder wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual issue record confirms this alloy and wire supply form. Record cored wire at the whole supplied level. Use a separately verified identity for any different actual alloy or solder form. Reconcile unused stock and retain attributable pre-release correction usage."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: amplifier_hand_flux_in
+          role: "Separately issued amplifier hand-soldering flux"
+          name: "Separately issued amplifier hand-soldering flux"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this row only for identified flux applied separately during actual in-gate hand soldering or approved pre-release correction. Keep any core flux in the net quantity of its actual wire or combined supply. Enter its own compatible form and identity only where issued separately."
+          amount:
+            expression: "Divide the matched cohort's measured attributable net mass by the positive first-accepted and handed-back count N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - bottlehead-hand-assembly-consumables
+                - rosin-solder-primary-aldehyde-experiment
+            ranges: []
+        - row_id: discarded_insulated_copper_wire
+          role: "Discarded insulated copper wire offcut"
+          name: "Discarded insulated copper wire offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where segregated and discarded, measure the net mass of the documented wire offcuts, including eligible correction losses. Identify the actual recipient or treatment."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: discarded_output_tube
+          role: "Discarded output vacuum tube"
+          name: "Discarded output vacuum tube"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when the separately identified component is discarded. Retain the originating part ID, occurrence and destination. Track owner returns separately as custody transfers."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: amplifier_solder_capture_residue_out
+          role: "Removed amplifier hand-solder capture residue"
+          name: "Removed amplifier hand-solder capture residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only a separate actual workshop transfer of removed extractor deposits or condensate to treatment. Retain actual physical state and destination. Keep solder residues or contaminants still borne on an intact unit, used filter or other transferred carrier in that physical stream."
+          amount:
+            expression: "Divide the matched cohort's measured attributable net mass by the positive first-accepted and handed-back count N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dguv-solder-fume-capture
+            ranges: []
+        - row_id: amplifier_spent_solder_filter_out
+          role: "Removed amplifier hand-solder capture media"
+          name: "Removed amplifier hand-solder capture media"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only actual spent extraction media removed and transferred to an evidenced receiver. Use the net as-transferred weight excluding container tare. Retained fume loading is part of that same material transfer."
+          amount:
+            expression: "Divide the matched cohort's measured attributable net mass by the positive first-accepted and handed-back count N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dguv-solder-fume-capture
+            ranges: []
+      elementary:
+        []
+  - id: gate_handback
+    label: "Packaging, first accepted handback and fate reconciliation"
+    inputs:
+      product:
+        - row_id: new_corrugated_carton
+          role: "New corrugated paperboard shipping carton"
+          name: "New corrugated paperboard shipping carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where consumed, record the material-specific net mass of new cartons issued for the gate handback. Record reused cartons in the custody ledger and their actual movements."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - headampbuilder-completed-service
+            ranges: []
+        - row_id: new_expanded_polyethylene_insert
+          role: "New expanded polyethylene protective insert"
+          name: "New expanded polyethylene protective insert"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for protective inserts confirmed as expanded polyethylene. Record the net mass by actual material as a separate quantity from the carton."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_amplifier_assembly
+          role: "Assembly service for a conforming new customer-owned home tube headphone amplifier"
+          name: "Assembly service for a conforming new customer-owned home tube headphone amplifier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the separately paid workshop conversion at the first conforming accepted handback. This is the quantitative reference."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-amplifier-services-2025
+            ranges: []
+        - row_id: accepted_amplifier_handback
+          role: "Conforming customer-owned home tube headphone amplifier"
+          name: "Conforming customer-owned home tube headphone amplifier"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the physical device returning to the owner or its authorized carrier at the first release. Report the eligible physical unit count in its separate custody record."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-audio-goods
+            ranges: []
+        - row_id: rejected_amplifier_return
+          role: "Nonconforming customer-owned tube headphone amplifier returned to owner"
+          name: "Nonconforming customer-owned tube headphone amplifier returned to owner"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Where the job disposition records owner return of a rejected complete unit as property, preserve its unit ID and status. Exclude it from accepted service count."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-amplifier-services-2025
+            ranges: []
+      waste:
+        - row_id: discarded_amplifier
+          role: "Discarded assembled tube headphone amplifier"
+          name: "Discarded assembled tube headphone amplifier"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where the rejected unit enters an identified waste route, measure its actual net mass excluding packaging. Keep prior custody, unit ID and the boundary of any board, part and solder still attached. Assign separately removed items to their own evidenced fates and record the remainder actually transferred as the rejected unit."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: discarded_corrugated_carton
+          role: "Discarded corrugated paperboard carton"
+          name: "Discarded corrugated paperboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure segregated corrugated cartons actually discarded at the workshop. Keep cartons leaving as useful protective packaging in the handback records."
+          amount:
+            expression: "Recorded attributable quantity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_first
+    applies_to: "bench electricity, shared workshop support and materials"
+    rule: "Subdivide and assign direct metered resources and physical issues first. For an inseparable shared electricity interval, apportion only the unassigned pool by a demonstrated causal driver, such as bench occupation time for comparable loads. Keep all eligible and other users of the pool in that denominator. Record the driver, evidence of comparability, period and uncertainty. A missing positive, representative driver leaves the shared amount unresolved."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: allocate_corrections_to_cohort
+    applies_to: "corrections, rejects and incomplete jobs"
+    rule: "Assign attributable pre-release correction, retest and normal failures to the matched production cohort. Divide the attributable cohort totals by first accepted handbacks. Segregate demonstrably distinct work and disclose any partial cut or excluded resources before reuse. No service result can be normalized for a cohort with zero first accepted handbacks."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: allocate_owner_fates
+    applies_to: "owner property, returned materials and residual fate"
+    rule: "Treat the completed amplifier and unused returned parts as custody transfers. Identify treatment from actual documented disposition for each waste. Keep reused packaging accountable separately from newly issued packaging. Apply any recycling treatment or credit only under the declared study method with documented fate and the accounting responsibility; avoid duplicate treatment or credits in the owner model."
+    source_ids:
+      - unsd-cpc3-amplifier-services-2025
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_owner_intake
+      process_id: "owner_kit_intake"
+      flow_role: "Owner property movements and eligibility"
+      record_type: "Order, acquisition and component custody log"
+      raw_fields: "Job and unit ID, dated acquisition evidence, title terms, fee record, kit identity and unstarted intake condition, part, lot, measurand, quantity, origin, issue, fitted, closing stock and disposition"
+      collection_method: "Match the service order and owner evidence to signed physical intake and separately reconcile counted or weighed movements by part, lot and source."
+      unit: "item, kg"
+      frequency: "Every receipt, issue and fate plus closure cut"
+      temporal_coverage: "Cohort intake through stock and fate closure"
+      site_scope: "Fixed workshop and owner transfer gate"
+      aggregation_rule: "Reconcile by part, lot, source and native unit before reporting per reference flow."
+      quality_evidence: "Signed intake and movement records, calibrated scale and tare when mass is used, traceable title and fee evidence"
+    - protocol_id: cp_bench_energy
+      process_id: "amplifier_workshop"
+      flow_role: "Direct and shared attributed electricity"
+      record_type: "Interval meter and job activity records"
+      raw_fields: "Site, supply region, meter ID and topology, interval opening and closing readings, bench/job IDs, setup, manufacture, checks, retests, shared pool uses and causal driver"
+      collection_method: "Match measured interval energy and job logs. Separate direct bench and acceptance components where independently metered. Remove overlapping parent coverage and preserve matched records for shared loads."
+      unit: "kWh"
+      frequency: "Each measured job operation and each shared metering interval"
+      temporal_coverage: "Cohort job intervals plus associated shared support windows"
+      site_scope: "Fixed workshop bench supply and applicable workshop support meters"
+      aggregation_rule: "Sum directly assigned energy and attributable residual shared loads for the cohort. Report per reference flow."
+      quality_evidence: "Meter logs, calibration checks or traceable meter identity, topology, supply record and documented driver"
+    - protocol_id: cp_material_fates
+      process_id: "amplifier_workshop"
+      flow_role: "Consumables, rejects, releases and waste"
+      record_type: "Material issue sheet and disposition log"
+      raw_fields: "Job, part lot or material identity, receipt and issue amounts, rework replacements, waste stream, gross and tare, date, receiving destination, any measured substance and receiving compartment"
+      collection_method: "Match actual stock issues, corrections and disposition to the job. Use net weights or traceable recorded quantities and recipient documents. Record each actual elementary release individually when applicable, in its relevant unit. Include counted disposition of discrete components for the custody balance when the waste exchange is recorded by mass."
+      unit: "item, kg"
+      frequency: "Each issue, correction and fate event"
+      temporal_coverage: "Matched cohort through closure and recorded waste handoff"
+      site_scope: "Workshop stores, workbench and on-site waste transfer"
+      aggregation_rule: "Reconcile each flow identity and fate separately, then report per reference flow."
+      quality_evidence: "Original issue or incident records, scale and tare evidence, treatment transfer or justified emission evidence"
+    - protocol_id: cp_amplifier_hand_solder
+      process_id: "amplifier_workshop"
+      flow_role: "Actual hand soldering, extraction, capture and final releases"
+      record_type: "Issue sheets, bench and correction records, extraction monitoring and waste transfers"
+      raw_fields: "unit and order, soldering interval, actual wire form, alloy and core, separate flux grade and lot, issues, returns and stock, actual terminal or lead joints, preassembled supplied components, correction and removal and unit disposition, extractor state, media and recirculation, terminal exhaust and fugitive conditions, concentration and matched flow volume, species and detection limit"
+      collection_method: "Use the eligible order and actual physical activity for attribution. Join consumed and retained solder to unit and waste records. Verify actual net outside exhaust, indoor return or capture and link to monitoring and control service periods."
+      unit: "kg, h, mg/m3, m3"
+      frequency: "Each job interval, capture and transfer or representative monitoring period"
+      temporal_coverage: "Matched jobs through attributable pre-release correction and cohort closure"
+      site_scope: "Actual hand-solder bench, extraction and terminal outlets at the fixed workshop"
+      aggregation_rule: "Reconciled actual use and final releases by lot, work and fate"
+      quality_evidence: "Order and lot records, weights, outlet and control coverage, sampling and detection and receiving proof"
+    - protocol_id: cp_acceptance
+      process_id: "gate_handback"
+      flow_role: "First accepted service output and owner handback"
+      record_type: "Acceptance, hold and signed release records"
+      raw_fields: "Job and unit ID, criteria reference, result, acceptance timestamp, corrections, hold and reject status, disposition, handback timestamp and authorized recipient"
+      collection_method: "Join the acceptance record and handback evidence for the same identifiable article. Use approved release and carrier custody evidence for remote delivery."
+      unit: "item"
+      frequency: "Each acceptance event and handback or other exit"
+      temporal_coverage: "Same cohort intake through declared closure cut"
+      site_scope: "Fixed workshop gate"
+      aggregation_rule: "Count first passed-and-handed-back unit IDs once. Reconcile all other jobs to a separately stated status."
+      quality_evidence: "Signed release record, owner acknowledgment or authorized carrier record and reconciliation to order"
+    - protocol_id: cp_packaging
+      process_id: "gate_handback"
+      flow_role: "New, reused and discarded packaging"
+      record_type: "Packing, stock issuance and return record"
+      raw_fields: "Job and unit IDs, material, new or reused status, origin, net weight, movements and disposal route"
+      collection_method: "Read packing records and take material-specific tare measurements or documented representative net sample weights. Match received or reused articles to the actual handback or waste fate."
+      unit: "kg"
+      frequency: "Each packaging issue, reuse, release and discard"
+      temporal_coverage: "Same cohort and closure cut"
+      site_scope: "Workshop intake, staging and release gate"
+      aggregation_rule: "Account by actual material and origin once. Report newly consumed packaging, returning physical packaging and waste separately per reference flow."
+      quality_evidence: "Packing sheet, scale and tare or observed sample evidence and destination report"
+  calculation_rules:
+    - id: calc_service_count
+      applies_to: "completed_amplifier_assembly, accepted_amplifier_handback"
+      rule: "N = count of unique eligible unit IDs with matched first conforming acceptance and workshop handback by the closure cut. The accepted custody count equals N."
+      inputs:
+        - cp_owner_intake
+        - cp_acceptance
+        - "closure cut"
+      output: "N service items and N accepted physical transfers in separate records"
+      source_ids:
+        - unsd-cpc3-amplifier-services-2025
+        - headampbuilder-completed-service
+    - id: calc_component_balance
+      applies_to: "physical property, workshop materials, packaging and residuals"
+      rule: "For each identified material or part in one unit, reconcile opening stock plus receipts to installed or consumed quantity plus documented unused transfers plus waste plus closing stock. Cancel internal movements. Include owner and workshop stock separately and disclose residual differences."
+      inputs:
+        - cp_owner_intake
+        - cp_material_fates
+        - cp_packaging
+        - "recorded cut"
+      output: "Matched part and material balances and unresolved discrepancy list"
+      source_ids:
+        - bottlehead-crack-kit
+        - eu-pef-method-2021
+    - id: calc_workshop_energy
+      applies_to: "workshop_grid_electricity"
+      rule: "Cohort kWh = directly assigned kWh plus the sum of each nonoverlapping residual pool kWh multiplied by the cohort's evidenced driver share. The share divides the cohort driver by the positive all-user driver total for the same interval. Conversion to MJ uses kWh × 3.6."
+      inputs:
+        - cp_bench_energy
+        - "interval pool and driver totals"
+      output: "Attributable cohort energy"
+      source_ids:
+        - eu-pef-method-2021
+    - id: calc_hand_solder_fate
+      applies_to: "Terminals, leads and other actual hand-soldered connections"
+      rule: "For each job, lot and supplied form reconcile opening stock and new issues less usable returns and closing stock. Track retained solder and flux film, separately removed parts and residues, used capture media and actual discarded or returned units in distinct fates. Use actual material transferred for each waste flow. Retained capture on transferred media belongs to the same waste exchange. Keep preassembled purchased parts and their embedded solder or flux with the incoming part. Upstream soldering or reflow remains outside this job. Retain unresolved mass and uncertainty."
+      inputs:
+        - cp_amplifier_hand_solder
+        - cp_material_fates
+        - calc_component_balance
+      output: "Attributable raw quantities and disjoint custody and waste pathways"
+      source_ids:
+        - bottlehead-hand-assembly-consumables
+        - dguv-solder-fume-capture
+    - id: calc_hand_solder_outlet
+      applies_to: "Direct releases from actual in-gate hand solder and pre-release correction"
+      rule: "Match actual solder and flux chemistry, duty, interval and controls to final releases. Use representative final outlet species mass or compatible concentration times net outward volume for the same outlet and interval, with unit conversion to kg. An estimate requires site-specific applicability to the hand process, actual formulation, activity, control and environmental discharge. Keep room recirculation separate and count any subsequent outdoor release only when evidenced and reconciled to common exhaust coverage. Do not use occupational readings, totals expressed as formaldehyde or laboratory species identification as an outdoor load. Report a distinct elementary flow only when actual species, mass and compartment are verified. Retain gaps, detection limits and unresolved chemical identities."
+      inputs:
+        - cp_amplifier_hand_solder
+        - cp_material_fates
+        - calc_hand_solder_fate
+      output: "Independently verified terminal species mass and coverage"
+      source_ids:
+        - rosin-solder-primary-aldehyde-experiment
+        - niosh-rosin-solder
+        - dguv-solder-fume-capture
+    - id: calc_per_service
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable, reconciled cohort total by positive N to obtain its amount per reference flow. Preserve the numerator unit and keep owner transfers distinguished in the result. Report cohort totals, coverage and the original units."
+      inputs:
+        - calc_service_count
+        - calc_component_balance
+        - calc_workshop_energy
+        - calc_hand_solder_fate
+        - calc_hand_solder_outlet
+        - "individual measured quantities and fates"
+      output: "Exchange quantity per item of service"
+      source_ids:
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: quality_same_job
+      applies_to: "eligibility and reference count"
+      requirement: "Bind fee, prior acquisition, input and output title, unstarted receipt, accepted unit and handback to the same identifiable order. Keep records for all cohort jobs, including correction and held outcomes."
+      evidence: "Dated order and payment evidence, traceable intake, acceptance and custody closure"
+    - id: quality_matched_coverage
+      applies_to: "meters, supplies and cohort time"
+      requirement: "Check site and interval coverage, downstream and unrelated activity exclusions, the meter hierarchy and the representativeness of actual shared load assignments. Disclose unmeasured and open items or extrapolation, and review any material gap before reuse."
+      evidence: "Logged timestamps and meter diagrams, source records and cohort selection and closure log"
+    - id: quality_stock_fate
+      applies_to: "physical transfers, site waste and elementary releases"
+      requirement: "Keep explicit provenance and fate, separate residuals sent to treatment from releases to the environment, and support claims of zero separately from missing amounts or unsupported identities."
+      evidence: "Component ledger, packaging and weighing records, transfer and fate receipts, traceable monitoring or disclosed estimate"
+validation_rules:
+  - rule_id: validate_eligible_release
+    applies_to: "order, custody and accepted denominator"
+    rule: "Confirm one declared configuration and site, prior acquisition, retained title across intake and release, separate paid fee, unstarted intake and first documented conforming handback. Verify N is positive, equals the number of distinct eligible IDs, and agrees with physical handbacks. Reject duplicate release IDs, ineligible work and incompatible scope."
+    source_ids:
+      - unsd-cpc3-amplifier-services-2025
+      - bottlehead-assembly-fee
+      - headampbuilder-completed-service
+  - rule_id: validate_workshop_attribution
+    applies_to: "numerator and closure"
+    rule: "Require finite nonnegative physical quantities, count integrality in original unit records, documented unit conversions and consistent scope and stock cut. Reconcile part-specific receipts and fates plus corrected or failed jobs. Review shared meter coverage and pool reconciliation. Record evidence-backed zero, exclusions and unresolved amounts individually."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: validate_inventory_identity
+    applies_to: "service and inventory integration"
+    rule: "Verify separately the native service and physical item identity and all assigned unit support. Reconcile any upstream kit or part linkage and waste treatment with the owner model to prevent omissions and duplicate burden. Disclose checked and skipped scope, findings, missing evidence and completeness. Material unresolved identity, title, energy or disposition must enter review before validated reuse."
+    source_ids:
+      - unsd-cpc3-amplifier-services-2025
+      - unsd-cpc3-audio-goods
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset"
+  downstream_use: "A traceable gate-to-gate conversion-service dataset for a matching customer-owned kit, workshop route and release configuration"
+  allowed_use: "Connect the per-item service to a matching goods model with independently accounted upstream kit burden and relevant logistics, and disclose the source and applicability decision."
+  excluded_use: "Generic electronics industry proxy, complete amplifier footprint, new goods purchasing, repair, comparisons of audio performance, product use energy or proof of product certification"
+  required_metadata: "Service and physical ownership boundary, date and region, site, kit model and configuration, criteria summary, fee evidence reference, eligible unit count, reporting cut, treatment responsibility and external linkages"
+  required_quality_disclosure: "Direct and allocated coverage, exclusions and unresolved amounts, unreleased and reworked job treatment, identity and unit limitations, residual fate, treatment allocation and representativeness"
+  update_trigger: "Change of kit or model configuration, title or fee model, workshop, scope of acceptance, meters, major consumables or packaging, residual fate, or evidence that changes the coverage or validity of the source cohort"
+data_sources:
+  - id: "unsd-cpc3-amplifier-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 481](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Outsourced physical conversion, continuing other-party ownership and separate service fee, with narrower candidate under subclass 88744"
+  - id: "unsd-isic4-consumer-electronics"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev.4 class 2640](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2640)"
+    used_for: "Independent support for manufacture of home-entertainment audio equipment as consumer electronics"
+  - id: "unsd-cpc3-audio-goods"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 subclass 47330](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/47330)"
+    used_for: "Context for the physical audio-frequency amplifier article in custody"
+  - id: "bottlehead-crack-kit"
+    type: "handbook"
+    reference: "[Bottlehead Crack 1.1 Headphone Amplifier Kit product specification](https://bottlehead.com/products/crack-1-1-otl-headphone-amplifier-kit)"
+    used_for: "Example of an unassembled standalone home tube headphone amplifier kit"
+  - id: "bottlehead-authorized-assembly"
+    type: "handbook"
+    reference: "[Bottlehead Kit Assembly Service](https://forums.bottlehead.com/forums/kit-assembly-service.42/)"
+    used_for: "Manufacturer's identification of its factory-authorized assembly technician"
+  - id: "bottlehead-assembly-fee"
+    type: "handbook"
+    reference: "[Paul Birkeland, Kit Assembly Pricing, posts 1–4 as published](https://forums.bottlehead.com/threads/kit-assembly-pricing.11207/)"
+    used_for: "Assembly-only offer and a separate prospective shipment inquiry for a different previously held kit"
+  - id: "bottlehead-build-gallery"
+    type: "handbook"
+    reference: "[Paul Birkeland, Kit Assembly Gallery, posts 7 and 13](https://forums.bottlehead.com/threads/kit-assembly-gallery.11205/)"
+    used_for: "First-party completed customer headphone amplifier builds"
+  - id: "headampbuilder-completed-service"
+    type: "handbook"
+    reference: "[TheHeadAmpBuilder shop, August 2021 Bottlehead review and linked listing title](https://www.etsy.com/shop/TheHeadAmpBuilder)"
+    used_for: "First-person receipt of completed amplifier tied to a service-only listing title for a declared variant. The public review identifies the listing. The individual listing is unavailable."
+  - id: "secret-chord-build-service"
+    type: "handbook"
+    reference: "[Secret Chord Analogue tube amplifier kit build service and delivered-build review](https://secretchordanalogue.au/products/kit-build-service)"
+    used_for: "Physical completion, integral conformance checking and separately shown fee and freight for other models sold alongside kits. Ownership terms for a matching job require separate proof."
+  - id: "bottlehead-hand-assembly-consumables"
+    type: "extension_guidance"
+    reference: "[Bottlehead, kit assembly tools and consumables](https://bottlehead.com/blogs/bottleblog/what-do-i-need-to-build-my-own-bottlehead-kit)"
+    used_for: "Primary hand-solder kit guidance and solder form options. Actual workshop chemistry and quantity remain job-specific."
+  - id: "rosin-solder-primary-aldehyde-experiment"
+    type: "literature"
+    reference: "[Smith et al., airborne aldehydes from heating rosin-core solder and liquid rosin flux](https://pubmed.ncbi.nlm.nih.gov/10772621/), 2000"
+    used_for: "Original experiment on conditional gas-phase species and sample blank influence. No workshop air discharge quantity."
+  - id: "niosh-rosin-solder"
+    type: "official_guidance"
+    reference: "[NIOSH, rosin-core solder pyrolysis products reporting basis](https://www.cdc.gov/niosh/npg/npgd0547.html)"
+    used_for: "The occupational aggregate expressed as formaldehyde differs from species-specific outdoor formaldehyde mass."
+  - id: "dguv-solder-fume-capture"
+    type: "literature"
+    reference: "[DGUV, Soldering Fume Emission, BIA 3060](https://www.dguv.de/ifa/forschung/projektverzeichnis/bia_3060-2.jsp)"
+    used_for: "Standardized hand-bench research distinguishes capture and filtration. Verify actual workshop configuration and environmental outlet separately."
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021H2279)"
+    used_for: "General life cycle inventory, subdivision, physically attributable allocation and waste evidence"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4b26d1cac163f921864aac8409fb49007c1f424bd9eb0ed4755c459a8c228b42"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7997"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7997
+          line: 61
+          column: 1
+        end:
+          offset: 10992
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified physical, unstarted kit previously acquired by the client and accepted into custody at the fixed workshop for the declared configuration on a separate fee order |\n| starting_condition_role | Customer-property intake after upstream manufacture and procurement of the kit |\n| product_classification_scope | Fee-based first manufacture of the complete new home tube headphone amplifier under continuing owner title through documented first acceptance and handback |\n| recursive_input_rule | Cancel duplicate internal transfers. Classify repeats and pre-release corrections as internal job events. Carry separately identified unused parts and finished or rejected hardware crossing the gate under the actual custody or waste status. |\n| upstream_dataset_requirement | Link the service's consumed electricity, workshop-supplied inputs and applicable residual treatment once. The owner goods model adds independently made kit and principal components, plus applicable off-site logistics, once and connects the matched service inventory. |\n| disclosure | Declare the fee and continuing title evidence, site and gate, kit variant, matched cohort and closure cut, actual workbench and acceptance energy coverage, component tracing, packaging, rework, residual responsibility and burden ownership. Explain material gaps and the infrastructure treatment. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_paid_owner_conversion` | agreement, intake and gate release | Link the separate paid service, prior kit ownership, unstarted intake, continuing title and acceptance with handback to the same client or its representative to the same order and physical identifier. Keep longer-term storage, outside transport and goods purchase separate. | `unsd-cpc3-amplifier-services-2025`; `bottlehead-assembly-fee`; `headampbuilder-completed-service` |\n| `boundary_workshop_operations` | included stages | Include intake checks and short staging, job setup, physical manufacture, inspection and integral conformance checking, documented pre-release correction and retest, on-site packaging, staging for handback and residual handling up to the gate. Include attributable workshop support and disclose coverage of equipment and infrastructure under the study's system boundary. | `bottlehead-build-gallery`; `secret-chord-build-service`; `eu-pef-method-2021` |\n| `boundary_cohort_close` | cohort and first release | Define the cohort by one site, declared configuration and job-entry window. Follow the cohort to a declared closure cut and reconcile each job to passed-and-handed-back, held, rejected, owner return or treatment. Carry actual attributable same-cohort correction and failed-attempt resources and disclose any open work and its burden. Segregate separately commissioned work. | `unsd-cpc3-amplifier-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 73
+          text: "# Workshop assembly of customer-owned home tube headphone amplifier kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7997
+              line: 61
+              column: 1
+            end:
+              offset: 8018
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27507"
+      family: "allocation"
+      span:
+        start:
+          offset: 27507
+          line: 404
+          column: 1
+        end:
+          offset: 29210
+          line: 412
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_first` | bench electricity, shared workshop support and materials | Subdivide and assign direct metered resources and physical issues first. For an inseparable shared electricity interval, apportion only the unassigned pool by a demonstrated causal driver, such as bench occupation time for comparable loads. Keep all eligible and other users of the pool in that denominator. Record the driver, evidence of comparability, period and uncertainty. A missing positive, representative driver leaves the shared amount unresolved. | `eu-pef-method-2021` |\n| `allocate_corrections_to_cohort` | corrections, rejects and incomplete jobs | Assign attributable pre-release correction, retest and normal failures to the matched production cohort. Divide the attributable cohort totals by first accepted handbacks. Segregate demonstrably distinct work and disclose any partial cut or excluded resources before reuse. No service result can be normalized for a cohort with zero first accepted handbacks. | `eu-pef-method-2021` |\n| `allocate_owner_fates` | owner property, returned materials and residual fate | Treat the completed amplifier and unused returned parts as custody transfers. Identify treatment from actual documented disposition for each waste. Keep reused packaging accountable separately from newly issued packaging. Apply any recycling treatment or credit only under the declared study method with documented fate and the accounting responsibility; avoid duplicate treatment or credits in the owner model. | `unsd-cpc3-amplifier-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 73
+          text: "# Workshop assembly of customer-owned home tube headphone amplifier kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27507
+              line: 404
+              column: 1
+            end:
+              offset: 27547
+              line: 404
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40619"
+      family: "validation"
+      span:
+        start:
+          offset: 40619
+          line: 444
+          column: 1
+        end:
+          offset: 42255
+          line: 452
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_release` | order, custody and accepted denominator | Confirm one declared configuration and site, prior acquisition, retained title across intake and release, separate paid fee, unstarted intake and first documented conforming handback. Verify N is positive, equals the number of distinct eligible IDs, and agrees with physical handbacks. Reject duplicate release IDs, ineligible work and incompatible scope. | `unsd-cpc3-amplifier-services-2025`; `bottlehead-assembly-fee`; `headampbuilder-completed-service` |\n| `validate_workshop_attribution` | numerator and closure | Require finite nonnegative physical quantities, count integrality in original unit records, documented unit conversions and consistent scope and stock cut. Reconcile part-specific receipts and fates plus corrected or failed jobs. Review shared meter coverage and pool reconciliation. Record evidence-backed zero, exclusions and unresolved amounts individually. | `eu-pef-method-2021` |\n| `validate_inventory_identity` | service and inventory integration | Verify separately the native service and physical item identity and all assigned unit support. Reconcile any upstream kit or part linkage and waste treatment with the owner model to prevent omissions and duplicate burden. Disclose checked and skipped scope, findings, missing evidence and completeness. Material unresolved identity, title, energy or disposition must enter review before validated reuse. | `unsd-cpc3-amplifier-services-2025`; `unsd-cpc3-audio-goods`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 73
+          text: "# Workshop assembly of customer-owned home tube headphone amplifier kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40619
+              line: 444
+              column: 1
+            end:
+              offset: 40641
+              line: 444
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_paid_owner_conversion"
+      identity_kind: "explicit"
+      unit_id: "normative_7997"
+      source_span:
+        start:
+          offset: 9542
+          line: 76
+          column: 1
+        end:
+          offset: 9992
+          line: 76
+          column: 451
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_7997"
+      source_span:
+        start:
+          offset: 9993
+          line: 77
+          column: 1
+        end:
+          offset: 10499
+          line: 77
+          column: 507
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_cohort_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7997"
+      source_span:
+        start:
+          offset: 10500
+          line: 78
+          column: 1
+        end:
+          offset: 10990
+          line: 78
+          column: 491
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_27507"
+      source_span:
+        start:
+          offset: 27620
+          line: 408
+          column: 1
+        end:
+          offset: 28188
+          line: 408
+          column: 569
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_corrections_to_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_27507"
+      source_span:
+        start:
+          offset: 28189
+          line: 409
+          column: 1
+        end:
+          offset: 28652
+          line: 409
+          column: 464
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_owner_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_27507"
+      source_span:
+        start:
+          offset: 28653
+          line: 410
+          column: 1
+        end:
+          offset: 29208
+          line: 410
+          column: 556
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_release"
+      identity_kind: "explicit"
+      unit_id: "normative_40619"
+      source_span:
+        start:
+          offset: 40714
+          line: 448
+          column: 1
+        end:
+          offset: 41246
+          line: 448
+          column: 533
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_workshop_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_40619"
+      source_span:
+        start:
+          offset: 41247
+          line: 449
+          column: 1
+        end:
+          offset: 41692
+          line: 449
+          column: 446
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_40619"
+      source_span:
+        start:
+          offset: 41693
+          line: 450
+          column: 1
+        end:
+          offset: 42253
+          line: 450
+          column: 561
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7997"
+      source_span:
+        start:
+          offset: 7997
+          line: 61
+          column: 1
+        end:
+          offset: 8018
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7997"
+      source_span:
+        start:
+          offset: 8046
+          line: 65
+          column: 1
+        end:
+          offset: 9469
+          line: 72
+          column: 313
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27507"
+      source_span:
+        start:
+          offset: 27507
+          line: 404
+          column: 1
+        end:
+          offset: 27547
+          line: 404
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40619"
+      source_span:
+        start:
+          offset: 40619
+          line: 444
+          column: 1
+        end:
+          offset: 40641
+          line: 444
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4b26d1cac163f921864aac8409fb49007c1f424bd9eb0ed4755c459a8c228b42"
+  generated_content_sha256: "sha256:d3dab81e9c62ec84df9d37cbc864d349ad8d3139e3d9c368dbaea0a2650daeee"

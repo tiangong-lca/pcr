@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.agrochemical-product-manufacturing-services
 title:
-  en-US: "Agrochemical product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll manufacture of conventional nonbiological lawn herbicide
+  zh-CN: 常规非生物草坪除草剂委托制造服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,108 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88424"
-    title: "Agrochemical product manufacturing services"
-    mapping_type: exact
+    title: Agrochemical product manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: >-
+    Retrospective factory accounting for separately paid physical conversion of customer-owned inputs into one complete
+    conventional nonbiological lawn herbicide already lawfully marketed for ordinary civilian sale. The customer retains
+    title through first authorized factory acceptance on a measured net wet mass basis. See the canonical mapping
+    for accepted relationships and decision references.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  native_utility_binding_limits:
+    grid_electricity_lv: >-
+      Requires verified grid AC delivered to the final user at 220 V or 380 V. The supply boundary includes
+      medium-to-low voltage transformer and terminal distribution losses. Use the native reference property in MJ.
+    tap_water: >-
+      Requires metered municipal piped supply treated to drinking-water standards and verified compatibility
+      with the actual provider, location and delivery boundary. Use additional Volume slot 1 in m3. Mass is
+      the native reference property in slot 0.
+    unmatched_supply: >-
+      Retain observed site quantities. A missing or incompatible supply record leaves the applicable native
+      exchange identity unresolved until a compatible record is verified.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: Public native search did not establish a product flow for the distinct paid conversion service on the verified mass basis.
+  unresolved_quantity_evidence:
+    - row_id: lawn_herbicide_toll_service
+      evidence_gap: >
+        No public record matches an eligible order to historical market status, attributable fee and title, its
+        material-specific stock and event-share ledger, unique first acceptance and attributable foreground.
+    - row_id: accepted_article_return
+      evidence_gap: Obtain same-portion scale and first acceptance records with observed actual tare or calibrated net readings.
+    - row_id: grid_electricity_lv
+      evidence_gap: Obtain eligible-order interval and share evidence plus the applicable voltage and transformer and distribution-loss boundary.
+    - row_id: tap_water
+      evidence_gap: Obtain delivered meter totals, provider and delivery boundary, and allocation of fresh intake and cleaning use by order.
+    - row_id: isopropanol_cleaner
+      evidence_gap: Obtain supplier grade, net order issues and attributable pre-issue losses and fate for fresh converter-owned isopropyl alcohol, separately from internal reuse.
+    - row_id: kaolin_carrier
+      evidence_gap: Verify applicable dry cleaning and obtain supplier grade, net issues and attributable pre-issue losses and fate for fresh converter-owned kaolin.
+    - row_id: hdpe_container_body
+      evidence_gap: Verify pre-gate converter ownership, supplier grade and treatment, measured net body issues and attributable pre-issue losses and fate.
+    - row_id: purchased_steam
+      evidence_gap: Obtain applicable supplier energy totals or documented mass-to-energy basis and order attribution.
+    - row_id: rejected_article_to_treatment
+      evidence_gap: Obtain the consigned net rejected-article mass and reconcile it to the originating finished-product batch.
+    - row_id: offsite_wastewater
+      evidence_gap: Obtain separately metered aqueous treatment transfers by receiving outlet and reconcile them to the originating streams.
+    - row_id: spent_isopropanol_rinsate
+      evidence_gap: Obtain origin and reused or discarded lot joins and net external treatment consignment masses for spent isopropyl alcohol rinsate.
+    - row_id: discarded_kaolin_carrier
+      evidence_gap: Verify distinct receiver and net consigned mass for the identified spent kaolin carrier.
+    - row_id: discarded_hdpe_body
+      evidence_gap: Confirm distinct contaminated or uncontaminated stream and document attributable net body mass for the stated receiver.
+    - row_id: isopropanol_air
+      evidence_gap: Obtain attributable compound-specific monitoring or site-reported estimates with the emission point, air compartment and basis.
+  quantity_range_status: >
+    Public industrial technical examples are not paired with qualifying orders or transferable service quantities.
+    The conditional exchange rows have no source-supported amount ranges on the first-accepted net wet mass basis.
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: lawn_herbicide_toll_service
+        reason_code: no_matching_native_flow
+        explanation: Verify a dedicated fee-based conversion service with the native mass property and kg at first factory acceptance.
+      - row_id: accepted_article_return
+        reason_code: no_matching_native_flow
+        explanation: Verify the complete customer-owned article at factory acceptance on a net wet mass basis. The generic herbicide entries do not establish this gate and custody identity.
+      - row_id: rejected_article_to_treatment
+        reason_code: site_identity_pending
+        explanation: Resolve the waste exchange against the actual whole-article rejection and authorized destination record.
+      - row_id: offsite_wastewater
+        reason_code: site_identity_pending
+        explanation: Resolve the waste exchange against the documented wastewater outlet, reference property and receiving treatment record.
+      - row_id: isopropanol_cleaner
+        reason_code: site_identity_pending
+        explanation: Match the actual purchased isopropyl alcohol grade and native mass exchange to the supplier specification.
+      - row_id: kaolin_carrier
+        reason_code: site_identity_pending
+        explanation: Match the actual fresh kaolin cleaning grade to a native product exchange with compatible mass property.
+      - row_id: hdpe_container_body
+        reason_code: site_identity_pending
+        explanation: Verify the resin grade, surface treatment and body-only supply boundary against the native manufactured component identity.
+      - row_id: purchased_steam
+        reason_code: site_identity_pending
+        explanation: Match the delivered steam state, energy basis and supply boundary to a compatible native record.
+      - row_id: spent_isopropanol_rinsate
+        reason_code: site_identity_pending
+        explanation: Verify a native waste exchange for the actual spent isopropyl alcohol equipment rinsate and treatment route, including its property.
+      - row_id: discarded_kaolin_carrier
+        reason_code: site_identity_pending
+        explanation: Verify the native waste exchange for the spent kaolin carrier, contamination state and observed treatment route.
+      - row_id: discarded_hdpe_body
+        reason_code: site_identity_pending
+        explanation: Verify the native waste exchange for the separately consigned HDPE bottle body with the documented waste profile and route.
+      - row_id: isopropanol_air
+        reason_code: site_identity_pending
+        explanation: Verify the native elementary emission exchange for isopropyl alcohol and the documented atmospheric compartment.

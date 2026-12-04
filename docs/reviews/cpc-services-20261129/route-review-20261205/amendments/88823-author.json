@@ -1,0 +1,73 @@
+{
+  "code": "88823",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/railway-locomotive-and-rolling-stock-manufacturing-services",
+  "authorCommit": "360afbc3a7e2678f507076755e0724ed48d05d2e",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "316f33a55a4f0c1be7d4f37928a23e24971530a537b31f2179536a3fcedfe5e8",
+    "pcr.en-US.md": "baaaf74119e9cbd69b286718ba256c75cfe3c104b7201d4d967cc4ff546b620a",
+    "pcr.zh-CN.md": "c1b4b6211b5adcd0a2009258d47454ed4aab2058689c651bd0ca2c46ff7e73d9",
+    "structured.yaml": "4f49e828720be0f7d62fb348ea123d12e70c49472b8323290dbe2daa6daba90e"
+  },
+  "sources": [
+    {
+      "id": "titagarh-prospectus-2008",
+      "url": "https://www.sebi.gov.in/cms/sebi_data/attachdocs/1295253858398.pdf#page=99",
+      "locator": "Stage 2 and Railway Wagon Process Flow, printed pp. 96–97",
+      "judgment": "Issuer documents production welding of underframe, side wall, end body and whole wagon, without specifying the particular cohort's wire, external gas or release quantities. Alternate CMS copy verified."
+    },
+    {
+      "id": "epa-ap42-12-19",
+      "url": "https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf#page=3",
+      "locator": "§§12.19.1.2 and 12.19.2.1–2, Tables 12.19-1 and 12.19-2",
+      "judgment": "Gas shielding and particulate Mn depend on the actual arc operation and electrode/workpiece; control and collection are distinct from actual outgoing fume."
+    },
+    {
+      "id": "niosh-mild-steel-welding-2014",
+      "url": "https://stacks.cdc.gov/view/cdc/199706/cdc_199706_DS1.pdf",
+      "locator": "Keane et al., 2014, pp. 403–412, methods and Table 4; short-circuit CO₂ 100% row",
+      "judgment": "Primary mild-steel measurements support separately supplied pure CO₂ as one observed variant and Mn fume mechanism. Chamber test factors do not transfer to the outdoor release of the eligible wagon."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "calculate_wagon_welding",
+      "normalize_service"
+    ],
+    "collectionProtocols": [
+      "cp_wagon_weld",
+      "cp_wagon_weld_waste"
+    ],
+    "inventoryRows": [
+      "weld_shielding_co2_in",
+      "wagon_weld_pm10_air",
+      "wagon_weld_particulate_mn_air",
+      "captured_wagon_weld_fume_waste"
+    ]
+  },
+  "evidenceGaps": [
+    "Actual order title and first handover by wagon ID. Old Lok Sabha PDF was inaccessible for independent reopening; existing text and source relation remain, and wagon welding evidence was verified in the original issuer prospectus.",
+    "Actual welding procedure, base/filler/finish and gas grades, independently measured ambient PM10/Mn and managed residue, source match, amounts and UUIDs. No numeric assumptions. Native lookup returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ],
+  "reviewNotes": [
+    "Existing qualified open steel freight wagon body and integral welding gate retained. Net wire draw includes documented actual discarded material and distinguishes melt-consumed electrode; dedicated capture solids and actual outdoor residual PM10 and segregated elemental Mn are accounted on the same existing N without adding contained particulate twice."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "88823-author-check.json",
+    "checkReceiptSha256": "95cb321df4de530e65d91d7c20bd9d22061c4e0d9ccdd5e6a17df4724f068638",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 36,
+      "performed": 67,
+      "skipped": 0
+    },
+    "warnings": 12,
+    "amountRangeWarnings": 12
+  }
+}

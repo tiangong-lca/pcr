@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.meat-processing-services
 title:
-  en-US: "Meat processing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract cut-and-wrap service for chilled beef"
+  zh-CN: "冷藏牛肉来料分切包裹服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,107 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88110"
     title: "Meat processing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Fixed-plant fee-based cut-and-wrap of already prepared, chilled beef sides under continuing customer title, to first documented conforming release of declared raw chilled cuts for the same owner. The canonical mapping records any linked acceptance decision."
+  scientific_review: pending
+  translation_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify a dedicated service product flow supports the retained native Mass property and kg unit group. Keep physical cut return separate."
+  unresolved_inventory_flows:
+    - row_id: chilled_beef_side_receipt
+      candidate: "Prepared chilled beef carcass side"
+      rejection_reason: "Verify the prepared chilled side input identity and actual owner-custody basis. Expected unit: kg."
+    - row_id: wrapping_film_input
+      candidate: "Polyethylene meat wrapping film"
+      rejection_reason: "Verify the actual polyethylene film supply and representation as an independent wrapping component. Expected unit: kg."
+    - row_id: paper_label_input
+      candidate: "Pressure-sensitive paper label"
+      rejection_reason: "Verify the actual paper label identity and supply arrangement. Expected unit: kg."
+    - row_id: cut_wrap_electricity
+      candidate: "Low-voltage electricity for cutting and wrapping"
+      rejection_reason: "Verify the site's low-voltage supply for the cutting and wrapping meter boundary. Expected unit: kWh."
+    - row_id: refrigeration_electricity
+      candidate: "Low-voltage electricity for refrigerated staging"
+      rejection_reason: "Verify the site's low-voltage supply for the separately attributable refrigeration circuit. Expected unit: kWh."
+    - row_id: purchased_cooling
+      candidate: "Externally delivered refrigeration energy"
+      rejection_reason: "Verify the externally supplied refrigeration energy identity and meter boundary. Expected unit: MJ."
+    - row_id: chilled_beef_cut_wrap_service
+      candidate: "Contract cut-and-wrap service for chilled beef"
+      rejection_reason: "Verify a dedicated processing service product flow that supports native Mass/kg and is distinct from beef goods. Expected unit: kg."
+    - row_id: accepted_beef_cut_return
+      candidate: "Released raw chilled beef cut"
+      rejection_reason: "Verify the released physical raw chilled cut identity independent of the service exchange. Expected unit: kg."
+    - row_id: returned_beef_bone
+      candidate: "Separated beef bone returned to owner"
+      rejection_reason: "Verify the product identity for owner-returned bone separate from integral cut bone. Expected unit: kg."
+    - row_id: returned_beef_fat
+      candidate: "Separated beef fat returned to owner"
+      rejection_reason: "Verify the owner-returned separated beef fat product identity and disposition. Expected unit: kg."
+    - row_id: returned_beef_trim
+      candidate: "Separated beef trim returned to owner"
+      rejection_reason: "Verify the owner-returned trim product identity and actual classification. Expected unit: kg."
+    - row_id: refused_side_return
+      candidate: "Customer-returned unprocessed chilled beef side"
+      rejection_reason: "Verify the unprocessed side as a product at the documented physical return. Expected unit: kg."
+    - row_id: discarded_beef_bone
+      candidate: "Discarded separated beef bone"
+      rejection_reason: "Verify the waste flow corresponding to the documented separated bone shipment. Expected unit: kg."
+    - row_id: discarded_beef_fat
+      candidate: "Discarded separated beef fat"
+      rejection_reason: "Verify the waste flow appropriate to the separated beef fat shipment. Expected unit: kg."
+    - row_id: discarded_beef_trim
+      candidate: "Discarded separated beef trim"
+      rejection_reason: "Verify the separated beef trim waste flow and recorded destination. Expected unit: kg."
+    - row_id: discarded_rejected_cut
+      candidate: "Discarded nonconforming beef cut"
+      rejection_reason: "Verify the distinct waste identity for discarded nonconforming cuts. Expected unit: kg."
+    - row_id: discarded_wrapping_film
+      candidate: "Discarded polyethylene meat wrapping film"
+      rejection_reason: "Verify the film waste identity and actual disposal route. Expected unit: kg."
+    - row_id: refrigeration_ammonia_makeup
+      candidate: "Anhydrous ammonia refrigerant"
+      rejection_reason: "Verify the native product identity, actual supplied grade and kg basis for the documented R717 circuit. Expected unit: kg."
+    - row_id: refrigeration_ammonia_release
+      candidate: "Ammonia released to air from refrigeration"
+      rejection_reason: "Verify the ammonia elementary flow for the documented air release compartment. Expected unit: kg."
+    - row_id: cleanup_supply_water
+      candidate: "Municipal water supplied for plant cleanup"
+      rejection_reason: "Verify the municipal supply water identity at the recorded supply point. Expected unit: m3."
+    - row_id: cleanup_alkaline_solution
+      candidate: "Aqueous sodium hydroxide cleaning solution"
+      rejection_reason: "Verify the formulation and the mass basis for solution as supplied. Expected unit: kg."
+    - row_id: cleanup_electricity
+      candidate: "Low-voltage electricity for plant cleanup"
+      rejection_reason: "Verify the electricity supply identity at the cleanup meter boundary. Expected unit: kWh."
+    - row_id: captured_beef_solids
+      candidate: "Beef solids captured from wash-water"
+      rejection_reason: "Verify the distinct captured beef solids waste identity and wet mass basis. Expected unit: kg."
+    - row_id: wash_water_to_treatment
+      candidate: "Meat cutting wash-water sent to treatment"
+      rejection_reason: "Verify the wash-water waste exchange identity and the actual treatment transfer. Expected unit: m3."
+  unresolved_foreground_evidence:
+    - "For the ammonia option, verify actual refrigerant identity, charge, stock, recovered amount and release destination for the serving circuit. Record any purchased coverage and unverified amount individually."
+    - "Collect contract title, input provenance, legal pathway, chilled intake and linked first-release evidence for the actual site and jobs."
+    - "Collect matched tare and accepted cut weights, wrap, refrigeration, cleanup, waste and effluent records, including actual fate and treatment."
+    - "The cited sources establish classification, regulatory and technical context. Transferable route-specific yield, utility, residual and effluent ranges are unavailable."

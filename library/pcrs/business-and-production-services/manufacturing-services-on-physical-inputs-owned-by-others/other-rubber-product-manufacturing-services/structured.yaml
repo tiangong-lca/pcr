@@ -1,10 +1,1019 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88512"
-  title: "Other rubber product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-rubber-product-manufacturing-services"
+  classification_refs: "CPC 3.0 88512 Other rubber product manufacturing services, narrower. The physical goods classification 36220 describes the compound transfer, separate from this service."
+  covered_products: "Fee-based workshop compounding of customer-owned physical formulation materials into one approved uncured non-tyre SBR compound grade and one declared sheet or strip form."
+  excluded_products: "Own-account or mixed-ownership compound supply, tyre-sector orders, raw polymer manufacture, reclaimed rubber production, vulcanized material, finished articles, stand-alone testing and distribution."
+  representative_product: "Completed toll compounding service, measured by first acceptance of the customer's net uncured sheet at the workshop gate."
+  production_route: "Receipt and custody registration, batch weighing, internal mixing, milling, cooling, sheet preparation, contract tests and first accepted release."
+  market_state: "Uncured compound authorized for return into customer custody before post-release packing, outbound transport, further forming or curing."
+functional_unit:
+  what: "Workshop toll compounding of customer-owned formulation materials to deliver one contracted uncured non-tyre SBR grade in one declared sheet form."
+  how_much: "Service attributable to 1 kg of accepted net compound at the release gate."
+  how_well: "First quality release against the declared customer specification and revision. The release records confirm the declared uncured form, non-tyre application, agreed test results and accepted lot."
+  how_long_or_cycle: "Receipt-to-release for the same traceable order cohort, with each allowed in-scope mixing attempt attributed to its lot."
+  reference_flow_link: "toll_compounding_service"
+system_boundary:
+  rules:
+    - rule_id: scope_custody_gate
+      applies_to: "Receipt and release"
+      rule: "Match the job contract and separate service charge to receipt lot, work order, accepted quantity, named customer and documented availability for collection at first quality release. Include receipt, staging, batch mixing and rework, rolling, cooling, final preparation, release testing and attributable pre-release support."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - rbx-mixing-s1-2002
+        - us-epa-rubber-processing-2008
+    - rule_id: customer_material_attribution
+      applies_to: "Product integration"
+      rule: "Keep all measured customer material quantities in the physical ledger. For a conversion-only service inventory, hold background burdens of customer materials in the customer product model. Recombine conversion and customer burdens once. Carry actual included residual treatment and process releases in the conversion inventory even when customer materials have a separate upstream accounting path."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - eu-ef-2021
+    - rule_id: trace_liabilities
+      applies_to: "Residuals and controls"
+      rule: "Follow residuals to the last applicable workshop transfer or actual environmental release. Track internal rework in the lot ledger. Keep captured and removed dust, externally transferred wastewater and air released after control separate. If an otherwise excluded operation shares meters or controls, separate its contribution or flag inventory incompleteness."
+      source_ids:
+        - us-epa-rubber-processing-2008
+        - us-epa-rubber-tri-2000
+        - eu-ef-2021
+boundary_abstraction:
+  declared_starting_condition: "Documented transfer into workshop custody of identifiable customer-owned formulation materials. Record grade or material identity, lot, quantity, title and receiving site and date."
+  starting_condition_role: "Customer technosphere materials at workshop receipt. Custody and transformation occur under the fee-only order while title remains with the customer."
+  product_classification_scope: "Non-tyre SBR compound sheet conditioned and accepted in the uncured state, before post-release packing, dispatch, molding or curing."
+  recursive_input_rule: "Internal retries and returned in-process compound carry their original lot identity and accumulated processing. Cross-order or cross-owner reuse is outside the route. Any externally produced qualifying input needs its own evidenced upstream origin and one explicit connection."
+  upstream_dataset_requirement: "Track customer materials even when the service dataset carries only conversion burdens. When building the combined product model, attach each material's upstream supply and inbound leg once, on the customer side or through the linked workshop receipt, using a single documented convention. Link workshop utilities and external waste treatment through the actual suppliers and destinations."
+  disclosure: "Declare exclusions, auxiliary coverage, upstream links or references held by the customer, gate, quality decisions, evidence for conditional exchanges, and unresolved identities or quantities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll compounding service for an accepted uncured non-tyre SBR compound grade"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Workshop and line"
+    - "order and lot genealogy"
+    - "continuous customer title and separate service fee"
+    - "compound grade and specification revision"
+    - "declared non-tyre application"
+    - "declared sheet form and uncured condition"
+    - "first accepted release event and gate"
+    - "net weighing and excluded tare"
+    - "cohort dates and work-in-process treatment"
+    - "foreground sharing basis and customer-material burden convention"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_mass
+    applies_to: "Quantitative reference"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use a calibrated release scale. Subtract actual tare for supports, liners and packaging and include only the quantity first accepted at the gate. Measure released compound in its actual uncured condition and keep rejected material outside the accepted mass."
+  - id: cohort_measurement
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Exchange-specific"
+      uuid: ""
+    required_unit: "As recorded with traceable conversion"
+    rule: "Match each exchange numerator to the accepted mass of the same site, grade, form, specification revision and order cohort. Preserve original meter and weighing units and record any conversion. Invoice amounts, nameplate capacity and input weight cannot establish accepted mass or actual utility use."
+process_map:
+  - id: toll_compounding
+    name: "Customer-owned SBR toll compounding"
+    inclusion: "required"
+    inclusion_condition: "Qualifying fee-only order and first accepted uncured sheet release"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: toll_compounding
+    label: "Customer-owned SBR toll compounding"
+    inputs:
+      product:
+        - row_id: customer_sbr
+          role: "Styrene-butadiene rubber"
+          name: "Styrene-butadiene rubber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net receipt by the declared SBR grade and customer lot. Reconcile inventory movements and distinguish unused returns in the custody ledger."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - rbx-mixing-s1-2002
+                - goodyear-rubber-mixing
+            ranges: []
+        - row_id: customer_carbon_black
+          role: "Carbon black"
+          name: "Carbon black"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record identified customer-owned carbon black when received for the qualifying grade. Retain supplier grade and measured stock and usage records."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-rubber-processing-2008
+            ranges: []
+        - row_id: customer_zinc_oxide
+          role: "Zinc oxide"
+          name: "Zinc oxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual named customer-owned supply if present. Preserve the grade and delivered mass basis."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-rubber-processing-2008
+            ranges: []
+        - row_id: customer_sulfur
+          role: "Elemental sulfur"
+          name: "Elemental sulfur"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the identifiable customer-owned supply if present. Record a different specific input separately if the customer supplies another substance."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-rubber-processing-2008
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use submeters or reconciled shared meters for attributable handling, mixers, mills, cooling auxiliaries, extraction and pre-release operations."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+                - us-epa-rubber-processing-2008
+            ranges: []
+        - row_id: cooling_makeup_water
+          role: "Supplied cooling make-up water"
+          name: "Supplied cooling make-up water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "If supplied water crosses the workshop boundary to replenish an indirect cooling loop, meter its external intake. Circulating volume remains an internal activity."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: toll_compounding_service
+          role: "Toll compounding service for an accepted uncured non-tyre SBR compound grade"
+          name: "Toll compounding service for an accepted uncured non-tyre SBR compound grade"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record 1 kg of service activity measured by the net first-accepted uncured compound, using the unique release event for the qualified lot portion."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - rbx-mixing-s1-2002
+            ranges: []
+        - row_id: returned_sbr_compound
+          role: "Customer-owned uncured SBR compound in the declared sheet form"
+          name: "Customer-owned uncured SBR compound in the declared sheet form"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the same physical release quantity under the customer custody account, in the declared sheet form. It is the material return associated with the reference activity and carries no second independent function."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - rbx-mixing-s1-2002
+            ranges: []
+        - row_id: returned_unused_sbr
+          role: "Unprocessed customer-owned styrene-butadiene rubber"
+          name: "Unprocessed customer-owned styrene-butadiene rubber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where unused raw SBR leaves workshop custody, record measured quantity and original material lot against the return ticket. Keep any other returned ingredient on its own exchange."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - eu-ef-2021
+            ranges: []
+      waste:
+        - row_id: discarded_uncured_compound
+          role: "Discarded uncured SBR compound scrap"
+          name: "Discarded uncured SBR compound scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh rejected stock and trimmed compound when sent to evidenced external waste management. Segregate documented internal rework in the lot ledger."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+                - us-epa-rubber-tri-2000
+            ranges: []
+        - row_id: captured_mixing_dust
+          role: "Discarded captured rubber mixing dust"
+          name: "Discarded captured rubber mixing dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If a collector removes dust sent to an external waste handler, weigh the captured material and record origin, composition evidence and receiver."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-rubber-processing-2008
+                - us-epa-rubber-tri-2000
+            ranges: []
+        - row_id: cooling_blowdown_to_treatment
+          role: "Cooling-loop blowdown to external treatment"
+          name: "Cooling-loop blowdown to external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "If the cooling loop sends blowdown to external treatment, meter the transferred volume and confirm receiver, route and relevant quality measurements."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ef-2021
+                - us-epa-rubber-tri-2000
+            ranges: []
+      elementary:
+        - row_id: released_filterable_particulate
+          role: "Filterable particulate matter to air"
+          name: "Filterable particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Where a measured filterable particulate fraction reaches air, use actual discharge conditions after any controls. Keep outlet and any evidenced fugitive releases separately traceable and use the corresponding fraction and compartment for each release. A constituent result such as measured particulate-bound zinc is a nested observation for the same sampled fraction. Document the link and avoid duplicated modeled mass under separate bulk and constituent entries."
+          amount:
+            expression: "Attributable amount divided by accepted net compound mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-rubber-processing-2008
+                - us-epa-rubber-tri-2000
+            ranges: []
+        - row_id: released_particulate_zinc_as_zn
+          role: "Particulate-bound zinc, as Zn, to air"
+          name: "Particulate-bound zinc, as Zn, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a chemically measured mass of zinc in the particulate fraction of an attributable mixing or milling release at the actual air boundary. Report the mass of the zinc element within the measured particles. This analytical basis does not identify metallic zinc, zinc oxide or another zinc compound. Keep any unresolved compound identity open. Use a distinct compound flow only when the actual outlet compound is independently identified and quantified on its own basis."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_particulate_zinc
+              source_ids:
+                - us-epa-rubber-processing-2008
+                - us-epa-method-29
+            ranges: []
+allocation_rules:
+  - rule_id: direct_batch_assignment
+    applies_to: "Ingredients, line energy and service operations"
+    rule: "Subdivide at the order, lot and stage where the records allow it. Assign material by weighed issues and removals. Assign metered loads to the actual occupied intervals for all related mixing passes, milling, cooling, attributable start-up, changeovers, local extraction and quality control. Include failed attempts and repasses on the same customer order."
+    source_ids:
+      - eu-ef-2021
+      - rbx-mixing-s1-2002
+      - us-epa-rubber-processing-2008
+  - rule_id: shared_process_assignment
+    applies_to: "Indivisible utilities and shared controls"
+    rule: "Split a shared meter or control load using a driver evidenced for that resource. Use measured load integrated over occupied time for an electrical mixer share or load-dependent extraction. Use measured branch-flow volume or a measured heat removal basis, as appropriate, for common cooling services. Use operating time alone only where measured demand is comparable across the relevant equipment states. Include all users of the pool, reconcile total shares and compare a supported alternative when uncertainty is material. An unknown material share leaves the result incomplete."
+    source_ids:
+      - eu-ef-2021
+      - us-epa-rubber-processing-2008
+  - rule_id: accepted_gate_and_transfer
+    applies_to: "Service and physical customer outputs"
+    rule: "Use the net accepted mass to scale the service. Use the separate compound row to track the customer's material transfer. Both refer to the same release event and represent one conversion function. Assign returns of unused customer stock and documented waste to their own physical fates and prohibit automatic coproduct partition or credits for those transfers. An independently usable output outside the declared service needs separately reviewed functional and allocation treatment."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - rbx-mixing-s1-2002
+      - eu-ef-2021
+  - rule_id: unsuccessful_orders
+    applies_to: "Failed and held work"
+    rule: "Retain failed attempts and their attributable operations even when nothing passes on a first run. Carry unresolved held material and its cumulative burdens to the final disposition. Record terminally failed orders and associated burdens. If a declared representative service cohort pools failures, use evidence of comparable grade, form, specification and routing, retain the zero accepted mass of each failed order and disclose the pooling. An isolated zero-output order cannot produce a per-kg service dataset."
+    source_ids:
+      - eu-ef-2021
+      - rbx-mixing-s1-2002
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_title_release
+      process_id: "toll_compounding"
+      flow_role: "Custody, fee and first release"
+      record_type: "Contract, fee schedule or invoice, stock ledger, scale and signed or agreed quality release"
+      raw_fields: "Customer, title terms for feed and output, fee line, order, incoming lot, grade and specification revision, uncured form and intended use, portion ID, gross, tare, net, tests and results, release state, event ID and time"
+      collection_method: "Join contract and fee to custody records, and release tickets to calibrated weighings and test decisions. Keep revisions, reversals and superseding release events traceable."
+      unit: "kg, timestamp and test-specific units"
+      frequency: "Each receipt, released portion and correction"
+      temporal_coverage: "Defined cohort from receipt through first effective release"
+      site_scope: "Declared workshop, line and gate"
+      aggregation_rule: "Sum the distinct first effective accepted portions for the matching orders"
+      quality_evidence: "Ownership terms, stock ledger, calibration, tare observations and approval trail"
+    - protocol_id: cp_batch_mass
+      process_id: "toll_compounding"
+      flow_role: "Material receipts, stock and retries"
+      record_type: "Customer stock record, batch card, issue ticket, rework or rejection record"
+      raw_fields: "Owner, order, grade, actual ingredient, receipt and weigh ticket, opening and closing stock, run ID, input and output lot IDs, stage, splits or merges, rework mass and reason, final destination"
+      collection_method: "Reconcile material movements at actual stages and stock boundaries. Identify fresh material once. Trace repeated runs and carry held mass and accrued operations to closure or disposal."
+      unit: "kg and timestamp"
+      frequency: "Each batch, pass, inventory boundary and disposition"
+      temporal_coverage: "Same order lineage including predecessor runs and carried work"
+      site_scope: "Receipt storage, mixer and mill, finishing, holds and segregated storage"
+      aggregation_rule: "Keep internal passes separate from external flow totals and close external material mass with stock movement once"
+      quality_evidence: "Batch register, calibrated scale records, lot lineage and signed inventory count"
+    - protocol_id: cp_resource
+      process_id: "toll_compounding"
+      flow_role: "Actual electricity, cooling and common services"
+      record_type: "Run record, submeter data, shared meter records and capacity-independent allocation evidence"
+      raw_fields: "Meter and line IDs, unit, interval, readings or interval load, run and equipment state, cooling branch flow or heat removal where relevant, extraction coverage, cleaning and changeover, all pool occupants"
+      collection_method: "Align readings to equipment activity intervals, match actual use to orders, and reconcile supplier or parent meter totals. Document outages, permitted substitutions and causal allocation drivers."
+      unit: "kWh, m3, kW, h and cooling-load units as measured"
+      frequency: "Each run or metered interval and reporting reconciliation"
+      temporal_coverage: "Same lineage, with synchronized windows for all users of a pool"
+      site_scope: "Service line, meter and joint auxiliaries"
+      aggregation_rule: "Sum subdivided quantities with shares of reconciled applicable pools, preserving installed meter units"
+      quality_evidence: "Calibration, matched run windows, allocation evidence, reconciliation and uncertainty"
+    - protocol_id: cp_destination
+      process_id: "toll_compounding"
+      flow_role: "Unused stock, waste, captured dust and wastewater"
+      record_type: "Return and transfer ticket, waste receipt and external treatment records"
+      raw_fields: "Material and lot, holder, mass or volume, composition or waste profile, collector or wastewater system, destination class and receiver, date and tracking ID"
+      collection_method: "Join removals and stock changes to actual custody handoff and receiver records. Identify internal recovery separately. Capture disposal, recycling and treatment as distinct recorded routes where evidenced."
+      unit: "kg, m3 and timestamp"
+      frequency: "Each transfer with related stock reconciliation"
+      temporal_coverage: "Same cohort and documented outstanding stock carried to transfer"
+      site_scope: "Workshop collection, outgoing custody and receiving interfaces"
+      aggregation_rule: "Aggregate actual quantities by identified stream and evidenced destination, resolving delayed removal through stocks"
+      quality_evidence: "Weighings, meter records, recipient evidence and residual classification"
+    - protocol_id: cp_air_release
+      process_id: "toll_compounding"
+      flow_role: "Emitted particulate and other measured releases"
+      record_type: "Outlet and fugitive monitoring, fan and control records"
+      raw_fields: "Source, fraction or substance, receiving compartment, concentration, gas volume or flow, synchronized duration, measurement basis, controls and detection limit"
+      collection_method: "Find the actual discharge after controls or measured fugitive path. Align test and operating conditions and document representativeness for every extrapolation. Identify non-detections separately."
+      unit: "kg, concentration, gas volume and time"
+      frequency: "Each test or suitable measured interval"
+      temporal_coverage: "Same cohort with documented representative operating states"
+      site_scope: "Sources and discharge points serving the eligible work"
+      aggregation_rule: "Sum attributed releases by constituent, fraction and compartment"
+      quality_evidence: "Monitoring protocol, instrument calibration, detection limit and operating and control log"
+    - protocol_id: cp_particulate_zinc
+      process_id: "toll_compounding"
+      flow_role: "Particulate zinc in actual mixer or mill releases"
+      record_type: "Batch, extraction and control logs, source measurement and analytical report"
+      raw_fields: "Recipe and lot, mixer or mill ID and its relationship to the mixer, pass and run times, outlet, external or internal flow, control and bypass state, sampled fraction, analytical zinc basis, concentration, matched gas flow and duration, blanks, detection limit and uncertainty"
+      collection_method: "Match actual zinc-containing batches and active stages to the applicable ventilation and control history. At the actual external boundary use a suitable source method, such as a validated Method 29 particulate fraction on a stack where appropriate. Keep front-half particulate and back-half gas-train data traceable separately. A measured fugitive source requires its own suitable method. A whole-train total alone does not identify the particulate fraction."
+      unit: "kg as Zn, mg/m3, m3/h, h"
+      frequency: "Each applicable source and representative operating state over matched intervals"
+      temporal_coverage: "Verified first-release cohort, including attributable in-boundary failed and repeat activity"
+      site_scope: "Integrated mix and drop mill or separately evidenced mill, relevant controls and actual air boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Analytical fraction and as-Zn identity, suitable operating and control match, blank and sensitivity checks, measured flow basis and documented coverage"
+  calculation_rules:
+    - id: first_release_mass
+      applies_to: "toll_compounding_service, returned_sbr_compound"
+      rule: "For each distinct accepted portion use the verified net reading or gross mass less measured tare. Sum the first effective accepted releases to obtain positive mass A. Replace corrected records with their supported successors. Exclude revoked or duplicate entries, holds and rejects from A."
+      inputs:
+        - cp_title_release
+        - cp_batch_mass
+      output: "Accepted net mass A in kg and an auditable unique release set"
+      source_ids:
+        - rbx-mixing-s1-2002
+        - eu-ef-2021
+    - id: matched_exchange
+      applies_to: "all inventory rows"
+      rule: "Divide each measured or reconciled attributable cohort exchange total by A to report quantity per 1 kg reference flow. Include attributable failed attempts from the same lineage or a documented compatible pool. Carry the quantities and burdens of incomplete lots through stock and include them once on final disposition. A cohort with no effective accepted mass has no normalized service result."
+      inputs:
+        - A
+        - cp_batch_mass
+        - cp_resource
+        - cp_destination
+        - cp_air_release
+      output: "Exchange quantities per 1 kg reference flow"
+      source_ids:
+        - eu-ef-2021
+    - id: rubber_material_closure
+      applies_to: "Formulation material and compound ledger"
+      rule: "Add external receipts and opening raw and work-in-process stock. Reconcile against physical accepted return, unused returns, evidenced nonaccepted removals, formulation-derived captured or released material and closing stock. Use masses on compatible as-weighed bases and identify measured changes in moisture or other documented losses. Exclude internal rework from both sides and keep the service activity outside this physical balance. Use only formulation-derived shares of mixed dust and exclude cooling-loop water from the compound balance."
+      inputs:
+        - cp_title_release
+        - cp_batch_mass
+        - cp_destination
+        - cp_air_release
+      output: "kg by material route and unexplained residual with propagated measurement uncertainty"
+      source_ids:
+        - eu-ef-2021
+        - us-epa-rubber-tri-2000
+    - id: shared_pool_split
+      applies_to: "Shared meters or controls"
+      rule: "Multiply the measured indivisible pool quantity by the eligible cohort's evidenced physical driver divided by the same driver summed across all included pool users and matched periods. Deduct any directly metered components already assigned before splitting the residual pool. Check reconciliation with the complete meter balance and investigate missing users or a non-positive driver total."
+      inputs:
+        - "cp_resource with raw driver values for each pool user"
+      output: "Allocated exchange quantity and documented coverage of the pool"
+      source_ids:
+        - eu-ef-2021
+    - id: measured_air_load
+      applies_to: "released_filterable_particulate"
+      rule: "Integrate measured concentration and actual compatible flow over matched outlet intervals on the same gas basis. Convert to kg before summing and keep sampled fractions and locations separate. Where a representative test is extrapolated, retain the test basis, equivalent operation interval and uncertainty. Captured dust quantities remain in the waste ledger."
+      inputs:
+        - cp_air_release
+        - cp_resource
+      output: "kg by measured pollutant fraction and actual receiving compartment"
+      source_ids:
+        - us-epa-rubber-processing-2008
+        - us-epa-rubber-tri-2000
+    - id: particulate_zinc_load
+      applies_to: "released_particulate_zinc_as_zn"
+      rule: "Use the attributable measured particulate zinc mass as Zn, or sum each interval's blank-corrected concentration in mg/m3 multiplied by its actual discharged gas volume in m3 on the same gas basis, with 10^-6 kg per mg. Match integrated mixer and associated drop mill once per outlet and interval. Include a physically separate mill only for measured nonoverlapping coverage. Any estimate using published mixing factors for another supported exchange must preserve their documented equipment and pass basis. Divide the matched as-Zn mass by positive A. Preserve non-detects, incompatible controls and unexplained shares as explicit coverage information."
+      inputs:
+        - cp_particulate_zinc
+        - cp_air_release
+        - first_release_mass
+      output: "kg particulate zinc as Zn per 1 kg reference flow"
+      source_ids:
+        - us-epa-rubber-processing-2008
+        - us-epa-method-29
+    - id: particulate_scope_reconciliation
+      applies_to: "released_filterable_particulate, released_particulate_zinc_as_zn"
+      rule: "Retain both observed original test results with the same source, time and fraction identifiers. For additive mass accounts, use a nonoverlapping documented representation of the bulk PM and any identified constituents. A separately modeled constituent and a remaining bulk fraction can be combined only where the remaining fraction has a supported mass and compatible characterization. Keep the observed overlapping bulk or constituent value as supporting evidence if their separate modeled treatment cannot be justified. Never derive ZnO by converting the measured total zinc mass without independent compound-specific evidence."
+      inputs:
+        - cp_air_release
+        - cp_particulate_zinc
+      output: "Documented bulk and constituent relationship and nonduplicated inventory mass"
+      source_ids:
+        - us-epa-method-29
+        - us-epa-rubber-processing-2008
+  data_quality_requirements:
+    - id: dq_title_and_release
+      applies_to: "Eligibility and reference mass"
+      requirement: "Verify continuous customer title at each inventory state, fee separation, declared use, specification revision and approved release. Prevent duplicate claims for lot splits, reworked stock or repeated release messages."
+      evidence: "Customer contract, service fee record, lot genealogy, calibrated scale and test decision records"
+    - id: dq_closed_cohort
+      applies_to: "Completeness and cutoff"
+      requirement: "Reconcile material stock and cumulative activity for the same accepted cohort. Carry unfinished activity, retain failed work and compare remaining material imbalance to a documented site criterion grounded in scale, inventory and measurement uncertainty."
+      evidence: "Opening and closing stock, matched run and transfer records, balance and investigation"
+    - id: dq_resource_representativeness
+      applies_to: "Utility and shared burdens"
+      requirement: "Verify synchronized interval coverage, attributable support operations and metered consumption or reconciled physical driver. Disclose residual uncertainty, missing periods and exclusions. State the impact of an unresolved material share on completeness."
+      evidence: "Calibrated meters, site process map, parent meter, operating intervals, allocation sensitivity and exception log"
+    - id: dq_route_and_identity
+      applies_to: "Waste, direct emissions and native exchange compatibility"
+      requirement: "Confirm actual quantities and recipient or receiving compartment. Separate captured, internally retained and released amounts. Describe substantiated absence, measurements below detection and data gaps separately. Verify native flow property, unit, state or compartment before dataset use."
+      evidence: "Waste classification and receipt, receiving route, emission and detection records, and direct native identity evidence"
+validation_rules:
+  - rule_id: check_applicability
+    applies_to: "Order and boundary"
+    rule: "Fail applicability if customer title, separate fee, non-tyre use, single approved grade/form, uncured status or in-scope gate cannot be evidenced. Flag mixed ownership, sold goods, finished article production and unqualified scope extensions."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - unsd-isic4-2219
+      - rbx-mixing-s1-2002
+  - rule_id: check_reference_and_genealogy
+    applies_to: "Reference mass and lot records"
+    rule: "Check the link to the single service flow, the kg property basis, first effective release uniqueness and calibrated net mass. Reconcile the physical return to the same release and trace all counted input lots, rework, holds and terminal failures. A duplicate released portion or non-positive A fails the reference check."
+    source_ids:
+      - rbx-mixing-s1-2002
+      - eu-ef-2021
+  - rule_id: check_cohort_and_meters
+    applies_to: "Amounts, material closure and allocation"
+    rule: "Match denominators and material and utility numerators to the declared cohort. Report evidence, allocation coverage and deviations from the site-justified closure criterion. Flag missing or incompatible meter windows, duplicated allocations or unsupported conversions. Keep results requiring unresolved measurement evidence incomplete."
+    source_ids:
+      - eu-ef-2021
+      - us-epa-rubber-processing-2008
+  - rule_id: check_waste_and_air
+    applies_to: "Residuals, treatment and direct releases"
+    rule: "Verify named residuals against actual measurements and fates, association to the cohort and receiving routes. Check the distinction between captured dust, residual treatment and emitted particulate. Reject assigning both an external treatment transfer and the receiver's emissions to the workshop."
+    source_ids:
+      - us-epa-rubber-processing-2008
+      - us-epa-rubber-tri-2000
+  - rule_id: check_particulate_zinc
+    applies_to: "Zinc-bearing particulate and actual mix and mill coverage"
+    rule: "Require identified measured zinc as Zn in the declared particulate fraction, at the actual outer boundary under matched controls, covering only verified cohort operations. Verify shared and separate outlet coverage, method and detection limits, preserve the compound-identity gap and check reconciliation with bulk particulate observations. An input material, total metals result or whole-train concentration does not by itself establish an applicable particulate zinc exchange or a ZnO emission."
+    source_ids:
+      - us-epa-rubber-processing-2008
+      - us-epa-method-29
+  - rule_id: check_model_use
+    applies_to: "Candidate data package and linked goods model"
+    rule: "Validate unique reference identity, route-compatible links and the once-only integration of processing burdens and customer material supply. Report input evidence, checks performed, skipped checks and completeness. Flag unresolved UUID, measurement or applicability evidence before production use."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - eu-ef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset after verification of exchanges and suitability for the receiving study"
+  downstream_use: "Model the toll compounding step in a customer-owned, non-tyre SBR compound chain."
+  allowed_use: "Apply workshop conversion burdens to the same contract, grade, form, route and release boundary when compatible with period, meter coverage and external treatment. Link upstream customer material supply and subsequent processing by the declared integration convention."
+  excluded_use: "Own-account compound, tyre and retreading orders, curing or manufacture of finished goods, and full compound product footprint without background links and subsequent stages as relevant."
+  required_metadata: "Workshop, line, geography, cohort period, title and fee evidence, grade and release ID, lot records, acceptance criteria, state and form, net weight basis, meters, sharing drivers, residual fate and downstream boundary."
+  required_quality_disclosure: "Unverified exchanges, qualified and omitted operations, metered and estimated quantities, support for any missing values, unexplained differences, allocation sensitivity, treatment routes and dataset compatibility. No generic quantitative range for the selected route is established."
+  update_trigger: "Change in title or fee model, specification or compound form, routes or gate, weighing method, shared utilities or residual destinations, or discovery of material errors and previously incomplete evidence."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025. [Division 88](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473), [88511 and 88512](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=479), [36220](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=176), [83442](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=427)."
+    used_for: "Ownership and service fee basis, separation of tyre manufacturing, other rubber manufacturing and stand-alone physical-property testing services, and unvulcanized compounded rubber as goods."
+  - id: "unsd-isic4-2219"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 2219, Manufacture of other rubber products](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2219)"
+    used_for: "Explicit inclusion of unvulcanized sheet and strip, and earlier CPC service and physical-product correspondence."
+  - id: "rbx-mixing-s1-2002"
+    type: "literature"
+    reference: "[RBX Corporation, Form S-1, 12 February 2002, The Mixing Group, pp. 29–30](https://www.sec.gov/Archives/edgar/data/1010141/000095013002000803/ds1.txt)"
+    used_for: "Primary disclosure of actual customer-supply fee arrangements, distinction from operator-supplied material pricing, weighing through release of uncured sheet or strip, and non-tyre end uses."
+  - id: "chemindo-toll-mixing"
+    type: "literature"
+    reference: "[PT Chemindo Interbuana, Rubber Compounds and Toll Mixing, FAQ 03–04](https://chemindo.com/manufacturing/rubber-compounding/)"
+    used_for: "Current provision of toll mixing and project-specific material supply arrangements."
+  - id: "goodyear-rubber-mixing"
+    type: "literature"
+    reference: "[Goodyear Rubber, Custom Rubber Mixing Services](https://www.goodyearrubber.com/core-solutions/mixing-services/)"
+    used_for: "Industrial SBR mixing, internal and open mill options, stand-alone sheets or strips and non-tyre applications."
+  - id: "us-epa-rubber-processing-2008"
+    type: "official_guidance"
+    reference: "[US EPA, Emission Factor Documentation for AP-42 Section 4.12, §§1.3, 3.1.1, 4.1.1 and 4.1.2](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RGEV.TXT)"
+    used_for: "The source tests identify zinc among metal analytes and distinguish an integrated mixer/drop-mill train from a physically separate mill. Neither the exact outlet compound nor a transferable factor for this grade is established."
+  - id: "us-epa-method-29"
+    type: "official_guidance"
+    reference: "[US EPA, Method 29, §§ 1–2, 11.1 and 12.6](https://www.epa.gov/sites/default/files/2017-08/documents/method_29.pdf)"
+    used_for: "Stationary-source zinc analysis with separate sampling-train fractions and blank correction. Elemental zinc mass reporting does not establish a zinc compound."
+  - id: "us-epa-rubber-tri-2000"
+    type: "official_guidance"
+    reference: "[US EPA, EPCRA Section 313 Reporting Guidance for Rubber and Plastics Manufacturing, 2000, Ch. 4](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1001V6L.TXT)"
+    used_for: "Capture and routing of dust and actual released particulate and waste management quantities. No factors or regulatory thresholds are adopted."
+  - id: "eu-ef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, § 4.5](https://environment.ec.europa.eu/document/download/680503dc-5a19-4f6a-bb92-84d9bfc8f312_en?filename=Annexes+1+to+2.pdf)"
+    used_for: "Subdivision, allocation using evidenced physical relationships and consistent inventory documentation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3ac4cacce859d6bf11063bd382afe7b4778933dbb49966311ec73dc52c41ed4c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6601"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6601
+          line: 58
+          column: 1
+        end:
+          offset: 9677
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented transfer into workshop custody of identifiable customer-owned formulation materials. Record grade or material identity, lot, quantity, title and receiving site and date. |\n| starting_condition_role | Customer technosphere materials at workshop receipt. Custody and transformation occur under the fee-only order while title remains with the customer. |\n| product_classification_scope | Non-tyre SBR compound sheet conditioned and accepted in the uncured state, before post-release packing, dispatch, molding or curing. |\n| recursive_input_rule | Internal retries and returned in-process compound carry their original lot identity and accumulated processing. Cross-order or cross-owner reuse is outside the route. Any externally produced qualifying input needs its own evidenced upstream origin and one explicit connection. |\n| upstream_dataset_requirement | Track customer materials even when the service dataset carries only conversion burdens. When building the combined product model, attach each material's upstream supply and inbound leg once, on the customer side or through the linked workshop receipt, using a single documented convention. Link workshop utilities and external waste treatment through the actual suppliers and destinations. |\n| disclosure | Declare exclusions, auxiliary coverage, upstream links or references held by the customer, gate, quality decisions, evidence for conditional exchanges, and unresolved identities or quantities. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_custody_gate` | Receipt and release | Match the job contract and separate service charge to receipt lot, work order, accepted quantity, named customer and documented availability for collection at first quality release. Include receipt, staging, batch mixing and rework, rolling, cooling, final preparation, release testing and attributable pre-release support. | unsd-cpc3-notes-2025, rbx-mixing-s1-2002, us-epa-rubber-processing-2008 |\n| `customer_material_attribution` | Product integration | Keep all measured customer material quantities in the physical ledger. For a conversion-only service inventory, hold background burdens of customer materials in the customer product model. Recombine conversion and customer burdens once. Carry actual included residual treatment and process releases in the conversion inventory even when customer materials have a separate upstream accounting path. | unsd-cpc3-notes-2025, eu-ef-2021 |\n| `trace_liabilities` | Residuals and controls | Follow residuals to the last applicable workshop transfer or actual environmental release. Track internal rework in the lot ledger. Keep captured and removed dust, externally transferred wastewater and air released after control separate. If an otherwise excluded operation shares meters or controls, separate its contribution or flag inventory incompleteness. | us-epa-rubber-processing-2008, us-epa-rubber-tri-2000, eu-ef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 79
+          text: "# Toll compounding of customer-owned materials into uncured non-tyre SBR sheet"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6601
+              line: 58
+              column: 1
+            end:
+              offset: 6622
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20184"
+      family: "allocation"
+      span:
+        start:
+          offset: 20184
+          line: 298
+          column: 1
+        end:
+          offset: 22713
+          line: 307
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_batch_assignment` | Ingredients, line energy and service operations | Subdivide at the order, lot and stage where the records allow it. Assign material by weighed issues and removals. Assign metered loads to the actual occupied intervals for all related mixing passes, milling, cooling, attributable start-up, changeovers, local extraction and quality control. Include failed attempts and repasses on the same customer order. | eu-ef-2021, rbx-mixing-s1-2002, us-epa-rubber-processing-2008 |\n| `shared_process_assignment` | Indivisible utilities and shared controls | Split a shared meter or control load using a driver evidenced for that resource. Use measured load integrated over occupied time for an electrical mixer share or load-dependent extraction. Use measured branch-flow volume or a measured heat removal basis, as appropriate, for common cooling services. Use operating time alone only where measured demand is comparable across the relevant equipment states. Include all users of the pool, reconcile total shares and compare a supported alternative when uncertainty is material. An unknown material share leaves the result incomplete. | eu-ef-2021, us-epa-rubber-processing-2008 |\n| `accepted_gate_and_transfer` | Service and physical customer outputs | Use the net accepted mass to scale the service. Use the separate compound row to track the customer's material transfer. Both refer to the same release event and represent one conversion function. Assign returns of unused customer stock and documented waste to their own physical fates and prohibit automatic coproduct partition or credits for those transfers. An independently usable output outside the declared service needs separately reviewed functional and allocation treatment. | unsd-cpc3-notes-2025, rbx-mixing-s1-2002, eu-ef-2021 |\n| `unsuccessful_orders` | Failed and held work | Retain failed attempts and their attributable operations even when nothing passes on a first run. Carry unresolved held material and its cumulative burdens to the final disposition. Record terminally failed orders and associated burdens. If a declared representative service cohort pools failures, use evidence of comparable grade, form, specification and routing, retain the zero accepted mass of each failed order and disclose the pooling. An isolated zero-output order cannot produce a per-kg service dataset. | eu-ef-2021, rbx-mixing-s1-2002 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 79
+          text: "# Toll compounding of customer-owned materials into uncured non-tyre SBR sheet"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20184
+              line: 298
+              column: 1
+            end:
+              offset: 20224
+              line: 298
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35878"
+      family: "validation"
+      span:
+        start:
+          offset: 35878
+          line: 341
+          column: 1
+        end:
+          offset: 38672
+          line: 352
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_applicability` | Order and boundary | Fail applicability if customer title, separate fee, non-tyre use, single approved grade/form, uncured status or in-scope gate cannot be evidenced. Flag mixed ownership, sold goods, finished article production and unqualified scope extensions. | unsd-cpc3-notes-2025, unsd-isic4-2219, rbx-mixing-s1-2002 |\n| `check_reference_and_genealogy` | Reference mass and lot records | Check the link to the single service flow, the kg property basis, first effective release uniqueness and calibrated net mass. Reconcile the physical return to the same release and trace all counted input lots, rework, holds and terminal failures. A duplicate released portion or non-positive A fails the reference check. | rbx-mixing-s1-2002, eu-ef-2021 |\n| `check_cohort_and_meters` | Amounts, material closure and allocation | Match denominators and material and utility numerators to the declared cohort. Report evidence, allocation coverage and deviations from the site-justified closure criterion. Flag missing or incompatible meter windows, duplicated allocations or unsupported conversions. Keep results requiring unresolved measurement evidence incomplete. | eu-ef-2021, us-epa-rubber-processing-2008 |\n| `check_waste_and_air` | Residuals, treatment and direct releases | Verify named residuals against actual measurements and fates, association to the cohort and receiving routes. Check the distinction between captured dust, residual treatment and emitted particulate. Reject assigning both an external treatment transfer and the receiver's emissions to the workshop. | us-epa-rubber-processing-2008, us-epa-rubber-tri-2000 |\n| check_particulate_zinc | Zinc-bearing particulate and actual mix and mill coverage | Require identified measured zinc as Zn in the declared particulate fraction, at the actual outer boundary under matched controls, covering only verified cohort operations. Verify shared and separate outlet coverage, method and detection limits, preserve the compound-identity gap and check reconciliation with bulk particulate observations. An input material, total metals result or whole-train concentration does not by itself establish an applicable particulate zinc exchange or a ZnO emission. | us-epa-rubber-processing-2008, us-epa-method-29 |\n| `check_model_use` | Candidate data package and linked goods model | Validate unique reference identity, route-compatible links and the once-only integration of processing burdens and customer material supply. Report input evidence, checks performed, skipped checks and completeness. Flag unresolved UUID, measurement or applicability evidence before production use. | unsd-cpc3-notes-2025, eu-ef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 79
+          text: "# Toll compounding of customer-owned materials into uncured non-tyre SBR sheet"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35878
+              line: 341
+              column: 1
+            end:
+              offset: 35900
+              line: 341
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_custody_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 8256
+          line: 73
+          column: 1
+        end:
+          offset: 8702
+          line: 73
+          column: 447
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "customer_material_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 8703
+          line: 74
+          column: 1
+        end:
+          offset: 9195
+          line: 74
+          column: 493
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "trace_liabilities"
+      identity_kind: "explicit"
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 9196
+          line: 75
+          column: 1
+        end:
+          offset: 9675
+          line: 75
+          column: 480
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_batch_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_20184"
+      source_span:
+        start:
+          offset: 20297
+          line: 302
+          column: 1
+        end:
+          offset: 20798
+          line: 302
+          column: 502
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_process_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_20184"
+      source_span:
+        start:
+          offset: 20799
+          line: 303
+          column: 1
+        end:
+          offset: 21500
+          line: 303
+          column: 702
+    - pointer: "/allocation_rules/2"
+      rule_id: "accepted_gate_and_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_20184"
+      source_span:
+        start:
+          offset: 21501
+          line: 304
+          column: 1
+        end:
+          offset: 22114
+          line: 304
+          column: 614
+    - pointer: "/allocation_rules/3"
+      rule_id: "unsuccessful_orders"
+      identity_kind: "explicit"
+      unit_id: "normative_20184"
+      source_span:
+        start:
+          offset: 22115
+          line: 305
+          column: 1
+        end:
+          offset: 22711
+          line: 305
+          column: 597
+    - pointer: "/validation_rules/0"
+      rule_id: "check_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 35973
+          line: 345
+          column: 1
+        end:
+          offset: 36324
+          line: 345
+          column: 352
+    - pointer: "/validation_rules/1"
+      rule_id: "check_reference_and_genealogy"
+      identity_kind: "explicit"
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 36325
+          line: 346
+          column: 1
+        end:
+          offset: 36749
+          line: 346
+          column: 425
+    - pointer: "/validation_rules/2"
+      rule_id: "check_cohort_and_meters"
+      identity_kind: "explicit"
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 36750
+          line: 347
+          column: 1
+        end:
+          offset: 37204
+          line: 347
+          column: 455
+    - pointer: "/validation_rules/3"
+      rule_id: "check_waste_and_air"
+      identity_kind: "explicit"
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 37205
+          line: 348
+          column: 1
+        end:
+          offset: 37629
+          line: 348
+          column: 425
+    - pointer: "/validation_rules/4"
+      rule_id: "check_particulate_zinc"
+      identity_kind: "explicit"
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 37630
+          line: 349
+          column: 1
+        end:
+          offset: 38265
+          line: 349
+          column: 636
+    - pointer: "/validation_rules/5"
+      rule_id: "check_model_use"
+      identity_kind: "explicit"
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 38266
+          line: 350
+          column: 1
+        end:
+          offset: 38670
+          line: 350
+          column: 405
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 6601
+          line: 58
+          column: 1
+        end:
+          offset: 6622
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 6650
+          line: 62
+          column: 1
+        end:
+          offset: 8183
+          line: 69
+          column: 210
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20184"
+      source_span:
+        start:
+          offset: 20184
+          line: 298
+          column: 1
+        end:
+          offset: 20224
+          line: 298
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35878"
+      source_span:
+        start:
+          offset: 35878
+          line: 341
+          column: 1
+        end:
+          offset: 35900
+          line: 341
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3ac4cacce859d6bf11063bd382afe7b4778933dbb49966311ec73dc52c41ed4c"
+  generated_content_sha256: "sha256:c944a605471f3967a1a652b8f3e1cfd397ddf166da46eb6b79c9222aa379d117"

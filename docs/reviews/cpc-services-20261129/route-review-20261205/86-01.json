@@ -1,0 +1,332 @@
+[
+  {
+    "code": "86111",
+    "route": "Contract cleaning and stationary direct-fired pipeline-natural-gas drying of already-shelled customer maize at one service site, from lot receipt to accepted bulk dispatch. Food and feed acceptance cohorts separate.",
+    "keyInputs": "maize_wet_intake custody, pipeline_natural_gas LHV and grid_electricity. No crop production, own-product grain procurement or off-site lorry fuel under the service-only gate.",
+    "auxiliaries": "Fan/handling/screen/cooling/dust control electrical loads and burner warm-up or restart covered. Bulk return excludes packaging by route; justify applicable maintenance/consumables by equipment records and cut-off.",
+    "wastes": "maize_screenings, maize_collected_dust and maize_rejected_grain have measured treatment fates. Captured dust merged with screenings counted only once; saleable feed residue exits this allocation route.",
+    "directEmissions": "maize_evaporated_water and maize_fugitive_particulate cover grain water and escaped grain material, including vented points. Six dryer gases cover CO₂, CH₄, N₂O, NOₓ, CO and SO₂. Conditional direct-fired dryer organic releases and burner-derived PM are not specifically screened or distinguished from grain material in dry-matter closure.",
+    "collectionCalculation": "cp_lot_custody/cp_utility_reconciliation/cp_material_disposition/cp_air_release, grain_components and dry_and_water_closure correctly join wet mass, wet-basis moisture and treatment. emission_basis uses actual control and retained gas factor basis. Divide closed campaign emissions and failed-run burdens by accepted dispatched kg D. EN/ZH and projection 16 flow IDs align.",
+    "sources": [
+      {
+        "id": "epa-ap42-grain-elevators",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s0909-1.pdf",
+        "locator": "§§9.9.1.2–9.9.1.3 and Table 9.9.1-1, especially dryer and cleaner entries",
+        "judgment": "Identifies possible VOC and combustion releases from direct-fired dryers without quantitative data, plus separate vented/escaped grain PM and equipment-specific control bases."
+      },
+      {
+        "id": "epa-ap42-natural-gas",
+        "url": "https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf",
+        "locator": "§1.4.3 and Table 1.4-2 notes on filterable and condensable PM",
+        "judgment": "Supports screening gas-combustion PM and organic constituents. Boiler/furnace factors cannot be assigned to the direct-fired maize dryer without representativeness evidence."
+      },
+      {
+        "id": "nch-61-maize-shrink",
+        "url": "https://www.extension.purdue.edu/extmedia/nch/nch-61.html",
+        "locator": "Calculation of water shrink; comparison to handling loss/pencil shrink",
+        "judgment": "Supports wet/dry component ledger and exclusion of commercial shrink discounts."
+      },
+      {
+        "id": "usda-fgis-corn-grading",
+        "url": "https://www.ams.usda.gov/sites/default/files/media/Book2.pdf",
+        "locator": "Book II, Chapter 4, Corn grade and sample/measurement procedures",
+        "judgment": "Applicable evidence for moisture and broken corn/foreign material method, not a universal food/feed contract threshold."
+      },
+      {
+        "id": "codex-cxc-51-cereals",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+51-2003%2FCXC_051e.pdf",
+        "locator": "CXC 51-2003 paragraphs 28–37, cited pointer",
+        "judgment": "Cited proxy redirected to Codex homepage; those paragraphs were not verified through this link."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Stationary direct-fired route and main flows are well framed, but AP-42 explicitly identifies organic emissions and fuel-derived PM as plausible direct releases; the generic additional-flow instruction leaves burner PM versus grain-balance attribution and organic speciation operationally ambiguous.",
+    "proposedChanges": [
+      "In cp_air_release, emission_basis and check_emissions_and_treatment, require a conditional screen for dryer/burner VOC species and filterable/condensable PM with measurement or route-matched factors. Create atomic species/particle flows only where supported and expose unquantified coverage.",
+      "Make the stack-versus-fugitive release ledger explicit and separate combustion PM from maize_fugitive_particulate dry-matter closure. Where only mixed exhaust is measured, retain the observed total and the unresolved grain-versus-combustion partition instead of counting it twice or treating it all as grain."
+    ],
+    "evidenceGaps": [
+      "Actual burner design, gas composition, site point-specific PM/VOC evidence and size definitions are required. The section 9.9.1 dryer source gives no VOC estimate.",
+      "Codex proxy fails to deliver the cited text."
+    ]
+  },
+  {
+    "code": "86113",
+    "route": "Full fee-contracted rain-fed winter feed barley operation on existing mineral land, farmer retains risk and crop, from field handover/mobilization to accepted net wet grain at first farm handoff. Drying, separate services, new land conversion and irrigation excluded.",
+    "keyInputs": "arable_occupation, barley_seed_sown, ammonium_nitrate_input, urea_input, calcitic_lime_input and farmyard_manure_input conditional on actual use, and diesel_input; N forms, returned residues and grain/straw custody distinguish physical and service quantities.",
+    "auxiliaries": "operational_mains_water for actual spray water, prothioconazole_formulation as documented formulation. Machinery support/duty captured generally; no fixed irrigation or off-farm grain haul. Treat machinery DEF and maintenance inputs as conditional by telemetry/stock and gate.",
+    "wastes": "pesticide_hdpe_waste and rejected_barley to evidenced treatment; cp_field_activity logs spills and rinsate/other products are individually conditional. Removed usable straw is a distinct custody/co-material path; retained straw and measured harvest losses stay in the field ledger.",
+    "directEmissions": "Soil N₂O direct/deposition/leaching, NH₃, speciated water nitrate/orthophosphate, active-ingredient release and independent lime/urea CO₂ accounted for. diesel_fossil_co2, diesel_methane, diesel_n2o established; equipment NOₓ/CO/PM and applicable sulfur/control releases not specifically provided for. Verified mixed carbon origin should not be one fossil entry.",
+    "collectionCalculation": "cp_machine_activity separates fuel use/spill and shared shifts but fuel_and_exhaust needs an explicit burned vs upstream input definition and road mobilisation versus nonroad activity. cp_soil_and_fate with soil_n2o_accounting and site_fate_compound_basis correctly requires observed species/compartment and 44/28 only for N₂O-N. season_normalization joins included failure and repeats to positive accepted as-received A. All 26 EN/ZH flow IDs occur in projection; generated grouping puts product input before land occupation.",
+    "sources": [
+      {
+        "id": "ipcc-soils-2019",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf",
+        "locator": "§11.2 Eqs. 11.1, 11.6, 11.8–11.11; §§11.3–11.4",
+        "judgment": "Official EFDB copy verified after cited www link failed. Applies to N source/activity, returned residues, relevant mineral-soil carbon loss, indirect pathways by hydrological applicability and separate lime/urea CO₂. Does not establish chemical species in field runoff."
+      },
+      {
+        "id": "ipcc-mobile-2006",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "locator": "§§3.2.1, 3.3.1 and Table 3.3.1",
+        "judgment": "Official EFDB document distinguishes road from nonroad, agricultural diesel GHG basis, technology and source-coverage limits."
+      },
+      {
+        "id": "fas-contract-farming",
+        "url": "https://www.fas.scot/article/contract-farming-agreements-explained/",
+        "locator": "Opening and Key Elements",
+        "judgment": "Supports whole operation and farmer retention of risk rather than individual machinery hire; does not establish particular inputs."
+      },
+      {
+        "id": "epa-nonroad-supplement",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+        "locator": "§§2–3 emission factors and Tier 4 adjustments",
+        "judgment": "Potential supplemental primary source for equipment criteria exhaust factors only with applicability to actual agricultural engine/power/duty."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Core field chemistry is present, but a full-season diesel route with actual mobilisation needs machinery source and pollutant coverage beyond its three GHG cards. Existing mineral land does not itself rule out a documented management-driven soil organic carbon loss.",
+    "proposedChanges": [
+      "In cp_machine_activity/fuel_and_exhaust and verify_emissions split represented road mobilisation from field engines, match engine class/technology/duty, use actual burn for exhaust and count attributed fuel supply including evidenced unburned loss once. Add conditional atomic biogenic CO₂, CO, NOₓ, exhaust PM and other applicable sulfur/aftertreatment flows, or explicitly flag gaps with supported absence evidence.",
+      "Make soils carbon loss screen conditional on documented management change; distinguish affected CO₂ stock change and associated mineralised N from lime/urea and use compatible method, or record justification for no applicable change."
+    ],
+    "evidenceGaps": [
+      "Actual machine engine data, fuel blend, controls, trip method/coverage and source-matched non-GHG factors or measurements.",
+      "Field/rotation and soil C history for any stock-change claim. Formulation-to-compartment and any separately identified nutrient species need local fate evidence."
+    ]
+  },
+  {
+    "code": "86119",
+    "route": "Contract self-propelled diesel combine harvesting of standing conventional shelled grain maize from attributed mobilization and field acceptance to grower custody at field-edge unloading. Separate provider haul after gate, field-wide production, drying and stover collection excluded.",
+    "keyInputs": "standing_maize_crop is custody, combine_diesel combines actual grade/blend and activity. Reference only after accepted unload; preserve raw grain net mass and observed moisture.",
+    "auxiliaries": "combine_def conditional on actual SCR system. Engine-driven alternator covered by diesel; external site electricity conditional as distinct measured supply. cp_machine_activity already explicitly distinguishes a low-loader's road activity.",
+    "wastes": "cp_field_disposition records standing and retained crop, paired baseline losses, field-edge spills and removed/rejected grain. Retention in field is a physical fate, not default waste treatment; actual discarded transfer still needs quantity, recipient and material-specific stream if it occurs.",
+    "directEmissions": "combine_fossil_co2, combine_fossil_ch4, combine_n2o, combine_nox and combine_exhaust_pm25 cover major engine sources. CO, fuel-sulfur SO₂, possible biogenic tailpipe CO₂, and evidenced SCR reagent-derived CO₂ remain unaddressed as specific exchanges. Field dust screened generically.",
+    "collectionCalculation": "cp_grain_release reconciles accepted wet loads before reference-moisture correction D; cp_field_disposition and custody_and_loss_balance distinguish pre-pass from machine losses. cp_machine_activity and cp_air_accounting match fuel/work/duty/controls; fuel_and_exhaust separates upstream; field-edge gate and EN/ZH/projected ten row IDs agree.",
+    "sources": [
+      {
+        "id": "epa-moves-nonroad-2021",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+        "locator": "§§3–8, §9 derivation of CO₂ and SO₂, §11 PM size",
+        "judgment": "Match off-road compression-ignition factors by model, rated power, fuel sulfur, duty and controls. Source explicitly includes CO and SO₂ in addition to NOₓ and exhaust PM."
+      },
+      {
+        "id": "ipcc-mobile-combustion-2006",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "locator": "§3.3.1, Table 3.3.1 and §3.2.1.1 Eq. 3.2.2 (urea carbon method context)",
+        "judgment": "Official EFDB copy supports separate nonroad GHG methods and highlights separate reagent carbon. Road defaults do not apply to combine engines."
+      },
+      {
+        "id": "sdsu-yield-monitor-2019",
+        "url": "https://extension.sdstate.edu/sites/default/files/2019-09/S-0003-50-Corn.pdf",
+        "locator": "Ch. 50 pp. 50-2–50-4, moisture and calibrating yield monitors",
+        "judgment": "Supports paired scale, flow and moisture checks. Comparison moisture does not equal measured unload moisture."
+      },
+      {
+        "id": "isu-combine-loss-2019",
+        "url": "https://crops.extension.iastate.edu/cropnews/2019/09/verifying-combine-adjustments-during-crop-harvest",
+        "locator": "Pre-harvest loss, machine loss and post-pass check discussion",
+        "judgment": "Supports separately observed baseline and harvest loss mechanisms, no default rates transferred."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Operationally strong grain balance and NOₓ/PM model, but long-duration engine use and an explicit DEF input warrant route-specific exhaust and reagent outputs.",
+    "proposedChanges": [
+      "Add conditional CO and SO₂ cards/matched activity and fuel sulfur basis. Specify biogenic carbon split when grade/blend contains biogenic carbon. Tie confirmed DEF consumption to separately evidenced CO₂ from the reagent, and screen other applicable aftertreatment emissions; avoid double counting any measured total.",
+      "Retain low-loader separation and describe full-use supplier versus own direct inventory for its actual legs. Specify supply includes attributable unburned losses once, fuel-based exhaust uses combustion only, and keep spill/reject fates per actual stream."
+    ],
+    "evidenceGaps": [
+      "Obtain machine configuration, fuel blend/sulfur, duty/aftertreatment and CO/SO₂ source applicability. Unload-calibrated moisture measurements and site field dust evidence remain foreground inputs."
+    ]
+  },
+  {
+    "code": "86121",
+    "route": "Paid full daily rearing of separately identifiable customer-owned post-weaning dairy replacements at one declared unit, potentially mixed housing/grazing, till accepted same-animal pre-breeding handback. No breeding, milk, buyback, external vet or animal haul.",
+    "keyInputs": "grass_silage, heifer_compound_feed, grazed_ryegrass of actual forage route, piped_water and well_groundwater separately, grid_electricity and diesel_fuel. Entry and exit animal identity are custody events.",
+    "auxiliaries": "wheat_straw_bedding and grid loads for lights, ventilation, pump and manure/feeding equipment. Include evidenced cleaning/disinfection and rearing-applied inputs and refusals only inside actual contract scope. Land and forage management burdens may enter via matched linked production or direct coverage once.",
+    "wastes": "cattle_slurry_to_treatment, spent_straw_manure_to_treatment, washwater_to_treatment, carcass_to_treatment. Slurry-bound washwater stays in slurry; feed refusal is recorded as intake exclusion but needs actual disposal, manure mix or reuse/return closure when material.",
+    "directEmissions": "enteric_methane_air; manure_methane_air and manure_nitrous_oxide_air distinguish pathways in underlying ledger. Generic nitrogen/water release instruction lacks practical speciation and N balance checks; diesel_carbon_dioxide_air only, despite diesel_fuel for onsite equipment.",
+    "collectionCalculation": "cp_custody and reconcile_animals preserve animal-days and failed/dead closed resources with positive accepted N; cp_feed_bedding retains DM and refusal; cp_fates_emissions and derive_emission_pathways apply animal category, actual system, VS and N and treatment overlap controls. EN/ZH/projection 17 IDs align.",
+    "sources": [
+      {
+        "id": "ipcc-2019-livestock-manure",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch10_Livestock.pdf",
+        "locator": "§§10.2–10.5, Eqs. 10.18a–10.24, 10.25–10.29, Tables 10.21–10.22",
+        "judgment": "Primary source supports heifer category and stage activity, actual manure system, volatilization and water losses and indirect N₂O. Bulk volatilized NH₃+NOₓ as N does not identify either individual exchange."
+      },
+      {
+        "id": "ipcc-2019-managed-soils",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf",
+        "locator": "§11.2 Eqs. 11.1, 11.5, 11.9–11.11",
+        "judgment": "Supports actual N in pasture deposition treated as managed-soil rather than storage, including conditional water pathways."
+      },
+      {
+        "id": "cafre-contract-heifer-rearing-2020",
+        "url": "https://www.cafre.ac.uk/2020/05/19/contract-dairy-heifer-rearing/",
+        "locator": "Rearer responsibilities and agreed return date paragraphs",
+        "judgment": "Verifies daily housing/feed/water/power and contract-based roles. Some examples pass pregnancy and therefore exceed this PCR gate."
+      },
+      {
+        "id": "penn-state-heifer-contracting-2025",
+        "url": "https://extension.psu.edu/dairy-heifer-contracting-fundamentals",
+        "locator": "Types of Contracts and Contract Contents (cited locator)",
+        "judgment": "Publisher page inaccessible in this check; CAFRE corroborates the main provider and intake/return roles independently."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Long-duration manure management and a named diesel input need more than generic screening and a fossil CO₂ card to substantiate foreground coverage.",
+    "proposedChanges": [
+      "Extend cp_fates_emissions/derive_emission_pathways to partition excreted N by pasture, housing, storage and transferred stock and quantify applicable species-specific NH₃ and other supported emissions to their actual media or mark them unresolved. Keep gross volatilized/leached N for indirect N₂O rather than relabel it as NH₃/nitrate. Add conditional collected feed refusal if it leaves as waste, or close its documented in-scope fate.",
+      "Add onsite engine activity/stock/factor method and conditional CH₄, N₂O, CO, NOₓ, particulate and fuel-/control-dependent species including separate fossil/biogenic CO₂ as applicable. Verify actual fuel burn and provider/supply overlap and exclude external animal haul."
+    ],
+    "evidenceGaps": [
+      "Local heifer diet, VS and N, actual enteric and manure pathways, loss speciation/receiving medium, seasonal timing and storage/treatment coverage. Machine and fuel-specific combustion data, and actual handling for cleaning materials and feed refusals."
+    ]
+  },
+  {
+    "code": "86122",
+    "route": "Fixed electric shed, fee for one accepted full-fleece shearing of a retained-title adult sheep between shed-pen hand-in and grower/delegate handback. Dedicated clip classing, packing, scouring, farm operation and inseparable mixed power excluded.",
+    "keyInputs": "grid_electricity for actual stand and attributable associated shed load. Animal and fleece preserved as separate custody ledger quantities.",
+    "auxiliaries": "handpiece_oil, shearing_gear_grease, comb_abrasive/cutter_abrasive and shearing_comb/shearing_cutter cover routine normal tooling; piped_cleaning_water and board_detergent are conditional on observed wet cleanup. cp_materials_cleaning and atomic_and_fate cover other actual materials, including grinding adhesive if verified.",
+    "wastes": "waste_floor_wool, waste_shed_manure, waste_steel_comb, waste_steel_cutter and wastewater_to_sewer conditional on actual receipt. Combined receiver streams recorded once and dry cleanup cannot imply sewer water.",
+    "directEmissions": "Process power is grid; no onsite fuel exchange on the selected route. cp_residual_fate and observe_fates require actual species, medium, measured quantity or compatible factor for material release. Conditional manure holding, direct drain and solid cleanup pathways warrant evidence, not a default background livestock factor.",
+    "collectionCalculation": "cp_job_tally reconciles independent outlet count and preserves incomplete/repeat work; cp_meter_loads and cp_materials_cleaning require one attributable interval/stock inventory; cp_custody_fleece and close_fate_records preserve actual handoff, tare and receiver. 15 EN, ZH and projected row IDs agree.",
+    "sources": [
+      {
+        "id": "australia-ahcwol408-2025",
+        "url": "https://training.gov.au/assets/AHC/AHCWOL408_R1.pdf",
+        "locator": "Elements 1–4, pp. 2–4",
+        "judgment": "Supports wool harvest roles, board and clip workflow and record duties. Technical training scope also includes clip tasks the PCR explicitly separates."
+      },
+      {
+        "id": "australia-ahcwol308-2024",
+        "url": "https://training.gov.au/TrainingComponentFiles/AHC/AHCWOL308_AssessmentRequirements_R1.pdf",
+        "locator": "p. 2, performance and knowledge evidence",
+        "judgment": "Supports facility and equipment upkeep, hygiene and actual waste management; no input/emission factors."
+      },
+      {
+        "id": "awi-shearing-shed-design-2021",
+        "url": "https://www.wool.com/globalassets/wool/people/shearing-sheds-and-sheep-yard-design/gd4394-shearing-shed-design-considerations-manual_6_hr_final.pdf",
+        "locator": "Publisher-indexed pp. 5, 19 and 23; p. 2 contents for pp. 10, 25–30",
+        "judgment": "Direct PDF open failed; publisher-indexed sections confirm pens and manure, separate wool-room activities and equipment guide topics. No measured factors verified."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "Specific fixed grid route, onsite consumables, evidenced separate residues and positive non-default direct-release protocol already cover material aspects. Equipment design examples provide scope and workflow, not quantified effects.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "Actual meter split, sweep/manure/metal/effluent fate, and screening of material releases during any temporary storage remain necessary to implement."
+    ]
+  },
+  {
+    "code": "86129",
+    "route": "Fixed commercial kennel custody, routine care, food/water and onsite exercise for customer-owned dogs over each qualifying local overnight window, through actual authorized handback.",
+    "keyInputs": "grid_electricity, mains_water, dry_dog_food, wet_dog_food. Feed actually supplied by owner or provider reconciled to use, discarded portions and unused returns. No offsite carriage or inseparable outside activities.",
+    "auxiliaries": "kennel_detergent and hypochlorite_solution only for actual products; polyester_kennel_bedding and outsourced_blanket_laundry tracked through service life/dry mass and matched order; in-house wash from metered loads. wet_dog_food requires container tare and actual packaging stream where material.",
+    "wastes": "sewer_wastewater, separate_dog_faeces, dry_kibble_waste, wet_dog_food_waste, discarded_polyester_blanket each with actual observed management. Food packaging or mixed refuse is separately identified where distinguishable. No release is assigned to a receiving water merely from a drain.",
+    "directEmissions": "No direct engine process on stated grid operating profile. verify_residual_routes/cp_residuals require the actual release and receiving medium. Outdoor kennel drainage, onsite waste storage or installed refrigerant leaks require a documented applicability screen when present; no routine direct factor justified by Defra.",
+    "collectionCalculation": "cp_dog_night aligns custody, actual overnight occupancy, handback and unique positive N. cp_site_meters distinguishes active equipment, standing vacancy and shared zones. cp_supplies/ cp_bedding and cp_residuals conserve feed, cloth and wastewater/treatment fate. normalize_boarding keeps unsuccessful in-scope workload in numerator. 14 bilingual and projected flow IDs agree.",
+    "sources": [
+      {
+        "id": "defra-dog-kennel-boarding-2026",
+        "url": "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/dog-kennel-boarding-licensing-statutory-guidance-for-local-authorities",
+        "locator": "Part A §§5.5–5.12, 6.3–6.6 and 9.5; Part B §§7.3–7.6 and 9.1",
+        "judgment": "Confirms operational cleaning, feed, water, excreta segregation/disposal, bedding and individual dog records. England-specific obligations are evidence of possible workflows, not generalized requirements, quantities or treatment routes."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "The narrowly bounded electric and mains-water profile covers its repeatable outputs and contains explicit residual, packaging and verified-direct-release provisions. The actual pathway/measurement choice stays with each site.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "Actual sewer/outdoor drainage and collected excreta fate, packaging and bedding identity, observed lifetime and meter shares must be demonstrated at implementation. Onsite refrigerant or other releases only if equipment and occurrence are evidenced."
+    ]
+  },
+  {
+    "code": "86131",
+    "route": "Retrospective paid whole-unit operation on an existing wildlife resource controlled by another party, for commercial human-food supply through independently accepted first net receiver mass. Excludes population management, recreational support, rights purchase and post-acceptance logistics/processing.",
+    "keyInputs": "petroleum_diesel for operator fuel and evidenced within-gate logistics, grid_electricity and mains_water conditional on measured attributable use. Starting fauna is contextual; separate carcass custody and service consideration.",
+    "auxiliaries": "cp_aggregate_resources covers documented subcontract and other materials generically. Pre-acceptance refrigeration/handling and hygiene may apply but lack explicit separate electricity, outsourced cold transport and water/fate overlap tests.",
+    "wastes": "rejected_carcass_waste to evidenced treatment as distinct from accepted_carcass_custody. cp_custody_and_fate captures diversions/stock; any in-gate washwater or other product/waste needs identity and receiving disposition if supported.",
+    "directEmissions": "co2_fossil_air only. The included diesel route lacks fuel-source separation and operational CH₄ and N₂O methods, criteria-pollutant screen and separate evidenced biogenic fraction.",
+    "collectionCalculation": "cp_contract_closeout/cp_receiver_mass establish distinct service settlement and positive first net mass Q. normalize_observation retains corrective and unsuccessful work, and reconcile_custody uses state-matched accepted/rejected/diverted/pending mass. cp_aggregate_resources is generic and fuel issue/use/factor columns are insufficiently specific. Seven bilingual and projected row IDs agree.",
+    "sources": [
+      {
+        "id": "namibia-game-payment-2010",
+        "url": "https://the-eis.com/elibrary/sites/default/files/downloads/literature/Guidelines%20for%20the%20harvesting%20of%20game%20for%20meat%20export.pdf#page=23",
+        "locator": "§§2.3–2.4, printed pp. 15–17; indexed p. 17 payment procedures",
+        "judgment": "Verified separate service and resource payments and distinct receiver in documented historical practice. Direct web open failed, but indexed publisher pages and PDF content type were available."
+      },
+      {
+        "id": "namibia-game-value-chain",
+        "url": "https://mit.gov.na/documents/41692/64347/Game%2BMeat_Strategies_Web.pdf/6d135994-e74f-2e01-2a27-6d236e94cff0?download=true&t=1600687407555#page=19",
+        "locator": "Indexed p. 19, contract roles in value chain",
+        "judgment": "Ministry document identifies teams contracted by food handlers. Direct fetch timed out; indexed page verified commercial role, not any current quantity or eligibility."
+      },
+      {
+        "id": "victoria-game-receipt",
+        "url": "https://djsir.vic.gov.au/game-hunting/processing-of-wild-deer",
+        "locator": "Commercial harvest heading, receiver roles and alternate destinations",
+        "judgment": "Corroborates distinct authority, operator, food facility and non-food receiving paths as jurisdictional examples."
+      },
+      {
+        "id": "mobile-primary-supplement",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "locator": "§§3.2 and 3.3 direct GHG source categories",
+        "judgment": "A suitable methodological source for road/nonroad distinction, actual fuel and CH₄/N₂O activity basis after route verification. EU PEF alone does not specify these quantities."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Contract and first receiver evidence justify the scoped service, but direct emissions handling for explicitly included diesel and pre-receipt logistics is materially incomplete.",
+    "proposedChanges": [
+      "Within cp_aggregate_resources add aggregate-only fuel/vehicle/equipment strata, stock reconciliation distinguishing burn from supply losses, paired provider boundary, and conditional measured/factor rules for fossil and biogenic CO₂, CH₄, N₂O and applicable CO, NOₓ, PM or sulfur releases. Keep service-operation details out of public evidence.",
+      "Screen actual pre-receipt cold-chain equipment/provider coverage and cleanup water fate, and link only the aggregate utility, refrigerant and applicable waste/effluent exchanges supported by the closed contract records."
+    ],
+    "evidenceGaps": [
+      "Matched closed-cohort transport fuel, asset category and factor records. Evidence of attributable power, refrigeration and cleaning water/effluent if within the receiver gate. No default ecological effects."
+    ]
+  },
+  {
+    "code": "86132",
+    "route": "Retrospective authority-commissioned paid wildlife population-management support on one existing forest block through first acceptance of its closed block-period report. Distinct from a full commercial food-supply operating unit even if physical outputs have a separate receiver.",
+    "keyInputs": "road_diesel and road_petrol for actual provider travel; grid_electricity for measured attributable loads. Purchased transport/durable asset shares and later providers only with matched accounting information.",
+    "auxiliaries": "cp_utilities_assets uses metered shares and documented lifetime usage for attributable vehicle/equipment production if material. Custody is a separate physical ledger. Existing forest stocks and unrelated silviculture are outside the gate.",
+    "wastes": "custody_and_fate/cp_custody reconcile retained, eligible receipt, rejection and actual alternate destination. Separate waste exchange required on verified treatment only; no default disposal or co-product credit.",
+    "directEmissions": "fossil_co2_air and derive_fossil_co2 are the only direct flows/formula. Road petrol/diesel need burn versus supply quantity, blend origin, CH₄/N₂O, and applicable vehicle/fuel-dependent exhaust pollutant screening. Existing fuel-or-provider split is a valid basis to retain.",
+    "collectionCalculation": "cp_order_closure and cp_cohort_use deduplicate authorization and rework, preserve failed eligible effort, and normalize by positive accepted block-period N. cp_travel_fuel has aggregate distance/issues and provider scope but does not establish burn basis, model-year/control/factor applicability or unburned fate. Five bilingual and projected row IDs agree.",
+    "sources": [
+      {
+        "id": "pcs-fls-773077",
+        "url": "https://www.publiccontractsscotland.gov.uk/Contracts/Contracts_View.aspx?id=773077",
+        "locator": "Contract Details, contract ID 773077 and linked notice JUL510930",
+        "judgment": "Direct open inaccessible; publisher-indexed record and linked official notice substantiate separately commissioned services. They do not show a completed programme's acceptance or travel data."
+      },
+      {
+        "id": "fls-procurement-2023-24",
+        "url": "https://forestryandland.gov.scot/media/xdwcaiuc/fls-annual-procurement-report-2023-24.pdf",
+        "locator": "Annex 2, §(vi), PDF p. 34",
+        "judgment": "Documents distinct downstream accepted and rejected material. Aggregate proportions cannot determine a particular cohort's class, fate or inventory."
+      },
+      {
+        "id": "ghgp-product-standard",
+        "url": "https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf",
+        "locator": "§7.2 and chapters 8–9",
+        "judgment": "Supports performance of attributable accounting and separation of provider coverage, not factor selection."
+      },
+      {
+        "id": "epa-mobile-supplement",
+        "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+        "locator": "§§2–4 and Eq. 4",
+        "judgment": "Supports matching mobile CO₂ to fuel burned and on-road CH₄/N₂O to actual road vehicle class, model year, fuel and distance."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The procured-service and custody boundaries are explicit. The direct combustion inventory covers only one substance despite two concrete roadway fuel inputs.",
+    "proposedChanges": [
+      "Extend cp_travel_fuel and derive_fossil_co2 into compatible fuel/activity/source rules for fossil and evidenced biogenic CO₂, CH₄ and N₂O. Add applicable road exhaust pollutants with measured or matched control/fuel/time/vehicle factors. Treat unidentified route coverage as unresolved and retain only aggregate anonymized evidence.",
+      "Measure or reconcile actual fuel burned separately from upstream supply (burn plus documented attributable loss counted once). Keep evidenced loss fates, shared-use denominator, paid supplier gate and exclusive treatment explicit. Fully represented external vehicle operation and supply replace direct links only for legs and stages covered."
+    ],
+    "evidenceGaps": [
+      "Order-level closed aggregate activity, actual fuel grade/blend, vehicle class/year/control and fuel/provider boundaries. Authorized receiver/type/fate and any applicable material waste must be evidenced for each matched cohort."
+    ]
+  }
+]

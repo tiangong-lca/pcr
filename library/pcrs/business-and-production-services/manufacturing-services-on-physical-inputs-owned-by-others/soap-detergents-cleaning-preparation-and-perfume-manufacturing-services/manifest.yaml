@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.soap-detergents-cleaning-preparation-and-perfume-manufacturing-services
 title:
-  en-US: "Soap, detergents, cleaning preparation and perfume manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll manufacture of household liquid laundry detergent"
+  zh-CN: "家用液体洗衣剂委托加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,66 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88426"
     title: "Soap, detergents, cleaning preparation and perfume manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: "Paid blending of previously manufactured customer-owned principal physical inputs into a single grade of non-disinfectant household liquid laundry detergent, with primary packing only under the same conversion order. See the canonical classification mapping for any accepted relation and its decision evidence."
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  native_physical_transfer_limitations: "The verified Liquid Detergent Product flow identifies the physical customer-owned liquid only. The factory service, grade, release condition, ownership, package, process route, provider and quality or performance are separate evidence requirements. The native naming metadata does not support using a powder, a cleaning service or a performance claim."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: principal_base
+        reason_code: lookup_unavailable
+        explanation: The particular customer-owned liquid base depends on actual preparation identity and receipt condition.
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: Compatible electricity identity depends on the actual grid supply point and provider.
+      - row_id: service_water
+        reason_code: lookup_unavailable
+        explanation: Compatible process water identity depends on the actual supply and factory inlet boundary.
+      - row_id: primary_bottle_body
+        reason_code: lookup_unavailable
+        explanation: Compatible bottle body identity depends on material and pack specification of the eligible order.
+      - row_id: primary_bottle_cap
+        reason_code: lookup_unavailable
+        explanation: Compatible bottle cap identity depends on material and pack specification of the eligible order.
+      - row_id: laundry_detergent_toll_service
+        reason_code: lookup_unavailable
+        explanation: No compatible native product flow was verified for the paid factory conversion service measured in first released net liquid mass.
+      - row_id: unused_base_return
+        reason_code: lookup_unavailable
+        explanation: Compatible identity for returned unused base depends on actual material and its status on return.
+      - row_id: reject_liquid_return
+        reason_code: lookup_unavailable
+        explanation: A compatible off-grade material product flow requires the actual retained grade condition and verified non-waste disposition.
+      - row_id: discarded_detergent_liquid
+        reason_code: lookup_unavailable
+        explanation: A compatible waste flow depends on actual rejected liquid condition and receiving treatment.
+      - row_id: discarded_bottle_body
+        reason_code: lookup_unavailable
+        explanation: A compatible bottle waste flow requires material identity and actual waste destination.
+      - row_id: transferred_cleanout_liquid
+        reason_code: lookup_unavailable
+        explanation: A compatible wastewater transfer depends on actual effluent characteristics, receiving treatment and boundary.
+  evidence_limits:
+    - "The issuer establishes actual fee-only customer-supplied liquid laundry detergent processing but leaves complete customer title, eligible grade and input condition, exact conversion and packing scope, and measured first factory release to order and lot evidence."
+    - "No transferable foreground quantities or ranges, direct outlet inventory or site/provider bindings are established. Unresolved exchanges have no formal protocol links. Independent scientific and translation review remain pending."

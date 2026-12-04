@@ -1,0 +1,59 @@
+{
+  "code": "87154",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "7fc06c4e56c553dd8e427db6760a7d45739acc95",
+  "directory": "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments",
+  "sha256": {
+    "manifest.yaml": "7e96923f11b80e322321e87adf9e29304a2eee90fed5a229fb2cc84cd44c9040",
+    "pcr.en-US.md": "e52a8a0e68e3c42ea6b44cc1a20babbbec5c4a39bed1cd6ee5be120c4a95e153",
+    "pcr.zh-CN.md": "be538328cf82477c7fa0b4bde1485273d5ce5bd0f099668026451894c5fa3b3a",
+    "structured.yaml": "d9a610eeda10e0710d3377b4c83b200165e75023a7ebf0ef0a010676ae1356b4"
+  },
+  "changes": [
+    "Existing solution input is mass of the actual lot or documented solution-volume conversion, separately from propan-2-ol constituent mass. Matched-boundary formula uses verified mass fraction or evidenced percent by volume and compatible pure/solution densities, with independent retained/waste/captured and stock fates and measured release where available.",
+    "Explicitly separate used wipe as-transferred waste mass, actual constituent retained and a supported air release. Check unbundled actual corrugated box production or packaging service against covered carrier activities and retain reuse evidence.",
+    "Preserve acceptance of the paid repaired same scale with integral verification and single handback reference output."
+  ],
+  "sources": [
+    {
+      "id": "epa-cleaning-solvent-balance",
+      "url": "https://www3.epa.gov/airquality/ctg_act/200609_voc_epa453_r-06-001_ind_cleaning_solvents.pdf#page=148",
+      "locator": "Appendix C, Figure C-1 and balance on printed p. C-3 / docket p. 148",
+      "judgment": "Primary EPA worked source distinguishes solvent weight fraction and remaining liquor and applicator content. Calculation uses site-specific constituent mass, not a transferable cleaning result."
+    },
+    {
+      "id": "seca-nl-repair",
+      "url": "https://www.seca.com/en_nl/support/technical-service/repair-service.html",
+      "locator": "Our services – your benefits, collection/reinspection/disinfection/return",
+      "judgment": "Supports workflow and provider boundary only; no IPA formulation, wipe materials or release inferred."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 28,
+      "performed": 47,
+      "skipped": 0
+    },
+    "warningCount": 8,
+    "warnings": [
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Bench and verification electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Corrugated shipping box\" is an important flow (packaging) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Accepted repair service\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Discarded load cell\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Discarded alkaline battery\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Used cleaning wipe\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Discarded corrugated box\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-medical-precision-and-optical-instruments/pcr.en-US.md: process scale_repair flow \"Propan-2-ol release to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "No accepted cohort identifies actual cleaner grade, measured formulation, retained IPA or air emission quantities/range.",
+    "The archived 1994 EPA URL failed in this review; verified alternative primary EPA 2006 assistance used.",
+    "Native flow service returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

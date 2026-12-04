@@ -1,10 +1,965 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88536"
-  title: "Concrete, cement and plaster article manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.concrete-cement-and-plaster-article-manufacturing-services"
+  classification_refs: "The manifest records the narrower CPC scope. The canonical classification mapping holds any accepted relationship and decision reference."
+  covered_products: "Toll forming, factory curing and first quality release of bare unreinforced precast concrete kerbs from customer-owned prebatched semi-dry mix."
+  excluded_products: "Binder manufacture, ready-mixed concrete goods, own-account concrete kerb goods, natural stone work, mould manufacture or mix batching before handoff, reinforced units, alternative forming/curing routes, separate surface coatings, packing and dispatch, freight and installation."
+  representative_product: "Toll service to make unreinforced moulded concrete kerbs for delineating paved edges to a declared drawing and acceptance specification."
+  production_route: "Receipt of prebatched mix, steel-mould vibration compaction, green demoulding and checks, controlled factory curing, post-cure inspection and unique first release."
+  market_state: "Processing service completed and accepted at the plant before packing and dispatch. The kerbs remain customer property."
+functional_unit:
+  what: "Fee-based forming, controlled factory curing and acceptance of unreinforced precast concrete kerbs from customer-owned mix."
+  how_much: "Service attributable to 1 kg net mass of accepted bare cured kerbs."
+  how_well: "Conforming to the specified kerb drawing, visual and dimensional tolerances and required performance criteria, evidenced by the contracted quality release."
+  how_long_or_cycle: "From documented custody receipt of the matched mix through first post-cure release of the kerbs for customer collection. Record the actual cure cycle and release time."
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: custody_and_cut
+      applies_to: "order and foreground"
+      rule: "Establish principal feed and output title and a separable service fee with the contract and receipt/release records. Begin at physical handoff of prebatched mix. Include site receipt, forming, green checks, curing, post-cure inspection, handling needed for release, cleanup and treatment attributable to that work. End production at the first authorized plant quality release before packing or dispatch. Link material custody return to that release without reopening the production gate."
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - elis-kerbs-epd-2026
+        - mpa-precast-factory
+    - rule_id: feed_and_return
+      applies_to: "customer material and upstream links"
+      rule: "Quantify gross accepted mix receipts and the actual physical kerb and unused mix returns independently of the one reference service. Keep customer feed and its inherited upstream impacts identified for the customer kerb product model. If the native service graph cannot express a custody leg without importing its material burden or treating the returned kerbs as a market co-product, record that leg in a linked physical ledger with no service-provider attribution."
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - ec-pef-2021
+    - rule_id: release_gate
+      applies_to: "formed units"
+      rule: "Require recorded green checks followed by the prescribed curing, post-cure visual/dimensional checks and applicable lot tests or traceable valid factory-control evidence before release. Use the approved drawing, acceptance specification, method and applicable class. Check flexural performance and weathering properties where required by that specification. Distinguish a gate hold, rework, rejection and destruction from a signed or traceable authorized release."
+      source_ids:
+        - elis-kerbs-epd-2026
+        - elis-b1-technical-sheet-2025
+        - bsi-en-1340-2003
+    - rule_id: loads_and_discharge
+      applies_to: "provider exchanges"
+      rule: "Include attributable provider electricity, actual process water, consumed supplies, mould service and route-specific cleanup, waste handling and treatment. Account for each evidenced external discharge or residual according to medium and destination. Preserve internal recirculation and rework in physical ledgers and consolidate internal transfers only once. Check provider geography, native properties, technology and the treatment route."
+      source_ids:
+        - mpa-precast-factory
+        - mpa-precast-resource-efficiency
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Identified prebatched semi-dry customer concrete mix in the provider's custody, with documented formulation reference and net receipt weight."
+  starting_condition_role: "Physical feed for the contracted forming operation, with ownership and upstream burden assigned separately."
+  product_classification_scope: "Fee-based manufacture of a narrow type of concrete article using physical feed owned by the customer."
+  recursive_input_rule: "Preserve the real incoming mix and any separately accepted prior manufacturing service in customer-side composition. Keep intra-contract WIP and permitted rework as internal transfers. Advance neither as another instance of the reference service."
+  upstream_dataset_requirement: "Link compatible upstream suppliers of provider utilities, consumables and treatment to this service. Attach the customer mix production and its inbound transport once in the downstream kerb product system."
+  disclosure: "Record site, contract evidence, starts and release ends, actual materials, route and curing condition, separate physical return, excluded operations and burden ownership."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll forming and factory curing service for unreinforced precast concrete kerbs"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "plant and reporting period"
+    - "processing contract"
+    - "fee and feed/output ownership evidence"
+    - "customer mix specification and receipt lots"
+    - "kerb drawing"
+    - "configuration and acceptance specification"
+    - "forming and demoulding sequence"
+    - "recorded curing regime and energy supplies"
+    - "unique release records and net as-released mass basis"
+    - "cohort and WIP reconciliation"
+    - "water and reject destinations"
+    - "physical transfer and upstream burden ownership"
+    - "service flow property compatibility before native exchange use"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_mass
+    applies_to: "reference_product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh the bare cured kerbs on a calibrated scale at first post-cure acceptance or use traceable net weighing records for exactly that release lot. Remove carriers, moulds and packing tare. Retain the documented as-released moisture condition. A count reconciles lot identity and completeness. An actual same-configuration, same-release-condition measured net mass per piece may convert counts only with documented sampling coverage and uncertainty."
+  - id: electric_energy
+    applies_to: "forming_electricity, curing_electricity, washout_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve the original interval kWh meter evidence. Convert applicable kWh to MJ once using 1 kWh = 3.6 MJ. Assign only nonoverlapping loads to the relevant process or shared utility pool."
+  - id: wet_mass_basis
+    applies_to: "mix_received, kerbs_returned, fresh_concrete_reject, hardened_kerb_reject, washout_sludge"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record mass at each actual state, including retained moisture and whether sludge measurements are wet or dry. Record recorded water additions, evaporation and stock change separately. Use recorded density at the relevant state if converting volumetric washwater to mass, and do not infer wet feed from accepted cured mass."
+process_map:
+  - id: forming
+    name: "Receipt and vibration forming"
+    inclusion: "required"
+    inclusion_condition: "From custody acceptance of the batch through steel-mould forming, demoulding and green checks."
+    role: "Customer feed custody and physical transformation"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: cure_release
+    name: "Controlled curing and first release"
+    inclusion: "required"
+    inclusion_condition: "From green units entering the chamber to first post-cure release."
+    role: "Curing, conformity and reference service output"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: washout
+    name: "Equipment cleaning and washout handling"
+    inclusion: "required"
+    inclusion_condition: "Cleaning and residual handling attributable to the same order and manufacturing cohort."
+    role: "Service support, water and residual fate"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: forming
+    label: "Receipt and vibration forming"
+    inputs:
+      product:
+        - row_id: mix_received
+          role: "Customer-owned semi-dry concrete mix"
+          name: "Customer-owned semi-dry concrete mix"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the one approved prebatched through-mix on receipt. Keep its formulation identifier, lot and net mass distinct from any provider water or supply. This is a customer custody leg."
+          amount:
+            expression: "Net weighed receipt"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - elis-kerbs-epd-2026
+            ranges: []
+        - row_id: forming_electricity
+          role: "Grid electricity for the forming line"
+          name: "Grid electricity for the forming line"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record the actual grid electricity input for receipt, dosing, vibration compaction, demoulding and associated handling and green checks. Include attributable start-up and idle load."
+          amount:
+            expression: "Attributed electricity in MJ"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - elis-kerbs-epd-2026
+                - masa-kerb-forming
+                - ec-pef-2021
+            ranges: []
+        - row_id: kerb_mould
+          role: "Reusable steel kerb mould"
+          name: "Reusable steel kerb mould"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Confirm the actual contact mould material and trace installed mould mass and service life evidence. Use the allocated share of the mould burden where covered by the declared inventory boundary."
+          amount:
+            expression: "Tool mass corresponding to the evidenced usage share"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - elis-b1-technical-sheet-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: mould_release_oil
+          role: "Mineral-oil concrete mould release formulation"
+          name: "Mineral-oil concrete mould release formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional on a plant record confirming this type of whole formulation is actually applied to the mould. Weigh or reconcile stock use. Record an evidenced absence for dry demoulding without agent. If a different agent is used, identify that actual formulation individually instead."
+          amount:
+            expression: "Actual application mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - elis-b1-technical-sheet-2025
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: mix_returned
+          role: "Unused customer semi-dry concrete mix"
+          name: "Unused customer semi-dry concrete mix"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only net unused feed actually returned to the customer as such under the custody terms. Identify the original lot and condition. Keep material sent to waste treatment on its separate fate record."
+          amount:
+            expression: "Actual unused mix return mass"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - ec-pef-2021
+            ranges: []
+      waste:
+        - row_id: fresh_concrete_reject
+          role: "Rejected unhardened concrete"
+          name: "Rejected unhardened concrete"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only uncured concrete diverted to a waste route with a declared destination. Keep internal recovery and customer custody returns in their separate records."
+          amount:
+            expression: "Weighed wet fresh concrete sent to waste handling"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mpa-precast-resource-efficiency
+            ranges: []
+      elementary:
+        []
+  - id: cure_release
+    label: "Controlled curing and first release"
+    inputs:
+      product:
+        - row_id: curing_electricity
+          role: "Grid electricity for curing and inspection"
+          name: "Grid electricity for curing and inspection"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record meter-assigned power for the chamber, handling and required inspection through release. Record actual temperature and humidity history and justify any shared chamber allocation."
+          amount:
+            expression: "Attributed electricity in MJ"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - elis-kerbs-epd-2026
+                - mpa-precast-factory
+                - ec-pef-2021
+            ranges: []
+        - row_id: curing_mains_water
+          role: "Mains water for curing"
+          name: "Mains water for curing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record actual mains-supplied make-up specifically for the chamber or moisture-retention operation, where used. Keep water entering in the mix and internal recirculation separately traceable. Qualify any different supply independently."
+          amount:
+            expression: "Metered make-up water"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mpa-precast-factory
+                - mpa-precast-resource-efficiency
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Toll forming and factory curing service for unreinforced precast concrete kerbs"
+          name: "Toll forming and factory curing service for unreinforced precast concrete kerbs"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The sole reference product exchange measures the service by positive net, bare, cured kerb mass at unique first acceptance. Track the physical customer return independently."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - elis-kerbs-epd-2026
+                - bsi-en-1340-2003
+            ranges: []
+        - row_id: kerbs_returned
+          role: "Bare unreinforced precast concrete kerbs returned to the customer"
+          name: "Bare unreinforced precast concrete kerbs returned to the customer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace the custody return to accepted lot records with net kerb mass and any retained released stock. The return is a separate material ledger leg with no second service amount. Never use dispatch quantity to stand in for first acceptance."
+          amount:
+            expression: "Actual bare kerb return mass on the recorded custody basis"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - elis-kerbs-epd-2026
+            ranges: []
+      waste:
+        - row_id: hardened_kerb_reject
+          role: "Hardened concrete kerb rejects"
+          name: "Hardened concrete kerb rejects"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh rejected cured units sent to the declared waste destination. Include consumed test pieces only where they enter this same stream. Trace any permitted rework separately before any subsequent first release."
+          amount:
+            expression: "Weighed mass at waste handoff"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - elis-kerbs-epd-2026
+                - mpa-precast-resource-efficiency
+            ranges: []
+      elementary:
+        []
+  - id: washout
+    label: "Equipment cleaning and washout handling"
+    inputs:
+      product:
+        - row_id: washout_electricity
+          role: "Grid electricity for washout collection"
+          name: "Grid electricity for washout collection"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record electricity for actual pumps or powered cleaning equipment where used, with meter scope separated from forming and curing."
+          amount:
+            expression: "Attributed electricity in MJ"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mpa-precast-resource-efficiency
+                - ec-pef-2021
+            ranges: []
+        - row_id: cleaning_mains_water
+          role: "Mains water for equipment cleaning"
+          name: "Mains water for equipment cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record mains-supplied make-up for actual tool and plant cleaning. Separate internally returned water and other water sources if evidenced. Record point and frequency of use."
+          amount:
+            expression: "Metered cleaning water"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mpa-precast-resource-efficiency
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: concrete_washwater
+          role: "Concrete washwater to external treatment"
+          name: "Concrete washwater to external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the actual liquid washout stream only when it is sent to treatment outside the plant. Identify destination and whether suspended solids remain in this stream. Direct discharge needs its own real medium and relevant elementary constituents."
+          amount:
+            expression: "External washwater volume"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mpa-precast-resource-efficiency
+            ranges: []
+        - row_id: washout_sludge
+          role: "Dewatered concrete washout sludge"
+          name: "Dewatered concrete washout sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the separately measured dewatered sludge that leaves the system and its waste treatment. Record the solids state. Avoid including its separated mass again in the liquid leg."
+          amount:
+            expression: "Measured sludge mass and moisture state"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mpa-precast-resource-efficiency
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_direct
+    applies_to: "order and line activities"
+    rule: "Assign receipt, forming, cure, handling, QC, cleaning and rejects directly by order and batch where possible. Subdivide shared equipment and meter scopes before assigning shared loads. Where direct separation is unavailable, justify exchange-specific physical drivers against records for the same interval. Examples are measured draw and active/idle cycle for forming, justified chamber occupancy and time with observed load for cure, and measured water or attributable wash events for cleanup. Reconcile shares to each pool and explain start-up, standby and missing data."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: allocate_tooling
+    applies_to: "shared moulds"
+    rule: "Use traceable mould mass, actual usage and evidenced total service capacity to assign the share of the embodied mould burden for the modelled cohort. Track maintenance and retirement separately. Avoid combining an amortized mould burden with a whole mould purchase in the same service result."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: attribute_losses
+    applies_to: "rework rejects and material return"
+    rule: "Keep failed attempts, destructive tests, attributable rework and final waste treatment on their causative order or documented matched cohort. A recovered internal stream retains its history and cancels on consolidation. A returned customer article is a custody return. Waste management or return earns no avoided-product credit in this service. If a separately sold recovered output exists, review the changed multifunctional boundary and burden assignment under the study method before reuse."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - mpa-precast-resource-efficiency
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "forming"
+      flow_role: "Custody and forming"
+      record_type: "contract_and_batch_record"
+      raw_fields: "contract and fee; owner; feed specification and lot; gross and tare weight; work order; mould identifier; cycles; start/end; green acceptance and rejection; stock; customer return"
+      collection_method: "Match signed records and calibrated weights with line and stock logs. Review mould condition and actual release agent purchases, use and inventory when present."
+      unit: "kg, cycle, h"
+      frequency: "per receipt, order and shift"
+      temporal_coverage: "sampled production through release plus opening and closing balances"
+      site_scope: "plant receiving and forming line"
+      aggregation_rule: "Preserve event totals and trace batch quantities to the cohort and material disposition."
+      quality_evidence: "contract, lot ticket, calibration and mould records"
+    - protocol_id: cp_gate
+      process_id: "cure_release"
+      flow_role: "Curing and first acceptance"
+      record_type: "cure_and_release_record"
+      raw_fields: "batch and configuration; chamber and dates; recorded temperature and humidity; test methods and results; trial/sample mass; status and release signature; net bare kg; scale and time; return lot"
+      collection_method: "Trace each recorded chamber cycle to the release record and sum calibrated net weights only for uniquely first-accepted lots. Retain evidence for sampled lots and all holds, rework, rejects and transfers."
+      unit: "kg, h, °C, % RH"
+      frequency: "per curing cycle, QC test and release"
+      temporal_coverage: "from first entry to cure through recorded release and custody return"
+      site_scope: "chamber, quality station and plant handoff"
+      aggregation_rule: "Sum eligible net mass once for the matched cohort. Track released stock as distinct from new work."
+      quality_evidence: "chamber log, drawing, test report, scale calibration, release record"
+    - protocol_id: cp_utilities
+      process_id: "forming"
+      flow_role: "Electricity and shared service"
+      record_type: "submeter_and_activity_record"
+      raw_fields: "meter point and readings; equipment; timestamps; production, idle and cleaning intervals; chamber occupancy; event identifiers; allocation driver"
+      collection_method: "Capture meter increments and reconcile against facility bills and the other device records. Document independently evidenced physical drivers for pooled amounts."
+      unit: "kWh, MJ, cycle, h"
+      frequency: "per shift or interval and invoice cycle"
+      temporal_coverage: "production, cure and cleanup windows matching cohort and WIP"
+      site_scope: "forming, curing, handling and cleanup equipment, with meter limits"
+      aggregation_rule: "Assign same-interval nonoverlapping totals to cohort before dividing by accepted kg."
+      quality_evidence: "meter calibration and reconciled interval ledger"
+    - protocol_id: cp_water_residual
+      process_id: "washout"
+      flow_role: "Water, reject and residual fate"
+      record_type: "water_and_residual_record"
+      raw_fields: "water supply makeup, use and use point; internal recovery, stock changes, discharge volume and destination; fresh reject and cured reject masses; washwater volume; sludge mass and moisture; treatment receipt"
+      collection_method: "Read water meters and weigh solids separately. Reconcile the observed water and concrete balances with independently documented stock, reuse, loss and treatment records. Trace rejected lots and sample disposal."
+      unit: "kg, m3"
+      frequency: "per cleaning event, reject transfer or discharge and period close"
+      temporal_coverage: "matching receipt, processing, cure and loss windows"
+      site_scope: "forming, curing, cleanup and the first external treatment handoff"
+      aggregation_rule: "Preserve destination-specific gross quantities and avoid double-counting separated sludge, liquid and internally recovered streams."
+      quality_evidence: "meter record, scale record, haulier receipt, treatment record and discharge evidence where applicable"
+  calculation_rules:
+    - id: normalize_service
+      applies_to: "non-reference inventory rows"
+      rule: "For a cohort c released in a defined period, Q_c is the sum of unique accepted net as-released kg. For each exchange e, reconcile A_e as its attributable raw amount carried into c, plus new site activity, including attributable losses and treatment, minus amounts carried out to unreleased stock or other traced cohorts. Divide A_e by Q_c once. If Q_c is zero or the inherited activity is unresolved, retain the records and block a normalized result for that cohort."
+      inputs:
+        - cp_order
+        - cp_gate
+        - cp_utilities
+        - cp_water_residual
+      output: "exchange amount per 1 kg reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: close_balance
+      applies_to: "custody and water"
+      rule: "Use a consistent wet mass basis. Reconcile gross mix received plus external water and any other measured additions against bare factory releases, unused material returned, rejected solids, separated residuals, evaporated water and the increase in raw or WIP stock. Count each term only once and quantify measured differences in equivalent states. Confirm the individual destinations and record retained water in kerb and reject mass. Reconcile water makeup and reuse ledgers independently with outflows and stock. Treat unresolved discrepancies as gaps and give the observed error and its uncertainty."
+      inputs:
+        - cp_order
+        - cp_gate
+        - cp_water_residual
+      output: "cohort balance and unresolved differences"
+      source_ids:
+        - mpa-precast-resource-efficiency
+  data_quality_requirements:
+    - id: qa_traceability
+      applies_to: "site and cohort"
+      requirement: "Link the fee order and ownership, feed batch, green lots, chamber history, test and release, balances and returned custody lots. Distinguish any mixed orders and valid allocation drivers."
+      evidence: "Signed work order and custody records, timestamped QC and meter ledger"
+    - id: qa_measurement
+      applies_to: "quantification"
+      requirement: "Preserve as-measured conditions and original values. Disclose measurement accuracy, missing loads, representativeness, observed variability, uncertainty and the basis for any acceptable closure tolerance. Retain rejected lots and opening/closing carryovers."
+      evidence: "Instrument checks, reconciliation and sampling record"
+    - id: qa_native
+      applies_to: "background and native links"
+      requirement: "Resolve individual service, ancillary, returned-material and residual identities and chosen property, unit and provider compatibility using real site supplies and destinations. Record gaps and keep any unsupported links pending."
+      evidence: "Direct records and evidence of geographic, temporal and technology representativeness"
+validation_rules:
+  - rule_id: verify_service_scope
+    applies_to: "contract and route"
+    rule: "Require retained customer title to feed and kerbs, separate toll fee, traceable input mix, route records and one unreinforced bare kerb specification. Verify that included activities end at the agreed plant release. Escalate a different custody or technology arrangement before applying this method."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - elis-kerbs-epd-2026
+  - rule_id: verify_reference
+    applies_to: "reference_product and acceptance"
+    rule: "Require one service reference and a traceable positive accepted net kg basis. Match post-cure conformity evidence and check unique acceptance times, lot joins, net tare and moisture basis. Exclude pre-release rejects, pending WIP, repeated inspection and mere shipment from the denominator. Check every applied conversion against its matched state."
+    source_ids:
+      - elis-kerbs-epd-2026
+      - bsi-en-1340-2003
+  - rule_id: verify_reconciliation
+    applies_to: "gross streams and service inventory"
+    rule: "Reconcile physical ledgers and opening/closing WIP to common cohorts and nonoverlapping meter windows. Confirm that attribution preserves real rejects and treatment. Verify one normalization, distinct washwater/sludge handling, internal reuse without duplicate exchange, and a single ownership assignment for upstream customer mix and its return."
+    source_ids:
+      - mpa-precast-resource-efficiency
+      - ec-pef-2021
+  - rule_id: verify_completeness
+    applies_to: "dataset and limitations"
+    rule: "Report checks and gaps. Reject incompatible scope, double counting, unsupported zero and nonpositive denominators. Record missing acceptance or quantity evidence and unresolved identities or providers as incomplete. Check actual water, energy, ancillary, waste and direct release records. A formal native exchange requires a confirmed compatible identity and provider where applicable."
+    source_ids:
+      - mpa-precast-factory
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Matched kerb study or customer product model needing a separately identified contract forming and curing contribution."
+  allowed_use: "Same forming route, acceptance point and configuration with consistent kg basis, geographic and temporal fit and separate ownership of customer feed impacts."
+  excluded_use: "Cradle-to-gate kerb result, product declaration, cement or ready-mix dataset, direct substitute for another kerb or thermal route, freight or installation result, or proof of product conformity."
+  required_metadata: "Declared plant, period, contract and custody evidence, mix specification, route, reference basis, release evidence, sources, system cut and recipient linkage."
+  required_quality_disclosure: "Evidence coverage, uncertainty, stock and loss reconciliation, measurement and allocation limitations, missing ranges, unresolved native identities/providers and any pending scope review."
+  update_trigger: "Change in customer ownership, feed or kerb specification, forming or curing route, accepted gate, energy or water supply, residual destination, native flow/provider or boundary allocation."
+data_sources:
+  - id: "unsd-cpc-3-0-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 479; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division 88 ownership/fee test and the product transformation boundary relative to adjacent service classes."
+  - id: "elis-kerbs-epd-2026"
+    type: "dataset"
+    reference: "S.C. ELIS PAVAJE S.R.L., Precast Concrete Elements: Kerb Units, EPD-IES-0035432:001, 15 October 2026, p. 8; https://www.environdec.com/library/epd35432"
+    used_for: "Dosing, vibration compaction, green demoulding/checks, controlled curing, post-cure inspection and separately sequenced packing."
+  - id: "elis-b1-technical-sheet-2025"
+    type: "handbook"
+    reference: "S.C. ELIS PAVAJE S.R.L., Residential Kerb B1 technical sheet, B1_V12025; https://new.elis.ro/public/upload/pdf/product/ro_94_fisa_tehnica_Bordura-B1.pdf"
+    used_for: "Semi-dry concrete vibropressing in metal moulds and examples of specification and conformity properties. The product's layered configuration and values are site examples."
+  - id: "masa-kerb-forming"
+    type: "handbook"
+    reference: "Masa, Concrete block making machine L 6.1; https://www.masa-group.com/en/products/concrete-block-production/concrete-block-making-machines/economy-l-61/"
+    used_for: "Mould filling and vibration compaction of kerbs with or without a separate face mix."
+  - id: "mpa-precast-factory"
+    type: "extension_guidance"
+    reference: "Mineral Products Association, MPA Precast, Sustainable Precast; https://mpaprecast.org/Precast.aspx"
+    used_for: "Controlled factory casting and curing and distinction from installation."
+  - id: "mpa-precast-resource-efficiency"
+    type: "extension_guidance"
+    reference: "Mineral Products Association, MPA Precast, Sustainability credentials; https://mpaprecast.org/Precast/Sustainability-credentials.aspx"
+    used_for: "Factory process water, slurry and material recovery context. Site records establish actual reuse and residual fate."
+  - id: "bsi-en-1340-2003"
+    type: "standard"
+    reference: "BSI, BS EN 1340:2003, Concrete kerb units. Requirements and test methods; https://knowledge.bsigroup.com/products/concrete-kerb-units-requirements-and-test-methods"
+    used_for: "Unreinforced kerb product scope, dimensional tolerances and conformity assessment context."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.2 and 4.5; https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Boundary and inventory context, subdivision and relevant physical attribution. The site-specific service calculations are defined in this PCR."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bb06bce52f72af98d4f67e19c81c77a6a68e75f564664dbae834c57a4d0d0d0d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7354"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7354
+          line: 59
+          column: 1
+        end:
+          offset: 10984
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified prebatched semi-dry customer concrete mix in the provider's custody, with documented formulation reference and net receipt weight. |\n| starting_condition_role | Physical feed for the contracted forming operation, with ownership and upstream burden assigned separately. |\n| product_classification_scope | Fee-based manufacture of a narrow type of concrete article using physical feed owned by the customer. |\n| recursive_input_rule | Preserve the real incoming mix and any separately accepted prior manufacturing service in customer-side composition. Keep intra-contract WIP and permitted rework as internal transfers. Advance neither as another instance of the reference service. |\n| upstream_dataset_requirement | Link compatible upstream suppliers of provider utilities, consumables and treatment to this service. Attach the customer mix production and its inbound transport once in the downstream kerb product system. |\n| disclosure | Record site, contract evidence, starts and release ends, actual materials, route and curing condition, separate physical return, excluded operations and burden ownership. |\n\n### Boundary rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| custody_and_cut | order and foreground | Establish principal feed and output title and a separable service fee with the contract and receipt/release records. Begin at physical handoff of prebatched mix. Include site receipt, forming, green checks, curing, post-cure inspection, handling needed for release, cleanup and treatment attributable to that work. End production at the first authorized plant quality release before packing or dispatch. Link material custody return to that release without reopening the production gate. | `unsd-cpc-3-0-2025`, `elis-kerbs-epd-2026`, `mpa-precast-factory` |\n| feed_and_return | customer material and upstream links | Quantify gross accepted mix receipts and the actual physical kerb and unused mix returns independently of the one reference service. Keep customer feed and its inherited upstream impacts identified for the customer kerb product model. If the native service graph cannot express a custody leg without importing its material burden or treating the returned kerbs as a market co-product, record that leg in a linked physical ledger with no service-provider attribution. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n| release_gate | formed units | Require recorded green checks followed by the prescribed curing, post-cure visual/dimensional checks and applicable lot tests or traceable valid factory-control evidence before release. Use the approved drawing, acceptance specification, method and applicable class. Check flexural performance and weathering properties where required by that specification. Distinguish a gate hold, rework, rejection and destruction from a signed or traceable authorized release. | `elis-kerbs-epd-2026`, `elis-b1-technical-sheet-2025`, `bsi-en-1340-2003` |\n| loads_and_discharge | provider exchanges | Include attributable provider electricity, actual process water, consumed supplies, mould service and route-specific cleanup, waste handling and treatment. Account for each evidenced external discharge or residual according to medium and destination. Preserve internal recirculation and rework in physical ledgers and consolidate internal transfers only once. Check provider geography, native properties, technology and the treatment route. | `mpa-precast-factory`, `mpa-precast-resource-efficiency`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 301
+              line: 8
+              column: 73
+          text: "# Toll forming and factory curing of unreinforced precast concrete kerbs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7354
+              line: 59
+              column: 1
+            end:
+              offset: 7375
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23317"
+      family: "allocation"
+      span:
+        start:
+          offset: 23317
+          line: 337
+          column: 1
+        end:
+          offset: 25042
+          line: 345
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_direct | order and line activities | Assign receipt, forming, cure, handling, QC, cleaning and rejects directly by order and batch where possible. Subdivide shared equipment and meter scopes before assigning shared loads. Where direct separation is unavailable, justify exchange-specific physical drivers against records for the same interval. Examples are measured draw and active/idle cycle for forming, justified chamber occupancy and time with observed load for cure, and measured water or attributable wash events for cleanup. Reconcile shares to each pool and explain start-up, standby and missing data. | `ec-pef-2021` |\n| allocate_tooling | shared moulds | Use traceable mould mass, actual usage and evidenced total service capacity to assign the share of the embodied mould burden for the modelled cohort. Track maintenance and retirement separately. Avoid combining an amortized mould burden with a whole mould purchase in the same service result. | `ec-pef-2021` |\n| attribute_losses | rework rejects and material return | Keep failed attempts, destructive tests, attributable rework and final waste treatment on their causative order or documented matched cohort. A recovered internal stream retains its history and cancels on consolidation. A returned customer article is a custody return. Waste management or return earns no avoided-product credit in this service. If a separately sold recovered output exists, review the changed multifunctional boundary and burden assignment under the study method before reuse. | `unsd-cpc-3-0-2025`, `mpa-precast-resource-efficiency`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 301
+              line: 8
+              column: 73
+          text: "# Toll forming and factory curing of unreinforced precast concrete kerbs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23317
+              line: 337
+              column: 1
+            end:
+              offset: 23357
+              line: 337
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31829"
+      family: "validation"
+      span:
+        start:
+          offset: 31829
+          line: 373
+          column: 1
+        end:
+          offset: 33710
+          line: 382
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_service_scope | contract and route | Require retained customer title to feed and kerbs, separate toll fee, traceable input mix, route records and one unreinforced bare kerb specification. Verify that included activities end at the agreed plant release. Escalate a different custody or technology arrangement before applying this method. | `unsd-cpc-3-0-2025`, `elis-kerbs-epd-2026` |\n| verify_reference | reference_product and acceptance | Require one service reference and a traceable positive accepted net kg basis. Match post-cure conformity evidence and check unique acceptance times, lot joins, net tare and moisture basis. Exclude pre-release rejects, pending WIP, repeated inspection and mere shipment from the denominator. Check every applied conversion against its matched state. | `elis-kerbs-epd-2026`, `bsi-en-1340-2003` |\n| verify_reconciliation | gross streams and service inventory | Reconcile physical ledgers and opening/closing WIP to common cohorts and nonoverlapping meter windows. Confirm that attribution preserves real rejects and treatment. Verify one normalization, distinct washwater/sludge handling, internal reuse without duplicate exchange, and a single ownership assignment for upstream customer mix and its return. | `mpa-precast-resource-efficiency`, `ec-pef-2021` |\n| verify_completeness | dataset and limitations | Report checks and gaps. Reject incompatible scope, double counting, unsupported zero and nonpositive denominators. Record missing acceptance or quantity evidence and unresolved identities or providers as incomplete. Check actual water, energy, ancillary, waste and direct release records. A formal native exchange requires a confirmed compatible identity and provider where applicable. | `mpa-precast-factory`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 301
+              line: 8
+              column: 73
+          text: "# Toll forming and factory curing of unreinforced precast concrete kerbs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31829
+              line: 373
+              column: 1
+            end:
+              offset: 31851
+              line: 373
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_and_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7354"
+      source_span:
+        start:
+          offset: 8681
+          line: 76
+          column: 1
+        end:
+          offset: 9281
+          line: 76
+          column: 601
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "feed_and_return"
+      identity_kind: "explicit"
+      unit_id: "normative_7354"
+      source_span:
+        start:
+          offset: 9282
+          line: 77
+          column: 1
+        end:
+          offset: 9846
+          line: 77
+          column: 565
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "release_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7354"
+      source_span:
+        start:
+          offset: 9847
+          line: 78
+          column: 1
+        end:
+          offset: 10420
+          line: 78
+          column: 574
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "loads_and_discharge"
+      identity_kind: "explicit"
+      unit_id: "normative_7354"
+      source_span:
+        start:
+          offset: 10421
+          line: 79
+          column: 1
+        end:
+          offset: 10982
+          line: 79
+          column: 562
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_23317"
+      source_span:
+        start:
+          offset: 23430
+          line: 341
+          column: 1
+        end:
+          offset: 24066
+          line: 341
+          column: 637
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_tooling"
+      identity_kind: "explicit"
+      unit_id: "normative_23317"
+      source_span:
+        start:
+          offset: 24067
+          line: 342
+          column: 1
+        end:
+          offset: 24414
+          line: 342
+          column: 348
+    - pointer: "/allocation_rules/2"
+      rule_id: "attribute_losses"
+      identity_kind: "explicit"
+      unit_id: "normative_23317"
+      source_span:
+        start:
+          offset: 24415
+          line: 343
+          column: 1
+        end:
+          offset: 25040
+          line: 343
+          column: 626
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_31829"
+      source_span:
+        start:
+          offset: 31924
+          line: 377
+          column: 1
+        end:
+          offset: 32316
+          line: 377
+          column: 393
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_31829"
+      source_span:
+        start:
+          offset: 32317
+          line: 378
+          column: 1
+        end:
+          offset: 32767
+          line: 378
+          column: 451
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_31829"
+      source_span:
+        start:
+          offset: 32768
+          line: 379
+          column: 1
+        end:
+          offset: 33231
+          line: 379
+          column: 464
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_31829"
+      source_span:
+        start:
+          offset: 33232
+          line: 380
+          column: 1
+        end:
+          offset: 33708
+          line: 380
+          column: 477
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7354"
+      source_span:
+        start:
+          offset: 7354
+          line: 59
+          column: 1
+        end:
+          offset: 7375
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7354"
+      source_span:
+        start:
+          offset: 7403
+          line: 63
+          column: 1
+        end:
+          offset: 8588
+          line: 70
+          column: 188
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23317"
+      source_span:
+        start:
+          offset: 23317
+          line: 337
+          column: 1
+        end:
+          offset: 23357
+          line: 337
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31829"
+      source_span:
+        start:
+          offset: 31829
+          line: 373
+          column: 1
+        end:
+          offset: 31851
+          line: 373
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bb06bce52f72af98d4f67e19c81c77a6a68e75f564664dbae834c57a4d0d0d0d"
+  generated_content_sha256: "sha256:62ef12ca051d3216f5513bef2302ec91c6b0e083aaaa591b847105e09dde8043"

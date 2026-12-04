@@ -1,0 +1,105 @@
+{
+  "code": "94221",
+  "scope": "94-01",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorTask": "/root/amend_87157",
+  "branch": "codex/pcr-222-route-94221",
+  "commit": "87998800a2e5f0d77cc92baec661b4749098a948",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "pcrPath": "library/pcrs/community-social-and-personal-services/sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207/collection-services-of-non-hazardous-recyclable-materials-residential",
+  "filesSha256": {
+    "manifest.yaml": "a25f992ed24739c798fbb0742c12b7ef1b841d705e566caae949a378b83c417a",
+    "pcr.en-US.md": "7f72bb9bc865bcbb5ea188c9867701028fec6ffd99b9c8719d0cf2b7a3c09538",
+    "pcr.zh-CN.md": "6a058799542bc7ef3beb98d639c3cd9fe883d8c924355b72822c19b417ebb16a",
+    "structured.yaml": "e3e4683e3653f67d86949a103fd62f86e5522e0527ee91256faa2e6944f083d9"
+  },
+  "checks": {
+    "currentPcrCheck": "pass",
+    "measurement": "pass",
+    "problems": 0,
+    "warnings": 12,
+    "structuredSync": "two byte-identical official regenerations",
+    "inventoryAlignment": "16 matching English, Chinese and projected row IDs",
+    "diffCheck": "pass"
+  },
+  "artifactsSha256": {
+    "94221-author-sync.txt": "47cf990fc546d06b44beee9c42edfca54706a90b85fa378da283b8f23195a4c6",
+    "94221-author-pcr-check.json": "42346c4dc48036dbcf707d13eba014077880c3d00162febcd37c7865c7c3fd50",
+    "94221-author-pcr-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "addedRows": [
+    "provider_hdpe_recycling_cart",
+    "road_diesel_co",
+    "road_diesel_nox",
+    "road_diesel_so2",
+    "road_diesel_pm25",
+    "road_diesel_nh3",
+    "road_brake_wear_pm25",
+    "road_tire_wear_pm25"
+  ],
+  "changes": [
+    "Kept designated fossil-only truck, accepted net Q at first verified unloading, and route/exception/return edges. Separated fuel supply including evidenced noncombustion losses from actually burned fuel and separate loss fate.",
+    "Added vehicle- and mode-specific conditional CO, compatible aggregate NOx, gaseous SO2, exhaust PM2.5 and NH3, and separately evidenced airborne brake/tire PM2.5; powered lift and compaction coverage disjoint with ordinary idle; preserve actual provider coverage.",
+    "Added actual provider-provisioned HDPE-body cart assembly, counted by documented attributed cart-days/useful cart-days and native item flow only. Verified projected protocol IDs cp_road_exhaust, cp_road_wear, cp_recycling_cart_stock and calculation IDs calc_diesel_supply, calc_cart_provision, calc_road_wear, calc_mobile_emissions."
+  ],
+  "sources": [
+    {
+      "id": "uk-naei-road-emissions-2024",
+      "url": "https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html",
+      "locator": "UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods",
+      "judgment": "Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates."
+    },
+    {
+      "id": "epa-heavy-road-2026",
+      "url": "https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf",
+      "locator": "US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5",
+      "judgment": "Heavy-duty engine, controls and operating mode distinctions. Verify coverage of the actual local truck and powered lift or compactor separately."
+    },
+    {
+      "id": "epa-road-fuel-sulfur",
+      "url": "https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf",
+      "locator": "US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7",
+      "judgment": "Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use."
+    },
+    {
+      "id": "epa-road-nox-basis",
+      "url": "https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves",
+      "locator": "US EPA, What pollutants are included in oxides of nitrogen in MOVES?",
+      "judgment": "Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model."
+    },
+    {
+      "id": "epa-road-wear-2026",
+      "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf#page=18",
+      "locator": "U.S. EPA, Overview of MOVES6, §§3.5–3.6",
+      "judgment": "Separate airborne brake and tire wear and their activity and vehicle applicability. Confirm local model fit for the collection truck and duty."
+    },
+    {
+      "id": "rehrig-hdpe-rollout-cart",
+      "url": "https://www.rehrigpacific.com/waste-and-recycling/products/65-gallon-envirocore-roll-out-cart",
+      "locator": "Rehrig Pacific, 65 Gallon EnviroCore Roll-Out Cart, Features & Benefits",
+      "judgment": "Manufacturer example of an HDPE collection cart with separately described parts. Verify the actual service cart, ownership and operating life."
+    },
+    {
+      "id": "north-st-paul-recycling",
+      "url": "https://northstpaul.org/722/Recycling",
+      "locator": "Single Stream Recycling",
+      "judgment": "Primary example supports scheduled household commingled route."
+    },
+    {
+      "id": "alexandria-residential-recycling",
+      "url": "https://alexandriava.gov/waste/recycling-at-home-city-service",
+      "locator": "City Service, missed/refused items and cart records",
+      "judgment": "Supports provider provision and acceptance differences. Actual cart model and ownership are site evidence."
+    },
+    {
+      "id": "connecticut-transfer-weighing",
+      "url": "https://portal.ct.gov/-/media/DEEP/waste_management_and_disposal/solid_waste/MIRA_RFP/Facility_Permit_Info/WatertownTSOandMPlan.pdf",
+      "locator": "Cited Exhibit A §§4.8–4.11",
+      "judgment": "Existing citation retained. Browser retrieval yielded no extractable section text; no new clause relied upon."
+    }
+  ],
+  "unresolvedEvidence": [
+    "Actual site fuel stock, loss fate, model year, controls, sulfur, duties, case-specific factor and ambient wear coverage, provider stock/ownership/service life, native UUIDs and adequate row-specific case range evidence pending. Current check warnings concern missing ranges."
+  ]
+}

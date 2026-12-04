@@ -1,0 +1,93 @@
+{
+  "code": "87360",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "ec12b04d5d319a89169082db2fb6505c97310189",
+  "directory": "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c",
+  "sha256": {
+    "manifest.yaml": "819ee5495a38c4051ed4e04921a02d0c411da5cc454fb2f1b02555ef3875df74",
+    "pcr.en-US.md": "c3c1623fddee2cb7065b7bf5d51bbee01683637aae2524d3e668836a6a77e010",
+    "pcr.zh-CN.md": "017920e85fd8bf42734717580c2d241db892be99b7a9461696d15f08e81a8f2c",
+    "structured.yaml": "0ecc54c37b39a2e93de988bcb29a2ecf67ab5435682b85dfb2a47600c3d72cb3"
+  },
+  "changes": [
+    "Reconcile each road and site fuel supply, actual burn and documented losses separately. Track actual handler class, duty, fuel and hire inclusion separately from road travel, with no default lift fuel.",
+    "Retain existing road and onsite fossil CO2/CH4/N2O, add each actual verified biogenic CO2 and CO, NOx, PM2.5 and SO2 separately when substantiated. Keep short handoff meter window and current scope."
+  ],
+  "sources": [
+    {
+      "id": "epa-mobile-combustion-2023",
+      "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+      "locator": "Biofuels; §§2–4",
+      "judgment": "Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O."
+    },
+    {
+      "id": "epa-moves6-road",
+      "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf",
+      "locator": "Road coverage §1.1 and §§3.1–3.4",
+      "judgment": "Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear."
+    },
+    {
+      "id": "epa-road-fuel-sulfur",
+      "url": "https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112",
+      "locator": "§9.7 road sulfur basis",
+      "judgment": "On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources."
+    },
+    {
+      "id": "epa-moves-nonroad",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+      "locator": "EPA-420-R-21-021, §§2–9 and 11, matching diesel off-road equipment, duty and sulfur",
+      "judgment": "Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition."
+    },
+    {
+      "id": "ipcc-mobile-combustion-2006",
+      "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+      "locator": "§§3.2.1 and 3.3.1 gas- and activity-specific road/off-road method classes",
+      "judgment": "Road and diesel handler carbon sources and actual factors remain distinct."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 62,
+      "performed": 98,
+      "skipped": 0
+    },
+    "warningCount": 26,
+    "warnings": [
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Motor gasoline\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Road diesel\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Grid electricity at an electric service vehicle charging point\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Purchased road transport by a service van\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Fossil carbon dioxide to air from road travel\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Methane to air from road travel\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Nitrous oxide to air from road travel\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Biogenic carbon dioxide from road tailpipe to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Primary road tailpipe particulate matter ≤ 2.5 µm to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_mobilization flow \"Sulfur dioxide from road tailpipe to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Grid electricity for onsite powered handling and fit-up\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Grid electricity for the integral physical acceptance check\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Diesel for mobile onsite handling equipment\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Purchased mobile material lift rental service\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Fossil carbon dioxide to air from mobile handling equipment\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Methane to air from mobile handling equipment\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Nitrous oxide to air from mobile handling equipment\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Carbon monoxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Nitrogen oxides from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Primary diesel exhaust particulate matter ≤ 2.5 µm to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Sulfur dioxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_installation flow \"Biogenic carbon dioxide from blended diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_closeout flow \"Waste corrugated cardboard packaging\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_closeout flow \"Waste low-density polyethylene packaging film\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_closeout flow \"Waste steel mounting bolt\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-electrical-machinery-and-apparatus-n-e-c/pcr.en-US.md: process motor_closeout flow \"Waste steel mounting shim\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "No routine pump operation, job fuel and source-specific released mass inferred. Site observation and actual supplier coverage remain required.",
+    "Native lookup returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

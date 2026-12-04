@@ -17,7 +17,7 @@ type RebuiltIndex = SearchWireEntries & {records: AuditRecord[]};
 interface PhysicalPack {bytes: Buffer; data: Record<string, unknown>; rebuilt: (RebuiltIndex | undefined)[]; gzipBytes: number}
 interface CorpusReport {
   language: string; logical_shards: number; physical_packs: number; dictionary_terms: number;
-  records: number; export_keys: number; v4: {rawBytes: number; gzipBytes: number}; current: {rawBytes: number; gzipBytes: number}; transport_version: number; baseline_v5?: {rawBytes: number; gzipBytes: number}; baseline_v6?: {rawBytes: number; gzipBytes: number}; baseline_v7?: {rawBytes: number; gzipBytes: number};
+  records: number; export_keys: number; v4: {rawBytes: number; gzipBytes: number}; current: {rawBytes: number; gzipBytes: number}; transport_version: number; normalization?: string; baseline_v5?: {rawBytes: number; gzipBytes: number}; baseline_v6?: {rawBytes: number; gzipBytes: number}; baseline_v7?: {rawBytes: number; gzipBytes: number};
   gzip_saved_bytes: number; gzip_reduction_percent: number; exact_roundtrip: true;
   matching_query_comparisons: number; native_export_hashes_sha256: string; full_record_hashes_sha256: string;
 }
@@ -37,7 +37,7 @@ for (const language of ['en-US', 'zh-CN']) {
   const manifestBytes = fs.readFileSync(path.join(exportRoot,'generated/search',language,'manifest.json'));
   const manifest: unknown = JSON.parse(manifestBytes.toString('utf8'));
   assert.ok(isUnknownRecord(manifest));
-  assert.ok(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12);
+  assert.ok(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12||manifest.schemaVersion===13||manifest.schemaVersion===14);
   let baselineV5: {rawBytes:number;gzipBytes:number}|undefined, baselineV6: {rawBytes:number;gzipBytes:number}|undefined, baselineV7: {rawBytes:number;gzipBytes:number}|undefined;
   const dictionary = manifest.termDictionary === undefined ? undefined : readSearchTermDictionary(manifest.termDictionary);
   const physical = new Map<string, PhysicalPack>();
@@ -53,11 +53,13 @@ for (const language of ['en-US', 'zh-CN']) {
       let physicalPack=bytes.toString('utf8');
       const envelope:unknown=JSON.parse(physicalPack);
       let innerVersion=parsed.schemaVersion;
-      const compact = innerVersion === 12;
-      if(innerVersion===11 || innerVersion===12){
+      const compact = innerVersion >= 12;
+      const sorted = innerVersion === 14;
+      const disjoint = innerVersion >= 13;
+      if(innerVersion===11 || innerVersion===12 || innerVersion===13 || innerVersion===14){
         innerVersion=8;
         physicalPack=packSearchShards(members.map(member=>JSON.stringify(member)),parsed.sourceCommit,language,file.firstLogicalShard,innerVersion,compact);
-        assert.equal(bytes.toString('utf8'),encodeBrotliSearchPack(physicalPack,8,true,compact));
+        assert.equal(bytes.toString('utf8'),encodeBrotliSearchPack(physicalPack,8,true,compact,disjoint,sorted));
       } else if(innerVersion===10){
         assert.ok(isUnknownRecord(envelope)&&(envelope.innerVersion===7||envelope.innerVersion===8||envelope.innerVersion===9)&&typeof envelope.data==='string'&&typeof envelope.innerBytes==='number');
         physicalPack=Buffer.from(decodeBrotliSearchPack(Buffer.from(envelope.data,'base64'),envelope.innerBytes)).toString('utf8');
@@ -148,7 +150,7 @@ for (const language of ['en-US', 'zh-CN']) {
   // Every manifest is real transport, charged once in full to the language budget.
   raw5+=manifestBytes.length;gzip5+=gzipSync(manifestBytes,{level:9}).length;
   assert.ok(raw5<=20_000_000&&gzip5<=4_000_000,language+' budget');
-  report.push({language,logical_shards:logical.length,physical_packs:physical.size,dictionary_terms:dictionaryTerms,records,export_keys:keys,v4:{rawBytes:raw4,gzipBytes:gzip4},current:{rawBytes:raw5,gzipBytes:gzip5},transport_version:manifest.schemaVersion,...(baselineV5?{baseline_v5:baselineV5}:{}),...(baselineV6?{baseline_v6:baselineV6}:{}),...(baselineV7?{baseline_v7:baselineV7}:{}),gzip_saved_bytes:gzip4-gzip5,gzip_reduction_percent:(gzip4-gzip5)/gzip4*100,exact_roundtrip:true,matching_query_comparisons:queries,native_export_hashes_sha256:hash(JSON.stringify(exportHashes)),full_record_hashes_sha256:hash(JSON.stringify(recordHashes))});
+  report.push({language,logical_shards:logical.length,physical_packs:physical.size,dictionary_terms:dictionaryTerms,records,export_keys:keys,v4:{rawBytes:raw4,gzipBytes:gzip4},current:{rawBytes:raw5,gzipBytes:gzip5},transport_version:manifest.schemaVersion,...(manifest.schemaVersion===14?{normalization:"term-key-order-only; exact roundtrip applies to normalized exports, not original insertion order"}:{}),...(baselineV5?{baseline_v5:baselineV5}:{}),...(baselineV6?{baseline_v6:baselineV6}:{}),...(baselineV7?{baseline_v7:baselineV7}:{}),gzip_saved_bytes:gzip4-gzip5,gzip_reduction_percent:(gzip4-gzip5)/gzip4*100,exact_roundtrip:true,matching_query_comparisons:queries,native_export_hashes_sha256:hash(JSON.stringify(exportHashes)),full_record_hashes_sha256:hash(JSON.stringify(recordHashes))});
 }
 fs.mkdirSync('.reports',{recursive:true});
 fs.writeFileSync('.reports/search-v5-corpus.json',JSON.stringify(report,null,2)+'\n');

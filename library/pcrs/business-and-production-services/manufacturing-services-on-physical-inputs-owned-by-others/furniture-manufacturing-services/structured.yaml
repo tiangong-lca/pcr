@@ -1,10 +1,1051 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88901"
-  title: "Furniture manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.furniture-manufacturing-services"
+  classification_refs: "CPC 3.0 88901, narrower subset defined in section 1 (unsd-cpc3-furniture-service)"
+  covered_products: "Separately charged workshop manufacture of one new, complete indoor solid hardwood dining table on traceable customer-owned prepared lumber"
+  excluded_products: "Own-account goods, existing furniture repair or alteration, log and lumber preparation, standalone parts or installation, fixed joinery and the other products excluded in section 1"
+  representative_product: "First accepted unupholstered freestanding indoor hardwood dining table, ready to use at the workshop gate"
+  production_route: "Custody receipt of dry previously milled hardwood → manufacture and finish to job specification → documented first complete acceptance and handback"
+  market_state: "Completed separately paid manufacturing service with same-owner physical return"
+functional_unit:
+  what: "Separately paid workshop service making a new finished dining table from the customer's hardwood lumber"
+  how_much: "Service associated with one uniquely accepted complete table"
+  how_well: "Complete tabletop and base or legs, agreed wood and dimensions, assembly and stability, and surface/finish meeting the order's acceptance criteria. Preserve the actual inspection and signoff."
+  how_long_or_cycle: "One job cycle from compliant dry stock receipt to first accepted complete workshop handback, including attributable pre-acceptance rework"
+  reference_flow_link: "accepted_table_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_job_custody
+      applies_to: "order, stock and completed table"
+      rule: "Verify title to the principal lumber and resulting table, the separate manufacturing charge and the acceptance and handback evidence for the same order. Keep physical movements visible without implying a purchase or sale by the provider."
+      source_ids:
+        - unsd-cpc3-furniture-service
+        - valhalla-client-lumber
+        - peach-red-oak-table
+    - rule_id: boundary_workshop_events
+      applies_to: "workshop operations and releases"
+      rule: "Cover intake, sizing of ready stock, woodworking, assembly, sanding, applicable finishing and in-gate curing, inspection, required pre-acceptance rework, job-attributable extraction and cleanup, segregation, and the first accepted workshop handback. Track operator packaging consumed at the gate if present. Exclude delivery beyond that gate, installation, use, after-sales work and table end of life."
+      source_ids:
+        - tablemaker-workshop-pricing
+        - epa-wood-furniture-coatings
+        - unsd-isic4-furniture
+    - rule_id: boundary_release_coverage
+      applies_to: "residues and direct releases"
+      rule: "Retain distinct site evidence of wood residues, coating inputs and outputs, and each supported direct elementary release. Record actual custody, coverage, composition and receiving compartment or destination. Document unmeasured release coverage and unresolved fate with its potential significance."
+      source_ids:
+        - epa-wood-furniture-coatings
+        - usda-wood-moisture
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned hardwood lumber that has already been milled and dried, with its job suitability verified and documented on workshop receipt"
+  starting_condition_role: "Physical custody input for contracted manufacture"
+  product_classification_scope: "Fee-based manufacture of a complete freestanding indoor dining table from qualifying customer stock through first accepted handback"
+  recursive_input_rule: "Keep same-job work in process, replacement stock from a verified customer lot and pre-acceptance rework attached to the original job. Reconcile returned and reissued stock by lot without adding another service."
+  upstream_dataset_requirement: "Keep stock procurement, timber processing and owner logistics outside the operator's service inventory. For a complete article study connect matching stock supply and logistics once on the customer side, and connect operator purchases and evidenced waste treatment once."
+  disclosure: "Record title, fee, gate, scope of releases and workshop loads, cohort, lumber and finished table specifications, stock change, fate and uncertainty. Report upstream coverage separately and identify gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract manufacture service for one accepted solid hardwood dining table"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "workshop and gate"
+    - "job and unique table identifier"
+    - "legal input and output title with separately paid fee evidence"
+    - "lumber lot and verified hardwood species or compatible identified lots"
+    - "as-received moisture method and basis"
+    - "finished dimensions and materials"
+    - "specified finish or agreed bare final surface"
+    - "first acceptance and custody recipient with dates"
+    - "reporting cohort and records coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_table
+    applies_to: "accepted_table_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each uniquely identified qualifying table once on first accepted complete handback. Keep every contributing order, work-in-process change and rework event matched to the same article and count basis."
+  - id: weigh_table_and_wood
+    applies_to: "stock, physical table and wood residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record net conditioned table mass at handback without packaging. Measure and track installed hardware and nonwood finish or adhesive solids separately. For wood mass, measure at the observed conditioned state, then use representative dry-basis moisture by matching lot and stage to express the oven-dry equivalent. Document method, species correction where applicable, scale tare, sampling and uncertainty. Do not infer missing wood mass or moisture by assuming a standard table weight or an equilibrium value (usda-wood-moisture)."
+  - id: meter_workshop_energy
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Keep attributable metered electricity in kWh, supply region, voltage and meter interval. Convert using 1 kWh = 3.6 MJ only when the selected inventory dataset requires it. Reconcile parent and submeter readings to prevent duplication."
+process_map:
+  - id: hardwood_receipt
+    name: "Prepared hardwood receipt"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying job"
+    role: "Title, specification, lot receipt, stock and unused lumber return"
+    quantitative_reference: "1 item reference flow"
+  - id: table_workshop
+    name: "Workshop manufacture and finish"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying job, finishing materials only when used"
+    role: "Sizing, assembly, finishing, shop loads and collected residuals"
+    quantitative_reference: "1 item reference flow"
+  - id: table_release
+    name: "Complete table acceptance and handback"
+    inclusion: "required"
+    inclusion_condition: "One first accepted handback for each counted table"
+    role: "Evidence of completed service and separately identified table return"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: hardwood_receipt
+    label: "Prepared hardwood receipt"
+    inputs:
+      product:
+        - row_id: hardwood_lumber_in
+          role: "Prepared dry hardwood lumber"
+          name: "Prepared dry hardwood lumber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record tared mass and observed moisture at intake for each marked, previously milled compatible customer lot, including any identified supplemental batch that enters the order."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - valhalla-client-lumber
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_lumber_return
+          role: "Unused dry hardwood lumber returned"
+          name: "Unused dry hardwood lumber returned"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When returned unused, weigh the intact stock by lot, record its observed moisture, and match the owner's signed receipt. Stock remaining in the workshop at cutoff remains in stock, with no recorded return yet."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - valhalla-client-lumber
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: table_workshop
+    label: "Workshop manufacture and finish"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the matched measured load of machines and attributable support, extraction, curing, cleanup and pre-acceptance rework for electrically powered operations, with region and supply voltage."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - tablemaker-workshop-pricing
+            ranges: []
+        - row_id: pva_wood_glue_in
+          role: "Polyvinyl acetate wood glue"
+          name: "Polyvinyl acetate wood glue"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card only when a verified PVAc wood adhesive is dispensed for this order. Record the specific supply product, amount issued and returned, nonwood retained mass and attributable spent material or releases."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-wood-furniture-coatings
+            ranges: []
+        - row_id: waterborne_pu_finish_in
+          role: "Waterborne polyurethane furniture finish"
+          name: "Waterborne polyurethane furniture finish"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card only when the actual identified finish is a matched waterborne polyurethane product. Preserve net usage, batch and formulation evidence, cured nonwood fraction, residue and independently documented releases, if present."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-wood-furniture-coatings
+            ranges: []
+        - row_id: paper_backed_sanding_abrasive_in
+          role: "Separately issued paper-backed sanding abrasive"
+          name: "Paper-backed furniture sanding abrasive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply where paper-backed abrasive is actually issued for preparation of this table's bare hardwood or sanding an evidenced coating layer. Record its actual backing, mineral or supplied designation, form, lot and grit. Record actual alternative stock forms separately when used. A tool kit or tool body supplies no second independently issued abrasive."
+          amount:
+            expression: "Net attributable issued mass corrected for closing stock and usable returns, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_table_sanding_and_outlets
+              source_ids:
+                - epa-wood-furniture-coatings
+                - epa-wood-furniture-profile
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: hardwood_offcut_owner_return
+          role: "Uncoated hardwood offcut returned to owner"
+          name: "Uncoated hardwood offcut returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For an offcut actually handed back as usable material, record lot, net weight, moisture and owner receipt. Keep it distinct from unused lumber and assign any later use to the documented recipient."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-wood-moisture
+            ranges: []
+        - row_id: hardwood_offcut_reuse_out
+          role: "Uncoated hardwood offcut supplied for material reuse"
+          name: "Uncoated hardwood offcut supplied for material reuse"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a separate transferred quantity only with a documented material specification, recipient and verified beneficial use under a product classification. If recovered as waste, use the eligible waste stream and documented waste treatment instead."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-wood-moisture
+            ranges: []
+      waste:
+        - row_id: hardwood_offcut_waste
+          role: "Uncoated hardwood offcut waste"
+          name: "Uncoated hardwood offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for weighed trim or offcuts classified as waste, with the actual receiving treatment documented. A recovery route may still be a waste treatment. Avoid presumed disposal methods."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-wood-moisture
+            ranges: []
+        - row_id: uncoated_hardwood_dust_waste
+          role: "Collected uncoated hardwood dust waste"
+          name: "Collected uncoated hardwood dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh collected dust from uncoated stock on a tared job-matched basis, with representative moisture and traceable transfer evidence. Segregate any coated dust and account for documented uncollected emissions separately."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-wood-moisture
+            ranges: []
+        - row_id: waterborne_pu_finish_waste
+          role: "Discarded uncured waterborne polyurethane finish"
+          name: "Discarded uncured waterborne polyurethane finish"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When generated and discarded, weigh same-job uncured surplus finishing material and keep the product composition and actual waste records. Track each other distinct residue, including cured contaminated dust, separately."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-wood-furniture-coatings
+            ranges: []
+        - row_id: spent_paper_backed_abrasive_waste
+          role: "Separately discarded paper-backed abrasive"
+          name: "Spent paper-backed furniture sanding abrasive waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actual job-matched spent paper-backed abrasive that is separately identified, weighed and dispatched as waste. Preserve any observed retained dust as part of the transferred article. Account for separately removed captured dust on its actual stream once."
+          amount:
+            expression: "Verified net separately transferred waste mass attributable to the eligible table cohort, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_table_sanding_and_outlets
+              source_ids:
+                - epa-wood-furniture-coatings
+                - epa-wood-furniture-profile
+            ranges: []
+        - row_id: captured_coated_hardwood_sanding_dust_waste
+          role: "Captured dust from coated hardwood sanding sent to treatment"
+          name: "Captured coated hardwood sanding dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when actual sanding of an identified coated hardwood surface produces separately captured solids weighed and transferred as waste. Retain the coating layer, measured wood/nonwood fractions and moisture where supported. Withhold a split for common collection unless justified by actual measurement. Keep retained stock, spent abrasive and outdoor measurements distinct."
+          amount:
+            expression: "Verified net separately transferred waste mass attributable to the eligible table cohort, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_table_sanding_and_outlets
+              source_ids:
+                - epa-wood-furniture-profile
+                - epa-wood-furniture-coatings
+                - usda-wood-moisture
+            ranges: []
+        - row_id: used_waterborne_finish_wash_liquid_waste
+          role: "Separately transferred wash liquid from waterborne polyurethane finishing"
+          name: "Waste wash liquid from waterborne polyurethane finishing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual separately collected and weighed liquid from eligible waterborne polyurethane application-tool cleaning, with verified wash medium, actual composition and first waste recipient. Unused original coating, internally reused liquid, a common mixed shipment and directly discharged liquid each retain the actual material and fate. No cleaner formulation or release follows from a waterborne finish label."
+          amount:
+            expression: "Verified net separately transferred waste mass attributable to the eligible table cohort, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_table_sanding_and_outlets
+              source_ids:
+                - epa-wood-furniture-coatings
+            ranges: []
+      elementary:
+        - row_id: uncoated_hardwood_filterable_pm10_air
+          role: "Filterable PM10 from uncoated hardwood work released outdoors"
+          name: "Filterable PM10 from uncoated hardwood machining to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a measured final outdoor outlet contribution associated with actual uncoated hardwood cutting, planing or sanding for the eligible table. Identify the stock, operation, sampling fraction and controls. This is a source-specific PM10 mass. Abrasive components or other source contributions are not presumed to be wood."
+          amount:
+            expression: "Verified attributable outdoor filterable PM10 mass from uncoated work, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_table_sanding_and_outlets
+              source_ids:
+                - epa-wood-furniture-profile
+                - epa-method-201a
+            ranges: []
+        - row_id: coated_hardwood_sanding_filterable_pm10_air
+          role: "Filterable PM10 from coated hardwood sanding released outdoors"
+          name: "Filterable PM10 from coated hardwood sanding to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for verified final outdoor filterable PM10 from an actual sanding or integral pre-acceptance correction of a coated surface. Match the coating stage, wood and abrasive identities, controls and monitoring. Measure or independently establish attributed fractions at a common outlet. A coating or wood split is an analytical result only where separately supported. Record actual PVAc adhesive residues, finish cleanup material or any named volatile release only where the actual material, receipt or discharge and receiving compartment are independently documented. Keep identities and distinct fates open where that evidence is unavailable."
+          amount:
+            expression: "Verified attributable outdoor filterable PM10 mass from coated work, per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_table_sanding_and_outlets
+              source_ids:
+                - epa-wood-furniture-profile
+                - epa-wood-furniture-coatings
+                - epa-method-201a
+            ranges: []
+  - id: table_release
+    label: "Complete table acceptance and handback"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_table_service
+          role: "Contract manufacture service for one accepted solid hardwood dining table"
+          name: "Contract manufacture service for one accepted solid hardwood dining table"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the service only when the complete, new table, qualifying customer title and fee, and its unique first accepted workshop handback are documented."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-furniture-service
+            ranges: []
+        - row_id: accepted_table_custody
+          role: "Complete solid hardwood dining table handed back"
+          name: "Complete solid hardwood dining table handed back"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Keep the owner's completed physical table separate from the service. Record its net conditioned mass without transport packaging and independently track conditioned wood, other retained materials and moisture for dry-wood reconciliation."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-wood-furniture
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_job_direct
+    applies_to: "supplies, equipment and rework"
+    rule: "Assign traced job quantities directly, including rejected components, replacements, repeated finishing and correction needed before acceptance. Track work in process across dates and attribute costs and physical amounts to their actual job. Retain cancelled or unaccepted orders in reconciliation with no accepted service count and no double attribution to the successful job."
+    source_ids:
+      - tablemaker-workshop-pricing
+  - rule_id: allocate_shared_measured
+    applies_to: "shared machine, extraction or workshop loads"
+    rule: "Subdivide by job and equipment meter first. For remaining shared loads within a common interval, use measured job operating time with representative observed equipment load, or measured duty time on demonstrably equivalent equipment/load, including traced setup and cleanup. Reconcile the full metered interval and separate unrelated jobs, idle/overhead and any unsupported share. Do not use sales price, fees or accepted counts alone as energy drivers."
+    source_ids:
+      - tablemaker-workshop-pricing
+  - rule_id: allocate_residual_fate
+    applies_to: "owner returns, recovered wood and waste"
+    rule: "The table and service record one job with distinct accounting roles. An owner return is a custody movement. If another residue has a verified beneficial outlet, keep the independently measured physical stream, contract and receiver evidence. Document any separately justified study-specific co-product or recycling treatment. Link evidenced waste treatment only once. Avoid inferring a physical outlet, multiplying burdens, or issuing a default recovery or avoided-production credit."
+    source_ids:
+      - unsd-cpc3-furniture-service
+      - epa-wood-furniture-coatings
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_table_job
+      process_id: "table_release"
+      flow_role: "Acceptance, title and fee ledger"
+      record_type: "Order, invoice, inspection and handback records"
+      raw_fields: "job ID, table ID, lot IDs, parties, site, input/output title terms, separate fee evidence, dimensions, joints and stability criteria, finish specification, acceptance result, recipient, timestamps"
+      collection_method: "Reconcile the distinct fee in the invoice and payment record, the title terms, signed receipt and release, inspection and first accepted custody transfer. Preserve traceable document references."
+      unit: "item"
+      frequency: "Every job and each release event"
+      temporal_coverage: "Intake to first handback and reporting cutoff"
+      site_scope: "One workshop and customer contracts it fulfills"
+      aggregation_rule: "Deduplicate first accepted table handbacks. Keep repeats, partials, cancellations and held jobs visible with no extra count."
+      quality_evidence: "Signed custody and acceptance, order/invoice/payment cross-reference and exception ledger"
+    - protocol_id: cp_hardwood_stock
+      process_id: "hardwood_receipt"
+      flow_role: "Incoming, stored, issued and returned wood ledger"
+      record_type: "Calibrated weigh record and lot history"
+      raw_fields: "lot ID, verified species, title, job ID, time, mass, tare, prior milling and drying, moisture sample and dry basis, instrument and calibration, opening/closing stock and work in process, return evidence"
+      collection_method: "Take tared lot weights, reconcile stock movements, obtain representative moisture by lot and state. Use a wood measurement method applicable to species and conditions."
+      unit: "kg, dry-basis moisture fraction"
+      frequency: "Every receipt, issue, return and stock cutoff"
+      temporal_coverage: "Complete job dates plus opening/closing reconciliation"
+      site_scope: "Site custody and attributable bench stock"
+      aggregation_rule: "Reconcile by lot, keep measured conditioned and oven-dry-equivalent quantities separate, assign only within matched jobs."
+      quality_evidence: "Scale checks, sample coverage, title and lot tags, stock count and owner receipts"
+    - protocol_id: cp_finished_table_mass
+      process_id: "table_release"
+      flow_role: "Physical article weight and wood fraction ledger"
+      record_type: "Calibrated weigh record with bill of material"
+      raw_fields: "job and table IDs, unwrapped net table mass, condition and time, matched wood stage samples, nonwood component and cured finish/adhesive solids masses, measurement method"
+      collection_method: "Weigh the complete accepted table without packaging using a calibrated scale. Independently measure or substantiate nonwood constituents on the same article and representative wood moisture from matching material/stage. Preserve pre-finish component weights where practical."
+      unit: "kg, dry-basis moisture fraction"
+      frequency: "Each accepted table"
+      temporal_coverage: "At handback with matching material and finishing events"
+      site_scope: "Release area and corresponding build"
+      aggregation_rule: "Preserve the physical net table mass. Express the wood fraction on the dry basis separately and record uncertainty of any nonwood disaggregation."
+      quality_evidence: "Scale and taring evidence, component and finish records, unique accepted table match"
+    - protocol_id: cp_shop_energy
+      process_id: "table_workshop"
+      flow_role: "Electricity and other energy ledger"
+      record_type: "Submeters, interval readings and corroborating run log"
+      raw_fields: "meter ID, source and voltage, start/end readings, equipment ID, observed load and runtime, job ID, setup, cleanup and unrelated/idle periods"
+      collection_method: "Attribute matched job measurements first; otherwise reconcile shared readings and documented physical drivers before allocating. Record other energy purchases separately when evidenced."
+      unit: "kWh or MJ, with original units preserved"
+      frequency: "Each run or matched meter interval"
+      temporal_coverage: "All attributable operation intervals including rework"
+      site_scope: "Relevant workshop circuits and extraction/shared support"
+      aggregation_rule: "Sum reconciled job amounts per reference flow for the accepted cohort, keeping unidentified load separate."
+      quality_evidence: "Calibration, meter reconciliation, load measurement and job timestamps"
+    - protocol_id: cp_finish_and_consumables
+      process_id: "table_workshop"
+      flow_role: "Materials used, retained and released"
+      record_type: "Material issue, return and residue records with chemistry evidence"
+      raw_fields: "job, product and batch ID, formulation and composition source, tared issue/return, amount applied, residuals, retained solids, control and release evidence"
+      collection_method: "Weigh actual attributable usage and returns, separate formulation, component mass and fate. Use actual measurements or a verified composition and facility release calculation where supported; never use an unverified shop-wide default."
+      unit: "kg"
+      frequency: "Each material and issue, application or release event"
+      temporal_coverage: "Entire in-gate application and cleanup, including rework"
+      site_scope: "Workshop stock, finishing and affected release points"
+      aggregation_rule: "Compute each exchange per reference flow, track retained nonwood mass separately and disclose any unsupported composition or release."
+      quality_evidence: "Tared records, supplier documentation, job match, and release evidence with uncertainty"
+    - protocol_id: cp_table_residues
+      process_id: "table_workshop"
+      flow_role: "Solid wood and coating residual and fate ledger"
+      record_type: "Segregated weights, stock records and disposition records"
+      raw_fields: "job, lot, type, contamination, tared amount, wood fraction, representative moisture, container, date, recipient, custody category and route"
+      collection_method: "Weigh and segregate trim, offcuts and dust by lot and coating status. Match waste receipts, owner return records or recovery acceptance to the measured streams. Record material held at cutoff and unknown destination separately."
+      unit: "kg, dry-basis moisture fraction"
+      frequency: "Each segregated lot and transfer"
+      temporal_coverage: "From stock issue through release and disposition reconciliation"
+      site_scope: "Workshop collection, holding and outbound handoff"
+      aggregation_rule: "Sum each physical stream once per reference flow by mutually exclusive custody or treatment fate. Trace subsequent records back to the matched stock."
+      quality_evidence: "Scale/tare, collection coverage, sample records, manifests and third-party receipts"
+    - protocol_id: cp_table_sanding_and_outlets
+      process_id: "table_workshop"
+      flow_role: "Sanding stock, capture, finishing wash and actual outdoor particulate"
+      record_type: "Stage, issue, segregation, dispatch and monitoring records"
+      raw_fields: "Job and table IDs, stock and layer, observed operation and sanding paper, finish and actual wash formulations, issue/return and stock, collector and controls, outlet and discharge medium, sample method, size, measured concentration or mass, flow or discharge volume, matching conditions and interval, blanks and detection limits, tared shipment, treatment"
+      collection_method: "Separate actual uncoated and coated work by job and time. Match actual collection, storage and handoff and outdoor monitoring. Shared sources need documented disjoint attribution and coverage."
+      unit: "kg, mg/m3, compatible m3, dry-basis wood moisture where relevant"
+      frequency: "Each issue, transfer and covered measurement interval"
+      temporal_coverage: "Same eligible closed table cohort and monitored operation"
+      site_scope: "Declared machining and finish cell, verified first receiver and outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable supply and operation logs, capture/outlet path and closure, verified tare and receiver, source measurements"
+  calculation_rules:
+    - id: calc_count_service
+      applies_to: "accepted_table_service"
+      rule: "Count distinct table IDs with verified separate payment, continuous customer title and first signed complete handback. For a homogeneous cohort, divide summed attributable amounts by that positive count after matching numerator, site and dates, and keep separate strata for different table specifications or routes."
+      inputs:
+        - cp_table_job
+        - cp_shop_energy
+        - cp_hardwood_stock
+        - cp_finished_table_mass
+        - cp_finish_and_consumables
+        - cp_table_residues
+        - cp_table_sanding_and_outlets
+      output: "accepted service count and inventory per reference flow"
+      source_ids:
+        - unsd-cpc3-furniture-service
+    - id: calc_wood_dry_balance
+      applies_to: "dry wood ledger"
+      rule: "For each material and stage, dry wood mass = net conditioned wood mass / (1 + dry-basis moisture fraction). If the meter reports wet-basis fraction, divide that fraction by one minus itself to get the dry-basis fraction. Conditioned wood excludes actual nonwood mass such as coating, adhesive solids and hardware. Sum opening wood and received wood, subtract closing wood (including unfinished stock), net wood in the accepted table, unused wood returns, and each nonoverlapping dry wood residual or measured emitted wood fraction. Report the signed difference and propagated weighing, moisture and disaggregation uncertainty; investigate unexplained differences above that documented uncertainty."
+      inputs:
+        - cp_hardwood_stock
+        - cp_finished_table_mass
+        - cp_table_residues
+        - cp_finish_and_consumables
+      output: "dry wood reconciliation and difference, in kg"
+      source_ids:
+        - usda-wood-moisture
+    - id: calc_actual_finish
+      applies_to: "separately identified finish and adhesive exchanges"
+      rule: "Reconcile issued amount minus return or stock change to evidenced retained solids, spent material and any independently supported release. Document additions separately and use measured composition to keep wood, water and nonwood solids on consistent bases. Treat unsupported fractions as gaps."
+      inputs:
+        - cp_finish_and_consumables
+        - cp_finished_table_mass
+        - cp_table_residues
+      output: "matched material and release ledger with unaccounted fraction"
+      source_ids:
+        - epa-wood-furniture-coatings
+    - id: calc_table_sanding_fates
+      applies_to: "Abrasive, disjoint managed waste transfers and source-specific outdoor particulate"
+      rule: "Reconcile qualifying abrasive draw as attributed opening stock and issues less closing stock and usable returns. For separate waste transfers, use directly recorded net mass or subtract matched tare once from measured gross mass. For an attributed final outlet use actual discharged filterable PM10 mass or multiply matched measured concentration by discharged air volume for the same basis and interval and convert mg to kg. Reconcile background, capture and bypass coverage without subtracting captured mass from a downstream measurement. Preserve distinct uncoated and coated source contributions only where independently supported. If evidence covers only a shared aggregate, enter it once under its verified identity and keep any unsupported material split unresolved. Keep assayed wood, coating and abrasive constituents distinct and do not add contained masses again to total PM10. Use the supported wood fraction and moisture once in the dry wood balance. Do not convert a balance residual or occupational sample to outdoor mass. Normalize each quantity once by the accepted table count."
+      inputs:
+        - cp_table_sanding_and_outlets
+        - cp_table_residues
+        - cp_finish_and_consumables
+        - cp_table_job
+      output: "Net controlled outlet and waste mass by stream, issue and retained fractions, and coverage gaps"
+      source_ids:
+        - epa-wood-furniture-profile
+        - epa-wood-furniture-coatings
+        - epa-method-201a
+        - usda-wood-moisture
+  data_quality_requirements:
+    - id: dq_order_trace
+      applies_to: "qualifying work"
+      requirement: "Establish continuity of principal stock and finished title, the distinct charge, new complete item and release eligibility from the same real order."
+      evidence: "Signed order/terms, lot custody, invoice/payment and release acceptance"
+    - id: dq_matched_material
+      applies_to: "accepted cohort and physical exchanges"
+      requirement: "Record units, formulation, tare, moisture basis, wood fraction, stock changes, separate collection and actual destinations. Quantify uncertainty and investigate unresolved closure."
+      evidence: "Calibrated measures, representative samples, matched bill of material, reconciliation and receiving records"
+    - id: dq_coverage
+      applies_to: "workshop amounts and release coverage"
+      requirement: "Match quantities and positive count to the same site, route, job cohort and period. Separate measured zero, supported absence, provisional information and missing evidence; disclose material unreconciled shares."
+      evidence: "Meter/job log and hierarchy, supported material identity, quality and coverage log"
+validation_rules:
+  - rule_id: validate_service_gate
+    applies_to: "order and reference output"
+    rule: "Reject out-of-scope inputs, own-account goods, existing articles, partial work and unresolved title, fee or first handback. Confirm one reference output item per actual qualifying acceptance and a distinct physical table transfer with the same IDs."
+    source_ids:
+      - unsd-cpc3-furniture-service
+      - unsd-isic4-furniture
+  - rule_id: validate_wood_reconcile
+    applies_to: "physical balance"
+    rule: "Check matched units and moisture bases, net table mass, measured nonwood content, stock changes and exclusive fate records. Investigate out-of-uncertainty dry mass differences. An unexplained balance or material unmeasured pathway remains incomplete."
+    source_ids:
+      - usda-wood-moisture
+      - epa-wood-furniture-coatings
+  - rule_id: validate_shared_and_fates
+    applies_to: "shared loads, rework and residuals"
+    rule: "Verify full meter reconciliation, actual pre-acceptance rework inclusion, no duplicated receipts or destinations and no credit from unspecified recovery. Preserve unsupported flow identities and unverified material amounts as gaps before dataset binding."
+    source_ids:
+      - tablemaker-workshop-pricing
+      - epa-wood-furniture-coatings
+published_dataset_profile:
+  dataset_role: "Workshop gate-to-gate manufacturing service per 1 accepted item"
+  downstream_use: "Customer's table life cycle inventory linked once to qualifying customer lumber supply and other separately modeled stages"
+  allowed_use: "Same workshop and equivalent job configuration, input ownership, wood and finish, operations, acceptance and reporting basis with demonstrated coverage"
+  excluded_use: "Sold furniture dataset, complete table life cycle, generic workshop product, kitchen and office furniture, repairs, after-sales operations or verified recovery claim"
+  required_metadata: "Site, dates and cohort, service fee and title trace, species and stock state, article and finish specifications, acceptance and handback, paired physical-output records, measurement and fate methods"
+  required_quality_disclosure: "Source and measurement coverage, uncertainty, stock and residual fate reconciliation, data generation method, missing native flow identities and material unmeasured releases. The public records supply no compatible yield, finish use, energy, waste or emission ranges for this route."
+  update_trigger: "Change in stock or output title, workshop site or equipment, wood or table construction, finish family, gate, meter boundary or residue destination"
+data_sources:
+  - id: "unsd-cpc3-furniture-service"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, pp. 473 and 485](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=485)"
+    used_for: "Title, service fee, outsourced manufacture and furniture service subclass"
+  - id: "unsd-isic4-furniture"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 3100](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3100)"
+    used_for: "Furniture manufacturing and finishing, separate installation context"
+  - id: "unsd-cpc3-wood-furniture"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 subclass 38141](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38141)"
+    used_for: "Context for other wooden furniture goods"
+  - id: "peach-red-oak-table"
+    type: "literature"
+    reference: "[Peach State Sawyer Services, Customer designed Red Oak Farm Table](https://www.wescover.com/p/customer-designed-red-oak-farm-table-by-peach-s--PS1jsWZpxD)"
+    used_for: "Maker's account of a first manufactured table from the customer's family lumber"
+  - id: "valhalla-client-lumber"
+    type: "literature"
+    reference: "[Valhalla Custom Creations FAQ, customer-supplied wood](https://www.valhallacustomcreations.com/faq)"
+    used_for: "Readiness evaluation of customer stock and distinct finish-milling charge"
+  - id: "heartpine-family-builds"
+    type: "literature"
+    reference: "[Heartpine Customs furniture portfolio](https://www.heartpinecustoms.com/custom-wood-furniture)"
+    used_for: "Distinct first-build cases and a separately identified excluded existing-table project"
+  - id: "tablemaker-workshop-pricing"
+    type: "literature"
+    reference: "[Tablemaker, workshop time in bespoke pricing](https://www.tablemaker.co.uk/pricing)"
+    used_for: "Distinct quoted workshop time and operation coverage, without adopting materials ownership or prices"
+  - id: "usda-wood-moisture"
+    type: "handbook"
+    reference: "[USDA Forest Products Laboratory, Wood Handbook, Chapter 13, 2021](https://research.fs.usda.gov/treesearch/62261)"
+    used_for: "Dry-basis moisture definition, representative measurement and limits"
+  - id: "epa-wood-furniture-profile"
+    type: "official_guidance"
+    reference: "[US EPA, Profile of the Wood Furniture and Fixtures Industry](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000D9E.TXT)"
+    used_for: "III.A.3–4 and III.B.2–4 distinguish uncoated machining dust, finish-stage coated dust, and cleaning residues. Technical mechanism only."
+  - id: "epa-method-201a"
+    type: "official_guidance"
+    reference: "[US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "§§1–3 describe size-resolved filterable PM mass measured at actual stationary outlets. No workshop rate is inferred."
+  - id: "epa-wood-furniture-coatings"
+    type: "official_guidance"
+    reference: "[US EPA, Case Studies: Low-VOC/HAP Wood Furniture Coatings](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1008WZ3.TXT)"
+    used_for: "Finishing, adhesive, cleanup and possible release evidence, without transferring regulatory limits or factors"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:534daea4d549cbbe56548b094185f6308e885c05788c8a6ff3f44097fc760d9c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7595"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7595
+          line: 61
+          column: 1
+        end:
+          offset: 10304
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned hardwood lumber that has already been milled and dried, with its job suitability verified and documented on workshop receipt |\n| starting_condition_role | Physical custody input for contracted manufacture |\n| product_classification_scope | Fee-based manufacture of a complete freestanding indoor dining table from qualifying customer stock through first accepted handback |\n| recursive_input_rule | Keep same-job work in process, replacement stock from a verified customer lot and pre-acceptance rework attached to the original job. Reconcile returned and reissued stock by lot without adding another service. |\n| upstream_dataset_requirement | Keep stock procurement, timber processing and owner logistics outside the operator's service inventory. For a complete article study connect matching stock supply and logistics once on the customer side, and connect operator purchases and evidenced waste treatment once. |\n| disclosure | Record title, fee, gate, scope of releases and workshop loads, cohort, lumber and finished table specifications, stock change, fate and uncertainty. Report upstream coverage separately and identify gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_job_custody` | order, stock and completed table | Verify title to the principal lumber and resulting table, the separate manufacturing charge and the acceptance and handback evidence for the same order. Keep physical movements visible without implying a purchase or sale by the provider. | `unsd-cpc3-furniture-service`; `valhalla-client-lumber`; `peach-red-oak-table` |\n| `boundary_workshop_events` | workshop operations and releases | Cover intake, sizing of ready stock, woodworking, assembly, sanding, applicable finishing and in-gate curing, inspection, required pre-acceptance rework, job-attributable extraction and cleanup, segregation, and the first accepted workshop handback. Track operator packaging consumed at the gate if present. Exclude delivery beyond that gate, installation, use, after-sales work and table end of life. | `tablemaker-workshop-pricing`; `epa-wood-furniture-coatings`; `unsd-isic4-furniture` |\n| `boundary_release_coverage` | residues and direct releases | Retain distinct site evidence of wood residues, coating inputs and outputs, and each supported direct elementary release. Record actual custody, coverage, composition and receiving compartment or destination. Document unmeasured release coverage and unresolved fate with its potential significance. | `epa-wood-furniture-coatings`; `usda-wood-moisture` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 279
+              line: 8
+              column: 77
+          text: "# Contract manufacture of a hardwood dining table from customer-owned lumber"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7595
+              line: 61
+              column: 1
+            end:
+              offset: 7616
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27386"
+      family: "allocation"
+      span:
+        start:
+          offset: 27386
+          line: 382
+          column: 1
+        end:
+          offset: 29156
+          line: 390
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_job_direct` | supplies, equipment and rework | Assign traced job quantities directly, including rejected components, replacements, repeated finishing and correction needed before acceptance. Track work in process across dates and attribute costs and physical amounts to their actual job. Retain cancelled or unaccepted orders in reconciliation with no accepted service count and no double attribution to the successful job. | `tablemaker-workshop-pricing` |\n| `allocate_shared_measured` | shared machine, extraction or workshop loads | Subdivide by job and equipment meter first. For remaining shared loads within a common interval, use measured job operating time with representative observed equipment load, or measured duty time on demonstrably equivalent equipment/load, including traced setup and cleanup. Reconcile the full metered interval and separate unrelated jobs, idle/overhead and any unsupported share. Do not use sales price, fees or accepted counts alone as energy drivers. | `tablemaker-workshop-pricing` |\n| `allocate_residual_fate` | owner returns, recovered wood and waste | The table and service record one job with distinct accounting roles. An owner return is a custody movement. If another residue has a verified beneficial outlet, keep the independently measured physical stream, contract and receiver evidence. Document any separately justified study-specific co-product or recycling treatment. Link evidenced waste treatment only once. Avoid inferring a physical outlet, multiplying burdens, or issuing a default recovery or avoided-production credit. | `unsd-cpc3-furniture-service`; `epa-wood-furniture-coatings` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 279
+              line: 8
+              column: 77
+          text: "# Contract manufacture of a hardwood dining table from customer-owned lumber"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27386
+              line: 382
+              column: 1
+            end:
+              offset: 27426
+              line: 382
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40999"
+      family: "validation"
+      span:
+        start:
+          offset: 40999
+          line: 421
+          column: 1
+        end:
+          offset: 42204
+          line: 429
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_gate` | order and reference output | Reject out-of-scope inputs, own-account goods, existing articles, partial work and unresolved title, fee or first handback. Confirm one reference output item per actual qualifying acceptance and a distinct physical table transfer with the same IDs. | `unsd-cpc3-furniture-service`; `unsd-isic4-furniture` |\n| `validate_wood_reconcile` | physical balance | Check matched units and moisture bases, net table mass, measured nonwood content, stock changes and exclusive fate records. Investigate out-of-uncertainty dry mass differences. An unexplained balance or material unmeasured pathway remains incomplete. | `usda-wood-moisture`; `epa-wood-furniture-coatings` |\n| `validate_shared_and_fates` | shared loads, rework and residuals | Verify full meter reconciliation, actual pre-acceptance rework inclusion, no duplicated receipts or destinations and no credit from unspecified recovery. Preserve unsupported flow identities and unverified material amounts as gaps before dataset binding. | `tablemaker-workshop-pricing`; `epa-wood-furniture-coatings` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 279
+              line: 8
+              column: 77
+          text: "# Contract manufacture of a hardwood dining table from customer-owned lumber"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40999
+              line: 421
+              column: 1
+            end:
+              offset: 41021
+              line: 421
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_job_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7595"
+      source_span:
+        start:
+          offset: 8945
+          line: 76
+          column: 1
+        end:
+          offset: 9327
+          line: 76
+          column: 383
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_events"
+      identity_kind: "explicit"
+      unit_id: "normative_7595"
+      source_span:
+        start:
+          offset: 9328
+          line: 77
+          column: 1
+        end:
+          offset: 9884
+          line: 77
+          column: 557
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_release_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_7595"
+      source_span:
+        start:
+          offset: 9885
+          line: 78
+          column: 1
+        end:
+          offset: 10302
+          line: 78
+          column: 418
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_job_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_27386"
+      source_span:
+        start:
+          offset: 27499
+          line: 386
+          column: 1
+        end:
+          offset: 27968
+          line: 386
+          column: 470
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_measured"
+      identity_kind: "explicit"
+      unit_id: "normative_27386"
+      source_span:
+        start:
+          offset: 27969
+          line: 387
+          column: 1
+        end:
+          offset: 28534
+          line: 387
+          column: 566
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_27386"
+      source_span:
+        start:
+          offset: 28535
+          line: 388
+          column: 1
+        end:
+          offset: 29154
+          line: 388
+          column: 620
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_40999"
+      source_span:
+        start:
+          offset: 41094
+          line: 425
+          column: 1
+        end:
+          offset: 41457
+          line: 425
+          column: 364
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_wood_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_40999"
+      source_span:
+        start:
+          offset: 41458
+          line: 426
+          column: 1
+        end:
+          offset: 41813
+          line: 426
+          column: 356
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_shared_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_40999"
+      source_span:
+        start:
+          offset: 41814
+          line: 427
+          column: 1
+        end:
+          offset: 42202
+          line: 427
+          column: 389
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7595"
+      source_span:
+        start:
+          offset: 7595
+          line: 61
+          column: 1
+        end:
+          offset: 7616
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7595"
+      source_span:
+        start:
+          offset: 7644
+          line: 65
+          column: 1
+        end:
+          offset: 8872
+          line: 72
+          column: 221
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27386"
+      source_span:
+        start:
+          offset: 27386
+          line: 382
+          column: 1
+        end:
+          offset: 27426
+          line: 382
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40999"
+      source_span:
+        start:
+          offset: 40999
+          line: 421
+          column: 1
+        end:
+          offset: 41021
+          line: 421
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:534daea4d549cbbe56548b094185f6308e885c05788c8a6ff3f44097fc760d9c"
+  generated_content_sha256: "sha256:f1ee0862e946f662ec21921bacbdc1fbcbf035e133170dd60403c1a4e917d499"

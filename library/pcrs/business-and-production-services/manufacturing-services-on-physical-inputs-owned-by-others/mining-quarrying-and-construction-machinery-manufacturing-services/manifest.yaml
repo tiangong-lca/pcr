@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.mining-quarrying-and-construction-machinery-manufacturing-services
 title:
-  en-US: "Mining, quarrying and construction machinery manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Contract machining of support beams for civil tunnel-boring machines
+  zh-CN: 民用隧道盾构机托梁来料机加工服务
+version: "0.1.0"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,75 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88774"
-    title: "Mining, quarrying and construction machinery manufacturing services"
-    mapping_type: exact
+    title: Mining, quarrying and construction machinery manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  scope_note: >-
+    Single-site fee-paid machining of a new steel support-beam blank for a
+    segment erector on a civil tunnel-boring machine, with continuous customer
+    title and an accepted article returned under the same machining order.
+    The canonical classification relation and decision are governed by
+    classifications/mappings/cpc-3.0-to-pcr.yaml.
+  evidence_limits: >-
+    The stock exchange inquiry response lists actual tunnelling-machine
+    support-beam machining vendors and rates and explains accounting,
+    processing-fee settlement, material return and independent audit
+    procedures. The publication does not expose a job-level contract,
+    accepted handback, individual conformity record or environmental
+    measurements. Require these records for each actual model cohort.
+    No public quantitative environmental range is adopted.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  native_identity_limits: >-
+    Direct public native flow reads support municipal tap water, carbide
+    cutting inserts, steel chips, untreated waste metalworking fluid and
+    retired tungsten-carbide tooling with cobalt binder when the site
+    evidence matches the recorded identities. Native count and kg support do
+    not establish a compatible service flow or exact native beam identity.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: The native service flow for machining one accepted and handed-back dedicated support beam remains unverified.
+  unresolved_flow_uuids:
+    - row_id: blank_issued
+      flow_name: New steel tunnel-boring machine support-beam blank
+      reason: Verify the dedicated part, actual declared material and unfinished receipt state before selecting a native physical flow.
+    - row_id: grid_electricity
+      flow_name: Grid electricity delivered to the workshop
+      reason: Resolve actual regional market, supply voltage, period and compatible native identity before binding.
+    - row_id: fresh_fluid
+      flow_name: Water-miscible metalworking fluid concentrate
+      reason: Verify actual concentrate composition and native identity independently of working dilution or spent fluid.
+    - row_id: beam_machining_service
+      flow_name: Contract machining service for a civil tunnel-boring machine support beam
+      reason: No verified dedicated service product with a compatible item reference is available.
+    - row_id: beam_handed_back
+      flow_name: Customer-owned finished steel tunnel-boring machine support beam
+      reason: A broad tunnelling-machine parts record cannot establish this exact finished functional part or custody state.
+    - row_id: blank_returned
+      flow_name: Unused steel tunnel-boring machine support-beam blank
+      reason: Verify the dedicated unfinished part returned and compatible native physical identity.
+    - row_id: rejected_beam_scrap
+      flow_name: Rejected steel tunnel-boring machine support-beam scrap
+      reason: Verify actual segregated article scrap class and treatment route before binding.
+    - row_id: mist_collector_condensate_waste
+      flow_name: Discarded water-miscible metalworking fluid mist condensate
+      reason: Verify separately transferred liquid composition and matching native treatment-facing waste.
+    - row_id: metalworking_mineral_oil_aerosol_air
+      flow_name: Mineral oil aerosol to air
+      reason: Verify the identified native elementary flow, physical fraction and outdoor receiving compartment.

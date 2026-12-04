@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.sports-good-manufacturing-services
 title:
-  en-US: "Sports good manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract first stringing of new tennis rackets"
+  zh-CN: "新网球拍首次穿线来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -22,16 +22,57 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88905"
     title: "Sports good manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Fee-based first stringing of a new never-strung conventional tennis racket frame using the same customer's compatible new string, under continued customer title through first accepted workshop handoff. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify a dedicated service product flow with the retained Number of items property and Units of items group for one first accepted handoff."
+  unresolved_inventory_flows:
+    - row_id: frame_received
+      candidate: "New unstrung tennis racket frame"
+      rejection_reason: "Verify a native product flow for the new never-strung frame state with item-count support."
+    - row_id: polyester_string_received
+      candidate: "New polyester monofilament tennis string"
+      rejection_reason: "Verify a native product flow for this identified string and compatible length support."
+    - row_id: station_electricity
+      candidate: "Low-voltage electricity"
+      rejection_reason: "Verify the actual site supply identity and document compatibility between metered electrical energy and the native exchange property, unit and amount basis."
+    - row_id: paper_tag_input
+      candidate: "Paper handoff tag"
+      rejection_reason: "Verify the paper tag product flow and net mass basis."
+    - row_id: first_stringing_service
+      candidate: "Contract first-stringing service for a new tennis racket"
+      rejection_reason: "Verify a dedicated native service flow supporting the declared count property and unit group."
+    - row_id: accepted_racket_return
+      candidate: "Accepted first-strung tennis racket"
+      rejection_reason: "Verify the complete racket custody product identity and compatible item basis."
+    - row_id: unused_polyester_string_return
+      candidate: "Unused polyester monofilament tennis string"
+      rejection_reason: "Verify the native product identity and compatible length basis for the custody return."
+    - row_id: polyester_string_scrap
+      candidate: "Discarded polyester monofilament tennis string trimming"
+      rejection_reason: "Verify the native material-specific waste flow and supported quantity basis for treatment."
+    - row_id: paper_string_packet_waste
+      candidate: "Discarded paper tennis string packet"
+      rejection_reason: "Verify the specific waste product identity and compatible mass basis."

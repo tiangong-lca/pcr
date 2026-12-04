@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.starch-and-starch-product-manufacturing-services
 title:
-  en-US: "Starch and starch product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll wet fractionation of wheat flour into bulk native wheat starch powder"
+  zh-CN: "小麦粉湿法分离制散装原淀粉粉末代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,90 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88162"
     title: "Starch and starch product manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a distinct fee-based service identity supporting the measured net powder mass at release. The native Mass property and kg unit group establish the unit basis only."
+  unresolved_quantity_evidence:
+    - "Obtain matched plant records for released powder and moisture, branch yields, utilities, washing and effluent, co-fraction dispositions and shared-load attribution. The cited technical sources do not provide transferable amounts or ranges for this toll-service boundary."
+    - "Actual flour dust outlet and capture fate, installed gas equipment and operating regime, compatible measured or estimated loads, and quantity ranges require records for the declared powder cohort."
+  unresolved_inventory_flow_candidates:
+    - row_id: wheat_flour_in
+      candidate: "Pre-milled wheat flour"
+      rejection_reason: "Verify the mass-based flow for the actual flour grade entering wet fractionation."
+    - row_id: returned_wheat_flour
+      candidate: "Unprocessed wheat flour"
+      rejection_reason: "Confirm the identity under the same grade and condition as accepted flour if custody evidence establishes an unchanged return."
+    - row_id: wet_gluten_transfer
+      candidate: "Wet wheat gluten"
+      rejection_reason: "Verify an undried, unsolubilised wheat gluten product identity separately from dried or solubilised gluten."
+    - row_id: wheat_solubles_transfer
+      candidate: "Aqueous wheat solubles"
+      rejection_reason: "Verify a product identity for the unconcentrated soluble fraction and evidence of useful receipt."
+    - row_id: wet_gluten_waste
+      candidate: "Discarded wet wheat gluten"
+      rejection_reason: "Confirm the segregated wet gluten waste and its treatment destination."
+    - row_id: wheat_solubles_waste
+      candidate: "Discarded aqueous wheat solubles"
+      rejection_reason: "Confirm a distinct separated liquid waste and actual receiving treatment."
+    - row_id: toll_starch_service_out
+      candidate: "Toll wet fractionation service for bulk native wheat starch powder"
+      rejection_reason: "Confirm a distinct service identity on the basis of net powder mass at measured release moisture."
+    - row_id: native_powder_custody_out
+      candidate: "Bulk native wheat starch powder"
+      rejection_reason: "Confirm a native wheat starch powder product identity with mass support for the declared bulk grade."
+    - row_id: starch_powder_waste
+      candidate: "Discarded wheat starch powder"
+      rejection_reason: "Confirm the waste identity and recipient for rejected powder kept in this segregated waste stream."
+    - row_id: dryer_water_vapour
+      candidate: "Water vapour to air"
+      rejection_reason: "Confirm the water-to-air elementary flow and compartment if this elementary exchange is used."
+    - row_id: dryer_particulate_to_air
+      candidate: "Filterable particulate matter to air"
+      rejection_reason: "Confirm atmospheric identity and size definition against measured releases and avoid overlapping fractions."
+    - row_id: supplied_potable_water
+      candidate: "Supplied potable water"
+      rejection_reason: "Confirm the external utility product and native measurement compatibility with site metering."
+    - row_id: grid_electricity
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm delivery geography and voltage for the actual supplied mix and energy support."
+    - row_id: purchased_steam
+      candidate: "Purchased steam"
+      rejection_reason: "Confirm the external steam product and net delivery and energy-property compatibility."
+    - row_id: flour_intake_dust_to_air
+      candidate: "Filterable particulate matter to outdoor air"
+      rejection_reason: "Verify the actual intake outlet, particle fraction and native compartment."
+    - row_id: captured_flour_dust_to_treatment
+      candidate: "Captured wheat flour dust sent for treatment"
+      rejection_reason: "Verify net captured mass, waste classification and documented treatment."
+    - row_id: onsite_natural_gas
+      candidate: "Pipeline natural gas"
+      rejection_reason: "Verify fuel, compatible native MJ and heating basis, and supply background scope."
+    - row_id: onsite_gas_fossil_co2
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Verify fossil fuel carbon origin and native mass and air compartment."
+    - row_id: onsite_gas_methane
+      candidate: "Methane to air"
+      rejection_reason: "Verify actual exhaust, fuel carbon basis and compatible native air flow."
+    - row_id: onsite_gas_nitrous_oxide
+      candidate: "Nitrous oxide to air"
+      rejection_reason: "Verify actual exhaust and compatible native N2O mass and air compartment."
+    - row_id: starch_plant_wastewater
+      candidate: "Starch process wastewater sent for treatment"
+      rejection_reason: "Confirm the volume-based organic process wastewater identity and the receiver; separate direct environmental emissions."
+    - row_id: wastewater_sludge
+      candidate: "Starch wastewater treatment sludge"
+      rejection_reason: "Confirm the sludge type and treatment route for the actual on-site wastewater process."

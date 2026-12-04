@@ -1,10 +1,1109 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88164"
-  title: "Sugar manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.sugar-manufacturing-services"
+  classification_refs: "CPC 3.0 88164 Sugar manufacturing services, narrower"
+  covered_products: "Fee-based refining of identified customer-owned raw cane sugar into one contracted white crystalline refined cane sugar grade."
+  excluded_products: "Own-account sugar goods, cane milling, beet or mixed-origin or liquid sugar, confectionery, downstream packing and dispatch."
+  representative_product: "Completed toll refining service evidenced by first accepted release of the customer's bulk refined white crystalline cane sugar."
+  production_route: "Receipt, affination, remelt, phosphatation and flotation, liquor filtration, granular activated carbon treatment, evaporation, vacuum crystallisation, centrifugation, drying, cooling and quality release."
+  market_state: "Fee-based service at the refinery release gate. The qualified bulk white sugar remains in the customer material account."
+functional_unit:
+  what: "Complete a contracted refining service for identified customer-owned raw cane sugar to the agreed bulk refined white crystalline grade."
+  how_much: "Service evidenced by 1 kg of net accepted refined sugar as released, excluding tare."
+  how_well: "Meet the single contracted release grade, with documented lot-level moisture or loss on drying, colour and polarisation or sucrose criteria and results."
+  how_long_or_cycle: "A traceable qualifying campaign from weighed raw-sugar receipt through first accepted release, with any opening or closing stocks reconciled."
+  reference_flow_link: "toll_refining_service"
+system_boundary:
+  rules:
+    - rule_id: refinery_gate
+      applies_to: "Receipt through accepted release"
+      rule: "Include receiving and storage before processing, affination and remelt, phosphatation and filtration, activated-carbon treatment, evaporation, crystallisation, centrifugation, drying, cooling, internal handling, cleaning, emission controls, rework and release verification. End at first accepted pre-dispatch release."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - us-epa-ap42-cane-refining-1997
+    - rule_id: customer_custody
+      applies_to: "Raw sugar and refined sugar"
+      rule: "Link the incoming owner and lot ID to run and release IDs. Record customer sugar passing into and out of refinery custody as physical exchanges. Use the toll service as the single quantitative reference. Independent sugar sales, post-release storage, outbound haul and packing are outside this gate."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - vmc-interim-2022
+    - rule_id: refinery_transfers
+      applies_to: "Refinery wastewater and solid residuals"
+      rule: "Include the site's collection, holding and any pretreatment before documented handoff, plus separately linked attributable transport and treatment once. Model wastewater transferred to an external treatment system as one technosphere transfer to that system and account for treatment discharges within the linked treatment inventory. Record direct atmospheric releases at the actual refinery control outlet."
+      source_ids:
+        - us-epa-sugar-effluent
+        - us-epa-ap42-cane-refining-1997
+    - rule_id: matched_campaign
+      applies_to: "Cohorts, stock and recirculation"
+      rule: "Match release records to actual feed, shared and dedicated utilities, unsuccessful processing and the corresponding residuals. Assign each opening and closing stock and unfinished burden to its traced cohort and carry it to the matching period once. Keep internal recycle within the refinery ledger."
+      source_ids:
+        - us-epa-ap42-cane-refining-1997
+        - ec-environmental-footprint-2021
+boundary_abstraction:
+  declared_starting_condition: "One identified customer-owned raw crystalline cane sugar grade, measured and accepted into a stand-alone refinery's custody."
+  starting_condition_role: "Customer-owned intermediate product input in the service inventory's material ledger."
+  product_classification_scope: "Narrower than CPC 3.0 88164 and distinct from refined sugar goods and CPC 3.0 88165 manufacture of cocoa, chocolate and sugar confectionery on a fee or contract basis."
+  recursive_input_rule: "Record externally supplied raw sugar as a separate physical input. Track syrup, sweetwater, seed crystals, compatible rework and condensate reused on site as internal transfers. Model a finished-sugar goods system using the service once with the upstream sugar burden attached once."
+  upstream_dataset_requirement: "Link actual operator-supplied electricity, steam, water, chemicals, carbon and external treatment to representative datasets. Identify traceable raw cane sugar production and inbound transport for a linked goods model and keep them outside the service-only burden."
+  disclosure: "Declare ownership, custody and release points, gate mass and quality basis, process configuration, stock and rework accounting, utility meters, transfer routes and treatment destinations, and categories excluded from the stand-alone service."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll refining service for customer-owned raw cane sugar"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "toll order and customer-custody record"
+    - "identified input lots and declared raw cane sugar grade"
+    - "one contracted refined white crystalline cane sugar grade"
+    - "moisture or loss-on-drying basis"
+    - "colour specification"
+    - "polarisation or sucrose basis and methods"
+    - "unique first accepted bulk release before dispatch"
+    - "stand-alone refinery and purification route"
+    - "site and matched campaign period"
+    - "steam supply boundary"
+    - "wastewater and residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_net_mass
+    applies_to: "toll_refining_service, returned_white_sugar"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Obtain accepted net sugar mass on the as-released moisture basis from a calibrated gate scale or traceable net bulk weighing record, applying the measured tare where relevant. Exclude pre-release holds, rejects and repeat events for material already counted."
+  - id: sucrose_basis
+    applies_to: "Sugar-bearing receipts, products, stock and residues"
+    required_property_ref:
+      name: "Mass fraction on a declared basis"
+      uuid: ""
+    required_unit: "kg/kg"
+    rule: "Convert measured sucrose from dry to as-weighed basis using paired moisture. Retain test method and sampling basis and document any validated conversion from polarisation. Record refractometric soluble solids separately from sucrose."
+  - id: utility_boundary_units
+    applies_to: "Electricity, steam, process water, returned condensate and wastewater"
+    required_property_ref:
+      name: "Energy, mass or volume as measured"
+      uuid: ""
+    required_unit: "kWh, MJ, kg or m3 as applicable"
+    rule: "Keep separate carrier meters. Establish the supplier steam delivery and return boundary before converting steam mass and measured thermodynamic states to net useful energy. Use measured density on a stated temperature and composition basis when converting liquid volume to mass."
+  - id: release_load_units
+    applies_to: "Measured air release and wastewater characterization"
+    required_property_ref:
+      name: "Pollutant mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use a matching flow, concentration, measurement interval and operating state. Preserve concentration and sampled flow conditions. Retain detection limits and separately identify transferred aqueous loads and direct environmental releases."
+process_map:
+  - id: toll_refining
+    name: "Stand-alone toll refining of raw cane sugar"
+    inclusion: "required"
+    inclusion_condition: "Traceable customer-owned raw sugar, specified refinery route and first accepted bulk release of one white crystalline grade"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: toll_refining
+    label: "Stand-alone toll refining of raw cane sugar"
+    inputs:
+      product:
+        - row_id: customer_raw_cane_sugar
+          role: "Customer-owned raw cane sugar"
+          name: "Customer-owned raw cane sugar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net receipts for the matched cohort from custody and weighing records. Reconcile inventory changes and identify any unused feed returned as a separate physical exchange."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - vmc-interim-2022
+            ranges: []
+        - row_id: purchased_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use matched meters for actual handling, refining, cooling, cleaning, controls and allocated shared loads."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: purchased_steam
+          role: "Purchased process steam"
+          name: "Purchased process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use matched delivery and return meter records and the net energy convention in the steam dataset. Record mass separately in the water ledger."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: supplied_process_water
+          role: "Supplied process water"
+          name: "Supplied process water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Meter external water providing process, cleaning and pretreatment service unambiguously assigned to this cohort."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-sugar-effluent
+            ranges: []
+        - row_id: phosphoric_acid
+          role: "Phosphoric acid"
+          name: "Phosphoric acid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile phosphatation acid with issue records and verified solution concentration. Match the mass basis to the linked dataset."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: calcium_hydroxide
+          role: "Calcium hydroxide"
+          name: "Calcium hydroxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual calcium hydroxide use on the declared supply basis and separate dilution water."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: polyacrylamide_flocculant
+          role: "Polyacrylamide flocculant"
+          name: "Polyacrylamide flocculant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include where verified from the formulation and dosing record. A different flocculant requires its own confirmed atomic flow."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: granular_activated_carbon
+          role: "Granular activated carbon"
+          name: "Granular activated carbon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match charged and replaced mass to the bed's service interval and stock. Identify regenerated media supply and its regeneration burden separately from virgin media."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: cleaning_sodium_hydroxide
+          role: "Sodium hydroxide cleaning solution"
+          name: "Sodium hydroxide cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only for actual cleaning consumption at the verified concentration. Track other formulations as individual inputs."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: toll_refining_service
+          role: "Toll refining service for customer-owned raw cane sugar"
+          name: "Toll refining service for customer-owned raw cane sugar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The accepted physical mass scales this fee service and adds no second quantity of sugar to the physical ledger."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - vmc-interim-2022
+            ranges: []
+        - row_id: returned_white_sugar
+          role: "Customer-owned bulk refined white crystalline cane sugar"
+          name: "Customer-owned bulk refined white crystalline cane sugar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical material in released customer stock using the same accepted weights, distinct from the fee-service exchange and any later sale."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - codex-cxs-212-1999
+            ranges: []
+        - row_id: returned_raw_cane_sugar
+          role: "Unused customer-owned raw cane sugar returned"
+          name: "Unused customer-owned raw cane sugar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only traceable unprocessed feed actually returned to the customer. Record the originating input lot and the handoff weight. The return conveys no completed refining service or environmental credit."
+          amount:
+            expression: "Verified net return mass divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - vmc-interim-2022
+            ranges: []
+        - row_id: customer_refinery_molasses
+          role: "Refinery cane molasses transferred for use"
+          name: "Refinery cane molasses transferred for use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only separately transferred refinery molasses with actual net weight, assayed composition, contractual owner and verified lawful receiving use. Retained or recirculated syrup stays internal."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: returned_steam_condensate
+          role: "Steam condensate returned to supplier"
+          name: "Steam condensate returned to supplier"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only physical return across the contracted utility boundary and use it in the steam balance without assigning a separate coproduct or energy credit."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+      waste:
+        - row_id: wastewater_to_treatment
+          role: "Cane-sugar refinery wastewater sent to external treatment"
+          name: "Cane-sugar refinery wastewater sent to external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record at the monitored transfer point, with receiver, sampling and actual treatment route. Capture onsite pretreatment in the facility ledger."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-sugar-effluent
+            ranges: []
+        - row_id: phosphatation_cake
+          role: "Dewatered phosphatation flotation cake"
+          name: "Dewatered phosphatation flotation cake"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure actual cake transfer with tare, moisture, sugar content where material and treatment destination recorded."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: spent_granular_carbon
+          role: "Spent granular activated carbon sent off site"
+          name: "Spent granular activated carbon sent off site"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record removed media with classification, wetness and verified treatment or regeneration destination. Prevent overlap with any regenerated carbon supply dataset."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: discarded_offgrade_sugar
+          role: "Discarded off-grade crystalline cane sugar"
+          name: "Discarded off-grade crystalline cane sugar"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only material discarded to documented treatment. Holds and rework remain in the internal stock ledger until resolved."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+        - row_id: refinery_molasses_for_treatment
+          role: "Unusable refinery cane molasses sent to treatment"
+          name: "Unusable refinery cane molasses sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only molasses separately transferred as waste. If routed into the wastewater system, include that mass in wastewater characterization only."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-sugar-effluent
+            ranges: []
+        - row_id: captured_sugar_dust
+          role: "Captured sugar dust sent to treatment"
+          name: "Captured sugar dust sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Distinguish dust recovered and returned to the process from discarded solids transferred to treatment."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+      elementary:
+        - row_id: emitted_filterable_pm
+          role: "Filterable particulate matter emitted to air"
+          name: "Filterable particulate matter emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculate from measured concentration and compatible measured exhaust volume after control for attributable operation. Preserve the measured fraction and distinguish captured sugar dust."
+          amount:
+            expression: "Measured or calculated attributable exchange amount divided by net accepted refined sugar mass for the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-ap42-cane-refining-1997
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_toll_activity
+    applies_to: "Toll service and shared operations"
+    rule: "Subdivide by order, line, batch and meter first. Allocate indivisible utilities or infrastructure by measured causal drivers such as steam demand, load and operating time, or sampled wastewater loads, as appropriate to the exchange. Reconcile attributed quantities to the facility totals. Include attributable start-up, cleaning, losses and unsuccessful work, with burdens carried to the related accepted cohort or documented pooled compatible workload. Disclose any estimate and test material alternatives."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - us-epa-ap42-cane-refining-1997
+  - rule_id: allocate_customer_material
+    applies_to: "Toll service and customer sugar"
+    rule: "Report operator processing burdens under the service and track customer-owned sugar physically. A downstream goods system attaches upstream raw sugar production and transport and the processing service once each. Do not allocate between the service and its physical release record as if they were two independent functions."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - vmc-interim-2022
+      - ec-environmental-footprint-2021
+  - rule_id: allocate_molasses
+    applies_to: "Final refinery molasses"
+    rule: "Assign directed recovery activity to the output it serves where separable. A separate coproduct function requires documented specification, ownership and actual lawful use. If joint burdens for confirmed coproduct functions require partition in a linked study, disclose the physical relationship or justify another applicable method, reconcile totals and test material choices. No automatic credit for molasses returned, sold or discarded. Record documented disposal as a waste obligation."
+    source_ids:
+      - us-epa-ap42-cane-refining-1997
+      - ec-environmental-footprint-2021
+  - rule_id: allocate_residuals
+    applies_to: "Effluent, spent carbon and other residuals"
+    rule: "Assign collection, pretreatment and related external treatment to generating operations once. Any recovery scenario must show actual routing and demonstrate how treatment and material supply credits are handled in the linked study."
+    source_ids:
+      - us-epa-sugar-effluent
+      - ec-environmental-footprint-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gate
+      process_id: "toll_refining"
+      flow_role: "Custody, intake and accepted release"
+      record_type: "Toll order, lot ledger, scale ticket, lab certificate and release record"
+      raw_fields: "Customer account, order, raw and product lot IDs, split/merge genealogy, grade, gross, tare, net, quality method, test results, acceptance state, release time and prior release ID"
+      collection_method: "Join intake, batch genealogy, signed or customer-agreed release register, laboratory and calibrated weighing records. Reconcile corrections against superseded events."
+      unit: "kg, timestamp and assay units"
+      frequency: "Each receipt, split, transfer and release or correction"
+      temporal_coverage: "Qualified campaign or consecutive comparable campaigns with matched ledgers"
+      site_scope: "One refinery and named line and release gate"
+      aggregation_rule: "Add unique first accepted net release quantities for qualified lots in the matched cohort"
+      quality_evidence: "Scale calibration, mass tickets, quality certificates, order and original release or correction trail"
+    - protocol_id: cp_stock_sucrose
+      process_id: "toll_refining"
+      flow_role: "Raw sugar, intermediates, customer stock and sugar-bearing residuals"
+      record_type: "Batch tracking, stock counts and lab records"
+      raw_fields: "Lot/run IDs, opening and closing raw and work-in-process stock, hold, remelt, recycle, residues, transfers, weights or volumes and densities, paired moisture, composition, sampling method"
+      collection_method: "Reconcile identified stock state by mass and assay at each boundary and trace movements. Include molasses and representative sugar-bearing residuals and wastewater as applicable."
+      unit: "kg, m3 and sucrose mass fraction"
+      frequency: "Each material movement and stock boundary, representative assay per lot or accounting interval"
+      temporal_coverage: "Same campaign, including carried or accrued work"
+      site_scope: "Raw and intermediate storage, processing stages, release and residual transfer points"
+      aggregation_rule: "Combine completed-cohort inputs and outputs with stock changes once. Keep matched internal transfers in a separate ledger."
+      quality_evidence: "Timestamped stock counts, lot genealogy, validated methods and detection limits"
+    - protocol_id: cp_utilities
+      process_id: "toll_refining"
+      flow_role: "Electricity, purchased steam, process water and condensate return"
+      record_type: "Meter log and supplier statement"
+      raw_fields: "Time, run state, meter IDs, readings, steam and returned condensate mass and thermodynamic state, water volumes, other water-bearing inputs, evaporation basis, utility geography and shared load driver"
+      collection_method: "Submeter where feasible. Reconcile deliveries and return with supplier records. Match loads to run and cleaning intervals and reconcile shared meter splits."
+      unit: "kWh, kg, MJ, m3 and state readings"
+      frequency: "Run or shift, with meter and invoice totals reconciled for the reporting interval"
+      temporal_coverage: "Matched campaign and associated start-up, cleaning and rework periods"
+      site_scope: "Service line, utility interfaces and shared facility meters"
+      aggregation_rule: "Sum measured or physically attributed carrier quantities by cohort and retain carrier and mass/energy bases"
+      quality_evidence: "Meter calibration, utility supply specification, steam tables or equivalent state method and shared-load reconciliation"
+    - protocol_id: cp_consumables
+      process_id: "toll_refining"
+      flow_role: "Refining aids, cleaning agents and adsorption media"
+      record_type: "Reagent issue, dosage and media change log"
+      raw_fields: "Issue and return mass, concentration, stock, bed ID and service interval, regenerated versus virgin material and lot"
+      collection_method: "Reconcile actual chemical issues and bed changes with operating records, stocks and supplier specification."
+      unit: "kg and mass fraction"
+      frequency: "Each issue or change and each stock boundary"
+      temporal_coverage: "Matched campaigns and shared media service life"
+      site_scope: "Line and associated consumables inventory"
+      aggregation_rule: "Attribute net consumption once using measured use or bed service and distribute shared intervals by causally relevant usage"
+      quality_evidence: "Supplier specification, load and change record, stock and allocation trail"
+    - protocol_id: cp_residuals
+      process_id: "toll_refining"
+      flow_role: "Molasses, other external transfers and wastewater quality"
+      record_type: "Weighing tickets, transfer manifests, receiver evidence and wastewater checks"
+      raw_fields: "Lot or stream ID, mass or volume, moisture, density, sampling period, applicable BOD5 and suspended solids, receiver, ownership, classification, route and date"
+      collection_method: "Join the internal residue ledger to metered transfer or weighings and receiving records. Pair representative wastewater samples and flow intervals."
+      unit: "kg, m3 and assay units"
+      frequency: "Each consignment and monitored effluent interval"
+      temporal_coverage: "Same cohort and delayed transfers reconciled through stock"
+      site_scope: "Molasses tank, solids transfer points and external wastewater interface"
+      aggregation_rule: "Aggregate by physical stream and evidenced destination, correcting for carryover once"
+      quality_evidence: "Recipient acceptance or waste documentation, meter and lab records, routing and concentration limits of detection"
+    - protocol_id: cp_air
+      process_id: "toll_refining"
+      flow_role: "Release to air"
+      record_type: "Validated stack measurement and operation log"
+      raw_fields: "Outlet, pollutant fraction, gas basis, flow, concentration, monitoring period, operating and control state, run hours and detection limit"
+      collection_method: "Join simultaneous or compatible measurements at the actual outlet to operating records, using only a justified representative extrapolation where needed."
+      unit: "kg, concentration, volume and time"
+      frequency: "Each test or monitored interval with representative operating-state coverage"
+      temporal_coverage: "Matched campaign and recorded controls and operating states"
+      site_scope: "Line finishing and other applicable refinery outlets"
+      aggregation_rule: "Sum attributable loads by substance, fraction and receiving compartment"
+      quality_evidence: "Sampling report, calibration, detection limit, representativeness and attribution"
+  calculation_rules:
+    - id: released_net_mass
+      applies_to: "toll_refining_service, returned_white_sugar"
+      rule: "For each distinct accepted lot portion take gross less measured tare, or the verified net reading. Sum only first valid releases to obtain A. Supersede documented corrections and remove duplicate, revoked, held and rejected amounts. If a release is reversed, reconcile its superseding status and count the same physical quantity at most once."
+      inputs:
+        - "cp_gate and cp_stock_sucrose"
+      output: "Positive net accepted mass A in kg and unique release register"
+      source_ids:
+        - vmc-interim-2022
+        - codex-cxs-212-1999
+    - id: cohort_exchange_basis
+      applies_to: "all inventory rows"
+      rule: "Sum or attribute each exchange numerator to exactly the released cohort and divide by A to report its quantity per 1 kg reference flow. Retain native units for each carrier. Carry the burdens of unfinished lots through their stock records before calculating ratios and investigate a non-positive or unreconciled denominator as an error."
+      inputs:
+        - A
+        - cp_gate
+        - cp_stock_sucrose
+        - cp_utilities
+        - cp_consumables
+        - "cp_residuals and cp_air"
+      output: "Exchange quantities per 1 kg reference flow"
+      source_ids:
+        - ec-environmental-footprint-2021
+    - id: sucrose_closure
+      applies_to: "Sugar-bearing receipts, stocks and outputs"
+      rule: "For each stream multiply net as-weighed mass by its measured as-weighed sucrose fraction. Reconcile incoming sucrose plus opening stock against accepted refined sugar, unused raw sugar returned, separately transferred molasses, sucrose in other residuals and wastewater, closing stock and substantiated transformation or losses. Count internal remelt and recycling on neither side of the external balance. Record unexplained difference with uncertainty and a site-justified closure criterion."
+      inputs:
+        - cp_gate
+        - "cp_stock_sucrose and cp_residuals"
+      output: "kg sucrose by stream and unmatched balance"
+      source_ids:
+        - us-epa-ap42-cane-refining-1997
+        - codex-cxs-212-1999
+    - id: purchased_steam_energy
+      applies_to: "purchased_steam, returned_steam_condensate"
+      rule: "Multiply matched delivered steam mass by specific enthalpy above the documented reference state and subtract the same-basis energy of condensate physically returned under the declared net delivery convention. For a supply without physical return, use delivered energy above the same declared reference state. Use measured states, document the return boundary and select a utility dataset with the same basis. Convert kJ to MJ by dividing by 1,000."
+      inputs:
+        - cp_utilities
+      output: "Net imported steam energy in MJ and documented return"
+      source_ids:
+        - us-epa-ap42-cane-refining-1997
+    - id: water_steam_balance
+      applies_to: "Water, steam, stocks, product and residuals"
+      rule: "Reconcile external water, gross steam and moisture in incoming materials plus opening stored water with returned condensate, transferred wastewater, measured or documented evaporation, output moisture and closing stored water. Where a material exchange is known in volume, convert using measured density. Do not add internal condensate or sweetwater reuse to external intake. Keep source masses and uncertainty auditable."
+      inputs:
+        - cp_gate
+        - cp_stock_sucrose
+        - "cp_utilities and cp_residuals"
+      output: "kg water by route, stock change and unexplained difference"
+      source_ids:
+        - us-epa-ap42-cane-refining-1997
+        - us-epa-sugar-effluent
+    - id: measurement_load
+      applies_to: "emitted_filterable_pm, wastewater_to_treatment"
+      rule: "Multiply sampled concentration by compatible monitored flow volume over matched intervals, converting the units before summing. If concentrations are in mg/L for water or mg/m3 for air, combine with L or m3 respectively and divide the resulting mg by 1,000,000 to obtain kg. Record below-detection handling. Attribute only the refinery outlet or technosphere transfer at the selected boundary."
+      inputs:
+        - cp_air
+        - "cp_residuals and matched operating data"
+      output: "kg per named measured fraction, interval and transfer or receiving compartment"
+      source_ids:
+        - us-epa-ap42-cane-refining-1997
+        - us-epa-sugar-effluent
+  data_quality_requirements:
+    - id: dq_gate_genealogy
+      applies_to: "Toll order, qualification and release"
+      requirement: "Confirm customer title, distinct custody, lot lineage, one contracted grade and current test and release evidence. Resolve unknown duplicates and revoked releases before normalizing."
+      evidence: "Order and stock ledger, calibrated tickets, assay results and release history"
+    - id: dq_complete_cohort
+      applies_to: "Stock, rework and burdens"
+      requirement: "Reconcile starting and ending stocks and carry-over activity that correspond to the same accepted denominator. Account for rejects, cleaning and campaign changes. Explain uncertainty and the consequence of missing meter or analytical coverage."
+      evidence: "Stock and run reconciliation, utility attribution and uncertainty register"
+    - id: dq_closure
+      applies_to: "Sucrose, water and steam"
+      requirement: "Investigate deviations beyond site-justified closure criteria grounded in meter, sampling and stock uncertainty. Identify investigations, corrective changes and any remaining material imbalance."
+      evidence: "Assays, mass and utility balances and investigation records"
+    - id: dq_fate
+      applies_to: "Molasses, wastewater, cake and other residues"
+      requirement: "Verify custody, weight and destination, and supporting composition and classification. Keep treatment transfers separate from releases to air or receiving waters."
+      evidence: "Handoff documentation, treatment linkage, permits or records where applicable, and monitoring data"
+    - id: dq_representativeness
+      applies_to: "Grade, technology, timing and background datasets"
+      requirement: "Explain quantification basis, meter coverage and compatibility of the actual configuration and datasets. Disclose exclusions and uncertainty. Treat missing observations and measured absence as distinct states."
+      evidence: "Process diagram, metering and sampling plan, geography and period, background links and documented omissions"
+validation_rules:
+  - rule_id: check_release
+    applies_to: "Reference object and gate records"
+    rule: "Reject missing title, grade, traceability, first accepted release, duplicate counted quantities or non-positive accepted net mass. Validate grade and moisture basis against the declared contract and gate evidence."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - vmc-interim-2022
+      - codex-cxs-212-1999
+  - rule_id: check_matched_ledger
+    applies_to: "Feed, energy, water, inventories and denominator"
+    rule: "Check the same campaign, mass basis and control points in all ledgers. Reconcile feed and internal recycle, sucrose and water balances, open and closed stocks and attribution. Flag unmatched periods, duplicated burden, unsupported conversions or unexplained material differences for review."
+    source_ids:
+      - us-epa-ap42-cane-refining-1997
+      - ec-environmental-footprint-2021
+  - rule_id: check_residual_routing
+    applies_to: "Molasses, wastewater, waste and atmospheric releases"
+    rule: "Require actual classification, custody, quantity and destination for each material residual. Reject double entry of a transfer and its treatment release, duplicate molasses fates, and stack loads without matching measurement and controls."
+    source_ids:
+      - us-epa-sugar-effluent
+      - us-epa-ap42-cane-refining-1997
+  - rule_id: check_use_claim
+    applies_to: "Dataset quality and scope"
+    rule: "Check single route, distinct service and goods functions, supply boundary and disclosed ranges and omissions. Flag generic quantities or legal limits substituted for primary measurements and out-of-scope direct effluent discharge. Report each completed and unresolved check with its evidence."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - us-epa-sugar-effluent
+      - ec-environmental-footprint-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset after compatible study review and verified exchange identities"
+  downstream_use: "Represent the stand-alone toll refining step of a matching customer-owned raw cane sugar chain."
+  allowed_use: "Supply attributable refining burdens per accepted net kg for the same route, grade, release point and treatment configuration. For a linked goods system account separately for upstream raw sugar and post-release stages."
+  excluded_use: "Own-account sugar production or sale, cane extraction, beet or liquid sugar, confectionery, other clarification or decolourisation routes, direct refinery effluent discharge, retail packing and downstream haul."
+  required_metadata: "Site and period, route, contract and custody gate, grade and test methods, customer lot lineage and matched release, utility basis, wastewater and material fate, data ownership and revision."
+  required_quality_disclosure: "Verification of quantitative basis and the actual exchange identities, reconciliation and uncertainty, measured coverage, allocations, exclusions, residual routes and external dataset suitability."
+  update_trigger: "Changed ownership or grade, gate or route, steam and wastewater boundary, residual fate, measurement basis, coverage or allocation method."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473)"
+    used_for: "Division 88 customer ownership and fee-based transformation, subclass 88164 and adjacent 88165."
+  - id: "vmc-interim-2022"
+    type: "literature"
+    reference: "[Victorias Milling Company, interim financial statements as at 30 November 2022, PDF p. 18](https://victoriasmilling.com/public/storage/website/library/GLiMP1038DGTqAutwU79F1pZqFt8Ajdzhptubndh.pdf#page=18)"
+    used_for: "Primary evidence for toll refining of third-party raw sugar milled elsewhere and the commercial distinction from goods sales and milling."
+  - id: "us-epa-ap42-cane-refining-1997"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 Background Document for Sugarcane Processing, §§2.2.3–2.4 and Fig. 2-2, June 1997](https://www.epa.gov/sites/default/files/2020-10/documents/b9s10-1a.pdf#page=14)"
+    used_for: "Refinery process stages, control points and potential material and release routes. Site characterization is required."
+  - id: "us-epa-sugar-effluent"
+    type: "official_guidance"
+    reference: "[US EPA, Sugar Processing Effluent Guidelines, industry and crystalline cane sugar refining subcategory](https://www.epa.gov/eg/sugar-processing-effluent-guidelines)"
+    used_for: "Separation from raw cane milling and the distinction between direct releases and external treatment transfers, with effluent monitoring context."
+  - id: "codex-cxs-212-1999"
+    type: "standard"
+    reference: "[FAO/WHO Codex Alimentarius CXS 212-1999, Standard for Sugars, §1 and Annex](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ua/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B212-1999%252FCXS_212e.pdf)"
+    used_for: "Raw cane versus white crystalline sugar identity and quality specification fields. The actual grade and test method come from the contract and site evidence."
+  - id: "ec-environmental-footprint-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.8 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Functional-unit specification, subdivision and use of defensible allocation when it is needed."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9a616c11983fb00a66b34c047df083a631a8b571a1d06926570411eebbd666f8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6705"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6705
+          line: 60
+          column: 1
+        end:
+          offset: 9983
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One identified customer-owned raw crystalline cane sugar grade, measured and accepted into a stand-alone refinery's custody. |\n| starting_condition_role | Customer-owned intermediate product input in the service inventory's material ledger. |\n| product_classification_scope | Narrower than CPC 3.0 88164 and distinct from refined sugar goods and CPC 3.0 88165 manufacture of cocoa, chocolate and sugar confectionery on a fee or contract basis. |\n| recursive_input_rule | Record externally supplied raw sugar as a separate physical input. Track syrup, sweetwater, seed crystals, compatible rework and condensate reused on site as internal transfers. Model a finished-sugar goods system using the service once with the upstream sugar burden attached once. |\n| upstream_dataset_requirement | Link actual operator-supplied electricity, steam, water, chemicals, carbon and external treatment to representative datasets. Identify traceable raw cane sugar production and inbound transport for a linked goods model and keep them outside the service-only burden. |\n| disclosure | Declare ownership, custody and release points, gate mass and quality basis, process configuration, stock and rework accounting, utility meters, transfer routes and treatment destinations, and categories excluded from the stand-alone service. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| refinery_gate | Receipt through accepted release | Include receiving and storage before processing, affination and remelt, phosphatation and filtration, activated-carbon treatment, evaporation, crystallisation, centrifugation, drying, cooling, internal handling, cleaning, emission controls, rework and release verification. End at first accepted pre-dispatch release. | unsd-cpc3-notes-2025, us-epa-ap42-cane-refining-1997 |\n| customer_custody | Raw sugar and refined sugar | Link the incoming owner and lot ID to run and release IDs. Record customer sugar passing into and out of refinery custody as physical exchanges. Use the toll service as the single quantitative reference. Independent sugar sales, post-release storage, outbound haul and packing are outside this gate. | unsd-cpc3-notes-2025, vmc-interim-2022 |\n| refinery_transfers | Refinery wastewater and solid residuals | Include the site's collection, holding and any pretreatment before documented handoff, plus separately linked attributable transport and treatment once. Model wastewater transferred to an external treatment system as one technosphere transfer to that system and account for treatment discharges within the linked treatment inventory. Record direct atmospheric releases at the actual refinery control outlet. | us-epa-sugar-effluent, us-epa-ap42-cane-refining-1997 |\n| matched_campaign | Cohorts, stock and recirculation | Match release records to actual feed, shared and dedicated utilities, unsuccessful processing and the corresponding residuals. Assign each opening and closing stock and unfinished burden to its traced cohort and carry it to the matching period once. Keep internal recycle within the refinery ledger. | us-epa-ap42-cane-refining-1997, ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 8
+              column: 1
+            end:
+              offset: 281
+              line: 8
+              column: 83
+          text: "# Toll refining of customer-owned raw cane sugar into bulk white crystalline sugar"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6705
+              line: 60
+              column: 1
+            end:
+              offset: 6726
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24618"
+      family: "allocation"
+      span:
+        start:
+          offset: 24618
+          line: 398
+          column: 1
+        end:
+          offset: 26802
+          line: 407
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_toll_activity | Toll service and shared operations | Subdivide by order, line, batch and meter first. Allocate indivisible utilities or infrastructure by measured causal drivers such as steam demand, load and operating time, or sampled wastewater loads, as appropriate to the exchange. Reconcile attributed quantities to the facility totals. Include attributable start-up, cleaning, losses and unsuccessful work, with burdens carried to the related accepted cohort or documented pooled compatible workload. Disclose any estimate and test material alternatives. | ec-environmental-footprint-2021, us-epa-ap42-cane-refining-1997 |\n| allocate_customer_material | Toll service and customer sugar | Report operator processing burdens under the service and track customer-owned sugar physically. A downstream goods system attaches upstream raw sugar production and transport and the processing service once each. Do not allocate between the service and its physical release record as if they were two independent functions. | unsd-cpc3-notes-2025, vmc-interim-2022, ec-environmental-footprint-2021 |\n| allocate_molasses | Final refinery molasses | Assign directed recovery activity to the output it serves where separable. A separate coproduct function requires documented specification, ownership and actual lawful use. If joint burdens for confirmed coproduct functions require partition in a linked study, disclose the physical relationship or justify another applicable method, reconcile totals and test material choices. No automatic credit for molasses returned, sold or discarded. Record documented disposal as a waste obligation. | us-epa-ap42-cane-refining-1997, ec-environmental-footprint-2021 |\n| allocate_residuals | Effluent, spent carbon and other residuals | Assign collection, pretreatment and related external treatment to generating operations once. Any recovery scenario must show actual routing and demonstrate how treatment and material supply credits are handled in the linked study. | us-epa-sugar-effluent, ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 8
+              column: 1
+            end:
+              offset: 281
+              line: 8
+              column: 83
+          text: "# Toll refining of customer-owned raw cane sugar into bulk white crystalline sugar"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24618
+              line: 398
+              column: 1
+            end:
+              offset: 24658
+              line: 398
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38186"
+      family: "validation"
+      span:
+        start:
+          offset: 38186
+          line: 441
+          column: 1
+        end:
+          offset: 39849
+          line: 450
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_release | Reference object and gate records | Reject missing title, grade, traceability, first accepted release, duplicate counted quantities or non-positive accepted net mass. Validate grade and moisture basis against the declared contract and gate evidence. | unsd-cpc3-notes-2025, vmc-interim-2022, codex-cxs-212-1999 |\n| check_matched_ledger | Feed, energy, water, inventories and denominator | Check the same campaign, mass basis and control points in all ledgers. Reconcile feed and internal recycle, sucrose and water balances, open and closed stocks and attribution. Flag unmatched periods, duplicated burden, unsupported conversions or unexplained material differences for review. | us-epa-ap42-cane-refining-1997, ec-environmental-footprint-2021 |\n| check_residual_routing | Molasses, wastewater, waste and atmospheric releases | Require actual classification, custody, quantity and destination for each material residual. Reject double entry of a transfer and its treatment release, duplicate molasses fates, and stack loads without matching measurement and controls. | us-epa-sugar-effluent, us-epa-ap42-cane-refining-1997 |\n| check_use_claim | Dataset quality and scope | Check single route, distinct service and goods functions, supply boundary and disclosed ranges and omissions. Flag generic quantities or legal limits substituted for primary measurements and out-of-scope direct effluent discharge. Report each completed and unresolved check with its evidence. | unsd-cpc3-notes-2025, us-epa-sugar-effluent, ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 8
+              column: 1
+            end:
+              offset: 281
+              line: 8
+              column: 83
+          text: "# Toll refining of customer-owned raw cane sugar into bulk white crystalline sugar"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38186
+              line: 441
+              column: 1
+            end:
+              offset: 38208
+              line: 441
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "refinery_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6705"
+      source_span:
+        start:
+          offset: 8205
+          line: 75
+          column: 1
+        end:
+          offset: 8632
+          line: 75
+          column: 428
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "customer_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6705"
+      source_span:
+        start:
+          offset: 8633
+          line: 76
+          column: 1
+        end:
+          offset: 9026
+          line: 76
+          column: 394
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "refinery_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_6705"
+      source_span:
+        start:
+          offset: 9027
+          line: 77
+          column: 1
+        end:
+          offset: 9557
+          line: 77
+          column: 531
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "matched_campaign"
+      identity_kind: "explicit"
+      unit_id: "normative_6705"
+      source_span:
+        start:
+          offset: 9558
+          line: 78
+          column: 1
+        end:
+          offset: 9981
+          line: 78
+          column: 424
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_toll_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_24618"
+      source_span:
+        start:
+          offset: 24731
+          line: 402
+          column: 1
+        end:
+          offset: 25370
+          line: 402
+          column: 640
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_customer_material"
+      identity_kind: "explicit"
+      unit_id: "normative_24618"
+      source_span:
+        start:
+          offset: 25371
+          line: 403
+          column: 1
+        end:
+          offset: 25835
+          line: 403
+          column: 465
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_molasses"
+      identity_kind: "explicit"
+      unit_id: "normative_24618"
+      source_span:
+        start:
+          offset: 25836
+          line: 404
+          column: 1
+        end:
+          offset: 26441
+          line: 404
+          column: 606
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_24618"
+      source_span:
+        start:
+          offset: 26442
+          line: 405
+          column: 1
+        end:
+          offset: 26800
+          line: 405
+          column: 359
+    - pointer: "/validation_rules/0"
+      rule_id: "check_release"
+      identity_kind: "explicit"
+      unit_id: "normative_38186"
+      source_span:
+        start:
+          offset: 38281
+          line: 445
+          column: 1
+        end:
+          offset: 38611
+          line: 445
+          column: 331
+    - pointer: "/validation_rules/1"
+      rule_id: "check_matched_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_38186"
+      source_span:
+        start:
+          offset: 38612
+          line: 446
+          column: 1
+        end:
+          offset: 39046
+          line: 446
+          column: 435
+    - pointer: "/validation_rules/2"
+      rule_id: "check_residual_routing"
+      identity_kind: "explicit"
+      unit_id: "normative_38186"
+      source_span:
+        start:
+          offset: 39047
+          line: 447
+          column: 1
+        end:
+          offset: 39425
+          line: 447
+          column: 379
+    - pointer: "/validation_rules/3"
+      rule_id: "check_use_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_38186"
+      source_span:
+        start:
+          offset: 39426
+          line: 448
+          column: 1
+        end:
+          offset: 39847
+          line: 448
+          column: 422
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6705"
+      source_span:
+        start:
+          offset: 6705
+          line: 60
+          column: 1
+        end:
+          offset: 6726
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6705"
+      source_span:
+        start:
+          offset: 6754
+          line: 64
+          column: 1
+        end:
+          offset: 8132
+          line: 71
+          column: 259
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24618"
+      source_span:
+        start:
+          offset: 24618
+          line: 398
+          column: 1
+        end:
+          offset: 24658
+          line: 398
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38186"
+      source_span:
+        start:
+          offset: 38186
+          line: 441
+          column: 1
+        end:
+          offset: 38208
+          line: 441
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9a616c11983fb00a66b34c047df083a631a8b571a1d06926570411eebbd666f8"
+  generated_content_sha256: "sha256:06210609a93f291c53e598a0e05a4a5b6b46f2c662569e21ab1d0b3efc722f31"

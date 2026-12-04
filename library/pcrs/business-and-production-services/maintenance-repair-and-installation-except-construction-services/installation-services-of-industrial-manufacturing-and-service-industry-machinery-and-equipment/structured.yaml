@@ -1,10 +1,836 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87320"
-  title: "Installation services of industrial, manufacturing and service industry machinery and equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-industrial-manufacturing-and-service-industry-machinery-and-equipment"
+  classification_refs: "CPC 3.0 87320 (narrower)"
+  covered_products: "Completed on-site placement, set-up and commissioning of a customer-owned end-drive flat-belt conveyor for sealed packages on an existing food line at prepared interfaces"
+  excluded_products: "Equipment supply, site construction, permanent building wiring, whole-line integration or qualification, standalone testing or training, later maintenance and repair, and routine production"
+  representative_product: "One signed installation and commissioning service for an identified Dorner AquaGard LP sanitary end-drive flat-belt conveyor on an existing dry packaged-food line"
+  production_route: "Staged conveyor → on-site placement and attachment at prepared support → machine setup and connection → unloaded and loaded tests → signed operator handoff"
+  market_state: "Accepted service on one conveyor with declared equipment configuration, acceptance program and installation site"
+functional_unit:
+  what: "Install and commission an identified customer-owned conveyor so it transfers sealed packages across the existing line interface under the agreed acceptance conditions"
+  how_much: "One completed and accepted installation and commissioning service on one identified conveyor"
+  how_well: "Verify unloaded operation and loaded transfer with defined dummy loads. Record the agreed load, belt speed, duration or cycle count, measured test conditions, tracking and transfer results, required guard and stop-interface checks, final pass and operator signature. Use the applicable equipment specification and site test plan."
+  how_long_or_cycle: "One on-site job from staging to signed acceptance and operational custody transfer, including pre-acceptance rework and attributable residual custody through first documented transfer. Record start, signed handoff and any later residual-transfer dates."
+  reference_flow_link: "accepted_installation"
+system_boundary:
+  rules:
+    - rule_id: service_gates
+      applies_to: "conveyor_installation"
+      rule: "Include staging inspection after site receipt, moves within the site, unpacking when part of the job, placement, fastening to the prepared support, machine-side setup and configuration, power connection at the prepared outlet, unloaded and loaded tests, adjustments and retests, job cleanup and documented operator handoff. Attribute site resources regardless of which party pays."
+      source_ids:
+        - unsd-cpc3-87320
+        - dorner-aquagard-lp-installation
+        - dorner-conveyor-installation-service
+    - rule_id: asset_custody
+      applies_to: "conveyor_installation"
+      rule: "Record the staged conveyor, customer-supplied kit and as-installed parked equipment by serial, component provenance and condition. Ownership stays with the customer, with controlled custody shared or transferred temporarily as recorded. Track any parts of the original kit installed, unused, returned or discarded. Include only newly sourced incremental installation material upstream in this service. The customer asset manufacture and original equipment kit remain in the equipment model, and physical handoff creates no second sale or service output."
+      source_ids:
+        - dorner-aquagard-lp-installation
+        - ghg-product-standard
+    - rule_id: site_separation
+      applies_to: "conveyor_installation"
+      rule: "Separate off-site delivery and contractor travel, site preparation, permanent wiring, changes to line control or safeguards beyond the prepared interface, independent training, later maintenance, regular production and fixed installation tool and rigging capital. The on-site electricity for job-specific tools and handling remains in this service. A broader study may add the separate processes once."
+      source_ids:
+        - unsd-cpc3-87320
+        - dorner-conveyor-installation-service
+        - ghg-product-standard
+    - rule_id: test_gate
+      applies_to: "conveyor_installation"
+      rule: "Keep unloaded and loaded tests inside the same service job. Use reusable inert articles selected by the site for the agreed load and transfer program. Record issue, return and damage. Only service-attributable consumptions or losses cross the material accounting boundary. If the job needs live food production or whole-line qualification for acceptance, evaluate a separate route before reuse of this PCR."
+      source_ids:
+        - dorner-aquagard-lp-installation
+        - ghg-product-standard
+    - rule_id: residual_boundary
+      applies_to: "conveyor_installation"
+      rule: "Reconcile onsite residual collection and first receipt by the operator, waste contractor or documented return recipient. Link onward transport and fate from the evidenced receiving route, avoiding duplication when an equipment or facility model already includes those same stages. Distinguish returnable stock and test articles from materials discarded at the site."
+      source_ids:
+        - ghg-product-standard
+    - rule_id: subcontract_boundary
+      applies_to: "conveyor_installation"
+      rule: "For a subcontracted covered step, use direct, site-backed activity records when available. A separately linked subcontracted service may represent that same step only if its boundary and handoff match and the matching direct inventory is removed."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned conveyor and identified supplied components are staged within the existing plant. The receiving area, mechanical support, sealed-package transfer geometry and compatible electrical outlet are prepared and available."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Separately identifiable on-site installation and commissioning of one self-contained horizontal non-accumulating end-drive belt conveyor on an existing sealed packaged-food line"
+  recursive_input_rule: "See subcontract_boundary for mutually exclusive direct or provider accounting when a subcontractor performs a covered step."
+  upstream_dataset_requirement: "Link incremental fitting supplies, actual electricity providers and attributable off-site residual transport and treatment. Keep the installed asset and its supplied kit identifiable in a separate equipment inventory when included by the parent study."
+  disclosure: "Declare intake condition and kit contents, prepared interfaces, dedicated and allocated site electricity, planned tests and deviations, custody at handoff, residual routes, included downstream treatment and any data gaps or separate processes."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted on-site installation and commissioning of a packaged-food belt conveyor"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "site and line identifier"
+    - "unique original commissioning event and asset serial"
+    - model
+    - "belt dimensions"
+    - "drive and support configuration"
+    - "prepared support"
+    - "power and transfer interfaces"
+    - "agreed load and test article type"
+    - "test program revision"
+    - "belt speed"
+    - "duration or cycle count"
+    - "acceptance limits and results"
+    - "dates for staging and operator acceptance"
+    - "operator custody and residual destination"
+    - "cohort period"
+    - "accepted and unsuccessful counts"
+    - "exclusions and shared-resource allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: acceptance_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count the original commissioning event once per accepted conveyor serial. Consolidate repeat visits, failed runs and retests under that event."
+  - id: meter_energy
+    applies_to: "commissioning_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Use interval meter differences or documented integration of measured input power. Convert kWh to MJ with 1 kWh = 3.6 MJ when the energy provider requires MJ. A motor nameplate gives equipment capacity and cannot establish electricity consumption."
+  - id: net_residual_mass
+    applies_to: "cardboard_waste, fastener_scrap"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh net residuals by physical stream after tare. If a calibrated net unit mass is used for counted pieces, it must represent the actual type and condition of the discarded pieces. Retain scale or sampling records."
+process_map:
+  - id: conveyor_installation
+    name: "On-site conveyor installation, commissioning and operator handoff"
+    inclusion: "required"
+    inclusion_condition: "Documented existing line and customer asset at prepared interfaces with qualifying commissioning criteria"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: conveyor_installation
+    label: "On-site conveyor installation, commissioning and operator handoff"
+    inputs:
+      product:
+        - row_id: commissioning_electricity
+          role: "Low-voltage electricity delivered at the site"
+          name: "Low-voltage electricity supplied at the site"
+          flow_type: "product"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Include attributable electricity for on-site handling, tools, start-up, tests, rework and final acceptance, including site-based charging when attributable to the job. Report electricity source and metering point."
+          amount:
+            expression: "Actual metered or attributable electricity from the matched cohort divided by the accepted service count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: mounting_bolt
+          role: "Incremental M6 carriage bolt"
+          name: "M6 carriage bolt"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Apply to an actual M6 carriage bolt newly supplied for the job, including a consumed replacement during rework. Confirm its material and part number. Supplied factory-kit bolts are tracked in custody rather than charged twice."
+          amount:
+            expression: "Reconcile stock issued, unused returns, intact recovered stock, retained fitment and irreversibly consumed parts."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dorner-aquagard-lp-installation
+            ranges: []
+        - row_id: mounting_nut
+          role: "Incremental M6 hex nut"
+          name: "M6 hex nut"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Apply to an actual M6 hex nut newly supplied for attachment, including a consumed replacement during rework. Confirm material and part number and track kit provenance."
+          amount:
+            expression: "Reconcile stock issued, unused returns, intact recovered stock, retained fitment and irreversibly consumed parts."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dorner-aquagard-lp-installation
+            ranges: []
+        - row_id: synxtreme_asap_assembly_lubricant
+          role: "Lubriplate Synxtreme ASAP assembly lubricant"
+          name: "Lubriplate Synxtreme ASAP assembly lubricant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the separately sourced lubricant actually issued to the covered job is Lubriplate Synxtreme ASAP. Confirm the product, supplier batch and actual permitted fit-up for the identified stainless threaded fasteners. Keep original kit and factory-applied lubricant in their custody records. Verify tared net operational issue and account for the supplied formulation once."
+          amount:
+            expression: "Attributable net kg of the separately sourced formulation divided by the accepted service count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dorner-aquagard-lp-installation
+                - lubriplate-synxtreme-asap
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_installation
+          role: "Accepted conveyor installation and commissioning"
+          name: "Accepted on-site installation and commissioning of a packaged-food belt conveyor"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count only a completed service with recorded pass and operator custody of the same conveyor. Keep physical equipment and reusable articles tracked as custody transfers."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-87320
+                - dorner-conveyor-installation-service
+            ranges: []
+      waste:
+        - row_id: cardboard_waste
+          role: "Discarded corrugated cardboard from unpacking"
+          name: "Discarded corrugated cardboard packaging"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Apply when the site job removes and discards corrugated cardboard packaging. Record original packaging provenance, destination and first receipt. Keep returnable packaging separately in custody."
+          amount:
+            expression: "Observed net mass of the actual separately handed-over cardboard stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: fastener_scrap
+          role: "Sorted steel scrap from rejected fasteners"
+          name: "Sorted discarded steel fastener scrap"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Apply when rejected steel fasteners enter one separately collected steel scrap stream in the installation job. Keep unused or reusable fasteners, supplier returns and other materials outside this stream."
+          amount:
+            expression: "Observed net mass transferred, reconciled to part disposition and the actual steel waste receipt."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: discarded_synxtreme_asap_residue
+          role: "Separately collected Lubriplate Synxtreme ASAP residue"
+          name: "Separately collected Lubriplate Synxtreme ASAP residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual separately identified Lubriplate Synxtreme ASAP residue only if weighed and physically transferred as waste for the included work. Match the source issue, tared net amount and recipient. Keep residues in stock, lubricant retained on the fastener and mixed wipes or a contaminated container in their own documented physical fates."
+          amount:
+            expression: "Verified attributable net kg actually transferred as the identified residue divided by the accepted service count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+                - lubriplate-synxtreme-asap
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_jobs
+    applies_to: "conveyor_installation"
+    rule: "Directly assign work, dedicated electricity, parts and waste to each job and step. A bundled contract needs separate work-order or meter evidence for site installation, equipment supply and excluded services before this profile can be reused."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: shared_energy
+    applies_to: "commissioning_electricity"
+    rule: "Submeter or separate intervals before allocating shared electricity. Use integrated measured load and time for participating jobs and other eligible loads over the common interval, then reconcile assigned and remaining shares to the meter. Use labour or machine time alone only if measured evidence supports comparable load. An unexplained remainder or unsupported physical driver leaves allocation unresolved."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: single_service
+    applies_to: "accepted_installation, cardboard_waste, fastener_scrap"
+    rule: "The job has one service product. Returning the conveyor or reusable test articles to the operator and transferring separate waste streams are accounted for through custody and treatment. There is no co-product allocation or recovery credit in this profile."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_work_order
+      process_id: "conveyor_installation"
+      flow_role: "Job cohort, intake and custody"
+      record_type: "Work order, intake and handoff"
+      raw_fields: "Site; line; original event; asset serial; model and configuration; separate service scope; existing support and outlet; kit condition; signed dates; operator; refused or provisional close"
+      collection_method: "Match installation ticket, photos, interface checklist and acceptance record"
+      unit: "Item(s)"
+      frequency: "Every eligible original commissioning event and linked visit"
+      temporal_coverage: "Staging through documented terminal close, including earlier work on the same job"
+      site_scope: "Same site and matching route, configuration and test-program stratum"
+      aggregation_rule: "Count accepted event/serial pairs once; retain abandoned and open work separately"
+      quality_evidence: "Work-order export, cutoff reconciliation and signed acceptances"
+    - protocol_id: cp_test_program
+      process_id: "conveyor_installation"
+      flow_role: "Configuration and acceptance evidence"
+      record_type: "Commissioning test and custody records"
+      raw_fields: "Program revision and limits; inert article IDs and mass; agreed load; belt speed; unloaded and loaded run durations or cycles; actual results and failed checks; adjustments; signed outcome"
+      collection_method: "Reconcile original tests, adjustments and retests against applicable manufacturer guidance and site limits; reconcile test-article issue, damage and return Record the actual test-article identity, ownership, condition and issue/return balance separately from approved loaded-check observations. Reconcile any replaced, lost or damaged article to its physical fate. Count only an actual separately attributable incremental consumption or loss and preserve the returned reusable articles as custody."
+      unit: "kg; m/min; duration or cycles"
+      frequency: "Each initial test and retest"
+      temporal_coverage: "First setup through acceptance or unsuccessful close"
+      site_scope: "Identified conveyor and its prepared interfaces"
+      aggregation_rule: "Preserve all rounds by original event; use the documented final test and signoff to determine acceptance"
+      quality_evidence: "Site test program, raw readings, applicable equipment specification, and signed result"
+  calculation_rules:
+    - id: normalize_by_accepted_service
+      applies_to: "conveyor_installation"
+      rule: "For each exchange, divide the sum of attributable quantities for matched terminally closed jobs by the number of unique accepted services. Assign pre-acceptance rework and retests once. Include the service resources and residuals of like-for-like jobs that started in-scope work but were abandoned without acceptance in the same site/route/test stratum, with zero service output. Carry still-open events and their resources to terminal closure. Report counts and segregate cancelled pre-start and unrelated work. A cohort with zero acceptances cannot yield a per-service inventory."
+      inputs:
+        - "all resource and residual records for qualifying jobs closed within the stated interval"
+        - "including work from earlier intervals on those jobs and attributable later residual transfers"
+        - "accepted event/serial count"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ghg-product-standard
+    - id: electricity_interval
+      applies_to: "commissioning_electricity"
+      rule: "Compute electricity from incremental meter readings or integrate measured input kW over hours. For a mixed meter, apportion energy using documented interval-specific measured load and duration, or separate the site baseline with evidence. Reconcile all shares and represent supply emissions once through the appropriate provider. Keep distinct source intervals for actual site handling and tools, staging/adjustment, unloaded and inert-loaded checks and rework. Match each powered activity or charging session to the site's actual meter and separate concurrently covered parent or child meter balances. Use test mass and cycle records to identify the associated measured activity, without deriving energy from a nominal conveyor specification."
+      inputs:
+        - "interval readings or measured power and time"
+        - "meter boundary"
+        - "documented share"
+        - "supplier/geography"
+      output: "attributable kWh"
+      source_ids:
+        - ghg-product-standard
+    - id: parts_reconciliation
+      applies_to: "mounting_bolt, mounting_nut, fastener_scrap"
+      rule: "For each SKU, subtract unused returns and intact recovered stock from issued items and compare the balance with installed plus irreversibly consumed items by provenance. Charge only the incremental items to supply. Use separately measured net scrap kg for treatment with documentation relating rejected pieces to the source job."
+      inputs:
+        - "SKU counts"
+        - "source and disposition"
+        - "net steel scrap at transfer"
+      output: "attributable installation items and steel scrap kg"
+      source_ids:
+        - dorner-aquagard-lp-installation
+        - ghg-product-standard
+    - id: reconcile_fitup_lubricant
+      applies_to: "synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue"
+      rule: "Reconcile verified separately sourced lubricant issue, usable opening and closing stock and unused returns on the same event, supply and quantity basis. Trace the amount applied on retained fasteners, captured residue and other evidenced transfers distinctly. For any separately recorded residue use the actual net received mass. Keep mixed wipes or containers with their actual physical material and condition. Disclose unresolved differences and count no independent air or water release without substance-specific measurement or a supported actual receiving path and mass."
+      inputs:
+        - "actual lubricant receipt and fit-up record"
+        - "reconciled issue and stock"
+        - "measured residual and receiver evidence"
+      output: "Attributable kg by actual input and separately received residue before normalization"
+      source_ids:
+        - dorner-aquagard-lp-installation
+        - lubriplate-synxtreme-asap
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: same_job_cohort
+      applies_to: "conveyor_installation"
+      requirement: "Use one close-period convention for acceptance and activity cohort. Report boundary-crossing resource dates, unsuccessful and still-open work and all scope filters. Flag omissions and avoid success-only sampling."
+      evidence: "Work-order export, cutoff reconciliation and signed acceptances"
+    - id: recorded_test_conditions
+      applies_to: "accepted_installation"
+      requirement: "Retain the equipment-specific limits, actual test program and values, documented deviations, pass status and operator acceptance. Record missing values explicitly rather than assigning defaults."
+      evidence: "Applicable manual/specification, site test program and signed result"
+    - id: measured_inputs
+      applies_to: "commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap, synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue"
+      requirement: "Identify measurement devices or primary documents and any allocation, mismatch or missing flow and provider. A gap remains distinct from a measured or evidenced zero."
+      evidence: "Meter log, supplier record, parts custody, scale or transfer receipt and data coverage notes"
+validation_rules:
+  - rule_id: valid_route
+    applies_to: "conveyor_installation"
+    rule: "Require customer asset ID, existing line location, prepared support, power and transfer interfaces, and a separately bounded work order. Flag permanent building work, line qualification or later maintenance inside the service inventory."
+    source_ids:
+      - unsd-cpc3-87320
+      - dorner-aquagard-lp-installation
+  - rule_id: valid_acceptance
+    applies_to: "accepted_installation"
+    rule: "Require logged unloaded and loaded checks, actual test load and speed, duration or cycle count, stated limits, relevant guarding and stop-interface results, final pass and signed custody transfer for the matching serial. Count one accepted service for each unique original commissioning event, with repeat visits and rejected trials counted only in resource records."
+    source_ids:
+      - dorner-aquagard-lp-installation
+      - dorner-conveyor-installation-service
+  - rule_id: valid_cohort
+    applies_to: "conveyor_installation"
+    rule: "Require a positive accepted count before normalization. Verify that every numerator entry and denominator event use the same qualifying site, route, test stratum and terminal-close cohort, including attributable unsuccessful and repeat work. Preserve open-work and zero-output disclosures."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: valid_incremental_support
+    applies_to: "Incremental fitting, test article and support scope"
+    rule: "Verify actual site approval, incremental supply and formulation for reported lubricant, plus retained or received residues and supplier coverage. Match metered tool and unloaded or loaded test intervals to the approved program and trace actual test-article custody, reuse, damage or loss. An equipment specification alone establishes no incremental material or electricity."
+    source_ids:
+      - dorner-aquagard-lp-installation
+      - lubriplate-synxtreme-asap
+      - ghg-product-standard
+  - rule_id: valid_balance
+    applies_to: "conveyor_installation"
+    rule: "Reconcile unit and meter totals, allocated and unallocated shares, incremental and supplied-kit parts, returned and discarded articles, waste mass and receipts. Check that the installed asset is neither charged to this service nor exported as a second product. Flag any unmatched or duplicate provider and any missing or unverified material identity."
+    source_ids:
+      - dorner-aquagard-lp-installation
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Installation-service sub-process for equipment or line studies when service, equipment manufacture, and use have distinct boundaries"
+  allowed_use: "One matched on-site installation service for the stated line interface, model and configuration, test program, geography and observation period"
+  excluded_use: "Generic installation factors, construction, new line integration, equipment manufacture, retail sale, routine food production, other machine categories, maintenance, and generic performance or food safety certification"
+  required_metadata: "Reference basis, measured acceptance conditions, equipment and interfaces, on-site gates and excluded activities, site and period, cohort counts, materials and meters, allocation and residual destination, and background provider coverage"
+  required_quality_disclosure: "Document data completeness, unresolved flow and provider identities, excluded work, uncertain energy shares or residual routes, serial and event reconciliation and any supported extensions to the route"
+  update_trigger: "Change in equipment configuration, site interface, acceptance program, installation route, commissioning energy source, allocation driver, or residual route"
+data_sources:
+  - id: "unsd-cpc3-87320"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, [CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 293 (54611), 469 (87156) and 471 (873 and 87320)"
+    used_for: "Classification boundary, construction separation and later repair"
+  - id: "dorner-aquagard-lp-application"
+    type: "handbook"
+    reference: "Dorner, [AquaGard LP Service Manual product page](https://www.dornerconveyors.com/blog/aquagard-lp), product description and application"
+    used_for: "Representative dry packaged-food application"
+  - id: "dorner-aquagard-lp-installation"
+    type: "handbook"
+    reference: "Dorner, [AquaGard LP Sanitary End Drive Conveyors, Installation, Maintenance & Parts Manual, 851-967 Rev. B](https://www.dornerconveyors.com/wp-content/uploads/2022/05/851-967b.pdf), pp. 6–17, 21 and 42"
+    used_for: "Equipment specification with conditional load limits, support and drive installation, belt checks and identified fasteners. Use the actual site test plan for acceptance and measurement."
+  - id: "dorner-conveyor-installation-service"
+    type: "handbook"
+    reference: "Dorner, [Conveyor Installation Services](https://www.dornerconveyors.com/parts-services/installation), On-site Conveyor System Installation"
+    used_for: "Evidence of separately provided industrial on-site setup and start-up, and of broader offerings that can be separated"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "WRI/WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–10"
+    used_for: "General principles for service inventory boundaries, primary activity data, allocation and data quality"
+  - id: "lubriplate-synxtreme-asap"
+    type: "handbook"
+    reference: "[Lubriplate Synxtreme ASAP Anti-Seize Assembly Paste product data, p. 1, Description and Applications](https://www.lubriplate.com/Lubriplate/media/Lubriplate/PDFs/PDS/Lubriplate/SynxtremeASAP.pdf?ext=.pdf#page=1)"
+    used_for: "Identifies a specific threaded-connection assembly lubricant. Actual fit-up compatibility, approval, receipt and application require matching site evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6d1426d63728d00aacdd6e08ba49b0617ee8daa01f456976da64e0f44c6dae25"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6308"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6308
+          line: 57
+          column: 1
+        end:
+          offset: 10655
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned conveyor and identified supplied components are staged within the existing plant. The receiving area, mechanical support, sealed-package transfer geometry and compatible electrical outlet are prepared and available. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Separately identifiable on-site installation and commissioning of one self-contained horizontal non-accumulating end-drive belt conveyor on an existing sealed packaged-food line |\n| recursive_input_rule | See `subcontract_boundary` for mutually exclusive direct or provider accounting when a subcontractor performs a covered step. |\n| upstream_dataset_requirement | Link incremental fitting supplies, actual electricity providers and attributable off-site residual transport and treatment. Keep the installed asset and its supplied kit identifiable in a separate equipment inventory when included by the parent study. |\n| disclosure | Declare intake condition and kit contents, prepared interfaces, dedicated and allocated site electricity, planned tests and deviations, custody at handoff, residual routes, included downstream treatment and any data gaps or separate processes. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `service_gates` | conveyor_installation | Include staging inspection after site receipt, moves within the site, unpacking when part of the job, placement, fastening to the prepared support, machine-side setup and configuration, power connection at the prepared outlet, unloaded and loaded tests, adjustments and retests, job cleanup and documented operator handoff. Attribute site resources regardless of which party pays. | unsd-cpc3-87320; dorner-aquagard-lp-installation; dorner-conveyor-installation-service |\n| `asset_custody` | conveyor_installation | Record the staged conveyor, customer-supplied kit and as-installed parked equipment by serial, component provenance and condition. Ownership stays with the customer, with controlled custody shared or transferred temporarily as recorded. Track any parts of the original kit installed, unused, returned or discarded. Include only newly sourced incremental installation material upstream in this service. The customer asset manufacture and original equipment kit remain in the equipment model, and physical handoff creates no second sale or service output. | dorner-aquagard-lp-installation; ghg-product-standard |\n| `site_separation` | conveyor_installation | Separate off-site delivery and contractor travel, site preparation, permanent wiring, changes to line control or safeguards beyond the prepared interface, independent training, later maintenance, regular production and fixed installation tool and rigging capital. The on-site electricity for job-specific tools and handling remains in this service. A broader study may add the separate processes once. | unsd-cpc3-87320; dorner-conveyor-installation-service; ghg-product-standard |\n| `test_gate` | conveyor_installation | Keep unloaded and loaded tests inside the same service job. Use reusable inert articles selected by the site for the agreed load and transfer program. Record issue, return and damage. Only service-attributable consumptions or losses cross the material accounting boundary. If the job needs live food production or whole-line qualification for acceptance, evaluate a separate route before reuse of this PCR. | dorner-aquagard-lp-installation; ghg-product-standard |\n| `residual_boundary` | conveyor_installation | Reconcile onsite residual collection and first receipt by the operator, waste contractor or documented return recipient. Link onward transport and fate from the evidenced receiving route, avoiding duplication when an equipment or facility model already includes those same stages. Distinguish returnable stock and test articles from materials discarded at the site. | ghg-product-standard |\n| `subcontract_boundary` | conveyor_installation | For a subcontracted covered step, use direct, site-backed activity records when available. A separately linked subcontracted service may represent that same step only if its boundary and handoff match and the matching direct inventory is removed. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 8
+              column: 1
+            end:
+              offset: 349
+              line: 8
+              column: 78
+          text: "# On-site installation and commissioning of a belt conveyor for packaged food"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6308
+              line: 57
+              column: 1
+            end:
+              offset: 6329
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18524"
+      family: "allocation"
+      span:
+        start:
+          offset: 18524
+          line: 219
+          column: 1
+        end:
+          offset: 19794
+          line: 227
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_jobs` | conveyor_installation | Directly assign work, dedicated electricity, parts and waste to each job and step. A bundled contract needs separate work-order or meter evidence for site installation, equipment supply and excluded services before this profile can be reused. | ghg-product-standard |\n| `shared_energy` | commissioning_electricity | Submeter or separate intervals before allocating shared electricity. Use integrated measured load and time for participating jobs and other eligible loads over the common interval, then reconcile assigned and remaining shares to the meter. Use labour or machine time alone only if measured evidence supports comparable load. An unexplained remainder or unsupported physical driver leaves allocation unresolved. | ghg-product-standard |\n| `single_service` | accepted_installation, cardboard_waste, fastener_scrap | The job has one service product. Returning the conveyor or reusable test articles to the operator and transferring separate waste streams are accounted for through custody and treatment. There is no co-product allocation or recovery credit in this profile. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 8
+              column: 1
+            end:
+              offset: 349
+              line: 8
+              column: 78
+          text: "# On-site installation and commissioning of a belt conveyor for packaged food"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18524
+              line: 219
+              column: 1
+            end:
+              offset: 18564
+              line: 219
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28755"
+      family: "validation"
+      span:
+        start:
+          offset: 28755
+          line: 262
+          column: 1
+        end:
+          offset: 31027
+          line: 272
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `valid_route` | conveyor_installation | Require customer asset ID, existing line location, prepared support, power and transfer interfaces, and a separately bounded work order. Flag permanent building work, line qualification or later maintenance inside the service inventory. | unsd-cpc3-87320; dorner-aquagard-lp-installation |\n| `valid_acceptance` | accepted_installation | Require logged unloaded and loaded checks, actual test load and speed, duration or cycle count, stated limits, relevant guarding and stop-interface results, final pass and signed custody transfer for the matching serial. Count one accepted service for each unique original commissioning event, with repeat visits and rejected trials counted only in resource records. | dorner-aquagard-lp-installation; dorner-conveyor-installation-service |\n| `valid_cohort` | conveyor_installation | Require a positive accepted count before normalization. Verify that every numerator entry and denominator event use the same qualifying site, route, test stratum and terminal-close cohort, including attributable unsuccessful and repeat work. Preserve open-work and zero-output disclosures. | ghg-product-standard |\n| `valid_incremental_support` | Incremental fitting, test article and support scope | Verify actual site approval, incremental supply and formulation for reported lubricant, plus retained or received residues and supplier coverage. Match metered tool and unloaded or loaded test intervals to the approved program and trace actual test-article custody, reuse, damage or loss. An equipment specification alone establishes no incremental material or electricity. | dorner-aquagard-lp-installation; lubriplate-synxtreme-asap; ghg-product-standard |\n| `valid_balance` | conveyor_installation | Reconcile unit and meter totals, allocated and unallocated shares, incremental and supplied-kit parts, returned and discarded articles, waste mass and receipts. Check that the installed asset is neither charged to this service nor exported as a second product. Flag any unmatched or duplicate provider and any missing or unverified material identity. | dorner-aquagard-lp-installation; ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 272
+              line: 8
+              column: 1
+            end:
+              offset: 349
+              line: 8
+              column: 78
+          text: "# On-site installation and commissioning of a belt conveyor for packaged food"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28755
+              line: 262
+              column: 1
+            end:
+              offset: 28777
+              line: 262
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "service_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 7687
+          line: 72
+          column: 1
+        end:
+          offset: 8202
+          line: 72
+          column: 516
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "asset_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 8203
+          line: 73
+          column: 1
+        end:
+          offset: 8858
+          line: 73
+          column: 656
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "site_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 8859
+          line: 74
+          column: 1
+        end:
+          offset: 9386
+          line: 74
+          column: 528
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "test_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 9387
+          line: 75
+          column: 1
+        end:
+          offset: 9891
+          line: 75
+          column: 505
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "residual_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 9892
+          line: 76
+          column: 1
+        end:
+          offset: 10330
+          line: 76
+          column: 439
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "subcontract_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 10331
+          line: 77
+          column: 1
+        end:
+          offset: 10653
+          line: 77
+          column: 323
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_18524"
+      source_span:
+        start:
+          offset: 18637
+          line: 223
+          column: 1
+        end:
+          offset: 18948
+          line: 223
+          column: 312
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_18524"
+      source_span:
+        start:
+          offset: 18949
+          line: 224
+          column: 1
+        end:
+          offset: 19432
+          line: 224
+          column: 484
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_18524"
+      source_span:
+        start:
+          offset: 19433
+          line: 225
+          column: 1
+        end:
+          offset: 19792
+          line: 225
+          column: 360
+    - pointer: "/validation_rules/0"
+      rule_id: "valid_route"
+      identity_kind: "explicit"
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 28850
+          line: 266
+          column: 1
+        end:
+          offset: 29181
+          line: 266
+          column: 332
+    - pointer: "/validation_rules/1"
+      rule_id: "valid_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 29182
+          line: 267
+          column: 1
+        end:
+          offset: 29669
+          line: 267
+          column: 488
+    - pointer: "/validation_rules/2"
+      rule_id: "valid_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 29670
+          line: 268
+          column: 1
+        end:
+          offset: 30027
+          line: 268
+          column: 358
+    - pointer: "/validation_rules/3"
+      rule_id: "valid_incremental_support"
+      identity_kind: "explicit"
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 30028
+          line: 269
+          column: 1
+        end:
+          offset: 30572
+          line: 269
+          column: 545
+    - pointer: "/validation_rules/4"
+      rule_id: "valid_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 30573
+          line: 270
+          column: 1
+        end:
+          offset: 31025
+          line: 270
+          column: 453
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 6308
+          line: 57
+          column: 1
+        end:
+          offset: 6329
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6308"
+      source_span:
+        start:
+          offset: 6357
+          line: 61
+          column: 1
+        end:
+          offset: 7614
+          line: 68
+          column: 261
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18524"
+      source_span:
+        start:
+          offset: 18524
+          line: 219
+          column: 1
+        end:
+          offset: 18564
+          line: 219
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 28755
+          line: 262
+          column: 1
+        end:
+          offset: 28777
+          line: 262
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6d1426d63728d00aacdd6e08ba49b0617ee8daa01f456976da64e0f44c6dae25"
+  generated_content_sha256: "sha256:a15119a29f0976a75ba09e4cdd94498224be4427b3ababb79cc48eb466ae0a38"

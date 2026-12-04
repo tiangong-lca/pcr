@@ -1,10 +1,1182 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94332"
-  title: "Other landfill services, non-hazardous waste"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.other-landfill-services-non-hazardous-waste"
+  classification_refs: "CPC 3.0 94332, narrower scope"
+  covered_products: "Remunerated permanent disposal of one accepted grade of uncontaminated inert construction subsoil in one permitted inert quarry disposal area outside the sanitary landfill category"
+  excluded_products: "Sanitary landfill, hazardous or mixed waste, separate collection or transfer, incineration, recycling, deposit for recovery and independent quarry or landfill construction"
+  representative_product: "Completed inert quarry landfill disposal service measured by the accepted, permanently placed subsoil's as-received net mass"
+  production_route: "Documented gate reception and waste classification, acceptance and fee evidence, first verified permanent placement and attributable closure and aftercare"
+  market_state: "Completed paid gate disposal tied to evidence of settlement of the actual disposal charge, positive measured net load and permanent placement record"
+functional_unit:
+  what: "Completed paid disposal of the declared grade of uncontaminated non-hazardous inert construction subsoil in the designated quarry landfill disposal area"
+  how_much: "1 kg of eligible subsoil accepted and actually permanently placed, expressed as the as-received net mass"
+  how_well: "Match grade and authorization, charge, custody, verified net mass and first permanent placement. Inventory attributable closure, aftercare and releases with declared coverage."
+  how_long_or_cycle: "From the operator's documented reception through first permanent placement. Include attributable closure and aftercare within a separately declared inventory horizon."
+  reference_flow_link: "inert_disposal_service"
+system_boundary:
+  rules:
+    - rule_id: verify_disposal_route
+      applies_to: "Reception through clearance"
+      rule: "Join waste description, eligibility, charge and custody to the actual disposal area and placement. Check effective disposal designation and landfill class. Exclude mass assigned to a recovery or recycling process even if its reception area shares a site."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - ea-waste-acceptance
+        - ea-quarrington-scoping-letter
+        - ea-deposit-for-recovery
+    - rule_id: first_permanent_placement
+      applies_to: "Placement and exception records"
+      rule: "Recognize the original booked service at first confirmed permanent placement. Keep moves, temporary storage and rehandling internal. Include attributable operational effort for refused loads, subsequent returns and retries, linking physical resource consumption to the correct operation window without crediting unplaced mass."
+      source_ids:
+        - tarmac-quarrington-hydrogeology
+        - ea-waste-acceptance
+    - rule_id: attribute_aftercare
+      applies_to: "Placement, assets, closure and aftercare"
+      rule: "Establish the local duty holder, dated closure and aftercare plan and physical resources. Include attributable landfill assets, closure activities and follow-up within the declared horizon. Record operating observations, later observations and remaining estimated intervals separately. Document any remaining duty or material unmodelled tail. A financial provision identifies obligations and does not directly quantify physical exchanges."
+      source_ids:
+        - ea-inert-landfills
+        - ea-landfill-financial-provision
+        - ea-aftercare-surrender
+    - rule_id: trace_outgoing_pathway
+      applies_to: "Air and water pathways and waste handoff"
+      rule: "Trace each outgoing material to the actual receiver or environmental compartment. Treat hauled contact water as a waste handoff. Keep internal retention, storage and monitoring separate from an elementary release. Record site evidence for air and water pathways during operations, closure and aftercare."
+      source_ids:
+        - ea-inert-landfills
+        - ea-monitor-performance
+        - ea-aftercare-surrender
+    - rule_id: assign_disposal_machinery_and_dust
+      applies_to: "on-site machinery, control duties and external inventories"
+      rule: "Limit machinery, water and release coverage to the authorized disposal area and attributable shared road or equipment duties, including in-scope closure and aftercare during the declared horizon. Use the actual task and engine class. Exclude concurrent quarry work, recovery, independent construction and off-site haulage. A full-use equipment dataset replaces the compatible fuel and tailpipe segments it already includes. Keep measured and forecast work in disjoint intervals."
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+boundary_abstraction:
+  declared_starting_condition: "The carrier presents one traceable load of the declared excavated-subsoil grade at the designated disposal reception point."
+  starting_condition_role: "The incoming load is a custody event and measured waste input. Include attributable reception, acceptance, weighing, internal handling and first permanent placement. Waste generation, pre-reception haulage and separately contracted collection stay upstream."
+  product_classification_scope: "Fee-based permanent disposal in the declared inert-only quarry area, with effective authorization for the actual route, local evidence that the area falls outside the sanitary landfill category, and documented closure and aftercare responsibility."
+  recursive_input_rule: "Keep one traceable identity per load and portion from initial intake through terminal placement, return or closing stock. Trace rehandling and repeated presentation without crediting duplicate service or buying the same disposal service as its own input."
+  upstream_dataset_requirement: "Link compatible supply datasets for actual electricity, fuel and purchased materials. Include attributable landfill assets, contracted closure and aftercare and external residual treatment once within the declared study boundary."
+  disclosure: "Declare site and authorized area, eligible grade and custody terms, observed gates, physical release pathways, asset and residual coverage, closure and aftercare obligations, inventory horizon and unresolved or extrapolated burdens."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Inert quarry landfill disposal of uncontaminated construction subsoil"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Jurisdiction with site and disposal area"
+    - "effective disposal authorization and evidence of classification outside the sanitary landfill category"
+    - "single waste grade with origin and inert/non-hazardous evidence"
+    - "charged service and custody/title terms"
+    - "matched receipt with as-received net weight and first placement identifiers"
+    - "placement window"
+    - "closure and aftercare responsibility and horizon"
+    - "coverage of observed and estimated burdens and releases along with unresolved gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: received_net_mass
+    applies_to: "Reference service and eligible subsoil"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use traceable paired gross and post-discharge vehicle weights on compatible tare and configuration, or a calibrated direct weighing of the eligible portion. Preserve as-received moisture. Exclude vehicle, container and unrelated load mass. Record original units and convert recorded metric tonnes at 1 t = 1,000 kg."
+  - id: partial_load_basis
+    applies_to: "Split, held and returned portions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reconcile each unique portion to its parent and terminal route in as-received net kg. Use traceable portion weights for partial acceptance. Account separately for moisture change or other evidenced differences on the same basis. Keep a placement tally or survey as completion evidence, and use weighed eligible portions as the denominator."
+  - id: release_load_basis
+    applies_to: "Direct emissions and liquid transfers"
+    required_property_ref:
+      name: "Mass or volume as applicable"
+      uuid: ""
+    required_unit: "kg or m3"
+    rule: "Use the measured transfer unit and a documented density if conversion is needed. For a direct water release match discharge volume, analytical constituent basis and time interval. Keep supporting concentration or ambient measurements and receiving compartment separate from emission mass."
+process_map:
+  - id: inert_quarry_disposal
+    name: "Inert quarry disposal and attributable follow-up"
+    inclusion: "required"
+    inclusion_condition: "Paid gate disposal for one eligible waste grade with traceable placement and closure and aftercare responsibility"
+    role: "foreground"
+    quantitative_reference: "inert_disposal_service"
+process_inventory:
+  - id: inert_quarry_disposal
+    label: "Inert quarry disposal and attributable follow-up"
+    inputs:
+      product:
+        - row_id: landfill_grid_electricity
+          role: "Grid electricity consumed"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Trace net consumed grid electricity to the disposal area, including attributable reception, closure and aftercare if applicable. Reconcile submeter and common meter coverage."
+          amount:
+            expression: "Attributed net kWh divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-monitor-performance
+                - ea-aftercare-surrender
+            ranges: []
+        - row_id: placement_diesel
+          role: "Diesel consumed by on-site equipment"
+          name: "Off-road diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use actual fuel grade and blend and documented eligible nonroad machinery on placement, closure and aftercare tasks. Count the upstream fuel supplied to attributable burn and evidenced unburned loss, excluding unused carryover or returned supplies and other work. Disclose any fuel supply already covered by a full-use equipment dataset."
+          amount:
+            expression: "Attributed upstream-only supplied litres divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: closure_cover_soil
+          role: "Purchased mineral soil used for final cover"
+          name: "Virgin mineral soil for final landfill cover"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card when virgin mineral soil is actually purchased and used for attributable final cover. Internal moves of already accepted waste stay in the site's ledger."
+          amount:
+            expression: "Attributed as-used soil kg divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-aftercare-surrender
+                - ea-landfill-financial-provision
+            ranges: []
+        - row_id: mains_water_dust_suppression
+          role: "Mains water supplied for disposal dust suppression"
+          name: "Mains water for disposal dust suppression"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use only when measured mains water is newly supplied to evidenced dust suppression on qualifying disposal tasks or areas. Record the actual supply and exclude water allocated to other site work. Identify any externally supplied water from other sources separately by its actual source, treatment and delivery. Track collected rainwater, retained contact water and recirculation separately. Internal pumping or repeated spraying adds no supplies."
+          amount:
+            expression: "Attributable metered mains water m3 divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_dust_and_water
+              source_ids:
+                - ea-inert-landfills
+                - ea-landfill-management-plans
+            ranges: []
+      waste:
+        - row_id: received_construction_subsoil
+          role: "Construction subsoil received into custody"
+          name: "Uncontaminated excavated mineral subsoil waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the one declared grade received into operator custody and trace pending and returned portions separately."
+          amount:
+            expression: "Net received kg assigned to the completed cohort divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-waste-acceptance
+                - hills-waste-acceptance-guide
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: inert_disposal_service
+          role: "Completed paid disposal service"
+          name: "Inert quarry landfill disposal of uncontaminated construction subsoil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The positive service output is recorded upon verified permanent placement and linkage to the fee and accepted weight. Use the incoming waste as the measure of service extent."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - tarmac-quarrington-hydrogeology
+            ranges: []
+      waste:
+        - row_id: returned_construction_subsoil
+          role: "Construction subsoil returned after custody"
+          name: "Uncontaminated excavated mineral subsoil waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the return only when the eligible grade previously entered operator custody and later leaves the site. Retain the actual destination and keep the return out of the reference amount."
+          amount:
+            expression: "Returned net kg assigned to the completed cohort divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-waste-acceptance
+            ranges: []
+        - row_id: hauled_landfill_contact_water
+          role: "Contact water handed to an external receiver"
+          name: "Untreated inert-landfill contact water"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Where there is evidenced off-site treatment, use the accepted handoff quantity and identify the receiver and route. Retained water within the site is part of the internal balance."
+          amount:
+            expression: "Attributed contact water m3 handed off divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-inert-landfills
+                - ea-monitor-performance
+            ranges: []
+      elementary:
+        - row_id: diesel_fossil_co2
+          role: "Direct carbon dioxide from on-site diesel combustion"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use attributable actual fuel burn and compatible measured fossil exhaust or fuel carbon basis. Separate any evidenced biogenic carbon on a consistent basis, and reconcile direct exhaust with full-use equipment coverage."
+          amount:
+            expression: "Attributed direct fossil carbon dioxide kg divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: placement_pm10
+          role: "Airborne PM10 from disposal activity"
+          name: "Particulate matter below 10 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report attributable non-exhaust PM10 only when supported by a representative emission measurement or matched site-linked model after actual controls. Separate handling, paved and unpaved road resuspension and wind erosion by physical source and interval. Ambient observations and deposited dust do not quantify emitted mass. Do not sum overlapping particle sizes or duplicate exhaust."
+          amount:
+            expression: "Attributed emitted PM10 kg divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_dust_and_water
+              source_ids:
+                - ea-inert-landfills
+                - ea-monitor-performance
+                - ea-landfill-management-plans
+                - epa-ap42-fugitive-dust
+            ranges: []
+        - row_id: landfill_methane_to_air
+          role: "Attributable methane release"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Track attributable release with site-specific flux evidence or a justified model. Keep gas detection in soil or a borehole in the evidence ledger until a release to air is supported."
+          amount:
+            expression: "Attributed emitted methane kg divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-inert-landfills
+                - ea-monitor-performance
+                - ea-aftercare-surrender
+            ranges: []
+        - row_id: chloride_to_surface_water
+          role: "Chloride in an evidenced direct discharge"
+          name: "Chloride to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Where a discharge to identified surface water is confirmed and attributable, use representative chloride concentration and matched discharge volume. Keep surveillance concentrations and hauled waste out of this load."
+          amount:
+            expression: "Attributed directly released chloride kg divided by the completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-inert-landfills
+                - ea-monitor-performance
+            ranges: []
+        - row_id: diesel_biogenic_co2
+          role: "Biogenic carbon dioxide from disposal equipment"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts."
+          amount:
+            expression: "Attributed direct exhaust biogenic carbon dioxide kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: diesel_ch4
+          role: "Methane from disposal equipment"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release."
+          amount:
+            expression: "Attributed direct exhaust methane kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: diesel_n2o
+          role: "Nitrous oxide from disposal equipment"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved."
+          amount:
+            expression: "Attributed direct exhaust nitrous oxide kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: diesel_co
+          role: "Carbon monoxide from disposal equipment"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Attributed direct exhaust carbon monoxide kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: diesel_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from disposal equipment"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage."
+          amount:
+            expression: "Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: diesel_so2
+          role: "Sulfur dioxide from disposal equipment"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released."
+          amount:
+            expression: "Attributed direct exhaust sulfur dioxide kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: diesel_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from disposal equipment"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by completed cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_disposal_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+allocation_rules:
+  - rule_id: assign_direct_resources
+    applies_to: "Qualifying disposal and other site services"
+    rule: "Attribute measured electricity, fuel, materials and contractor activities to their recorded tasks and zones first. Keep quarrying, material sales, recycling, recovery fill and separate haulage outside the disposal inventory. Where the same equipment serves multiple tasks, separate use by dated activity records linked to the utility or fuel total."
+    source_ids:
+      - ea-quarrington-scoping-letter
+      - ea-deposit-for-recovery
+      - ea-monitor-performance
+  - rule_id: share_justified_pools
+    applies_to: "Unseparated overhead, closure and aftercare"
+    rule: "Separate and reconcile activity pools by task, spatial extent and period. Share only the attributable remainder with a causal physical driver supported by the site records, such as equipment hours for a metered activity, covered area for area-driven work, or placed net mass for comparable cohorts sharing a documented obligation. Include all applicable beneficiaries of the pool and reconcile their shares to the pool total. Retain the effect of an alternate defensible driver when it materially changes results. Disclose unresolved shares when no causal basis can be supported."
+    source_ids:
+      - ea-landfill-financial-provision
+      - ea-aftercare-surrender
+  - rule_id: no_recovery_credit
+    applies_to: "Service output and downstream residual fate"
+    rule: "The completed disposal service is the only reference product. Permanent deposit, a restoration label, stored mass, a charge and transfers of residuals do not establish a recovered product. Assign no substitution credit to this route. Evidence of a distinct recovered product or independently contracted service requires a separate activity boundary."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-deposit-for-recovery
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gate_and_placement
+      process_id: "inert_quarry_disposal"
+      flow_role: "Custody, completion and terminal exceptions"
+      record_type: "Order, waste acceptance, fee, vehicle scale and placement records"
+      raw_fields: "Load and portion IDs, source and grade, permit and route, custody and title terms, acceptance status, charge and invoice or equivalent service reference, linked settlement record, vehicle and scale IDs, gross and post-discharge weight, time, placement area and event ID, retained or returned mass and final destination"
+      collection_method: "Join actual contracts and settlement records to paired scale tickets, gate decision and permanent placement record. Record refusals, temporaries, rehandled portions and downstream movements."
+      unit: "kg"
+      frequency: "Each load and traceably weighed split"
+      temporal_coverage: "From reception through first permanent placement or terminal exception, including carried inventory"
+      site_scope: "Declared reception and authorized disposal area with actual exit points"
+      aggregation_rule: "Sum unique eligible paid and placed as-received net kg; reconcile all custody entries and their actual fates, with carries across windows"
+      quality_evidence: "Permit and waste description, linked charge and settlement evidence, scale verification, matched placement and return records and exception log"
+    - protocol_id: cp_site_resources
+      process_id: "inert_quarry_disposal"
+      flow_role: "Operating resources and causal drivers"
+      record_type: "Electrical meters, fuel stock and issues, procurement and work records"
+      raw_fields: "Meter, equipment and task IDs, time and area, electricity, fuel grade and quantity, material grade and quantity, stock and issue records, contractor resource and shared-activity driver"
+      collection_method: "Reconcile utility and stock totals with direct site work and the recorded shared pool. Separate concurrent quarry or recovery work and off-site transportation."
+      unit: "kWh, L, kg"
+      frequency: "Each meter interval, stock period or work event"
+      temporal_coverage: "Observed operational, closure and aftercare periods, separately coded"
+      site_scope: "Declared disposal area and identified shared equipment or services"
+      aggregation_rule: "Assign direct and defensible shared physical quantities to the appropriate cohorts and periods, then normalize per reference flow"
+      quality_evidence: "Meter coverage, grade and blend evidence, stock balance, contractor evidence and pool reconciliation"
+    - protocol_id: cp_releases_and_residuals
+      process_id: "inert_quarry_disposal"
+      flow_role: "Residual handoffs, direct releases and evidence status"
+      record_type: "Receiver tickets, water, air and monitoring records, laboratory results and site-linked models"
+      raw_fields: "Time, route, area, receiver, water storage, transfer and discharge volumes, source and receiving compartment, constituent and reporting basis, concentration and detection limits, emission observations, model parameters, release status and uncertainty"
+      collection_method: "Match releases and handoffs to the actual physical route. Reconcile compatible liquid quantities and pair the discharged volume with a representative constituent result. For air retain compatible site emission evidence. Identify background monitoring and disjoint periods explicitly."
+      unit: "m3, mg/L, kg"
+      frequency: "Each transfer, emission observation, sampling interval or defined modelled period"
+      temporal_coverage: "Operating, closure and aftercare intervals separately through the declared horizon"
+      site_scope: "Declared footprint, handoff point and evidenced receiving environment"
+      aggregation_rule: "Reconcile internal holding and transfer separately; sum non-overlapping attributable direct emissions by constituent and compartment before normalization"
+      quality_evidence: "Verified receiver, meter and laboratory records, representativeness and model provenance; separate verified absence, non-detect and missing evidence"
+    - protocol_id: cp_closure_and_aftercare
+      process_id: "inert_quarry_disposal"
+      flow_role: "Site duty, capital coverage and dated follow-up"
+      record_type: "Permit and surrender records, records of work, asset register and physical estimates"
+      raw_fields: "Responsible party, scope and dates, applicable obligations, serviced area and cohorts, observation end and horizon, task, asset and physical quantity, forecast assumptions, causal allocation driver, coverage and uncertainty"
+      collection_method: "Establish responsibility and phase boundaries from site records. Join dated actual and planned physical activities, then check modelled intervals against available observations and applicable obligations. Identify beyond-horizon duties and avoid repeating contractor quantities already inventoried."
+      unit: "years, kWh, L, kg, m3"
+      frequency: "Each relevant work event, reporting period or change"
+      temporal_coverage: "Service period and subsequent closure or aftercare through the inventory horizon"
+      site_scope: "Declared area and identifiable shared facilities"
+      aggregation_rule: "Allocate each physical operation or asset contribution to the benefiting cohorts and keep measured and forecast intervals disjoint before normalization"
+      quality_evidence: "Permit or contract, asset and contractor records, dated physical work estimates, driver reconciliation, inventory coverage and sensitivity"
+    - protocol_id: cp_disposal_engine_activity
+      process_id: "inert_quarry_disposal"
+      flow_role: "diesel reconciliation, engine duty and exhaust"
+      record_type: "fuel stock, issue and return records, equipment meters, work orders, species tests or models"
+      raw_fields: "asset and engine class, rating, model year, control and regeneration, grade and blend, sulfur where relevant, opening and closing stock, issues and returns, losses and fate, at-engine fuel, mode and work or runtime, task, area, phase, beneficiary cohort, source and factor or method, linked full-use coverage"
+      collection_method: "Match equipment duty, fuel and source evidence to the authorized area and interval. Reconcile stock and pool shares, separate other uses and report project-specific factors only where compatible."
+      unit: "L, kg, h, kWh"
+      frequency: "each stock period and distinct duty interval"
+      temporal_coverage: "observed or separately forecast disposal, closure and aftercare segments"
+      site_scope: "authorized disposal and evidenced attributable shared assets"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibrated meters and logs, supplier specification, disposal work records and source-test or factor provenance"
+    - protocol_id: cp_disposal_dust_and_water
+      process_id: "inert_quarry_disposal"
+      flow_role: "dust-path activity and control supplies and fates"
+      record_type: "meter or confirmed deliveries, suppression and emission logs, site map, observations and local model"
+      raw_fields: "water source, meter and deliveries, tank stocks and reuse, application place, time and amount, drain or receiving path and uncertainty, dusty activity and exposed surface, particle aerodynamic cut, site and weather, material moisture and surface silt or other method inputs, active controls and source coverage"
+      collection_method: "Track new supply once and measure or causally apportion actual control use. Trace any drains, collected contact water, retained moisture, transfers or discharge. Describe and measure actual handling, road and wind sources and match areas and intervals to disposal."
+      unit: "m3, kg, h"
+      frequency: "each delivery, meter and control interval and representative emitting interval"
+      temporal_coverage: "distinct operating, closure and aftercare intervals for the same cohort"
+      site_scope: "eligible area and documented shared road segments up to the disposal boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "source and meter coverage, spray and routing logs, representative field inputs and source attribution, compatible test or model"
+  calculation_rules:
+    - id: completed_cohort_mass
+      applies_to: "Service output and waste reconciliation"
+      rule: "For one placement window sum the as-received net kg of unique eligible portions whose acceptance into custody, paid disposal route and actual first permanent placement match. Include eligible carry-in first placed during the window. Reconcile opening custody stock plus net accepted custody receipts during each reconciliation interval to placements plus weighed returns or transfers plus closing stock plus any independently evidenced mass differences. Express all terms on the same as-received basis. Keep direct gate refusals before custody out of this mass balance, with their attributable effort in the resource ledger. Withhold the dataset intensity if the sum is zero or unverifiable, or if material discrepancies remain unexplained."
+      inputs:
+        - "Calibrated weights and stock"
+        - "fee and acceptance evidence"
+        - "matched disposal log and terminal exceptions"
+      output: "Positive completed cohort kg and reconciled load balance by interval"
+      source_ids:
+        - ea-waste-acceptance
+        - tarmac-quarrington-hydrogeology
+        - hills-waste-acceptance-guide
+    - id: disposal_fuel_supply_and_burn
+      applies_to: "fuel supply and combustion activity"
+      rule: "On the actual grade basis reconcile opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, measured or supported actual burn and evidenced unburned losses. At-engine fuel use must exclude unused returns after metering, bypass or recirculation and other unburned withdrawals. Issued volume is a burn proxy only where shown equivalent on the factor basis. Upstream-only supplied litres equal the attributable burn plus attributable unburned loss once. Separately identify the loss and actual containment, waste transfer or environmental fate. Reconcile the same applicable duties, zones and intervals to their cohort and omit other uses and unsupported differences."
+      inputs:
+        - "fuel stock and engine data"
+        - "actual grade and duty ledger"
+        - "unburned loss fate and causal disposal allocation"
+      output: "raw attributable upstream supply and separately evidenced actual burn or other appropriate activity by source and mode"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+    - id: disposal_equipment_exhaust_mass
+      applies_to: "equipment exhaust species"
+      rule: "Use measured source mass, or multiply the applicable factor by attributable burned fuel, actual engine work or covered runtime as specified. Match nonroad equipment and engine class, power, model year, fuel composition, controls and actual loaded or idle and startup modes where relevant. Use measured rates only across represented operating modes, match any activity conversion basis, and keep aftercare forecasts and monitoring disjoint. Record separate fossil and biogenic carbon quantities using a compatible carbon balance. Keep exhaust methane outside landfill-surface gas accounting. Evaluate each species and particle size on the compatible method basis. Exclude duplicate full-use coverage and keep unresolved exhaust or mixed-source attribution explicit."
+      inputs:
+        - "fuel or operating evidence"
+        - "measurements or source-specific factors"
+        - "phase and monitored or estimated coverage"
+        - "equipment and control ID"
+      output: "raw attributable emitted kg by compatible species or particle definition"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-moves6-overview-2026
+        - epa-nonroad-ci-exhaust
+    - id: disposal_dust_and_control_water
+      applies_to: "new water supply, contact-water fates and fugitive PM10"
+      rule: "Reconcile metered supply by source to measured or causally partitioned disposal-use duties and recorded stock changes. Keep reused water, collected runoff and new supply distinct. Trace applied water to documented retained moisture, evaporation, collected contact water or outlet where supported. Use the established handoff and discharge rule for any outgoing liquid and keep unresolved fates visible. For fugitive PM10 sum compatible emitted kg from mutually exclusive waste handling, paved traffic, unpaved traffic and wind erosion source intervals. Use representative direct mass or a valid site-linked factor times its covered activity or documented event method after actual controls, with local surface, activity and weather evidence as applicable. Exclude exhaust and other site work. Use one nonoverlapping particle representation and keep distinct physical fates and model uncertainty."
+      inputs:
+        - "source meters"
+        - "wetting records"
+        - "water stocks and discharge documentation"
+        - "area and activity log"
+        - "compatible particle method and monitored or representative local inputs"
+      output: "raw attributable m3 of new supply by source, water fate records and raw attributable fugitive PM10 kg"
+      source_ids:
+        - ea-inert-landfills
+        - ea-landfill-management-plans
+        - epa-ap42-fugitive-dust
+    - id: normalize_disposal_exchanges
+      applies_to: "All inventory rows"
+      rule: "For each applicable exchange sum the attributable amounts in their stated inventory unit across non-overlapping operating, closure and aftercare intervals for the same cohort. Divide by the positive completed cohort kg. Keep the service output fixed at 1 kg. For resources shared across placement windows preserve the source activity interval and the beneficiary cohort; include attributable unsuccessful handling and documented future burdens only once."
+      inputs:
+        - "Completed cohort kg"
+        - "activity and release ledgers"
+        - "shared pool drivers and dated aftercare estimates"
+      output: "Exchange intensities per reference flow and disclosed coverage by phase"
+      source_ids:
+        - ea-monitor-performance
+        - ea-landfill-financial-provision
+        - ea-aftercare-surrender
+    - id: reconcile_release_and_handoff
+      applies_to: "Contact-water transfer and direct releases"
+      rule: "Reconcile evidenced liquid inflow and opening stock with closing stock, off-site transfers and other evidenced fates, in consistent units. For a confirmed direct discharge, multiply interval-specific attributable volume in m3 by the matched representative concentration in mg/L and by 0.001 to obtain constituent kg. Sum compatible non-overlapping intervals by receiving compartment. Use direct site flux or an applicable site-linked model for air releases, with an evidenced temporal and spatial basis. If air observations cover both landfill gas and engine exhaust, resolve that split before using separate source quantities. Background or borehole concentrations alone do not yield a release load. Treat non-detects under a documented method and retain gaps when attribution or coverage is unresolved."
+      inputs:
+        - "Measured volumes"
+        - "stock and receiving evidence"
+        - "laboratory units and coverage"
+        - "site emission measurement or model and release ledger"
+      output: "Liquid waste handoff volume and constituent emissions mass by pathway before normalization"
+      source_ids:
+        - ea-inert-landfills
+        - ea-monitor-performance
+        - ea-aftercare-surrender
+    - id: estimate_diesel_co2
+      applies_to: "Direct fossil carbon dioxide"
+      rule: "Use compatible direct mass evidence or multiply reconciled attributable burn by an evidenced off-road factor for the actual grade, fossil carbon share and units. Document density or heating-value conversion. Use the same coverage as the biogenic carbon reconciliation and general exhaust rule, and pass fossil carbon dioxide mass forward once."
+      inputs:
+        - "Actual burned fuel"
+        - "grade and blend"
+        - "applied factor and unit conversions or direct exhaust evidence"
+      output: "Direct fossil carbon dioxide kg before normalization"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+  data_quality_requirements:
+    - id: disposal_and_grade_evidence
+      applies_to: "Route and service quantity"
+      requirement: "Confirm that local inert and non-hazardous evidence applies to the actual declared grade and that the authorized disposal area falls outside the sanitary category. Match disposal payment, custody and placement to the same weighed load or portion."
+      evidence: "Effective permit and designation, waste description and classification, contract or invoice with linked settlement evidence, records of first permanent placement and scale checks"
+    - id: cohort_and_coverage
+      applies_to: "Resources and later obligations"
+      requirement: "Disclose placement window, operating observations, distinct dated closure and aftercare intervals, duty holder, allocation uncertainty, forecast assumptions and any obligations outside the selected inventory horizon. Keep the inventory horizon separate from the impact assessment time horizon."
+      evidence: "Site permit and service documentation, responsible party and asset records, ledgers, sensitivity and statement of remaining coverage"
+    - id: release_status_and_uncertainty
+      applies_to: "Air, water and residual flows"
+      requirement: "Document verified presence or absence distinctly from non-detection, unresolved attribution and missing coverage. Use representative physical evidence and represent material additional actual constituents, materials and residual wastes as separate atomic exchanges. Preserve uncertainty in censored results, model assumptions and material omitted burdens."
+      evidence: "Sampling plan and coverage, laboratory detection limits, actual release or handoff evidence and model provenance"
+validation_rules:
+  - rule_id: validate_route_and_fee
+    applies_to: "Eligibility"
+    rule: "Require the effective authorization for the actual disposal area, its documented classification outside the sanitary landfill category, and approved inert non-hazardous waste evidence for the single grade. Join the settled disposal charge to the actual eligible deposit, including when payment covers multiple itemized services. Withhold applicability if only planning permission, a recovery or recycling authorization, transport billing or a proposal is available."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-old-quarrington-permit
+      - ea-deposit-for-recovery
+      - ea-waste-acceptance
+  - rule_id: validate_unique_weighed_placement
+    applies_to: "Reference flow and custody balance"
+    rule: "Require positive matched as-received net kg with first permanent placement and fee evidence. Check configuration and tare compatibility, duplicate placements, rejected or returned portions, cross-period stock and the exclusion of non-custody gate refusals. Reject unexplained material discrepancies against the documented weighing and reconciliation uncertainty."
+    source_ids:
+      - ea-waste-acceptance
+      - tarmac-quarrington-hydrogeology
+      - hills-waste-acceptance-guide
+  - rule_id: validate_resource_and_aftercare_lineage
+    applies_to: "Allocation and longitudinal coverage"
+    rule: "Check source pool sums, shared boundaries, contractor duplication, and assignment to the same eligible beneficiaries. Check that observations and estimates occupy disjoint intervals and that remaining aftercare coverage and uncertainty are declared. Monetary provisions alone do not demonstrate physical inventory."
+    source_ids:
+      - ea-landfill-financial-provision
+      - ea-aftercare-surrender
+      - ea-monitor-performance
+  - rule_id: validate_exchange_and_release_status
+    applies_to: "Air, water, residuals and comparison"
+    rule: "Check that each environmental load has an actual route, compatible unit and evidence coverage. Flag groundwater surveillance used as a discharge mass, transfers presented as direct releases, duplicated modelled and measured loads and assumed zero emissions from inert classification. Withhold comparison if material gaps or incompatible modelling horizons prevent reliable use."
+    source_ids:
+      - ea-inert-landfills
+      - ea-monitor-performance
+      - ea-aftercare-surrender
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Use for an equivalent fee-based inert quarry landfill service for the declared class of uncontaminated excavated construction subsoil when geography, authorization, technology, temporal coverage and aftercare and release inventory are representative."
+  excluded_use: "Waste generation, separately provided collection or haulage, sanitary landfill, recovery credit, regulatory compliance, or comparisons materially affected by unresolved exchange or follow-up coverage."
+  required_metadata: "Reference qualifiers, original load and placement linkage, accepted net mass, authorization, charge, custody and title, allocation drivers, effective closure and aftercare obligation, model horizon, observations and documented pathways."
+  required_quality_disclosure: "Weighing and cohort reconciliation, stock and exceptional handling coverage, equipment and contractor attribution, dates, inventory boundary and horizon, observed and estimated amounts, physical release and terminal route evidence, detection treatment, omissions and remaining uncertainty."
+  update_trigger: "A material change to the site authorization, waste grade, charged route, placement arrangements, custodian or duty holder, operating technology, observed releases, monitored horizon or assumptions about attributable closure and aftercare."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, [CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), 30 June 2025, pp. 513–516, especially p. 515"
+    used_for: "Distinction between non-sanitary and sanitary disposal and adjacent service categories."
+  - id: "ea-old-quarrington-permit"
+    type: "official_guidance"
+    reference: "Environment Agency, [Public register entry BB3007CA](https://environment.data.gov.uk/public-register/waste-operations/registration/BB3007CA)"
+    used_for: "Effective Old Quarrington inert landfill permit and dedicated activity class."
+  - id: "ea-quarrington-scoping-letter"
+    type: "official_guidance"
+    reference: "Environment Agency, [Old Quarrington scoping consultation letter](https://docs.planning.org.uk/20230127/87/RO7ZSIGD0JA00/a6x3n9y1asr7xe0z.pdf), Appendix 5.1, PDF p. 21"
+    used_for: "Regulator's distinction between permitted inert waste disposal and the separately permitted recycling activity."
+  - id: "tarmac-quarrington-hydrogeology"
+    type: "literature"
+    reference: "Wardell Armstrong for Tarmac, [Hydrogeological Risk Assessment Review NT14345](https://docs.planning.org.uk/20230127/87/RN8XSGGDI6Y00/ppboccnftdfmng85.pdf), Appendix 7.4, September 2021, § 1.1.3"
+    used_for: "Historical evidence of actual permanent deposits in the extant permit area, separate from the report's proposed extension."
+  - id: "ea-quarrington-v006-withdrawal"
+    type: "official_guidance"
+    reference: "Environment Agency, [Withdrawn Old Quarrington permit variation application EPR/BB3007CA/V006](https://www.gov.uk/government/publications/dh6-5nn-tarmac-trading-limited-environmental-permit-application-advertisement-eprbb3007cav006)"
+    used_for: "Verification of the withdrawal and distinction between the effective permit and proposed change."
+  - id: "hills-inert-tipping"
+    type: "extension_guidance"
+    reference: "Hills Quarry Products, [Muckaway and inert tipping](https://www.hills-quarry.co.uk/muckaway-and-inert-tipping/)"
+    used_for: "Commercial provision of clean subsoil disposal at its inert landfill areas, with haulage offered separately."
+  - id: "hills-waste-acceptance-guide"
+    type: "extension_guidance"
+    reference: "Hills Quarry Products, [Customer help guide for the waste acceptance form](https://www.hills-quarry.co.uk/wp-content/uploads/2025/04/Hills-Quarry-Product-Customer-Help-Guide-Waste-Acceptance-Form.pdf)"
+    used_for: "Evidence of customer contracts and waste acceptance record types, independent of any specific load or price."
+  - id: "hills-upwood-operations"
+    type: "extension_guidance"
+    reference: "Hills Quarry Products, [Upwood Quarry and Ready-Mixed Concrete](https://www.hills-quarry.co.uk/site/upwood-quarry-and-ready-mixed-concrete/)"
+    used_for: "Operator evidence that inert tipping at a quarry can also be a resource recovery operation."
+  - id: "ea-upwood-permit"
+    type: "official_guidance"
+    reference: "Environment Agency, [Public register entry AB3402KQ](https://environment.data.gov.uk/public-register/waste-operations/registration/AB3402KQ)"
+    used_for: "Dedicated inert landfill permit at Upwood Quarry, illustrating why a site listing alone does not establish the route of a particular load."
+  - id: "hills-waste-terms"
+    type: "literature"
+    reference: "Hills Waste Solutions, [Conditions of Business](https://www.hills-waste.co.uk/hubfs/Documents/Terms_Conditions_of_Business.pdf), §§ 3, 8"
+    used_for: "Separate example of tipping contract terms for price, acceptance and title."
+  - id: "ea-inert-landfills"
+    type: "official_guidance"
+    reference: "Environment Agency, [Landfills for inert waste](https://www.gov.uk/guidance/landfill-operators-environmental-permits/landfills-for-inert-waste)"
+    used_for: "Dedicated inert landfill route and examples of relevant waste, air and water pathway evidence."
+  - id: "ea-deposit-for-recovery"
+    type: "official_guidance"
+    reference: "Environment Agency, [Waste recovery plans and deposit for recovery permits](https://www.gov.uk/government/publications/deposit-for-recovery-operators-environmental-permits/waste-recovery-plans-and-deposit-for-recovery-permits)"
+    used_for: "Separate authorization for material substitution and recovery, including recovery at a landfill site."
+  - id: "ea-waste-acceptance"
+    type: "official_guidance"
+    reference: "Environment Agency, [Accept the right waste](https://www.gov.uk/guidance/landfill-operators-environmental-permits/accept-the-right-waste)"
+    used_for: "Site acceptance, waste characterization, reception, eligibility and exceptions."
+  - id: "ea-landfill-financial-provision"
+    type: "official_guidance"
+    reference: "Environment Agency, [Calculate your financial provision](https://www.gov.uk/guidance/landfill-operators-environmental-permits/calculate-your-financial-provision)"
+    used_for: "Closure and aftercare obligations and the distinction between their financial provision and a physical inventory horizon."
+  - id: "ea-aftercare-surrender"
+    type: "official_guidance"
+    reference: "Environment Agency, [Landfill and deposit for recovery: aftercare and permit surrender](https://www.gov.uk/government/publications/landfill-epr-502-and-other-permanent-deposits-of-waste-how-to-surrender-your-environmental-permit/landfill-and-deposit-for-recovery-aftercare-and-permit-surrender), §§ 1, 12–14"
+    used_for: "Evidence of actual inert landfill closure and aftercare obligations and site-specific completion."
+  - id: "ea-monitor-performance"
+    type: "official_guidance"
+    reference: "Environment Agency, [Monitor and report your performance](https://www.gov.uk/guidance/landfill-operators-environmental-permits/monitor-and-report-your-performance)"
+    used_for: "Recording process observations and interpreting baseline, operating and aftercare records."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "method_factor"
+    reference: "IPCC, [2006 Guidelines, Volume 2, Chapter 3, Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), § 3.3"
+    used_for: "Off-road carbon dioxide, methane and nitrous oxide accounting with compatible activity and fuel data."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+  - id: "epa-nonroad-ci-exhaust"
+    type: "method_factor"
+    reference: "[U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated."
+  - id: "ea-landfill-management-plans"
+    type: "official_guidance"
+    reference: "[Environment Agency, Develop and maintain landfill management plans, Manage dust](https://www.gov.uk/guidance/landfill-operators-environmental-permits/develop-and-maintain-management-plans#manage-dust)"
+    used_for: "Distinguishes site-road traffic, deposition and windblown dust and describes water suppression and constrained contact-water reuse. Requires site evidence for application here."
+  - id: "epa-ap42-fugitive-dust"
+    type: "method_factor"
+    reference: "[US EPA, AP-42 Chapter 13, §§13.2.1, 13.2.2, 13.2.4 and 13.2.5](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-13-miscellaneous-0)"
+    used_for: "Separates paved and unpaved roads, compatible material handling and wind erosion. Any method needs a checked source regime, particle basis and local inputs. No rate is assigned to this PCR."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b61a6084a493714734a7fd2cc807481114f466149ef9dcea785e18dfc2efddd8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7644"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7644
+          line: 60
+          column: 1
+        end:
+          offset: 11881
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The carrier presents one traceable load of the declared excavated-subsoil grade at the designated disposal reception point. |\n| starting_condition_role | The incoming load is a custody event and measured waste input. Include attributable reception, acceptance, weighing, internal handling and first permanent placement. Waste generation, pre-reception haulage and separately contracted collection stay upstream. |\n| product_classification_scope | Fee-based permanent disposal in the declared inert-only quarry area, with effective authorization for the actual route, local evidence that the area falls outside the sanitary landfill category, and documented closure and aftercare responsibility. |\n| recursive_input_rule | Keep one traceable identity per load and portion from initial intake through terminal placement, return or closing stock. Trace rehandling and repeated presentation without crediting duplicate service or buying the same disposal service as its own input. |\n| upstream_dataset_requirement | Link compatible supply datasets for actual electricity, fuel and purchased materials. Include attributable landfill assets, contracted closure and aftercare and external residual treatment once within the declared study boundary. |\n| disclosure | Declare site and authorized area, eligible grade and custody terms, observed gates, physical release pathways, asset and residual coverage, closure and aftercare obligations, inventory horizon and unresolved or extrapolated burdens. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_disposal_route` | Reception through clearance | Join waste description, eligibility, charge and custody to the actual disposal area and placement. Check effective disposal designation and landfill class. Exclude mass assigned to a recovery or recycling process even if its reception area shares a site. | `unsd-cpc3-notes-2025`; `ea-waste-acceptance`; `ea-quarrington-scoping-letter`; `ea-deposit-for-recovery` |\n| `first_permanent_placement` | Placement and exception records | Recognize the original booked service at first confirmed permanent placement. Keep moves, temporary storage and rehandling internal. Include attributable operational effort for refused loads, subsequent returns and retries, linking physical resource consumption to the correct operation window without crediting unplaced mass. | `tarmac-quarrington-hydrogeology`; `ea-waste-acceptance` |\n| `attribute_aftercare` | Placement, assets, closure and aftercare | Establish the local duty holder, dated closure and aftercare plan and physical resources. Include attributable landfill assets, closure activities and follow-up within the declared horizon. Record operating observations, later observations and remaining estimated intervals separately. Document any remaining duty or material unmodelled tail. A financial provision identifies obligations and does not directly quantify physical exchanges. | `ea-inert-landfills`; `ea-landfill-financial-provision`; `ea-aftercare-surrender` |\n| `trace_outgoing_pathway` | Air and water pathways and waste handoff | Trace each outgoing material to the actual receiver or environmental compartment. Treat hauled contact water as a waste handoff. Keep internal retention, storage and monitoring separate from an elementary release. Record site evidence for air and water pathways during operations, closure and aftercare. | `ea-inert-landfills`; `ea-monitor-performance`; `ea-aftercare-surrender` |\n| `assign_disposal_machinery_and_dust` | on-site machinery, control duties and external inventories | Limit machinery, water and release coverage to the authorized disposal area and attributable shared road or equipment duties, including in-scope closure and aftercare during the declared horizon. Use the actual task and engine class. Exclude concurrent quarry work, recovery, independent construction and off-site haulage. A full-use equipment dataset replaces the compatible fuel and tailpipe segments it already includes. Keep measured and forecast work in disjoint intervals. | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 282
+              line: 9
+              column: 1
+            end:
+              offset: 353
+              line: 9
+              column: 72
+          text: "# Inert quarry landfill disposal of uncontaminated construction subsoil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7644
+              line: 60
+              column: 1
+            end:
+              offset: 7665
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28030"
+      family: "allocation"
+      span:
+        start:
+          offset: 28030
+          line: 382
+          column: 1
+        end:
+          offset: 29851
+          line: 390
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_direct_resources` | Qualifying disposal and other site services | Attribute measured electricity, fuel, materials and contractor activities to their recorded tasks and zones first. Keep quarrying, material sales, recycling, recovery fill and separate haulage outside the disposal inventory. Where the same equipment serves multiple tasks, separate use by dated activity records linked to the utility or fuel total. | `ea-quarrington-scoping-letter`; `ea-deposit-for-recovery`; `ea-monitor-performance` |\n| `share_justified_pools` | Unseparated overhead, closure and aftercare | Separate and reconcile activity pools by task, spatial extent and period. Share only the attributable remainder with a causal physical driver supported by the site records, such as equipment hours for a metered activity, covered area for area-driven work, or placed net mass for comparable cohorts sharing a documented obligation. Include all applicable beneficiaries of the pool and reconcile their shares to the pool total. Retain the effect of an alternate defensible driver when it materially changes results. Disclose unresolved shares when no causal basis can be supported. | `ea-landfill-financial-provision`; `ea-aftercare-surrender` |\n| `no_recovery_credit` | Service output and downstream residual fate | The completed disposal service is the only reference product. Permanent deposit, a restoration label, stored mass, a charge and transfers of residuals do not establish a recovered product. Assign no substitution credit to this route. Evidence of a distinct recovered product or independently contracted service requires a separate activity boundary. | `unsd-cpc3-notes-2025`; `ea-deposit-for-recovery` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 282
+              line: 9
+              column: 1
+            end:
+              offset: 353
+              line: 9
+              column: 72
+          text: "# Inert quarry landfill disposal of uncontaminated construction subsoil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28030
+              line: 382
+              column: 1
+            end:
+              offset: 28070
+              line: 382
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_46476"
+      family: "validation"
+      span:
+        start:
+          offset: 46476
+          line: 427
+          column: 1
+        end:
+          offset: 48747
+          line: 436
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route_and_fee` | Eligibility | Require the effective authorization for the actual disposal area, its documented classification outside the sanitary landfill category, and approved inert non-hazardous waste evidence for the single grade. Join the settled disposal charge to the actual eligible deposit, including when payment covers multiple itemized services. Withhold applicability if only planning permission, a recovery or recycling authorization, transport billing or a proposal is available. | `unsd-cpc3-notes-2025`; `ea-old-quarrington-permit`; `ea-deposit-for-recovery`; `ea-waste-acceptance` |\n| `validate_unique_weighed_placement` | Reference flow and custody balance | Require positive matched as-received net kg with first permanent placement and fee evidence. Check configuration and tare compatibility, duplicate placements, rejected or returned portions, cross-period stock and the exclusion of non-custody gate refusals. Reject unexplained material discrepancies against the documented weighing and reconciliation uncertainty. | `ea-waste-acceptance`; `tarmac-quarrington-hydrogeology`; `hills-waste-acceptance-guide` |\n| `validate_resource_and_aftercare_lineage` | Allocation and longitudinal coverage | Check source pool sums, shared boundaries, contractor duplication, and assignment to the same eligible beneficiaries. Check that observations and estimates occupy disjoint intervals and that remaining aftercare coverage and uncertainty are declared. Monetary provisions alone do not demonstrate physical inventory. | `ea-landfill-financial-provision`; `ea-aftercare-surrender`; `ea-monitor-performance` |\n| `validate_exchange_and_release_status` | Air, water, residuals and comparison | Check that each environmental load has an actual route, compatible unit and evidence coverage. Flag groundwater surveillance used as a discharge mass, transfers presented as direct releases, duplicated modelled and measured loads and assumed zero emissions from inert classification. Withhold comparison if material gaps or incompatible modelling horizons prevent reliable use. | `ea-inert-landfills`; `ea-monitor-performance`; `ea-aftercare-surrender` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 282
+              line: 9
+              column: 1
+            end:
+              offset: 353
+              line: 9
+              column: 72
+          text: "# Inert quarry landfill disposal of uncontaminated construction subsoil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 46476
+              line: 427
+              column: 1
+            end:
+              offset: 46498
+              line: 427
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "verify_disposal_route"
+      identity_kind: "explicit"
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 9323
+          line: 75
+          column: 1
+        end:
+          offset: 9745
+          line: 75
+          column: 423
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "first_permanent_placement"
+      identity_kind: "explicit"
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 9746
+          line: 76
+          column: 1
+        end:
+          offset: 10199
+          line: 76
+          column: 454
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "attribute_aftercare"
+      identity_kind: "explicit"
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 10200
+          line: 77
+          column: 1
+        end:
+          offset: 10793
+          line: 77
+          column: 594
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "trace_outgoing_pathway"
+      identity_kind: "explicit"
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 10794
+          line: 78
+          column: 1
+        end:
+          offset: 11246
+          line: 78
+          column: 453
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "assign_disposal_machinery_and_dust"
+      identity_kind: "explicit"
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 11247
+          line: 79
+          column: 1
+        end:
+          offset: 11879
+          line: 79
+          column: 633
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_28030"
+      source_span:
+        start:
+          offset: 28143
+          line: 386
+          column: 1
+        end:
+          offset: 28656
+          line: 386
+          column: 514
+    - pointer: "/allocation_rules/1"
+      rule_id: "share_justified_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_28030"
+      source_span:
+        start:
+          offset: 28657
+          line: 387
+          column: 1
+        end:
+          offset: 29374
+          line: 387
+          column: 718
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_recovery_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_28030"
+      source_span:
+        start:
+          offset: 29375
+          line: 388
+          column: 1
+        end:
+          offset: 29849
+          line: 388
+          column: 475
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_46476"
+      source_span:
+        start:
+          offset: 46571
+          line: 431
+          column: 1
+        end:
+          offset: 47185
+          line: 431
+          column: 615
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_unique_weighed_placement"
+      identity_kind: "explicit"
+      unit_id: "normative_46476"
+      source_span:
+        start:
+          offset: 47186
+          line: 432
+          column: 1
+        end:
+          offset: 47718
+          line: 432
+          column: 533
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resource_and_aftercare_lineage"
+      identity_kind: "explicit"
+      unit_id: "normative_46476"
+      source_span:
+        start:
+          offset: 47719
+          line: 433
+          column: 1
+        end:
+          offset: 48208
+          line: 433
+          column: 490
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_exchange_and_release_status"
+      identity_kind: "explicit"
+      unit_id: "normative_46476"
+      source_span:
+        start:
+          offset: 48209
+          line: 434
+          column: 1
+        end:
+          offset: 48745
+          line: 434
+          column: 537
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 7644
+          line: 60
+          column: 1
+        end:
+          offset: 7665
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7644"
+      source_span:
+        start:
+          offset: 7693
+          line: 64
+          column: 1
+        end:
+          offset: 9250
+          line: 71
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28030"
+      source_span:
+        start:
+          offset: 28030
+          line: 382
+          column: 1
+        end:
+          offset: 28070
+          line: 382
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_46476"
+      source_span:
+        start:
+          offset: 46476
+          line: 427
+          column: 1
+        end:
+          offset: 46498
+          line: 427
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b61a6084a493714734a7fd2cc807481114f466149ef9dcea785e18dfc2efddd8"
+  generated_content_sha256: "sha256:341d7018ef13212d2988432c8710f9db273fd45d7932a30a460035ffaf33fc75"

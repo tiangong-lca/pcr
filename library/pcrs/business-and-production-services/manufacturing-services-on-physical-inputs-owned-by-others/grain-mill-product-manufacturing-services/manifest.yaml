@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.grain-mill-product-manufacturing-services
 title:
-  en-US: "Grain mill product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll dry roller milling of common wheat into bulk refined flour"
+  zh-CN: "普通小麦散装精制粉干法辊磨代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,74 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88161"
     title: "Grain mill product manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A compatible fee-based wheat roller milling service flow has not been verified. Confirm that the service flow supports kg of received processing-lot dry matter including incoming impurities, net of unprocessed returns."
+  unresolved_quantity_evidence:
+    - "Use measured intake and unprocessed-return dry matter, balances, water and power meters, and applicable emissions evidence for the completed lots. The cited sources do not establish transferable default amounts on the received processing-lot dry matter service basis."
+  unresolved_inventory_flow_candidates:
+    - row_id: accepted_common_wheat
+      candidate: "Precleaned common wheat"
+      rejection_reason: "Confirm a mass-based flow for bulk, food-grade precleaned common wheat at intake, with customer custody recorded separately."
+    - row_id: unprocessed_wheat_return
+      candidate: "Unprocessed precleaned common wheat"
+      rejection_reason: "Confirm the mass-based identity for precleaned wheat returned unchanged; use the intake identity only when transfer records confirm the same state."
+    - row_id: discarded_grain_screenings
+      candidate: "Dry wheat screenings sent to waste treatment"
+      rejection_reason: "Confirm the dry organic screenings waste flow and actual treatment; this row excludes separately removed stones or metal."
+    - row_id: discarded_stones
+      candidate: "Stone waste from wheat cleaning"
+      rejection_reason: "Confirm the separately collected stone waste and its actual treatment route."
+    - row_id: discarded_ferrous_metal
+      candidate: "Ferrous metal waste from wheat cleaning"
+      rejection_reason: "Confirm the separately collected ferrous waste and its actual treatment or recovery route."
+    - row_id: potable_tempering_water
+      candidate: "Potable water"
+      rejection_reason: "Confirm the supplied potable water product, local provider and its mass or convertible volume support."
+    - row_id: process_water_evaporation
+      candidate: "Water vapor to air"
+      rejection_reason: "Confirm a water-to-air elementary flow in the modelled compartment on a mass basis."
+    - row_id: released_wheat_bran
+      candidate: "Wheat bran"
+      rejection_reason: "Confirm the mass-based wheat bran product for the released raw, unpelleted fraction."
+    - row_id: released_wheat_middlings
+      candidate: "Wheat middlings"
+      rejection_reason: "Confirm the released common-wheat middlings product; exclude intermediate mill returns and blends."
+    - row_id: discarded_wheat_bran
+      candidate: "Discarded wheat bran"
+      rejection_reason: "Confirm the wheat bran waste identity for the documented treatment route."
+    - row_id: discarded_wheat_middlings
+      candidate: "Discarded wheat middlings"
+      rejection_reason: "Confirm the wheat middlings waste identity for the documented treatment route."
+    - row_id: toll_milling_service_out
+      candidate: "Toll dry roller milling service for common wheat"
+      rejection_reason: "Confirm a distinct completed service flow on the received processing-lot dry matter basis."
+    - row_id: accepted_bulk_flour
+      candidate: "Bulk refined common wheat flour"
+      rejection_reason: "Confirm bulk unfortified refined common wheat flour without assuming equivalence to a broader wheat-and-meslin product."
+    - row_id: grid_electricity
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm the supplied electricity flow against site geography, voltage and energy support."
+    - row_id: discarded_wheat_cleaning_dust
+      candidate: "Captured wheat-cleaning aspiration-dust waste"
+      rejection_reason: "Verify the separate captured upstream waste and its receiving route without duplicating screenings or flour dust. Expected unit: kg."
+    - row_id: discarded_flour_dust
+      candidate: "Captured flour dust waste"
+      rejection_reason: "Confirm the filter-captured flour dust waste and matching treatment, distinct from elementary particulate emissions."
+    - row_id: filterable_particulate_to_air
+      candidate: "Total filterable particulate matter to air"
+      rejection_reason: "Confirm the atmospheric elementary flow with matching size definition and air compartment."

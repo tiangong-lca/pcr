@@ -1,10 +1,1088 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94231"
-  title: "General waste collection services, residential"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.general-waste-collection-services-residential"
+  classification_refs: "CPC 3.0 94231, narrower scope"
+  covered_products: "Scheduled curbside collection of ordinary residential residual refuse using a dedicated diesel compactor, through documented accepted unloading and weighing at the first authorized transfer facility"
+  excluded_products: "Separately targeted recyclable, organic, bulky, hazardous or clinical pickup, nonresidential pickup, direct-to-treatment routes, transfer-facility services, onward transport and treatment"
+  representative_product: "One residential residual refuse service on a declared scheduled route and first transfer gate"
+  production_route: "Scheduled round, set-out verification, curbside pickup, onboard compaction, loaded travel, carrier unloading and documented acceptance"
+  market_state: "Completed collection service at the first authorized transfer gate for the accepted portion, including attributable vehicle and exception work"
+functional_unit:
+  what: "Scheduled curbside collection and accepted handoff service for ordinary residential residual refuse"
+  how_much: "1 kg of ordinary residential residual refuse by accepted net mass as received"
+  how_well: "Eligible residential set-out collected on the declared schedule or a traced service revisit, unloaded from the dedicated truck and accepted by the first authorized transfer facility against the actual agreed stream criteria"
+  how_long_or_cycle: "A declared dispatch window covering complete scheduled rounds and all attributable trips, returns and exceptions through load and service closure"
+  reference_flow_link: "residential_refuse_service"
+system_boundary:
+  rules:
+    - rule_id: scheduled_round_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Include assigned dispatch, approach, curbside lifts, stop-and-go operation, idling, compaction, loaded haul, gate queueing, truck unloading, and attributable empty return and revisits. Document service events with refused, missed, absent set-out or completed status. Failed attempts can consume truck duty and fuel. Material that stays on the curb contributes zero loaded mass."
+      source_ids:
+        - holden-residential-refuse
+        - sandhu-diesel-side-loader-2016
+    - rule_id: weighed_acceptance_gate
+      applies_to: "foreground_system_boundary"
+      rule: "Recognize service delivery for the accepted portion after the carrier unloads it and the first authorized transfer facility records acceptance. Link the actual vehicle, load, portion, weigh record and decision. The custody handoff is a separate event from weighing, and title follows the local agreement. Exclude facility weighbridge operation, internal movement, sorting, consolidation, storage, onward loading and shipment, and treatment from the carrier inventory even if the same entity operates both services or bills them together."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - lincolnshire-transfer-weighbridge-2026
+        - holden-residential-refuse
+    - rule_id: failed_stop_and_reject_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Keep curbside refusals, no set-out, missed stops and retries on the original schedule record. Log any gate reject or hold by load and weighed portion. Document how it leaves collector custody through authorized return or alternate disposition, or its eventual acceptance at an eligible transfer facility under the original service. Count only unique eligible accepted portions. Keep attributable failed haul and corrective trips under the original order in the activity ledger. Exclude separately procured downstream transport and treatment."
+      source_ids:
+        - holden-residential-refuse
+        - lincolnshire-transfer-weighbridge-2026
+    - rule_id: incidents_and_ancillary_operations
+      applies_to: "foreground_system_boundary"
+      rule: "Record carrier-controlled spill recovery and in-scope cleaning and maintenance. Document losses, retained residue and liquids separately in the mass balance. Add distinct site-specific exchanges for verified residues, utilities and releases when material. Record any spill recovered and reloaded as the same waste portion and identify any actual release to the environment by compartment and evidenced constituent."
+      source_ids:
+        - holden-residential-refuse
+boundary_abstraction:
+  declared_starting_condition: "Ordinary household residual refuse presented at a designated curbside set-out under the stated residential collection schedule and eligibility rules."
+  starting_condition_role: "Waste remains at the set-out until loaded into the collector's custody. Household generation and activities before set-out are upstream of the modeled service. The collector's attributable dispatch and approach precede the lift and are foreground activity."
+  product_classification_scope: "Scheduled dedicated diesel curbside collection of residential residual refuse to verified first authorized transfer-facility acceptance."
+  recursive_input_rule: "Trace missed or refused stops and any loaded reject through original stop, load and attempt IDs. Retain retry work and carried waste in their originating cohort. Count first loading and terminal acceptance once each."
+  upstream_dataset_requirement: "Link fuel supply using actual grade, geography and period and keep tailpipe releases separate from supply. Use compatible datasets for auxiliary fluids and for evidenced truck, compactor, cart and upkeep burdens included under the study scope."
+  disclosure: "Identify provider, residential eligibility, set-out specification, dispatch and return operations, receiver and local authorization, acceptance requirement, custody and title terms, exception routing, resource coverage and the start of separate transfer-facility operations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Scheduled curbside collection of residential residual refuse"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Residential service area and eligible dwellings"
+    - "set-out category and collection frequency"
+    - "pickup and compactor configuration and diesel grade"
+    - "first transfer facility and acceptance criteria"
+    - "as-received accepted net mass and paired weigh procedure"
+    - "dispatch window and cohort closure"
+    - "custody and any separate title terms"
+    - "exceptions and attributable empty return"
+    - "fleet attribution and inventory coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "collection service and accepted waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use accepted net mass as received, with moisture and ordinary bag material transferred with the refuse. For a fully accepted unload, use matched gross-in and post-unload weight for the same truck configuration, or verified current tare with a documented equivalent procedure. For a partial acceptance, use weighed accepted portions or a paired unloading sequence that isolates those portions. Resolve documented truck, crew, fuel or equipment changes affecting the pair before claiming net mass. Exclude the reusable cart and retained load. Use certified units and disclose the scale resolution and the conversion if source tickets use metric tonnes or short tons."
+  - id: accepted_mass_limits
+    applies_to: "receiver and dispatch records"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record the weight measurement and the acceptance decision as different events. A scale reading, booked load, fill level, nominal truck capacity, billed amount, grab count or municipality-wide aggregate alone cannot supply accepted kilograms."
+  - id: fuel_volume_basis
+    applies_to: "diesel and exhaust-urea solution"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "L"
+    rule: "Reconcile consumption to physical stock change and deliveries for the declared vehicles and period. Preserve the source units. Convert L to m3 using 0.001 m3/L and convert to mass only with supplier-grade density on the corresponding temperature basis. Keep diesel and exhaust-urea solution independent."
+process_map:
+  - id: residential_residual_round
+    name: "Residential residual refuse round and verified transfer"
+    inclusion: "required"
+    inclusion_condition: "Dedicated diesel compactor serving scheduled residential curbside set-outs through an authorized transfer gate"
+    role: "foreground"
+    quantitative_reference: "residential_refuse_service"
+process_inventory:
+  - id: residential_residual_round
+    label: "Residential residual refuse round and verified transfer"
+    inputs:
+      product:
+        - row_id: route_diesel
+          role: "Diesel supplied for collection-truck duty"
+          name: "Road diesel for the collection truck"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record the actual delivered grade and verified blend over every included duty, including truck-driven compaction. Separate supplied volume from the amount burned."
+          amount:
+            expression: "Attributed actual diesel burn plus independently evidenced attributable unburned losses in L, divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sandhu-diesel-side-loader-2016
+                - epa-mobile-factors-2025
+            ranges: []
+        - row_id: exhaust_urea_solution
+          role: "Exhaust treatment reagent"
+          name: "Aqueous urea solution for diesel exhaust treatment"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record separately when the vehicle has selective catalytic reduction and uses this solution. Identify its supplied concentration."
+          amount:
+            expression: "Attributed consumed solution plus independently evidenced attributable unused losses in L, divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sandhu-diesel-side-loader-2016
+                - epa-heavy-duty-exhaust-2026
+            ranges: []
+        - row_id: vehicle_wash_water_supply
+          role: "Water supplied for carrier vehicle washing"
+          name: "Water supplied for carrier vehicle washing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the verified supply type and measured external water committed to vehicle washing that is inside the declared carrier boundary. Separate fresh supply, recirculation, unused storage and wash coverage in a linked service. Match actual supply grade and source."
+          amount:
+            expression: "Attributed externally supplied wash water kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_truck_liquids
+              source_ids:
+                - hong-kong-rcv-liquids
+            ranges: []
+      waste:
+        - row_id: curbside_residual_refuse
+          role: "Ordinary residential refuse admitted at pickup"
+          name: "Mixed residential residual refuse at curbside loading"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account once for as-presented refuse first taken into custody. Use a calibrated on-vehicle weight or reconstruct the round-level mass from reconciled gate weights and documented retained or lost material. Keep the measurement basis visible."
+          amount:
+            expression: "Newly lifted kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - holden-residential-refuse
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: residential_refuse_service
+          role: "Completed curbside collection service"
+          name: "Scheduled curbside collection of residential residual refuse"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use one quantitative reference for the completed service, measured by accepted net as-received mass."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - lincolnshire-transfer-weighbridge-2026
+            ranges: []
+      waste:
+        - row_id: accepted_residual_refuse
+          role: "Residential refuse transferred and accepted"
+          name: "Mixed residential residual refuse accepted at first transfer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual physical waste leaving collector custody on acceptance, before any transfer facility operations on the unloaded material. Link the receiving waste exchange once."
+          amount:
+            expression: "Accepted net kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - lincolnshire-transfer-weighbridge-2026
+                - holden-residential-refuse
+            ranges: []
+        - row_id: externally_released_refuse_reject
+          role: "Rejected residential refuse transferred elsewhere"
+          name: "Rejected mixed residential residual refuse at external handoff"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange only for a measured rejected portion that remains mixed residential residual refuse and is permanently handed out of custody as a reject. Keep a retained full or partial load in the ledger until resolved. Specify separate atomic exchanges for any distinctly identified, segregated residual actually transferred."
+          amount:
+            expression: "Transferred reject kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - holden-residential-refuse
+                - lincolnshire-transfer-weighbridge-2026
+            ranges: []
+        - row_id: truck_sump_liquid_transfer
+          role: "Separately handed-off refuse-truck sump liquid"
+          name: "Separately handed-off refuse-truck sump liquid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for measured liquid separated from collected refuse in an actual collection truck sump and handed to a separately verified recipient. Liquid entrained in the same accepted or rejected load remains part of its as-received weight. Separate carrier material from stationary transfer-facility or landfill liquid."
+          amount:
+            expression: "Attributed separately handed-off sump liquid kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_truck_liquids
+              source_ids:
+                - hong-kong-rcv-liquids
+            ranges: []
+        - row_id: vehicle_wash_wastewater_transfer
+          role: "Separately handed-off carrier vehicle washwater"
+          name: "Separately handed-off carrier vehicle washwater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for measured washwater handed to a documented waste or wastewater recipient from actual carrier washing included in the study. Exclude receiving facility operations and internally reused or stored washwater. Keep mixed drain records unresolved unless the corresponding stream and compatible exchange are evidenced. Direct environmental releases require separate outlet and substance evidence."
+          amount:
+            expression: "Attributed separately handed-off carrier washwater kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_truck_liquids
+              source_ids:
+                - hong-kong-rcv-liquids
+            ranges: []
+      elementary:
+        - row_id: carbon_dioxide_fossil
+          role: "Fossil carbon dioxide from diesel operation"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actually burned fuel and the verified fossil component basis, or a separately measured fossil CO2 mass. Distinguish biogenic fuel carbon and independently evidenced reagent CO2 from fossil fuel CO2."
+          amount:
+            expression: "Attributed fossil carbon dioxide kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-factors-2025
+            ranges: []
+        - row_id: methane_fossil
+          role: "Fossil methane from diesel operation"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible source measurement or model on the actual truck and activity basis. Assign fossil methane only where its carbon origin is established. Preserve measured total blend CH4 when its origin cannot be resolved and keep waste decomposition separate."
+          amount:
+            expression: "Attributed fossil methane kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-factors-2025
+            ranges: []
+        - row_id: nitrous_oxide
+          role: "Nitrous oxide from diesel operation"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a class-, fleet-year- and activity-compatible estimate or measured value for this gas."
+          amount:
+            expression: "Attributed nitrous oxide kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-factors-2025
+            ranges: []
+        - row_id: nitrogen_oxides
+          role: "Tailpipe nitrogen oxides"
+          name: "Nitrogen oxides to air as nitrogen dioxide equivalent"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify tailpipe NOx on a model or observation basis that represents these vehicles' duty and aftertreatment. Verify the mass convention or apply a documented conversion before linking a flow, and avoid overlap with separately speciated emissions."
+          amount:
+            expression: "Attributed tailpipe nitrogen oxides kg as nitrogen dioxide equivalent divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sandhu-diesel-side-loader-2016
+                - epa-heavy-duty-exhaust-2026
+            ranges: []
+        - row_id: exhaust_pm25
+          role: "Fine particulate matter from vehicle exhaust"
+          name: "Exhaust particulate matter smaller than 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a measured or justified model result for the PM2.5 exhaust fraction. Tire and brake wear and resuspended road dust require separate treatment and coverage disclosure."
+          amount:
+            expression: "Attributed exhaust PM2.5 kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sandhu-diesel-side-loader-2016
+                - epa-heavy-duty-exhaust-2026
+            ranges: []
+        - row_id: exhaust_carbon_monoxide
+          role: "Carbon monoxide from refuse-truck exhaust"
+          name: "Carbon monoxide from refuse-truck exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible outlet measurements or engine, controls and duty-specific factors for the actual truck. Represent stop-and-go, starts, idle and powered compaction where observed without overlapping moving and stationary estimates."
+          amount:
+            expression: "Attributed truck exhaust CO kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust_basis
+              source_ids:
+                - sandhu-diesel-side-loader-2016
+                - epa-heavy-duty-exhaust-2026
+            ranges: []
+        - row_id: exhaust_sulfur_dioxide
+          role: "Sulfur dioxide from refuse-truck exhaust"
+          name: "Sulfur dioxide from refuse-truck exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible gaseous SO2 measurement or a method using actual fuel sulfur, fuel burned and the evidenced gaseous sulfur partition. Keep particulate sulfate separate. Fuel grade limits and total sulfur alone do not quantify gaseous SO2."
+          amount:
+            expression: "Attributed gaseous exhaust SO2 kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust_basis
+              source_ids:
+                - epa-road-fuel-sulfur
+            ranges: []
+        - row_id: exhaust_carbon_dioxide_biogenic
+          role: "Biogenic carbon dioxide from blended diesel combustion"
+          name: "Biogenic carbon dioxide from blended diesel combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use verified biogenic carbon in the actual fuel burned, with an origin-resolved direct measurement or applicable component-based CO2 method. Separate fossil fuel and reagent-derived carbon. Blend grade labels alone do not establish biogenic carbon mass or source."
+          amount:
+            expression: "Attributed fuel-origin biogenic CO2 kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust_basis
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: exhaust_urea_carbon_dioxide
+          role: "Carbon dioxide from exhaust reagent consumption"
+          name: "Carbon dioxide from exhaust reagent consumption"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for verified actual running urea-based selective catalytic reduction. Use separated measured reagent CO2 or actual reacted solution mass, known urea mass fraction and the stoichiometric relationship. Match the actual carbon origin to the native flow and keep combined outlet measurements disjoint from their included parts."
+          amount:
+            expression: "Attributed reagent-origin CO2 kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust_basis
+              source_ids:
+                - ipcc-road-urea-2006
+                - epa-heavy-duty-exhaust-2026
+            ranges: []
+        - row_id: exhaust_ammonia
+          role: "Ammonia from refuse-truck exhaust"
+          name: "Ammonia from refuse-truck exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible measured ammonia or a truck-, controls- and duty-matched slip factor for actual aftertreatment. Urea purchase or use alone cannot determine the released amount. Keep refuse handling and stationary receiving activities separate."
+          amount:
+            expression: "Attributed exhaust NH3 kg divided by A"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust_basis
+              source_ids:
+                - epa-heavy-duty-exhaust-2026
+            ranges: []
+allocation_rules:
+  - rule_id: single_service_no_credit
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep the dedicated route as a single service cohort. The handed-off refuse is a waste flow. Assign no co-product credit for its energy or recyclables, a possible payment, or later diversion, and assign no facility burden based on billing. Pool the measured activities of in-scope rounds, including zero-acceptance rounds, without averaging route ratios."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - lincolnshire-transfer-weighbridge-2026
+  - rule_id: separate_duty_before_allocating
+    applies_to: "foreground_burden_allocation"
+    rule: "Directly assign work to the route, exception or return that caused it using trip and event logs. A vehicle may serve other contracts on separate dedicated rounds. When only a shared fleet resource total is metered, subdivide it into disjoint operating pools supported by telemetry or representative truck- and mode-specific observations. For remaining shared stop work, use engine-on time by comparable stop, idle or hydraulic power take-off duty. For moving work use measured fuel, or actual distance by comparable speed, payload and vehicle class, with empty travel distinguished from loaded travel. For each pool assign its measured or reconciled total by each service's share of the compatible activity, include other work in the denominator, and verify that allocated amounts sum back to the pool. Keep mixed loads out of scope."
+    source_ids:
+      - sandhu-diesel-side-loader-2016
+      - epa-heavy-duty-exhaust-2026
+  - rule_id: retained_resolution
+    applies_to: "foreground_burden_allocation"
+    rule: "Share aggregated loaded mass only within its evidenced route-level cohort where individual dwelling weights or acceptance are unavailable. Do not assign house-level weights from cart counts. If actual fleet resources remain unsplit, disclose the unresolved share and withhold separately labeled intensities that depend on that split. Assign shared vehicle and compactor capital or maintenance, when included, by directly observed duty and evidenced service life or actual relative use. Disclose cart ownership and when upstream asset production is excluded."
+    source_ids:
+      - holden-residential-refuse
+      - sandhu-diesel-side-loader-2016
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_residential_dispatch
+      process_id: "residential_residual_round"
+      flow_role: "scheduled pickup and exceptions"
+      record_type: "dispatch sheets, completion logs and service reports"
+      raw_fields: "route, vehicle, unique stop and attempt IDs, eligibility, collection schedule, status, time, loading events, measured pickup mass if available, load ID and reason for failed or repeat visit"
+      collection_method: "Reconcile scheduled stops with truck records and retry or complaint logs. Use a calibrated onboard scale when weighing collected refuse on route. Use non-identifying stop keys in a delivered dataset."
+      unit: "count, min, kg"
+      frequency: "every scheduled stop and later attempt"
+      temporal_coverage: "each dispatch round through closure"
+      site_scope: "dispatch depot and declared residential service area"
+      aggregation_rule: "Count eligible scheduled stops, successful stops and all attempts separately. Sum new lifted mass once and keep revisits with the original route."
+      quality_evidence: "joined schedule, location and exception logs with calibration evidence when on-vehicle measurements are used"
+    - protocol_id: cp_transfer_gate
+      process_id: "residential_residual_round"
+      flow_role: "net weighing, unloading and custody"
+      record_type: "receiver acceptance, certified tickets and disposition records"
+      raw_fields: "load and portion IDs, origin contract, receiver and authorization, vehicle, gross, post-unload weight or current tare, units, scale ID, configuration, unload and decision times, reject reason, accepted and rejected mass, void/revision, outlet and custody or title terms"
+      collection_method: "Join scale and unload records with the independent accept, reject or hold record. Verify scale calibration and pair same-configuration measurements. Carry corrections and measured partial transfers forward by ID."
+      unit: "kg"
+      frequency: "each incident, weigh event and decision"
+      temporal_coverage: "all loaded dispatches through final disposition"
+      site_scope: "carrier truck, first authorized transfer facility and any reject outlet"
+      aggregation_rule: "Sum unique eligible accepted portions in kg. Record rejects, retained quantities and external dispositions separately. A rejected or voided delivery creates no accepted mass."
+      quality_evidence: "compliant weighing procedure, verified calibration, linked custody and outlet records"
+    - protocol_id: cp_vehicle_duty
+      process_id: "residential_residual_round"
+      flow_role: "duty and route legs"
+      record_type: "odometer, GPS, time logs and onboard engine or compactor telemetry"
+      raw_fields: "truck, compactor type, fleet class, model year, aftertreatment, trip, load and timestamps, distance, loaded or empty state, between-stop driving, stop engine-on and power take-off time, queueing, cold starts, retries and return time"
+      collection_method: "Match measured legs and stop events to dispatch and receiver logs. Use mutually exclusive state intervals with compatible truck and load strata. Check km against odometer totals and engine-on time against hour meters."
+      unit: "km, min, count"
+      frequency: "each leg, stop and event"
+      temporal_coverage: "dispatch through assigned return or closure"
+      site_scope: "fleet, route, gate and depot"
+      aggregation_rule: "Preserve travel legs and stop duty as separate pools. Reconcile per-vehicle km, engine hours and attributable empty legs before fleet aggregation."
+      quality_evidence: "vehicle log, time and distance coverage, documented gap replacements and reconciliation"
+    - protocol_id: cp_fleet_resources
+      process_id: "residential_residual_round"
+      flow_role: "fuel, auxiliaries and asset resource records"
+      record_type: "dispensing, invoices, consumption telemetry, inventory reconciliations and asset records"
+      raw_fields: "vehicle and period, diesel grade and blend, starting and ending stock, issues and returns, diesel and solution dispensed or consumed, asset ownership, maintenance and lifetime workload, evidence for each pool"
+      collection_method: "Align engine or dispenser measurements with beginning and ending vehicle or fuel-store stocks and unrelated consumption. Trace asset burdens and auxiliary consumption to the studied duty when included."
+      unit: "L, km, h"
+      frequency: "each issue and stock boundary, monthly or study-period reconciliation"
+      temporal_coverage: "same cohort duty and equivalent fuel accounting period including late trips"
+      site_scope: "vehicles, fleet store and depot"
+      aggregation_rule: "Reconcile measured consumption and allocate each shared operating pool conservatively without double counting. Preserve consumption by truck, grade and phase until normalization."
+      quality_evidence: "invoices, metering calibration, stock reconciliation, ledger of causal attribution and evidenced asset coverage"
+    - protocol_id: cp_exhaust_basis
+      process_id: "residential_residual_round"
+      flow_role: "tailpipe emission evidence"
+      record_type: "field measurement or model inputs and factor record"
+      raw_fields: "pollutant and compartment, truck class, engine model year, aftertreatment, actual grade, sulfur and blend carbon origin, solution mass fraction and actual reagent use, duty type, fuel or distance or engine-time basis, model region/version and units, represented fraction"
+      collection_method: "Use a compatible measured cycle where available. When using factors, map each to the activity and verify whether running, starts, idling, power take-off and relevant ambient conditions are represented."
+      unit: "kg, L, km, min, count"
+      frequency: "each vehicle-duty stratum and factor version"
+      temporal_coverage: "same cohort activity and factor validity period"
+      site_scope: "carrier vehicle operations"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Verify disjoint measured or modeled masses using the method version, factor provenance and activity mapping. Document uncovered modes and leave unsupported amounts unresolved."
+    - protocol_id: cp_truck_liquids
+      process_id: "residential_residual_round"
+      flow_role: "Carrier sump and vehicle wash streams"
+      record_type: "Truck stock, wash and handoff ledger"
+      raw_fields: "Truck and route, load and wash event, scope owner, liquid origin, external wash water, internal reuse, stock, volume/density or measured mass, combined/separate record, actual terminal recipient and outlet coverage"
+      collection_method: "Tie sump and washing observations to measured weights or compatible volume conversions and documented actual handoff. Trace carrier-managed services and liquids by event."
+      unit: "kg or original volume and evidenced density"
+      frequency: "Each wash or sump transfer and stock interval"
+      temporal_coverage: "Same eligible cohort including attributable return/depot cleaning"
+      site_scope: "Carrier operations within the declared route scope"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Trace distinct parcels, segregate carryover and check no overlap with accepted/rejected as-received loads, stationary facility activities or linked service coverage."
+  calculation_rules:
+    - id: accepted_route_mass
+      applies_to: "residential_refuse_service, accepted_residual_refuse"
+      rule: "For cohort C, let A be the sum of net kilograms as received over uniquely accepted and unloaded portions, after corrections and voids. Match scheduled rounds, receipt IDs, load carryover and exceptions. Do not close unresolved loads and their associated work as complete. Require A greater than zero to calculate the normalized service."
+      inputs:
+        - "dispatch register"
+        - "carrier truck weights"
+        - "scale tickets and receiver decision"
+      output: "accepted net kg for cohort C"
+      source_ids:
+        - holden-residential-refuse
+        - lincolnshire-transfer-weighbridge-2026
+    - id: truck_waste_balance
+      applies_to: "physical refuse and exception ledger"
+      rule: "Reconcile opening retained refuse plus newly lifted refuse (and any verified additions counted on the same mass basis) to A, separately transferred reject mass, closing retained refuse, separately evidenced refuse liquid removed and other documented losses. Track each parcel once at its terminal outcome and keep wash-water inputs and wastewater of washing origin on the separate wash ledger. Where a mixed liquid includes removed refuse liquid, use only its evidenced refuse-origin share in this balance. Record a reconstruction separately when lifted mass comes from the same gate data and retain independent checks and uncertainty."
+      inputs:
+        - "Onboard and dispatch weights"
+        - "gate tickets"
+        - "retained contents"
+        - "incidents and liquid transfer records"
+      output: "Route/load difference, uncertainty and disposition trace"
+      source_ids:
+        - holden-residential-refuse
+        - lincolnshire-transfer-weighbridge-2026
+        - hong-kong-rcv-liquids
+    - id: fuel_and_fleet_balance
+      applies_to: "route_diesel, exhaust_urea_solution and truck duty"
+      rule: "For each grade or formulation, reconcile opening stock and deliveries against closing stock, unused returns or transfers, actual burn or reagent consumed and independently documented unused losses. Attribute actual burn or reagent use and attributable unused losses once to upstream supply, with separate loss fate. Apply combustion factors to actual burn only and reagent factors to eligible consumed solution only. Allocate disjoint shared operating pools by observed compatible activity, add direct meter values once and exclude unrelated work. Hold unknown residuals for review and verify supplied-only or linked full-operation coverage."
+      inputs:
+        - Stocks
+        - "grade and formulation"
+        - receipts
+        - "unused transfers"
+        - "losses and fate"
+        - "metered duty and shared pool records"
+      output: "Supply and actually burned or consumed litres by fluid and attributable duty"
+      source_ids:
+        - epa-mobile-ghg
+        - sandhu-diesel-side-loader-2016
+        - ipcc-road-urea-2006
+    - id: route_exchange_intensity
+      applies_to: "all included exchanges"
+      rule: "Sum each eligible attributed numerator over precisely the rounds and closures that generated A, including burden from zero-acceptance trips belonging to C, and divide by A. The accepted waste exchange is A/A, while the separate service product exchange is one reference flow. Calculate completed-set-out and missed/refused rates from the scheduled-stop register as service indicators. Preserve actual loaded and empty km, engine-on minutes and lifts as contextual indicators."
+      inputs:
+        - "accepted route mass"
+        - "fluid and material ledger"
+        - "exhaust quantities"
+        - "stop and trip records"
+      output: "exchange per reference flow and route service indicators"
+      source_ids:
+        - gwinnett-residential-hauler
+        - lincolnshire-transfer-weighbridge-2026
+        - sandhu-diesel-side-loader-2016
+    - id: carrier_liquid_balance
+      applies_to: "vehicle_wash_water_supply, truck_sump_liquid_transfer, vehicle_wash_wastewater_transfer"
+      rule: "Preserve separate stock and outlet balances by origin. For the sump reconcile opening and closing stock, measured truck refuse liquid and handoff, including independently documented losses. In the wash ledger reconcile external supply, stock change, verified residues or sump transfers and actual separately handed-off washwater or other documented fate. Count internal loop circulation or sump-to-wash transfers only at the appropriate internal ledger edges. Measure handoff mass or convert compatible measured volume with verified density. If a mixed handoff lacks a measured split, retain one combined observed quantity pending identity and balance; never duplicate its mass. Divide attributed supplier and separate terminal masses by A once."
+      inputs:
+        - "Metered wash supply"
+        - "sump and wash records"
+        - "weighed or volume-and-density data"
+        - "stock and receiving records"
+      output: "Separate supply and transferred liquid kg per 1 kg reference flow"
+      source_ids:
+        - hong-kong-rcv-liquids
+    - id: species_exhaust_mass
+      applies_to: "each in-scope exhaust species"
+      rule: "Sum attributable measured mass or disjoint activity × pollutant- and mode-matched rates in kg before normalizing by A. For fuel CO2 use actual burn and the verified carbon-origin methods for the grade or blend. For reagent CO2 use a separated measurement or reacted solution volume × grade- and temperature-compatible density × documented urea mass fraction × 44/60. Keep unused and unreacted solution out of that release basis. Verify starts, haul, ordinary idle and powered lift/compactor coverage, keeping powered intervals out of ordinary idle factors. Preserve species and combined result coverage and reported ranges. Replace only identical covered duty or species from a linked operation dataset and flag unsupported coverage."
+      inputs:
+        - "Route activity"
+        - "actual burn"
+        - "solution use and composition"
+        - "applicable measured emissions or rates"
+        - "upstream and linked operation boundaries"
+      output: "Separate kg by species and carbon origin before normalization"
+      source_ids:
+        - sandhu-diesel-side-loader-2016
+        - epa-heavy-duty-exhaust-2026
+        - epa-mobile-ghg
+        - ipcc-road-urea-2006
+  data_quality_requirements:
+    - id: complete_schedule_and_closure
+      applies_to: "service and denominator"
+      requirement: "Select the observation window and eligible routes before calculating intensity. Reconcile the planned stop register and every load including service disruption, misses or refusal, rescheduled work, partial rejects, and associated work across the reporting date. Report the coverage of seasonal or material service variability."
+      evidence: "calendar, dispatch log, customer service events and final custody receipts"
+    - id: net_mass_evidence
+      applies_to: "material exchanges and service"
+      requirement: "Record measured accepted mass, uncertainty due to scale and pairing, any estimator used for source mass or residues, and the independent checks on reconstruction. Treat uncertain acceptance, missing tare, combined streams or unresolved boundary crossings as gaps requiring review."
+      evidence: "joined trip-ticket-acceptance records, retained load checks and mass reconciliation"
+    - id: duty_fuel_evidence
+      applies_to: "vehicles, resources and emissions"
+      requirement: "Record fleet, loading and service density, compactor and power take-off operation, fuel grade, loaded and empty travel, data coverage by phase, weighted allocation pools and factor coverage. Disclose missing non-exhaust, cleaning, maintenance or asset data separately and assess sensitivity to significant estimates."
+      evidence: "truck activity reconciliation, stock reports, factor scope and sensitivity results"
+validation_rules:
+  - rule_id: validate_route_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify residential eligibility, scheduled residual-waste route, dedicated diesel compactor, and named authorized first transfer facility. Check the inventory boundary if transport, transfer, treatment or recycling is bundled with the collection contract. Mixed residential and commercial loads and separately targeted material rounds are ineligible."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - gwinnett-residential-hauler
+      - lincolnshire-transfer-weighbridge-2026
+  - rule_id: validate_accepted_kg
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require unique closed load IDs, valid gross and post-unload or verified tare pairs in known units, documented unload and receiver acceptance, and a finite positive accepted net cohort mass. Verify partial weighing and check mass closure within a scale- and record-based uncertainty. Reject gross-only, nominal, unverified, still-held and rejected portions from the denominator."
+    source_ids:
+      - holden-residential-refuse
+      - lincolnshire-transfer-weighbridge-2026
+  - rule_id: validate_matched_activity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require a traceable join from scheduled work and exceptions to vehicles, trips, receipts and measured fleet totals. Check separate stop/PTO and haul activity, fuel allocation conservation, inclusion of zero-acceptance trip work in valid cohorts and a positive denominator for any claimed result. Flag incomplete mode coverage and unresolved load or resource mismatch."
+    source_ids:
+      - gwinnett-residential-hauler
+      - sandhu-diesel-side-loader-2016
+  - rule_id: validate_inventory_links
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify atomic native flow identity and compatibility before dataset linking. Keep waste and service outputs distinct, and avoid double counting direct emissions or facility and onward transport. Confirm exhaust factor scope and units and report unresolved physical residuals, ancillary coverage and unquantified pollutants."
+    source_ids:
+      - epa-mobile-factors-2025
+      - epa-heavy-duty-exhaust-2026
+      - lincolnshire-transfer-weighbridge-2026
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Site- and period-representative scheduled residential residual service where route density, vehicle duty, set-out specification, gate and service level are sufficiently similar and inventory coverage matches the study purpose"
+  excluded_use: "Waste generation rates, per-household footprints from a mass-only result, recycling routes, commercial or bulky service, transfer or treatment footprints, direct-to-treatment routes, or comparisons relying on material missing emissions or capital"
+  required_metadata: "Reference qualifiers, residential frequency and eligibility, route service indicators and load coverage, weigh and acceptance evidence, exceptions, fleet activity, fuel basis, custody, upstream linkage and inventory limits"
+  required_quality_disclosure: "Measurement coverage and uncertainty, representative period and route extent, stop and load resolution, asset and upkeep coverage, allocation sensitivity, unresolved exhaust, non-exhaust or material exchanges and limit on comparative use"
+  update_trigger: "Change in eligible set-out, schedule, customer density, vehicle or fuel, acceptance gate, reject disposition, emission-control equipment or fleet attribution"
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 514](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=514)"
+    used_for: "Scope of general residential pickup and difference from residential/nonresidential recyclables and nonresidential general refuse"
+  - id: "gwinnett-residential-hauler"
+    type: "official_guidance"
+    reference: "[Gwinnett County Residential Hauler Agreement with Waste Management, sections 3.3 and 13.1](https://www.gwinnettcounty.com/static/departments/solidwaste/serviceagreements/gwinnett-county-hauler-agreement-waste-management.pdf)"
+    used_for: "Contractor example for recording and correcting missed collection and an authorized transfer station serving as initial receiver before disposal"
+  - id: "lincolnshire-transfer-weighbridge-2026"
+    type: "official_guidance"
+    reference: "[Lincolnshire County Council, What happens to your waste after collection?, 2026](https://www.lincolnshire.gov.uk/county-news/county-news-summer-autumn-2026/16)"
+    used_for: "Operator example of inbound vehicle weighing and checks, tipping to the designated stream, and distinct onward shipments"
+  - id: "holden-residential-refuse"
+    type: "official_guidance"
+    reference: "[Town of Holden, Massachusetts, Residential Refuse Collection Rules and Regulations, Ch. 5.4, Operational Procedures](https://www.holdenma.gov/417/Chapter-54-Residential-Refuse-Collection)"
+    used_for: "Primary weighing, load-ticket, prescribed-route and refusal practice example. Its named receiving facility and local eligible-origin definitions do not define this PCR."
+  - id: "sandhu-diesel-side-loader-2016"
+    type: "literature"
+    reference: "[Sandhu, Frey, Bartelt-Hunt and Jones, Real-world activity, fuel use, and emissions of diesel side-loader refuse trucks, 2016](https://doi.org/10.1016/j.atmosenv.2016.01.014)"
+    used_for: "Refuse truck field measurements support distinguishing collection, idle and other vehicle activity and representing aftertreatment. Study averages are fleet-specific."
+  - id: "epa-mobile-factors-2025"
+    type: "method_factor"
+    reference: "[US EPA, Emission Factors for Greenhouse Gas Inventories, 2025, Tables 2 and 4](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf)"
+    used_for: "Examples of mobile combustion species and distinct fuel or distance bases. Use only compatible factors."
+  - id: "epa-heavy-duty-exhaust-2026"
+    type: "method_factor"
+    reference: "[US EPA, Exhaust Emission Rates for Heavy-Duty Onroad Vehicles in MOVES6, 2026, EPA-420-R-26-007](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf)"
+    used_for: "Heavy-duty exhaust scope and stratification by pollutant, truck and duty. Validate collection and compaction mode fit before use."
+  - id: "hong-kong-rcv-liquids"
+    type: "official_guidance"
+    reference: "[Hong Kong Government, LCQ14 Refuse Collection Vehicles, reply (b) and (c), 2013](https://www.info.gov.hk/gia/general/201306/05/P201306050378.htm)"
+    used_for: "Documents actual truck sump collection and separate vehicle cleaning at receiving sites and depots. Verify actual scope, separate quantity and fate for the studied carrier."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[U.S. EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §§9.4, 9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf)"
+    used_for: "Gaseous sulfur dioxide varies with actual sulfur, burn and partition to particulate sulfate. Verify match to local equipment and grade."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, Biofuels, §§2–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Separates fossil and biomass-derived fuel CO2 with actual consumed blend and factor basis. Reconcile supply purchases to combustion."
+  - id: "ipcc-road-urea-2006"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 3, §3.2.1.1, Eq. 3.2.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=12)"
+    used_for: "Distinguishes reagent CO2 from fuel combustion using consumed solution and carbamide mass fraction. Use actual formulation and use data."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9a51779282553e3603db11715976dc97e7ad45188baacc6087c1443a8083a11d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6780"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6780
+          line: 58
+          column: 1
+        end:
+          offset: 10656
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Ordinary household residual refuse presented at a designated curbside set-out under the stated residential collection schedule and eligibility rules. |\n| starting_condition_role | Waste remains at the set-out until loaded into the collector's custody. Household generation and activities before set-out are upstream of the modeled service. The collector's attributable dispatch and approach precede the lift and are foreground activity. |\n| product_classification_scope | Scheduled dedicated diesel curbside collection of residential residual refuse to verified first authorized transfer-facility acceptance. |\n| recursive_input_rule | Trace missed or refused stops and any loaded reject through original stop, load and attempt IDs. Retain retry work and carried waste in their originating cohort. Count first loading and terminal acceptance once each. |\n| upstream_dataset_requirement | Link fuel supply using actual grade, geography and period and keep tailpipe releases separate from supply. Use compatible datasets for auxiliary fluids and for evidenced truck, compactor, cart and upkeep burdens included under the study scope. |\n| disclosure | Identify provider, residential eligibility, set-out specification, dispatch and return operations, receiver and local authorization, acceptance requirement, custody and title terms, exception routing, resource coverage and the start of separate transfer-facility operations. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `scheduled_round_boundary` | Include assigned dispatch, approach, curbside lifts, stop-and-go operation, idling, compaction, loaded haul, gate queueing, truck unloading, and attributable empty return and revisits. Document service events with refused, missed, absent set-out or completed status. Failed attempts can consume truck duty and fuel. Material that stays on the curb contributes zero loaded mass. | `holden-residential-refuse`; `sandhu-diesel-side-loader-2016` |\n| `weighed_acceptance_gate` | Recognize service delivery for the accepted portion after the carrier unloads it and the first authorized transfer facility records acceptance. Link the actual vehicle, load, portion, weigh record and decision. The custody handoff is a separate event from weighing, and title follows the local agreement. Exclude facility weighbridge operation, internal movement, sorting, consolidation, storage, onward loading and shipment, and treatment from the carrier inventory even if the same entity operates both services or bills them together. | `unsd-cpc3-notes-2025`; `lincolnshire-transfer-weighbridge-2026`; `holden-residential-refuse` |\n| `failed_stop_and_reject_boundary` | Keep curbside refusals, no set-out, missed stops and retries on the original schedule record. Log any gate reject or hold by load and weighed portion. Document how it leaves collector custody through authorized return or alternate disposition, or its eventual acceptance at an eligible transfer facility under the original service. Count only unique eligible accepted portions. Keep attributable failed haul and corrective trips under the original order in the activity ledger. Exclude separately procured downstream transport and treatment. | `holden-residential-refuse`; `lincolnshire-transfer-weighbridge-2026` |\n| `incidents_and_ancillary_operations` | Record carrier-controlled spill recovery and in-scope cleaning and maintenance. Document losses, retained residue and liquids separately in the mass balance. Add distinct site-specific exchanges for verified residues, utilities and releases when material. Record any spill recovered and reloaded as the same waste portion and identify any actual release to the environment by compartment and evidenced constituent. | `holden-residential-refuse` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 284
+              line: 9
+              column: 1
+            end:
+              offset: 346
+              line: 9
+              column: 63
+          text: "# Scheduled curbside collection of residential residual refuse"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6780
+              line: 58
+              column: 1
+            end:
+              offset: 6801
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26464"
+      family: "allocation"
+      span:
+        start:
+          offset: 26464
+          line: 376
+          column: 1
+        end:
+          offset: 28603
+          line: 384
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `single_service_no_credit` | Keep the dedicated route as a single service cohort. The handed-off refuse is a waste flow. Assign no co-product credit for its energy or recyclables, a possible payment, or later diversion, and assign no facility burden based on billing. Pool the measured activities of in-scope rounds, including zero-acceptance rounds, without averaging route ratios. | `unsd-cpc3-notes-2025`; `lincolnshire-transfer-weighbridge-2026` |\n| `separate_duty_before_allocating` | Directly assign work to the route, exception or return that caused it using trip and event logs. A vehicle may serve other contracts on separate dedicated rounds. When only a shared fleet resource total is metered, subdivide it into disjoint operating pools supported by telemetry or representative truck- and mode-specific observations. For remaining shared stop work, use engine-on time by comparable stop, idle or hydraulic power take-off duty. For moving work use measured fuel, or actual distance by comparable speed, payload and vehicle class, with empty travel distinguished from loaded travel. For each pool assign its measured or reconciled total by each service's share of the compatible activity, include other work in the denominator, and verify that allocated amounts sum back to the pool. Keep mixed loads out of scope. | `sandhu-diesel-side-loader-2016`; `epa-heavy-duty-exhaust-2026` |\n| `retained_resolution` | Share aggregated loaded mass only within its evidenced route-level cohort where individual dwelling weights or acceptance are unavailable. Do not assign house-level weights from cart counts. If actual fleet resources remain unsplit, disclose the unresolved share and withhold separately labeled intensities that depend on that split. Assign shared vehicle and compactor capital or maintenance, when included, by directly observed duty and evidenced service life or actual relative use. Disclose cart ownership and when upstream asset production is excluded. | `holden-residential-refuse`; `sandhu-diesel-side-loader-2016` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 284
+              line: 9
+              column: 1
+            end:
+              offset: 346
+              line: 9
+              column: 63
+          text: "# Scheduled curbside collection of residential residual refuse"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26464
+              line: 376
+              column: 1
+            end:
+              offset: 26504
+              line: 376
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42367"
+      family: "validation"
+      span:
+        start:
+          offset: 42367
+          line: 418
+          column: 1
+        end:
+          offset: 44326
+          line: 427
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_route_scope` | Verify residential eligibility, scheduled residual-waste route, dedicated diesel compactor, and named authorized first transfer facility. Check the inventory boundary if transport, transfer, treatment or recycling is bundled with the collection contract. Mixed residential and commercial loads and separately targeted material rounds are ineligible. | `unsd-cpc3-notes-2025`; `gwinnett-residential-hauler`; `lincolnshire-transfer-weighbridge-2026` |\n| `validate_accepted_kg` | Require unique closed load IDs, valid gross and post-unload or verified tare pairs in known units, documented unload and receiver acceptance, and a finite positive accepted net cohort mass. Verify partial weighing and check mass closure within a scale- and record-based uncertainty. Reject gross-only, nominal, unverified, still-held and rejected portions from the denominator. | `holden-residential-refuse`; `lincolnshire-transfer-weighbridge-2026` |\n| `validate_matched_activity` | Require a traceable join from scheduled work and exceptions to vehicles, trips, receipts and measured fleet totals. Check separate stop/PTO and haul activity, fuel allocation conservation, inclusion of zero-acceptance trip work in valid cohorts and a positive denominator for any claimed result. Flag incomplete mode coverage and unresolved load or resource mismatch. | `gwinnett-residential-hauler`; `sandhu-diesel-side-loader-2016` |\n| `validate_inventory_links` | Verify atomic native flow identity and compatibility before dataset linking. Keep waste and service outputs distinct, and avoid double counting direct emissions or facility and onward transport. Confirm exhaust factor scope and units and report unresolved physical residuals, ancillary coverage and unquantified pollutants. | `epa-mobile-factors-2025`; `epa-heavy-duty-exhaust-2026`; `lincolnshire-transfer-weighbridge-2026` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 284
+              line: 9
+              column: 1
+            end:
+              offset: 346
+              line: 9
+              column: 63
+          text: "# Scheduled curbside collection of residential residual refuse"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42367
+              line: 418
+              column: 1
+            end:
+              offset: 42389
+              line: 418
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scheduled_round_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6780"
+      source_span:
+        start:
+          offset: 8372
+          line: 73
+          column: 1
+        end:
+          offset: 8846
+          line: 73
+          column: 475
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "weighed_acceptance_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6780"
+      source_span:
+        start:
+          offset: 8847
+          line: 74
+          column: 1
+        end:
+          offset: 9512
+          line: 74
+          column: 666
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "failed_stop_and_reject_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6780"
+      source_span:
+        start:
+          offset: 9513
+          line: 75
+          column: 1
+        end:
+          offset: 10166
+          line: 75
+          column: 654
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "incidents_and_ancillary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6780"
+      source_span:
+        start:
+          offset: 10167
+          line: 76
+          column: 1
+        end:
+          offset: 10654
+          line: 76
+          column: 488
+    - pointer: "/allocation_rules/0"
+      rule_id: "single_service_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_26464"
+      source_span:
+        start:
+          offset: 26558
+          line: 380
+          column: 1
+        end:
+          offset: 27011
+          line: 380
+          column: 454
+    - pointer: "/allocation_rules/1"
+      rule_id: "separate_duty_before_allocating"
+      identity_kind: "explicit"
+      unit_id: "normative_26464"
+      source_span:
+        start:
+          offset: 27012
+          line: 381
+          column: 1
+        end:
+          offset: 27951
+          line: 381
+          column: 940
+    - pointer: "/allocation_rules/2"
+      rule_id: "retained_resolution"
+      identity_kind: "explicit"
+      unit_id: "normative_26464"
+      source_span:
+        start:
+          offset: 27952
+          line: 382
+          column: 1
+        end:
+          offset: 28601
+          line: 382
+          column: 650
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_42367"
+      source_span:
+        start:
+          offset: 42443
+          line: 422
+          column: 1
+        end:
+          offset: 42919
+          line: 422
+          column: 477
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accepted_kg"
+      identity_kind: "explicit"
+      unit_id: "normative_42367"
+      source_span:
+        start:
+          offset: 42920
+          line: 423
+          column: 1
+        end:
+          offset: 43398
+          line: 423
+          column: 479
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_matched_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_42367"
+      source_span:
+        start:
+          offset: 43399
+          line: 424
+          column: 1
+        end:
+          offset: 43866
+          line: 424
+          column: 468
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_inventory_links"
+      identity_kind: "explicit"
+      unit_id: "normative_42367"
+      source_span:
+        start:
+          offset: 43867
+          line: 425
+          column: 1
+        end:
+          offset: 44324
+          line: 425
+          column: 458
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6780"
+      source_span:
+        start:
+          offset: 6780
+          line: 58
+          column: 1
+        end:
+          offset: 6801
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6780"
+      source_span:
+        start:
+          offset: 6829
+          line: 62
+          column: 1
+        end:
+          offset: 8318
+          line: 69
+          column: 292
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26464"
+      source_span:
+        start:
+          offset: 26464
+          line: 376
+          column: 1
+        end:
+          offset: 26504
+          line: 376
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42367"
+      source_span:
+        start:
+          offset: 42367
+          line: 418
+          column: 1
+        end:
+          offset: 42389
+          line: 418
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9a51779282553e3603db11715976dc97e7ad45188baacc6087c1443a8083a11d"
+  generated_content_sha256: "sha256:f579ec030e9f5da5ebfcffa83b8ac5e0c12568e7bf53efa28b6fc38a4ec33586"

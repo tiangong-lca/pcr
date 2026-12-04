@@ -1,10 +1,1022 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88421"
-  title: "Basic chemicals manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.basic-chemicals-manufacturing-services"
+  classification_refs: "CPC 3.0 88421, narrower coverage, as declared in the manifest. The returned industrial hydrogen is a good in CPC 3.0 34210."
+  covered_products: "Fee-based conversion of customer-owned natural gas to separately accepted customer-owned gaseous industrial hydrogen."
+  excluded_products: "Merchant industrial gas production, other hydrogen routes, synthesis-gas-only deliveries, fertilizer and other chemical manufacture, petroleum refining, and independent storage, distribution, liquefaction and downstream use."
+  representative_product: "Conversion of one customer's natural gas at one identified site with traceable first transfer and acceptance of a specified grade of industrial hydrogen."
+  production_route: "Documented natural-gas receipt and custody, onsite industrial conversion, attributable support and rework, then first metered and quality-accepted transfer to the customer."
+  market_state: "Completed conversion service for gaseous industrial hydrogen under a separate service fee. The customer retains title to the physically transferred hydrogen."
+functional_unit:
+  what: "Convert customer-owned natural gas on a fee basis to an agreed grade of industrial hydrogen and complete the verified first transfer back to customer custody."
+  how_much: "Service for 1 kg of unique net accepted industrial hydrogen at the defined handoff."
+  how_well: "Meet the documented customer specification and revision for gaseous hydrogen, with traceable quantity and quality records and a customer acceptance or authorized release event."
+  how_long_or_cycle: "One matched set of metered transfer intervals and acceptance events at one site for one contract and grade. Follow material and attributable burdens carried across interval or month boundaries to the same cohort."
+  reference_flow_link: "hydrogen_conversion_service"
+system_boundary:
+  rules:
+    - rule_id: b_title_and_gate
+      applies_to: "toll_hydrogen_conversion"
+      rule: "Verify the written service and title terms for the feed and outputs. Include custody, onsite conversion, attributable auxiliary activities and first accepted hydrogen transfer. Treat later storage, delivery and customer use as downstream. A plant title transfer, fee invoice or capacity reservation cannot establish completed conversion volume."
+      source_ids:
+        - unsd-cpc3-notes
+        - air-products-ung-tolling-2024
+        - holly-refinery-tolling-2015
+    - rule_id: b_rework_and_rejects
+      applies_to: "toll_hydrogen_conversion"
+      rule: "Include attributable inspection, holds, facility recirculation and authorized rework. Count the first documented qualifying transfer once. Use a return or reversal record to correct any canceled acceptance. Track rejected material by disposition, including confirmed customer returns and documented waste or receiving-compartment releases."
+      source_ids:
+        - holly-refinery-tolling-2015
+        - ec-environmental-footprint-2021
+    - rule_id: b_operational_perimeter
+      applies_to: "toll_hydrogen_conversion"
+      rule: "Include metered operational utilities and attributable direct releases from the active line and service-related idle or start and stop intervals as supported by site records. Document any separately metered customer or refinery operations, unrelated product trains and site infrastructure excluded from this operational foreground. If a material shared load with an out-of-scope train remains unresolved, the operational record is incomplete."
+      source_ids:
+        - air-products-ung-tolling-2024
+        - epa-hydrogen-monitoring-2024
+        - ec-environmental-footprint-2021
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned natural gas at the metered facility intake under a verified conversion-service order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "The contracted natural-gas-to-industrial-hydrogen subset of CPC 3.0 88421."
+  recursive_input_rule: "Keep internal recirculation and rework in a linked stock ledger. Bring prior-period material and its associated burden forward once. Record any external conversion service as a separate identified input and avoid recursive linkage to this same site and cohort."
+  upstream_dataset_requirement: "Keep intake mass visible. In a combined hydrogen product system link upstream customer natural-gas production and delivery once alongside the toll conversion. Link utility supply upstream once to the consumer of that utility, including when supplied by the customer. Apply direct site emissions in the conversion service once."
+  disclosure: "State the site, meter points, ownership and fee, technical route category, grade, acceptance timing, stock and rework coverage, utility and emissions perimeter, shared-output treatment and residual destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll conversion service for accepted industrial hydrogen"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "site and conversion route"
+    - "contract and fee basis"
+    - "customer title to feed and outputs"
+    - "intake and first transfer points"
+    - "nominated grade and specification revision"
+    - "meter identifier with original unit and recorded quantity basis"
+    - "matched acceptance and quality record"
+    - "cohort start and end with time zone"
+    - "role and destination of other streams"
+    - "allocation evidence and limitations"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_hydrogen_mass
+    applies_to: "hydrogen_conversion_service; hydrogen_customer_transfer"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Determine net accepted stream mass from traceable transfer and quality records for the declared grade. Use a validated direct mass record or convert the reported standardized volume using the verified density that matches the same gas stream, reported reference conditions and composition basis. Declare the original units, reference conditions, timestamp, source and conversion uncertainty. The basis is the mass of the accepted specification stream, including impurities allowed by the specification."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Normalize the hydrogen-attributed quantity once by the positive sum of unique net accepted hydrogen mass for the matched cohort. Preserve actual numerator units."
+  - id: electrical_energy
+    applies_to: "imported_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve interval meter energy and coverage. Where a downstream schema requires megajoules, convert 1 kWh to 3.6 MJ once. Report the actual source, location and period."
+process_map:
+  - id: toll_hydrogen_conversion
+    name: "Toll conversion and accepted industrial hydrogen handoff"
+    inclusion: "required"
+    inclusion_condition: "One site, contract, route and grade with linked intake, stock, utilities, release and residual records."
+    role: "foreground"
+    quantitative_reference: "hydrogen_conversion_service"
+process_inventory:
+  - id: toll_hydrogen_conversion
+    label: "Toll conversion and accepted industrial hydrogen handoff"
+    inputs:
+      product:
+        - row_id: feed_natural_gas
+          role: "Customer-owned natural gas feed"
+          name: "Natural gas feedstock"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the customer stock and its metered receipt at the named intake."
+          amount:
+            expression: "Trace metered customer gas assigned to chemical conversion, including attributable feed-side losses on that branch, with verified intake, stock and actual disposition records. Where one upstream meter serves both feed and firing, split it with matched measured branch activity. Retain each share once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - air-products-ung-tolling-2024
+                - holly-refinery-tolling-2015
+            ranges: []
+        - row_id: fuel_natural_gas
+          role: "Attributable natural gas fuel"
+          name: "Natural gas fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this energy-input row only when natural gas crosses the operational boundary for fuel use."
+          amount:
+            expression: "Record net natural gas entering for fuel use, including evidenced attributable in-gate losses and excluding returns, retransfers and unused stock. Reconcile actual fuel burned and concurrent combustion coverage separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hydrogen-monitoring-2024
+            ranges: []
+        - row_id: imported_electricity
+          role: "Imported electricity"
+          name: "Imported electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This row records electricity delivered from outside the modeled operational perimeter."
+          amount:
+            expression: "Use attributable site meter electricity from the declared source and period. Distinguish imports from onsite generation and reconcile shared metered loads."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: imported_steam
+          role: "Imported steam"
+          name: "Imported process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use this row only where a steam supplier delivers steam into the defined foreground."
+          amount:
+            expression: "Where recorded at the boundary, use the supplier or site heat meter energy on the declared delivery and return basis. Track any condensate return separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: process_water
+          role: "Supplied process water"
+          name: "Supplied process water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the water source and receiving meter for this material crossing the operator's boundary."
+          amount:
+            expression: "Where supplied across the boundary, use measured water intake attributable to the service, keeping recirculated water internal."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: hydrogen_conversion_service
+          role: "Accepted conversion service"
+          name: "Toll conversion service for accepted industrial hydrogen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The reference represents the contracted and completed conversion work, measured by unique net accepted industrial hydrogen at the verified handoff. Keep the service output outside the physical mass reconciliation."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - air-products-ung-tolling-2024
+                - unsd-cpc3-notes
+            ranges: []
+        - row_id: hydrogen_customer_transfer
+          role: "Accepted customer material transfer"
+          name: "Accepted gaseous industrial hydrogen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The physical output ledger identifies the customer-owned gas at the same qualifying handoff."
+          amount:
+            expression: "Record the net accepted physical gas transfer corresponding to the same service cohort, one kg per reference flow. Keep it distinct from the service and post the paired transfer only once in the linked material model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - air-products-ung-tolling-2024
+                - holly-refinery-tolling-2015
+                - unsd-cpc3-hydrogen
+            ranges: []
+        - row_id: syngas_customer_transfer
+          role: "Separately accepted customer synthesis gas"
+          name: "Accepted customer-owned synthesis gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This contextual row establishes an independently delivered stream for any justified shared-burden analysis."
+          amount:
+            expression: "Where a distinct accepted stream from the same foreground is measured, retain its pre-allocation quantity and separate handoff and specification evidence. Match the cohort and report the measured mass per reference flow as reconciliation context only."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - air-products-ung-tolling-2024
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: offspec_hydrogen_return
+          role: "Customer return of off-spec hydrogen stream"
+          name: "Off-specification hydrogen gas returned as customer material"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the receiving customer and authorized return disposition for an off-specification transfer."
+          amount:
+            expression: "Record only a documented off-specification transfer to customer custody. Keep it outside the service denominator. Reversal of a prior acceptance must point to the original event."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - holly-refinery-tolling-2015
+            ranges: []
+      waste:
+        - row_id: treatment_wastewater
+          role: "Wastewater transferred to treatment"
+          name: "Industrial process wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Identify the wastewater outflow and receiving treatment facility for a documented offsite handoff."
+          amount:
+            expression: "Where wastewater leaves the foreground for treatment, use the measured transferred mass and identify the receiving treatment process. Use a separate flow for any documented direct environmental discharge."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+      elementary:
+        - row_id: fossil_co2_to_air
+          role: "Direct fossil carbon dioxide"
+          name: "Fossil carbon dioxide emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This elementary flow covers direct release to the receiving air compartment documented for the foreground."
+          amount:
+            expression: "Use matched combined-stack fossil CO₂ for covered process and combustion releases. Add only independently supported nonoverlapping components for other outlets, sources or intervals."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hydrogen-monitoring-2024
+            ranges: []
+        - row_id: fossil_methane_to_air
+          role: "Direct fossil methane"
+          name: "Fossil methane emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the environmental release source and the reporting coverage separately from the natural gas input ledger."
+          amount:
+            expression: "Use verified attributable fossil methane from a compatible combustion outlet or from a separately supported leak or vent. Cover each source and interval once. Keep upstream supply losses in the upstream dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hydrogen-monitoring-2024
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: combustion_nitrous_oxide_to_air
+          role: "Direct combustion nitrous oxide"
+          name: "Combustion nitrous oxide emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only for an evidenced relevant in-gate combustion unit with a verified emitted mass or a factor compatible with actual firing fuel, equipment, mode and control."
+          amount:
+            expression: "Verify the attributable emitted mass in kg for the matched cohort and divide by A once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hydrogen-monitoring-2024
+                - ipcc-stationary-fuel-2006
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: combustion_carbon_monoxide_to_air
+          role: "Direct combustion carbon monoxide"
+          name: "Combustion carbon monoxide emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material combustion carbon monoxide where the actual in-gate source and control state support a matching measurement or factor."
+          amount:
+            expression: "Verify the attributable emitted mass in kg for the matched cohort and divide by A once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: hydrogen_to_air
+          role: "Direct hydrogen release"
+          name: "Hydrogen emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report this elementary flow for actual in-gate environmental release supported by matched measurement or a verified source estimate."
+          amount:
+            expression: "Use supported hydrogen mass from the final environmental outlet or leak. Follow reused, flared, treated, returned and separately accepted gas to its actual fate, and record atmospheric residual only where evidenced."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - uk-hydrogen-vent-evidence-2026
+                - ec-environmental-footprint-2021
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "toll_hydrogen_conversion"
+    rule: "Assign measured exclusive hydrogen and synthesis gas operations directly from the line, interval and meter attribution. Reconcile each common source to direct assignments and its shared remainder. With hydrogen as the only useful accepted output from the in-scope process, attribute the in-scope burdens to hydrogen, including material rejects and losses. Exclude unrelated gas trains where the operational perimeter and attribution can be demonstrated."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - air-products-ung-tolling-2024
+  - rule_id: a_shared_driver
+    applies_to: "toll_hydrogen_conversion"
+    rule: "Where distinct customer-accepted synthesis gas shares a residual burden, partition that residual only with a measured burden-specific physical driver that has a documented causal relation to the shared load for both outlets over the same cohort. Evidence may be a matched trace of attributable utility demand that reconciles to the same shared utility meter. Record the driver units, outlet totals, joint remainder, both shares, sensitivity to justified variants and any discrepancy. Keep a material remainder unresolved if the causal evidence is insufficient. Toll fees, plant value, capacity commitments and universal product mass or energy shares lack a demonstrated causal basis here."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - air-products-ung-tolling-2024
+  - rule_id: a_single_count
+    applies_to: "toll_hydrogen_conversion"
+    rule: "Treat the service and its hydrogen transfer as linked service and material descriptions of the same operation. Assign no separate co-product share to the hydrogen transfer, rejected gas, waste, routine losses or internal gas circulation. Only a separately documented accepted synthesis gas transfer is eligible within this scope. Exclude that transfer from the hydrogen denominator and retain both attribution totals before combining with upstream data."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - air-products-ung-tolling-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_title_gate
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Contract and acceptance controls"
+      record_type: "Executed agreement and release authorizations"
+      raw_fields: "Contract revision, parties, retained title, fee basis, named points, grade, specification revision, event identifier"
+      collection_method: "Join effective contract and site handoff authorizations to meter and quality events"
+      unit: "record"
+      frequency: "Contract change and each handoff"
+      temporal_coverage: "Effective terms over the full cohort"
+      site_scope: "One site and customer contract"
+      aggregation_rule: "Match effective terms and one qualifying evidence chain per transfer"
+      quality_evidence: "Agreement extract, authority record and traceable event links"
+    - protocol_id: cp_accepted_hydrogen
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Accepted mass and reversals"
+      record_type: "Transfer meter and product acceptance ledgers"
+      raw_fields: "Unique event and interval IDs, meter, original reading and unit, stream basis, grade, quality record, accepted status, reversal link, time zone"
+      collection_method: "Verify metering and quality status for each first handoff, convert available standardized volume to mass on the matching documented basis and reconcile corrections"
+      unit: "kg"
+      frequency: "Each interval and acceptance or reversal"
+      temporal_coverage: "Full cohort and linked adjacent adjustments"
+      site_scope: "First site-to-customer custody point"
+      aggregation_rule: "Sum unique corrected net accepted hydrogen mass for the matched cohort"
+      quality_evidence: "Meter calibration, accepted release record and reversible calculation trace"
+    - protocol_id: cp_feed_stock
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Feed, inventory and rework"
+      record_type: "Intake and stock ledgers"
+      raw_fields: "Intake meter and interval, owner, material and role, opening and closing positions, recirculation or rework ID, prior-period linkage"
+      collection_method: "Reconcile feed entry, material role and carryover to site transfer and disposition records"
+      unit: "kg"
+      frequency: "Each delivery or interval and cohort boundaries"
+      temporal_coverage: "Matching cohort plus carryover intervals"
+      site_scope: "Site intake and identified intermediate stock"
+      aggregation_rule: "Attribute measured net quantities to the cohort and carry prior burdens once"
+      quality_evidence: "Meter and stock extracts, documented discrepancy and issued correction"
+    - protocol_id: cp_utility
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Attributable utilities and physical driver"
+      record_type: "Utility meters and source records"
+      raw_fields: "Meter and coverage, interval, carrier, original units, source and electricity location, ownership, direct or shared tag, observed driver"
+      collection_method: "Compare meter extracts with utility supply statements and line records, and reconcile site totals to exclusive and shared consumption"
+      unit: "original unit per carrier"
+      frequency: "Each meter interval"
+      temporal_coverage: "Full cohort plus applicable service-related idle intervals"
+      site_scope: "In-scope equipment and documented shared sources"
+      aggregation_rule: "Attribute each carrier in its native unit to the matched cohort before dividing by hydrogen mass"
+      quality_evidence: "Calibration, common meter reconciliation and energy source proof"
+    - protocol_id: cp_firing_and_stack
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Feed, fuel, tail gas and actual outlet coverage"
+      record_type: "Line map, meters, firing logs and outlet reports"
+      raw_fields: "feed and fuel branches, tail gas origin and measured composition, supply, stock and nonburn dispositions, unit and stack IDs, active firing interval, fuel grade and heating value basis, duty and controls, species-specific stack coverage, concentration and matched exhaust volume and units"
+      collection_method: "Reconcile conversion feed, onsite energy and actual firing. Use burner metering for evidenced active firing intervals only after reconciling downstream bypass, purge, returns and other nonburn paths. Tag direct monitoring by species, source, outlet and interval."
+      unit: "kg of fuel and species, reference m3 or MJ"
+      frequency: "Each firing or outlet interval"
+      temporal_coverage: "Matched cohort with relevant start, stop and idle periods"
+      site_scope: "In-gate conversion and combustion units and final outlets"
+      aggregation_rule: "Actual burned quantity per stream and disjoint measured or calculated releases"
+      quality_evidence: "Firing logs, gas specification, metering and stack coverage evidence"
+    - protocol_id: cp_syngas
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Separately accepted synthesis gas"
+      record_type: "Product meter and acceptance record"
+      raw_fields: "Distinct meter point, unique interval, measured amount and basis, specification, acceptance ID, customer title and destination"
+      collection_method: "Link separately recorded product transfer to the defined contract and joint interval, distinguish internal transfers and confirm acceptance"
+      unit: "kg"
+      frequency: "Each eligible interval and transfer"
+      temporal_coverage: "Only verified coincident joint operation"
+      site_scope: "Eligible synthesis gas handoff at the same facility"
+      aggregation_rule: "Preserve separately accepted output before partitioning shared burdens"
+      quality_evidence: "Meter and acceptance extracts and documented shared-load relation"
+    - protocol_id: cp_disposition
+      process_id: "toll_hydrogen_conversion"
+      flow_role: "Rejects, residuals and direct releases"
+      record_type: "Disposition, treatment and emissions records"
+      raw_fields: "Stream identity, originating event, measured amount and unit, accepted or reversed status, final destination and compartment, control, vent or leak ID, species and composition, gas quantity and state, evidence method, source and outlet coverage"
+      collection_method: "Reconcile rejects and transfers against stock, treatment receipts and site emissions logs. Check overlap between meters and facility reporting"
+      unit: "original unit per stream"
+      frequency: "Per event or site reporting interval"
+      temporal_coverage: "Matching cohort and documented residual handoffs"
+      site_scope: "Attributable site streams and release sources"
+      aggregation_rule: "Group by individual stream and actual disposition. Trace each event once"
+      quality_evidence: "Waste receipt, customer return, approved emissions record or documented information gap"
+  calculation_rules:
+    - id: calc_accepted_total
+      applies_to: "hydrogen_conversion_service, hydrogen_customer_transfer"
+      rule: "A is the sum of unique first accepted transfer masses in kg after approved, traceable corrections. Exclude held, rejected and duplicate amounts. A must be positive before normalization."
+      inputs:
+        - cp_title_gate
+        - cp_accepted_hydrogen
+        - cp_feed_stock
+      output: "A, net accepted kg for the cohort"
+      source_ids:
+        - air-products-ung-tolling-2024
+        - holly-refinery-tolling-2015
+    - id: calc_meter_mass
+      applies_to: "hydrogen_customer_transfer, syngas_customer_transfer"
+      rule: "If a validated mass record is unavailable, multiply the recorded standard volume by the verified mass density for the same stream on matching recorded reference conditions and composition basis. Preserve original quantities and resulting mass. An undocumented conversion leaves the amount unresolved."
+      inputs:
+        - cp_accepted_hydrogen
+        - cp_syngas
+      output: "verified mass in kg"
+      source_ids:
+        - holly-refinery-tolling-2015
+    - id: calc_shared_load
+      applies_to: "toll_hydrogen_conversion"
+      rule: "For each evidenced joint residual, hydrogen share is its measured causal driver divided by the sum of both outlets' comparable driver quantities. Hydrogen-attributed burden is the direct hydrogen amount plus that share of the joint residual. Assign the complementary share to synthesis gas and reconcile both attributed totals to the original measured quantity."
+      inputs:
+        - cp_utility
+        - cp_syngas
+        - cp_feed_stock
+        - cp_disposition
+      output: "directly assigned and shared amounts by stream before normalization"
+      source_ids:
+        - ec-environmental-footprint-2021
+        - air-products-ung-tolling-2024
+    - id: calc_fuel_fate
+      applies_to: "Feed, onsite fuel, reused tail gas and imported steam"
+      rule: "Reconcile each supply to metered use branches, stock and disposition. Convert reference volume on matched stream composition and reference state for density, or on the disclosed calorific basis for energy. Count feed to conversion separately from fuel imported into the gate, including attributable nonburn losses. Trace any tail gas actually used in onsite firing back to original feed and preserve actual supplied and burned activity. Distinguish imported steam from onsite generation. Count upstream imported steam and the actual direct emissions from onsite steam generation once each for their respective supply."
+      inputs:
+        - cp_feed_stock
+        - cp_utility
+        - cp_firing_and_stack
+      output: "Reconciled material roles, actual burned activity and heat provenance"
+      source_ids:
+        - epa-hydrogen-monitoring-2024
+        - ipcc-stationary-fuel-2006
+    - id: calc_combustion_outlets
+      applies_to: "Onsite firing and common process stacks"
+      rule: "Use one representative measured CO₂ total where process and combustion are combined at the same outlet and interval. For disjoint coverage use matched measurement or a supported calculation. In a carbon balance for emitted CO₂, trace fresh feed carbon, imported fuel carbon, stock change, output, physical capture transfers and non-CO₂ losses. Convert the supported atmospheric fossil carbon emitted as CO₂ by the molecular mass ratio and count reused tail-gas carbon only once. Quantify N₂O, methane and CO separately for actual evidenced applicable firing sources, using representative species mass or actual burned activity times a species factor compatible with fuel, unit, duty and control. Match gas grade, calorific and factor basis for conversions. Natural gas factors apply only to compatible natural gas firing. For other material local pollutants, verify the species or actual reporting basis. Resolve coverage by species, even when a common stack has CO₂ monitoring."
+      inputs:
+        - cp_firing_and_stack
+        - cp_disposition
+        - calc_fuel_fate
+      output: "Emitted mass reconciled by species, outlet and interval"
+      source_ids:
+        - epa-hydrogen-monitoring-2024
+        - ipcc-stationary-fuel-2006
+        - epa-ap42-natural-gas-combustion-supplement
+    - id: calc_vent_species
+      applies_to: "Actual vents, leaks and post-control residuals"
+      rule: "Use verified species mass or multiply species concentration by matched net discharged volume for the same source and interval and convert to kg. For an independently verified net gas discharge, a matching species mass fraction may be applied. Trace gas sent to treatment, reuse or custody transfer and quantify only evidenced final environmental releases. Reconcile any overlap between direct monitoring and leak estimates. Preserve detection limits, unknown amounts and uncovered periods."
+      inputs:
+        - cp_disposition
+        - cp_firing_and_stack
+        - calc_fuel_fate
+      output: "Actual hydrogen and fossil methane mass by source and species"
+      source_ids:
+        - uk-hydrogen-vent-evidence-2026
+        - epa-hydrogen-monitoring-2024
+    - id: calc_service_intensity
+      applies_to: "toll_hydrogen_conversion"
+      rule: "Divide each matched, attributed amount once by A. Retain each numerator unit and link the resulting per-kg value to the service output. Preserve physical transfers and allocation context as reconciliation information."
+      inputs:
+        - calc_accepted_total
+        - calc_shared_load
+        - cp_utility
+        - cp_disposition
+        - calc_fuel_fate
+        - calc_combustion_outlets
+        - calc_vent_species
+      output: "stream-specific amount per 1 kg reference flow"
+      source_ids:
+        - ec-environmental-footprint-2021
+    - id: calc_stock_reconciliation
+      applies_to: "toll_hydrogen_conversion"
+      rule: "Reconcile each stream's custody and stock across the measured perimeter. Where the site has compatible measurements, reconcile opening stock plus mass inputs against closing stock plus all measured mass outputs including residuals. Keep energy-only readings in the separate utility ledger. Trace internal recirculation to its original intake and carry forward prior-period stock with its burdens. Investigate any unexplained material discrepancy on the declared balance basis."
+      inputs:
+        - cp_feed_stock
+        - cp_accepted_hydrogen
+        - cp_syngas
+        - cp_disposition
+      output: "auditable stock and disposition reconciliation"
+      source_ids:
+        - epa-hydrogen-monitoring-2024
+        - ec-environmental-footprint-2021
+  data_quality_requirements:
+    - id: dq_contract
+      applies_to: "toll_hydrogen_conversion"
+      requirement: "Confirm customer title to feed and converted outputs, service fee, route and named transfer points for the same period."
+      evidence: "Effective agreement excerpt, order and gate records"
+    - id: dq_cohort
+      applies_to: "hydrogen_conversion_service, hydrogen_customer_transfer"
+      requirement: "Check meter coverage, time-zone alignment, quality record and unique acceptance or reversal for each qualifying transfer. Keep the numerator, inventory and positive denominator on the same service cohort."
+      evidence: "Joined register, calibrated meter record, acceptance evidence and matched stock and correction logs"
+    - id: dq_energy
+      applies_to: "toll_hydrogen_conversion"
+      requirement: "Disclose the carrier, actual utility source and time and geographical coverage. For purchased electricity retain the metered grid or supply region and support any contractual treatment with temporally and geographically applicable evidence under the governing study method. Reconcile generation and import boundaries to avoid counting both onsite energy and its fuel upstream as separate purchased supply."
+      evidence: "Meter boundary, supply records, factor provenance and stated study method"
+    - id: dq_attribution
+      applies_to: "toll_hydrogen_conversion"
+      requirement: "Quantify and disclose direct, shared and unresolved amounts, coverage and uncertainty. Any material unsourced amount, unexplained balance discrepancy or unsupported shared allocation leaves the package incomplete."
+      evidence: "Attribution reconciliation, tolerance rationale and sensitivity record"
+    - id: dq_inventory
+      applies_to: "toll_hydrogen_conversion"
+      requirement: "Use one physical identity and fate per inventory exchange. Match each modeled exchange to compatible native type, compartment, property and unit when preparing a native dataset."
+      evidence: "Ledger and native exchange verification for each modeled row"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "toll_hydrogen_conversion"
+    rule: "Treat a missing or inconsistent agreement, customer title, route or first custody gate as unresolved applicability. Exclude independently operating facilities and separately classified services."
+    source_ids:
+      - unsd-cpc3-notes
+      - air-products-ung-tolling-2024
+      - holly-refinery-tolling-2015
+  - rule_id: v_reference
+    applies_to: "hydrogen_conversion_service; hydrogen_customer_transfer"
+    rule: "Require one service reference of 1 kg with the declared grade, first transfer, validated mass basis and linked customer acceptance. Reject a zero or negative denominator, duplicate acceptance, use of feed or synthesis-gas mass as a substitute, or an undocumented volume-to-mass conversion. Verify that reversing an event updates both linked descriptions."
+    source_ids:
+      - holly-refinery-tolling-2015
+      - air-products-ung-tolling-2024
+  - rule_id: v_reconciliation
+    applies_to: "toll_hydrogen_conversion"
+    rule: "Check same-cohort feed, gas transfers, resource and release records against their source boundaries and stock and residual ledgers. Require a justified reconciliation tolerance based on measurement coverage and uncertainty. A material unexplained variance, missing residual fate or unresolved shared quantity makes validation incomplete."
+    source_ids:
+      - epa-hydrogen-monitoring-2024
+      - ec-environmental-footprint-2021
+  - rule_id: v_partition
+    applies_to: "toll_hydrogen_conversion"
+    rule: "For a shared co-product burden, verify distinct synthesis gas acceptance, valid positive driver total, shares in the zero-to-one interval and conservation of the measured burden across direct and shared amounts. Compare against the recorded unpartitioned total. Check that the paired customer hydrogen transfer is excluded from the share calculation and carries no second service burden."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - air-products-ung-tolling-2024
+published_dataset_profile:
+  dataset_role: "Foreground service inventory for industrial hydrogen conversion of documented customer-owned natural gas at one site."
+  downstream_use: "Link once to a customer hydrogen product system with separately identified upstream feed and downstream stages."
+  allowed_use: "Site-specific inventory within the documented contract, route, grade, acceptance gate and matched period."
+  excluded_use: "Commodity average or merchant hydrogen dataset, another gas or route, product-use or emissions certification, and comparisons that omit equivalent full-system boundaries."
+  required_metadata: "Site and route, agreement and title, accepted grade and mass basis, transfer and time perimeter, energy source and geographical coverage, source datasets, co-product partition and waste destination."
+  required_quality_disclosure: "Meter and acceptance coverage, conversion and boundary uncertainty, stock checks, direct and shared attribution, conditional absences, and unresolved exchanges or burdens."
+  update_trigger: "Material change in title or contract scope, grade, handoff or measurement basis, utility sources or boundaries, shared-driver evidence, or waste destination."
+data_sources:
+  - id: "unsd-cpc3-notes"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF pages 473 and 478](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=478)"
+    used_for: "Division ownership and fee logic and scope of basic-chemical manufacturing services."
+  - id: "unsd-cpc3-hydrogen"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 structure, subclass 34210](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/34210)"
+    used_for: "Identifies the physical hydrogen good separately within basic inorganic chemicals."
+  - id: "air-products-ung-tolling-2024"
+    type: "literature"
+    reference: "[Air Products and Chemicals, SEC correspondence, 8 April 2024, Key Terms of the Agreement](https://www.sec.gov/Archives/edgar/data/2969/000000296924000014/filename1.htm)"
+    used_for: "Primary evidence for UNG's title to materials and outputs, toll conversion by Air Products and the monthly fee in Qashqadaryo."
+  - id: "holly-refinery-tolling-2015"
+    type: "literature"
+    reference: "[Holly Energy Partners–Operating and applicable refinery owners, 2015 Master Tolling Agreement (Refinery Assets), `2.3 and Exhibit F](https://www.sec.gov/Archives/edgar/data/48039/000119312515364338/d36860dex102.htm)"
+    used_for: "Separate refinery transaction documenting retained material title and distinct metered feed and hydrogen delivery."
+  - id: "holly-refinery-amendment-2017"
+    type: "literature"
+    reference: "[Holly Energy Partners–Operating and applicable refinery owners, 2017 amendment, Exhibit C-1](https://www.sec.gov/Archives/edgar/data/48039/000004803917000026/amendmenttotollingagt-refi.htm)"
+    used_for: "El Dorado natural gas feed, hydrogen output and fee evidence from that separate agreement."
+  - id: "ec-environmental-footprint-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Evidence principles for energy provenance, separate inventory and subdivision or causal physical allocation."
+  - id: "ipcc-stationary-fuel-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Equation 2.3"
+    used_for: "Actual burned fuel activity and compatible technology-specific greenhouse gas factors."
+  - id: "epa-ap42-natural-gas-combustion-supplement"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2"
+    used_for: "Conditional support for compatible natural gas equipment and mode only. Tail gas and mixed fuels need separate evidence."
+  - id: "uk-hydrogen-vent-evidence-2026"
+    type: "official_guidance"
+    reference: "[UK Low Carbon Hydrogen Standard, version 4](https://assets.publishing.service.gov.uk/media/69678bc53d6914d0c58d0d94/uk-low-carbon-hydrogen-standard-v4-january-2026.pdf#page=90), §10 and printed pp. 90–91"
+    used_for: "Actual release and terminal fate for purification tail gas, vents and leaks. No regulatory threshold or generic emission amount is adopted."
+  - id: "epa-hydrogen-monitoring-2024"
+    type: "official_guidance"
+    reference: "[US EPA, Hydrogen Production, Subpart P information sheet, July 2024](https://www.epa.gov/system/files/documents/2024-07/ghgrp_subpartp_infosheet.pdf)"
+    used_for: "Pages 1–2 distinguish combined process and combustion CO₂ monitoring, process-only coverage and distinct stationary units. Inventory coverage follows actual emissions."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b02ebe07661ee3b225db5c3d8ea747b246431c4212e0b39f83e970dad13cf24d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7021"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7021
+          line: 58
+          column: 1
+        end:
+          offset: 9919
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned natural gas at the metered facility intake under a verified conversion-service order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | The contracted natural-gas-to-industrial-hydrogen subset of CPC 3.0 88421. |\n| recursive_input_rule | Keep internal recirculation and rework in a linked stock ledger. Bring prior-period material and its associated burden forward once. Record any external conversion service as a separate identified input and avoid recursive linkage to this same site and cohort. |\n| upstream_dataset_requirement | Keep intake mass visible. In a combined hydrogen product system link upstream customer natural-gas production and delivery once alongside the toll conversion. Link utility supply upstream once to the consumer of that utility, including when supplied by the customer. Apply direct site emissions in the conversion service once. |\n| disclosure | State the site, meter points, ownership and fee, technical route category, grade, acceptance timing, stock and rework coverage, utility and emissions perimeter, shared-output treatment and residual destinations. |\n\n### Customer custody and handoff\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_title_and_gate | toll_hydrogen_conversion | Verify the written service and title terms for the feed and outputs. Include custody, onsite conversion, attributable auxiliary activities and first accepted hydrogen transfer. Treat later storage, delivery and customer use as downstream. A plant title transfer, fee invoice or capacity reservation cannot establish completed conversion volume. | unsd-cpc3-notes; air-products-ung-tolling-2024; holly-refinery-tolling-2015 |\n| b_rework_and_rejects | toll_hydrogen_conversion | Include attributable inspection, holds, facility recirculation and authorized rework. Count the first documented qualifying transfer once. Use a return or reversal record to correct any canceled acceptance. Track rejected material by disposition, including confirmed customer returns and documented waste or receiving-compartment releases. | holly-refinery-tolling-2015; ec-environmental-footprint-2021 |\n| b_operational_perimeter | toll_hydrogen_conversion | Include metered operational utilities and attributable direct releases from the active line and service-related idle or start and stop intervals as supported by site records. Document any separately metered customer or refinery operations, unrelated product trains and site infrastructure excluded from this operational foreground. If a material shared load with an out-of-scope train remains unresolved, the operational record is incomplete. | air-products-ung-tolling-2024; epa-hydrogen-monitoring-2024; ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 318
+              line: 9
+              column: 71
+          text: "# Toll conversion of customer-owned natural gas to industrial hydrogen"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7021
+              line: 58
+              column: 1
+            end:
+              offset: 7042
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22373"
+      family: "allocation"
+      span:
+        start:
+          offset: 22373
+          line: 313
+          column: 1
+        end:
+          offset: 24455
+          line: 323
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n### Attribution before partitioning\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | toll_hydrogen_conversion | Assign measured exclusive hydrogen and synthesis gas operations directly from the line, interval and meter attribution. Reconcile each common source to direct assignments and its shared remainder. With hydrogen as the only useful accepted output from the in-scope process, attribute the in-scope burdens to hydrogen, including material rejects and losses. Exclude unrelated gas trains where the operational perimeter and attribution can be demonstrated. | ec-environmental-footprint-2021; air-products-ung-tolling-2024 |\n| a_shared_driver | toll_hydrogen_conversion | Where distinct customer-accepted synthesis gas shares a residual burden, partition that residual only with a measured burden-specific physical driver that has a documented causal relation to the shared load for both outlets over the same cohort. Evidence may be a matched trace of attributable utility demand that reconciles to the same shared utility meter. Record the driver units, outlet totals, joint remainder, both shares, sensitivity to justified variants and any discrepancy. Keep a material remainder unresolved if the causal evidence is insufficient. Toll fees, plant value, capacity commitments and universal product mass or energy shares lack a demonstrated causal basis here. | ec-environmental-footprint-2021; air-products-ung-tolling-2024 |\n| a_single_count | toll_hydrogen_conversion | Treat the service and its hydrogen transfer as linked service and material descriptions of the same operation. Assign no separate co-product share to the hydrogen transfer, rejected gas, waste, routine losses or internal gas circulation. Only a separately documented accepted synthesis gas transfer is eligible within this scope. Exclude that transfer from the hydrogen denominator and retain both attribution totals before combining with upstream data. | ec-environmental-footprint-2021; air-products-ung-tolling-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 318
+              line: 9
+              column: 71
+          text: "# Toll conversion of customer-owned natural gas to industrial hydrogen"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22373
+              line: 313
+              column: 1
+            end:
+              offset: 22413
+              line: 313
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38183"
+      family: "validation"
+      span:
+        start:
+          offset: 38183
+          line: 364
+          column: 1
+        end:
+          offset: 40070
+          line: 375
+          column: 1
+      markdown: "## 9. Validation Rules\n\n### Foreground dataset acceptance\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | toll_hydrogen_conversion | Treat a missing or inconsistent agreement, customer title, route or first custody gate as unresolved applicability. Exclude independently operating facilities and separately classified services. | unsd-cpc3-notes; air-products-ung-tolling-2024; holly-refinery-tolling-2015 |\n| v_reference | hydrogen_conversion_service; hydrogen_customer_transfer | Require one service reference of 1 kg with the declared grade, first transfer, validated mass basis and linked customer acceptance. Reject a zero or negative denominator, duplicate acceptance, use of feed or synthesis-gas mass as a substitute, or an undocumented volume-to-mass conversion. Verify that reversing an event updates both linked descriptions. | holly-refinery-tolling-2015; air-products-ung-tolling-2024 |\n| v_reconciliation | toll_hydrogen_conversion | Check same-cohort feed, gas transfers, resource and release records against their source boundaries and stock and residual ledgers. Require a justified reconciliation tolerance based on measurement coverage and uncertainty. A material unexplained variance, missing residual fate or unresolved shared quantity makes validation incomplete. | epa-hydrogen-monitoring-2024; ec-environmental-footprint-2021 |\n| v_partition | toll_hydrogen_conversion | For a shared co-product burden, verify distinct synthesis gas acceptance, valid positive driver total, shares in the zero-to-one interval and conservation of the measured burden across direct and shared amounts. Compare against the recorded unpartitioned total. Check that the paired customer hydrogen transfer is excluded from the share calculation and carries no second service burden. | ec-environmental-footprint-2021; air-products-ung-tolling-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 318
+              line: 9
+              column: 71
+          text: "# Toll conversion of customer-owned natural gas to industrial hydrogen"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38183
+              line: 364
+              column: 1
+            end:
+              offset: 38205
+              line: 364
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_title_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7021"
+      source_span:
+        start:
+          offset: 8393
+          line: 75
+          column: 1
+        end:
+          offset: 8865
+          line: 75
+          column: 473
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_rework_and_rejects"
+      identity_kind: "explicit"
+      unit_id: "normative_7021"
+      source_span:
+        start:
+          offset: 8866
+          line: 76
+          column: 1
+        end:
+          offset: 9322
+          line: 76
+          column: 457
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_operational_perimeter"
+      identity_kind: "explicit"
+      unit_id: "normative_7021"
+      source_span:
+        start:
+          offset: 9323
+          line: 77
+          column: 1
+        end:
+          offset: 9917
+          line: 77
+          column: 595
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_22373"
+      source_span:
+        start:
+          offset: 22523
+          line: 319
+          column: 1
+        end:
+          offset: 23083
+          line: 319
+          column: 561
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared_driver"
+      identity_kind: "explicit"
+      unit_id: "normative_22373"
+      source_span:
+        start:
+          offset: 23084
+          line: 320
+          column: 1
+        end:
+          offset: 23886
+          line: 320
+          column: 803
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_single_count"
+      identity_kind: "explicit"
+      unit_id: "normative_22373"
+      source_span:
+        start:
+          offset: 23887
+          line: 321
+          column: 1
+        end:
+          offset: 24453
+          line: 321
+          column: 567
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_38183"
+      source_span:
+        start:
+          offset: 38313
+          line: 370
+          column: 1
+        end:
+          offset: 38626
+          line: 370
+          column: 314
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_38183"
+      source_span:
+        start:
+          offset: 38627
+          line: 371
+          column: 1
+        end:
+          offset: 39118
+          line: 371
+          column: 492
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_38183"
+      source_span:
+        start:
+          offset: 39119
+          line: 372
+          column: 1
+        end:
+          offset: 39570
+          line: 372
+          column: 452
+    - pointer: "/validation_rules/3"
+      rule_id: "v_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_38183"
+      source_span:
+        start:
+          offset: 39571
+          line: 373
+          column: 1
+        end:
+          offset: 40068
+          line: 373
+          column: 498
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7021"
+      source_span:
+        start:
+          offset: 7021
+          line: 58
+          column: 1
+        end:
+          offset: 7042
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7021"
+      source_span:
+        start:
+          offset: 7070
+          line: 62
+          column: 1
+        end:
+          offset: 8286
+          line: 69
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22373"
+      source_span:
+        start:
+          offset: 22373
+          line: 313
+          column: 1
+        end:
+          offset: 22413
+          line: 313
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38183"
+      source_span:
+        start:
+          offset: 38183
+          line: 364
+          column: 1
+        end:
+          offset: 38205
+          line: 364
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b02ebe07661ee3b225db5c3d8ea747b246431c4212e0b39f83e970dad13cf24d"
+  generated_content_sha256: "sha256:962e04a744f5dbe2107ffcf399b0bc8e4a9aee422fc597a7a9c7999d5cf5f85b"

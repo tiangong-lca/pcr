@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.soft-drink-manufacturing-services
 title:
-  en-US: "Soft drink manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract manufacture of carbonated soft drinks in finished PET bottles"
+  zh-CN: "使用外购成品 PET 瓶的碳酸软饮料来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -22,16 +22,125 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88184"
     title: "Soft drink manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Limited to customer-owned ingredients, primary packaging and drink, through paid blending, carbonation and filling externally made finished PET bottles. See classifications/mappings/cpc-3.0-to-pcr.yaml for the linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify the dedicated service product flow supports the retained native Volume property and m3 unit group."
+  unresolved_inventory_flows:
+    - row_id: ingredient_water
+      candidate: "Municipal drinking water"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: recipe_syrup
+      candidate: "Formulated liquid soft drink syrup"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: carbonation_co2
+      candidate: "Food-grade carbon dioxide"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: pet_bottle
+      candidate: "Finished single-use PET bottle"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: hdpe_closure
+      candidate: "HDPE screw cap"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: polypropylene_label
+      candidate: "Polypropylene label"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: bottle_rinse_water
+      candidate: "Treated supply water for bottle rinsing"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: line_electricity
+      candidate: "Low-voltage electricity"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Energy/kWh."
+    - row_id: purchased_compressed_air
+      candidate: "Purchased compressed air"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: purchased_cooling
+      candidate: "Purchased cooling energy"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Energy/MJ."
+    - row_id: soft_drink_manufacturing_service
+      candidate: "Contract carbonated soft drink manufacturing service in finished PET bottles"
+      rejection_reason: "Verify a dedicated service product flow on Volume/m3. A bottled-drink goods flow cannot identify the service."
+    - row_id: bottled_drink_custody_return
+      candidate: "Released carbonated soft drink in sealed PET bottles"
+      rejection_reason: "Verify the actual packaged beverage identity and support for net liquid Volume/m3 as a separate custody transfer."
+    - row_id: unused_pet_bottle_return
+      candidate: "Unused finished single-use PET bottle"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: discarded_beverage
+      candidate: "Discarded off-specification carbonated soft drink"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: discarded_pet_bottle
+      candidate: "Discarded PET bottle"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: discarded_hdpe_closure
+      candidate: "Discarded HDPE screw cap"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: bottle_rinse_effluent
+      candidate: "Bottle-rinse wastewater for treatment"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: vented_co2
+      candidate: "Carbon dioxide to air from beverage carbonation"
+      rejection_reason: "Verify the elementary-to-air identity and Mass/kg for the measured origin and actual release."
+    - row_id: cip_makeup_water
+      candidate: "Supply water for CIP makeup"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: cip_caustic
+      candidate: "Aqueous sodium hydroxide cleaning solution"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: cip_peracetic
+      candidate: "Peracetic acid disinfectant solution"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Mass/kg."
+    - row_id: cip_electricity
+      candidate: "Low-voltage electricity"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Energy/kWh."
+    - row_id: cip_delivered_steam
+      candidate: "Delivered steam for CIP heating"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Energy/MJ."
+    - row_id: product_rich_first_rinse
+      candidate: "Soft-drink-rich first-rinse wastewater for treatment"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: cip_effluent
+      candidate: "Spent CIP wastewater for treatment"
+      rejection_reason: "Confirm a compatible native exchange for the actual specification, using Volume/m3."
+    - row_id: discarded_pp_labels
+      candidate: "Discarded polypropylene bottle labels"
+      rejection_reason: "Verify separately documented waste mass, polypropylene material identification and receiver and matching native flow."
+    - row_id: cip_pipeline_natural_gas
+      candidate: "Pipeline natural gas"
+      rejection_reason: "Verify actual gas grade and equivalent native energy and heating-value basis, and compatible supply coverage."
+    - row_id: cip_gas_fossil_co2
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Verify the real burner source, carbon provenance, and compatible native compartment."
+    - row_id: cip_gas_methane
+      candidate: "Methane to air"
+      rejection_reason: "Verify actual burner exhaust and native methane origin and receiving compartment."
+    - row_id: cip_gas_nitrous_oxide
+      candidate: "Nitrous oxide to air"
+      rejection_reason: "Verify actual burner exhaust, N2O basis and native receiving compartment."
+  unresolved_foreground_evidence:
+    - "Actual contract title terms, ingredient and packaging obligations, lot release and volume measurement are site-specific."
+    - "Matched utility, cleaning, rework, residual, gas origin and outlet routing records and the corresponding uncertainty remain to be collected."
+    - "No qualifying record establishes separate label waste mass, actual CIP thermal equipment, fuel supply or measured or source-matched release quantities. Label core or liner material and refrigerant release require distinct evidence."
+    - "The cited sources establish process and monitoring context. Available data do not substantiate transferable route-specific ranges."

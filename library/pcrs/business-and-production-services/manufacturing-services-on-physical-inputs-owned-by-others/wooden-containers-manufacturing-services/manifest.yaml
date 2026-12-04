@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wooden-containers-manufacturing-services
 title:
-  en-US: "Wooden containers manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll assembly of new uncoated softwood stringer pallets"
+  zh-CN: "未涂覆新制针叶材纵梁式托盘代装服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,58 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88314"
     title: "Wooden containers manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88314 narrower subset, limited to fee-based assembly of new uncoated and untreated softwood stringer pallets from prepared customer-owned components into accepted customer-owned pallets. Accepted relationships and their decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm a fee-based pallet assembly service compatible with the verified Number of items property and Item(s) unit. The separately verified manufactured pallet flow supports kg of physical customer property at handoff."
+  unresolved_quantity_evidence:
+    - "Collect matching order-level inspection, component count and moisture, fastener issue, site metering, rework and residual records. The published US mixed-design product-system inventory supplies process evidence without usable service-specific quantities or ranges."
+    - "Actual pneumatic lubrication, formulation, oil consumption and waste or verified outdoor emissions must be supported by site evidence. Equipment manuals supply no transferable job rate or outlet load."
+  unresolved_inventory_flow_candidates:
+    - row_id: deck_board_intake
+      candidate: "Prepared solid-softwood pallet deck board"
+      rejection_reason: "Verify a prepared solid-softwood pallet deck board and its supported count property in the recorded specification and untreated state."
+    - row_id: stringer_intake
+      candidate: "Prepared solid-softwood pallet stringer"
+      rejection_reason: "Verify a prepared solid-softwood pallet stringer in its actual profiled state and its supported count property."
+    - row_id: unused_deck_board_return
+      candidate: "Unused solid-softwood pallet deck board"
+      rejection_reason: "Verify original component identity, qualifying return state and native count property."
+    - row_id: unused_stringer_return
+      candidate: "Unused solid-softwood pallet stringer"
+      rejection_reason: "Verify original stringer identity, qualifying return state and native count property."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the actual site supply, voltage and region against the selected native grid electricity flow and energy property."
+    - row_id: completed_pallet_assembly_service
+      candidate: "Toll assembly service for a new uncoated softwood stringer pallet"
+      rejection_reason: "Verify a dedicated fee-based assembly service whose native property supports one completed item. The physical pallet record implements a separate custody transfer."
+    - row_id: discarded_softwood_component
+      candidate: "Discarded untreated softwood pallet component"
+      rejection_reason: "Verify solid non-agglomerated pallet component waste and its actual destination without substituting sawmill cutting offcuts or treating unused returns as waste."
+    - row_id: discarded_steel_pallet_nail
+      candidate: "Discarded steel pallet nail"
+      rejection_reason: "Verify steel nail scrap type, coating, receiving provider and actual disposal or recovery without using a geographically mismatched waste flow."
+    - row_id: discarded_intact_pallet
+      candidate: "Discarded intact nailed softwood stringer pallet"
+      rejection_reason: "Verify a waste identity for an intact new rejected nailed wood pallet and its actual treatment. A finished-product flow and a separated clean wood waste flow are distinct."
+    - row_id: "bostitch_air_tool_lubricant"
+      candidate: "BOSTITCH Air Tool Lubricant for pneumatic pallet nailing"
+      rejection_reason: "Verify the exact product grade or actual received waste and mass compatibility before selecting a native flow."
+    - row_id: "separately_collected_pallet_nailer_oil"
+      candidate: "Separately collected spent pneumatic pallet nailer oil"
+      rejection_reason: "Verify the exact product grade or actual received waste and mass compatibility before selecting a native flow."

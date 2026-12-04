@@ -1,10 +1,1242 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88221"
-  title: "Wearing apparel manufacturing services, except fur apparel"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wearing-apparel-manufacturing-services-except-fur-apparel"
+  classification_refs: "CPC 3.0 subclass 88221, narrower woven shirt manufacturing service"
+  covered_products: "Fee-based cutting, sewing, trimming, pressing and release of a new nonprotective long-sleeve button-front shirt made from customer-owned finished 100% cotton woven poplin"
+  excluded_products: "Fur and knitted or crocheted apparel, fabric manufacture, wet finishing, stand-alone decoration, repair, own-account apparel goods and separately contracted packing and distribution"
+  representative_product: "Contract manufacture service for one accepted woven cotton button-front shirt"
+  production_route: "Verify incoming fabric rolls and approved order, lay and cut the woven fabric, sew and trim bundles, make buttonholes and attach buttons, press, inspect and record the first release"
+  market_state: "Accepted unpacked shirt at the documented factory release gate under continuing customer title and a separate manufacturing fee"
+functional_unit:
+  what: "Cut, sew, trim, press, inspect and release a customer-owned woven cotton long-sleeve button-front shirt under an eligible service order"
+  how_much: "Service for one distinct accepted finished shirt at its first documented factory release"
+  how_well: "Meet the approved style and size measurements and documented tolerances, seam and appearance checks, button and buttonhole function, and actual order inspection and disposition requirements"
+  how_long_or_cycle: "Matched order, style, factory, line and reporting cohort from custody receipt to documented first accepted release, with linked stock, rework and reject dispositions"
+  reference_flow_link: "woven_shirt_cmt_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_fee_title
+      applies_to: "contract eligibility"
+      rule: "Verify a distinct manufacturing fee and customer title to the main fabric and shirts through the first factory release. Reconcile customer-provided fabric with custody records and identify the supplier and owner of each trim. Compare the actual contract with the defined one-factory woven shirt route."
+      source_ids:
+        - unsd-cpc-3-2025
+        - ec-garment-traceability-2017
+        - sdf-cut-and-sew
+    - rule_id: boundary_factory_operations
+      applies_to: "factory foreground and gates"
+      rule: "Include receipt inspection, fabric staging, marker making, spreading, cutting and bundling, sewing, specified fusing and trim attachment, thread trimming, pressing, inspection and recorded release. Include attributable setup, operating loads, downtime, cleaning, rework and reject handling. Record any activity performed elsewhere and resolve site representativeness before applying this single-factory method."
+      source_ids:
+        - nistir-apparel-glossary-1995
+        - sdf-cut-and-sew
+    - rule_id: boundary_custody_links
+      applies_to: "retained materials and transfers"
+      rule: "Track returned shirts and usable returns by custody. Link customer material production once at the declared node with measured consumed and lost amounts; preserve gross movements and stock for reconciliation. Treat rejected transfers according to documented status and route. Where the operator accounts for treatment, link attributable treatment once."
+      source_ids:
+        - unsd-cpc-3-2025
+        - ec-garment-traceability-2017
+    - rule_id: boundary_route_exclusions
+      applies_to: "related scopes"
+      rule: "Distinguish woven shirt manufacture from knitwear, fur, fabric production, wet treatment and separate decoration. Keep own-account goods and downstream garment activity separately modelled."
+      source_ids:
+        - unsd-cpc-3-2025
+        - unsd-cpc-apparel-goods-2025
+        - sdf-cut-and-sew
+boundary_abstraction:
+  declared_starting_condition: "Identifiable customer-owned finished rolls of woven cotton poplin and documented order specifications received at the factory custody gate, with trims issued by lot and supplying party"
+  starting_condition_role: "Custody receipt and stock control of fabric ready to cut are the foreground start"
+  product_classification_scope: "Contract manufacturing on customer-owned physical inputs, with a separate fee and customer ownership of the resulting shirts"
+  recursive_input_rule: "Keep spreading, cutting, bundle transfers, pressing, rework and staged stock internal. Keep custody flows distinct from the service and prevent recursive links to the service output."
+  upstream_dataset_requirement: "Link actual operator-provided inputs, utilities and attributable treatment. Preserve the custody inventory so customer-supplied fabric and trims, including measured consumption through rejected work and cutting loss, can be linked exactly once in the integrated garment model."
+  disclosure: "Record eligibility, declared gates, meter and cohort coverage, any actual subcontract or separately modelled stage, net material usage, custody and waste destinations, and the node holding each upstream material burden."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract manufacture service for a woven cotton button-front shirt"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "contract title and fee basis"
+    - "factory and line"
+    - "order and cohort cutoff"
+    - "style and size assortment with approved specification and inspection criteria"
+    - "main fabric composition and weave with finish and width by roll lot"
+    - "actual trim bill of materials and ownership"
+    - "heat and metering route"
+    - "distinct accepted release count"
+    - "return and waste destinations"
+    - "upstream linkage and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_shirt_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count unique accepted first factory releases by piece or controlled nonoverlapping lot, style, size and release quantity. Identify reversals, holds, re-inspections and accepted rework. Exclude duplicate releases, unaccepted rejects, retained or destructive samples and unfinished work from the count. An inspection sample size measures the inspection. Use the eligible quantity authorized by the inspection disposition and released at the gate for the service count."
+  - id: matched_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Divide each attributable cohort exchange by the same positive accepted release count. Keep actual mass and count separate and use calibrated net weights or supported conversions for the same material lot and measured state."
+  - id: fabric_mass_basis
+    applies_to: "main fabric custody and cutting"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use net roll, fabric panel and residual mass with tare and measurement state recorded. Convert measured fabric length to mass only with usable or full width as appropriate to the material measured and representative measured areal mass from that actual lot. Account separately for excluded selvage if usable width is used and include uncertainty. Marker efficiency is a layout check. Measured cutting outcomes and stock movements establish mass."
+  - id: utility_unit_basis
+    applies_to: "electricity and purchased steam"
+    required_property_ref:
+      name: "Energy; mass"
+      uuid: ""
+    required_unit: "kWh; kg"
+    rule: "Use electricity meter readings in kWh and multiply by 3.6 to obtain MJ where needed. Quantify steam from its actual meter and state. Convert to delivered heat only with measured or supported supply and return enthalpy on the declared boundary, including any documented condensate return and its basis."
+process_map:
+  - id: woven_shirt_manufacture
+    name: "Woven shirt receipt, cutting, assembly, pressing and release"
+    inclusion: "required"
+    inclusion_condition: "Eligible customer-owned finished fabric and approved shirt order at the declared factory"
+    role: "Foreground service, with stage-level measurements reconciled to the factory process"
+    quantitative_reference: "1 Item(s) of woven shirt manufacture service"
+process_inventory:
+  - id: woven_shirt_manufacture
+    label: "Woven shirt receipt, cutting, assembly, pressing and release"
+    inputs:
+      product:
+        - row_id: cotton_poplin_input
+          role: "Finished 100% cotton woven poplin"
+          name: "Finished 100% cotton woven poplin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track customer-owned rolls by net received mass, lot and approved width and finishing specification. Reconcile actual issue and stock change, including the fabric attributable to replacement pieces, failed work and cutting losses."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-garment-traceability-2017
+                - nistir-apparel-glossary-1995
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: polyester_sewing_thread
+          role: "Polyester sewing thread"
+          name: "Polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where this thread is specified, reconcile net spool issues and returns for the measured order, excluding spool tare and including thread used on rework and discarded work."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nistir-apparel-glossary-1995
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: polyester_resin_button
+          role: "Polyester resin garment button"
+          name: "Polyester resin garment button"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use this row for the actual specified button material only. Reconcile issued, attached, included spare, damaged and returned buttons by type and lot. Track replaced buttons in rework."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nistir-apparel-glossary-1995
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: fusible_polyester_interlining
+          role: "Polyester woven fusible interlining"
+          name: "Polyester woven fusible interlining"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the approved collar or cuff uses this interlining, record net consumption by lot inclusive of cut losses and rejected parts, with separate fabric and interlining stocks."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nistir-apparel-glossary-1995
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: woven_polyester_label
+          role: "Woven polyester brand label"
+          name: "Woven polyester brand label"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If specified, count actual woven polyester brand labels issued, sewn in, replaced, discarded and returned. Account for other labels as separately identified exchanges."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-garment-traceability-2017
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: low_voltage_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "When this is the evidenced supply, combine its nonoverlapping meter quantities for the actual cutting, sewing, trim-attachment, pressing and attributable support loads. Distinguish on-site steam generator electricity from separately purchased steam."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: purchased_pressing_steam
+          role: "Purchased process steam for garment pressing"
+          name: "Purchased process steam for garment pressing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only where purchased steam crossed the factory boundary for the declared pressing operations. Trace the amount and state and document the actual condensate destination or return."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nistir-apparel-glossary-1995
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: site_pressing_boiler_gas
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use only when an actual on-site pipeline gas boiler generates steam for the covered ironing operation. Reconcile attributable metered supply as actual fired gas plus documented attributable unburned losses once. Exclude unused or unrelated fuel and retain supplier origin, heating value and unit conditions. Link supply-only data when modeling foreground combustion or loss."
+          amount:
+            expression: "Actual attributable MJ in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: site_pressing_steam_makeup
+          role: "Fresh supplied water for on-site pressing steam"
+          name: "Fresh supplied water for on-site pressing steam"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include metered fresh water entering an actual in-scope steam generator. Verify source and grade. Account for condensate or other internal return in the balance, with fresh external makeup counted once."
+          amount:
+            expression: "Actual attributable m3 in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-doe-steam-sourcebook
+            ranges: []
+        - row_id: defrix_no1_sewing_oil
+          role: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+          name: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only the documented actual as-supplied grade issued to compatible covered sewing equipment. Reconcile unused return and stock. Keep any other documented formulation individually identified. Stored or recirculating machine charge adds no new supply."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-ddl8700
+            ranges: []
+        - row_id: dbx1_sewing_needle
+          role: "DB × 1 industrial sewing needle"
+          name: "DB × 1 industrial sewing needle"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include actual individually issued, compatible DB × 1 needles consumed in operating or correcting the matched work. Verify actual size, material and article identity. Usable held stock and returns do not enter net use."
+          amount:
+            expression: "Actual attributable item in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-ddl8700
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: woven_shirt_cmt_service
+          role: "Contract manufacture service for a woven cotton button-front shirt"
+          name: "Contract manufacture service for a woven cotton button-front shirt"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One authorized, distinct first accepted factory release of an eligible finished shirt completes one item of this service. Reconcile release records by order, controlled lot or piece and size."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-garment-traceability-2017
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: accepted_shirt_custody
+          role: "Accepted woven cotton button-front shirt in customer custody"
+          name: "Accepted woven cotton button-front shirt in customer custody"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record accepted shirts physically handed back to the customer or nominated receiver. Reconcile the handoff with the first factory release and retain separately measured net shirt mass and any release-to-handoff lag."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-garment-traceability-2017
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: unused_poplin_custody
+          role: "Reusable woven cotton poplin returned in customer custody"
+          name: "Reusable woven cotton poplin returned in customer custody"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net return mass by original roll or lot for unused or recovered cloth with a documented usable disposition. Reconcile any internally reused remainder in stock or rework only once."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-garment-traceability-2017
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: rejected_shirt_custody
+          role: "Rejected woven cotton button-front shirt returned for customer evaluation"
+          name: "Rejected woven cotton button-front shirt returned for customer evaluation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Where an unaccepted shirt is returned for documented evaluation or authorized further work as a retained article, record the distinct physical count and net mass. Link the first disposition without entering this handoff in the eligible release count."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-garment-traceability-2017
+                - sdf-cut-and-sew
+            ranges: []
+      waste:
+        - row_id: discarded_poplin_offcut
+          role: "Discarded cotton poplin cutting offcut"
+          name: "Discarded cotton poplin cutting offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separately collected poplin offcuts destined for waste management. Confirm collection and actual recycling, recovery or disposal route, and distinguish reusable stock and interlining offcuts."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nistir-apparel-glossary-1995
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: discarded_shirt
+          role: "Discarded assembled woven cotton button-front shirt"
+          name: "Discarded assembled woven cotton button-front shirt"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track assembled shirts discarded from the order by net mass, and keep a separate piece-disposition record. Include any destroyed fully assembled samples in the evidenced waste route and distinguish unaccepted shirts returned as retained articles."
+          amount:
+            expression: "Attributable cohort total divided by accepted shirt releases"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-garment-traceability-2017
+                - sdf-cut-and-sew
+            ranges: []
+        - row_id: site_pressing_steam_blowdown
+          role: "On-site pressing-steam blowdown sent to treatment"
+          name: "On-site pressing-steam blowdown sent to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record only separately evidenced blowdown transferred to treatment from included steam generation. Track recovered water within the system balance and identify any actual direct outlet separately by its measured constituents and receiving compartment."
+          amount:
+            expression: "Actual attributable m3 in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-doe-steam-sourcebook
+            ranges: []
+        - row_id: retired_dbx1_sewing_needle
+          role: "Separately discarded DB × 1 sewing needle material"
+          name: "Separately discarded DB × 1 sewing needle material"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the measured net mass of separately received discarded needles or their fragments from the verified equipment and matches to the actual receiver. Keep mixed or attached material in its evidenced combined waste transfer rather than duplicating it."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-ddl8700
+            ranges: []
+      elementary:
+        - row_id: gas_combustion_fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_biogenic_co2_air
+          role: "Biogenic combustion carbon dioxide to air"
+          name: "Biogenic combustion carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_ch4_air
+          role: "Combustion methane to air"
+          name: "Combustion methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Combustion nitrous oxide to air"
+          name: "Combustion nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Combustion carbon monoxide to air"
+          name: "Combustion carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Combustion nitrogen oxides as NO₂ to air"
+          name: "Combustion nitrogen oxides as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_unburned_ch4_air
+          role: "Unburned gas methane to air"
+          name: "Unburned gas methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass."
+          amount:
+            expression: "Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_direct_then_shared
+    applies_to: "equipment and utilities"
+    rule: "Use direct batch measurements first. Reconcile overlapping electricity meters before attributing energy by stage. Allocate shared equipment and support only to eligible use with justified causal records such as metered load times actual duty. Use elapsed time alone only when equipment loads are demonstrably comparable. Account for the full shared reading across served orders, disclose unassigned load and test sensitivity to the chosen driver."
+    source_ids:
+      - sdf-cut-and-sew
+      - nistir-apparel-glossary-1995
+  - rule_id: allocate_order_effort
+    applies_to: "setup, rejected work and rework"
+    rule: "Assign cutting preparation, startup, tests, recuts, failed lots and authorized rework to the relevant order or documented production pool serving the same declared style. Retain the actual extra material, energy and treatment. Reinspection or rework creates at most one first accepted service item for a shirt. Where no eligible pieces are released, retain the evidence and resolve the failed order's attribution before producing a normalized factor."
+    source_ids:
+      - sdf-cut-and-sew
+      - nistir-apparel-glossary-1995
+  - rule_id: allocate_custody_and_waste
+    applies_to: "custody and residuals"
+    rule: "A customer-owned shirt or documented usable returned cloth is a custody transfer and provides no co-product credit for this service. Follow the evidenced recovery or treatment route and its contractual responsibility once. If a separately marketable co-product actually arises, document the basis, ownership, mass, destination and allocation in a separately justified multi-output model. Keep the fee as contract evidence; shared burdens follow measured physical drivers."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ec-garment-traceability-2017
+dataset_production:
+  collection_protocols:
+    - protocol_id: shirt_order_and_release
+      process_id: "woven_shirt_manufacture"
+      flow_role: "Ownership, quality and first service release"
+      record_type: "Contract, order, specification and release ledger"
+      raw_fields: "Fee and title terms; order, factory, line, style, size and lot or piece IDs; approved sample and technical specification; inspection method, actual test or measurement results and authorized disposition; release and custody dates and quantities"
+      collection_method: "Reconcile approved measurements and tolerances, seam and appearance checks, button and buttonhole function, sampling or individual inspection, hold and reject status, and approved first releases. Use serialized pieces or nonoverlapping lot quantity and disposition events. Follow release, rework and eventual custody transfer using the same identifiers."
+      unit: "Item(s) of service; physical shirt counts by disposition"
+      frequency: "Each order setup, quality release and physical transfer, including later updates to disposition"
+      temporal_coverage: "From incoming custody to first accepted release, with eventual handoff and documented disposition closure"
+      site_scope: "Declared factory and line and their inspection, release and handoff points"
+      aggregation_rule: "Count first authorized accepted releases once across all overlapping release events. Reconcile physical counts at handoff in a distinct custody ledger."
+      quality_evidence: "Signed or authenticated contract and release, approved technical specification, sampling plan when used, inspection data and handoff evidence"
+    - protocol_id: fabric_and_trim_stock
+      process_id: "woven_shirt_manufacture"
+      flow_role: "Fabric custody, cutting and trim consumption"
+      record_type: "Batch stock, cutting and bill of materials ledger"
+      raw_fields: "Owner, supplier, roll or trim lot, weave and composition, finish, width and areal mass; marker, plies, lengths and panels; net receipts, issues and returns; opening and closing stock including work in process; trim counts or mass by type"
+      collection_method: "Verify against the approved bill of materials. Use calibrated net weights for rolls, panels and residuals or lot-calibrated length conversion. Record actual thread, buttons, label and interlining issues and returns by type and lot, including material for rework and rejects. Match the cut record to sewing bundles and physical dispositions."
+      unit: "kg of net material and Item(s) for counted trims; m, g/m² and number of plies where measured"
+      frequency: "Each receipt, issue, cutting lay, trim movement, rework run and stock close"
+      temporal_coverage: "Matched stock cutoffs and actual lay or bundle records for the same release cohort"
+      site_scope: "Declared factory fabric store, cutting room, sewing line and attributable stock"
+      aggregation_rule: "Reconcile each material separately, keeping receipts and issue movements distinct and counting internal transfers once. Use net quantities attributed to the service cohort."
+      quality_evidence: "Roll tags and batch specifications, bill of materials, calibration and tare, marker or cutting sheets, recounts and balance records"
+    - protocol_id: line_energy_and_steam
+      process_id: "woven_shirt_manufacture"
+      flow_role: "Electricity, steam and attributable shared loads"
+      record_type: "Meter, circuit map and equipment duty ledger"
+      raw_fields: "Meter, circuit and supply IDs; units and timestamps; interval reads; cutter, sewing and pressing equipment and duty; setup, stop, cleaning and rework events; steam mass and state, condensate data and supply evidence if applicable For actual on-site steam, identify generator and heat source; record each fresh makeup meter, internal condensate return, steam loads, separately documented discharge and fate, and actual billed delivery boundaries for external steam."
+      collection_method: "Meter stage loads and reconcile them against parent readings. Use measured or evidenced load and duty for shared equipment and support. Where steam is used, verify whether it is generated onsite or purchased and record actual energy and applicable water, fuel or steam flows on the correct boundary."
+      unit: "kWh, run hours, and kg of steam with declared state where applicable"
+      frequency: "Each meter interval and operation, setup, rework or shared-load event"
+      temporal_coverage: "Matched production cohort, including relevant startup, downtime and shutdown"
+      site_scope: "Declared factory lines, equipment, utility meters and attributable support footprint"
+      aggregation_rule: "Sum nonoverlapping quantities once by source. Account for actual electricity used by internal steam generation or imported steam as applicable. Document the allocation tie to the source totals."
+      quality_evidence: "Timestamped meter records, calibration, circuit map, production events, duty and actual utility source documentation"
+    - protocol_id: sewing_maintenance
+      process_id: "woven_shirt_manufacture"
+      flow_role: "Sewing oil and replaceable needle stocks and fates"
+      record_type: "Equipment, issue and treatment ledger"
+      raw_fields: "Equipment and work order IDs, actual oil grade and lot, as-supplied mass or volume and verified density, needle system and size, new issues, internal charge, opening and closing stock, returns, recovered used oil, retired or broken needles, waste mass and receipt"
+      collection_method: "Match equipment service and issued part or oil grade to the covered activity and lot. Compare net stock changes with service, correction and transfer logs."
+      unit: "kg lubricant, item needles, kg verified waste"
+      frequency: "Per issue, maintenance or transfer and period closure"
+      temporal_coverage: "Matched work orders and documented shared machine service window"
+      site_scope: "Covered sewing and observed receipt of separately collected service wastes"
+      aggregation_rule: "Keep each supplied grade and needle type distinct. Attribute direct issues first and shared stock losses or consumption by verified machine duty."
+      quality_evidence: "Manufacturer or supplier documentation, actual issue weights and count, confirmed receiver"
+    - protocol_id: cp_stationary_gas
+      process_id: "woven_shirt_manufacture"
+      flow_role: "Stationary gas supply, firing and distinct outlet or loss"
+      record_type: "Meter and burner log, supplier and stack or incident records"
+      raw_fields: "Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage"
+      collection_method: "Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence."
+      unit: "MJ on declared basis or standard m3, kg emitted"
+      frequency: "Per firing, meter interval, test or incident"
+      temporal_coverage: "Covered lot and all loads sharing the same period"
+      site_scope: "Disclosed route’s existing on-site pressing-steam boiler and in-boundary gas source only."
+      aggregation_rule: "Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply."
+      quality_evidence: "Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence"
+    - protocol_id: defects_and_material_fate
+      process_id: "woven_shirt_manufacture"
+      flow_role: "Rework, usable returns, rejects and waste"
+      record_type: "Disposition, rework and waste shipment ledger"
+      raw_fields: "Roll, bundle or piece IDs; original and revised dispositions; replacement and repair materials; weighed net offcuts and rejected pieces; usable return, stored sample, treatable waste route and receiving party"
+      collection_method: "Track rework and any later release to the original piece or controlled lot. Weigh and identify unusable offcuts, rejected work and destructive samples by fate. Record reuse, custody return as an article, retention, or transfer to treatment with documentary evidence. Distinguish separately collected residues from emissions and composite discarded garments."
+      unit: "Item(s) by shirt disposition; kg of net mass by material and route"
+      frequency: "Each defect, recut, rework, lot release, custody return and waste collection or shipment"
+      temporal_coverage: "Matched order from earliest cutting through rework and disposition closure"
+      site_scope: "Declared factory and traceable custody or waste destinations from its gate"
+      aggregation_rule: "Reconcile both piece status and mass by unique disposition. Keep held stock as stock until resolved and avoid counting the same offcuts or assembled reject in multiple destinations."
+      quality_evidence: "Corrective-action and disposition records, calibrated weights, signed return evidence, transporter or treatment receipts"
+  calculation_rules:
+    - id: first_release_count
+      applies_to: "service denominator"
+      rule: "Sum distinct quantities of eligible shirts at first authorized factory release to obtain N. Reconcile lot splits, reversals and rework release with the physical counts. The inspection sample and invoice are corroborating records where applicable."
+      inputs:
+        - "unique piece or controlled lot"
+        - "style and size"
+        - "acceptance status and release history"
+      output: "N, first accepted shirt releases"
+      source_ids:
+        - unsd-cpc-3-2025
+        - ec-garment-traceability-2017
+        - sdf-cut-and-sew
+    - id: fabric_stock_reconciliation
+      applies_to: "poplin material and fate"
+      rule: "Compare opening raw stock plus opening work in process and net measured incoming poplin with closing raw stock plus closing work in process, usable returns, poplin incorporated into pieces leaving the cohort, offcuts and other verified fabric losses. Define stock states consistently, count each destination once and report moisture-state differences on a comparable basis. Check the conversion from actual measured length and width in metres times measured areal mass in g/m², divided by 1000, if used. Keep whole shirt mass separate from its poplin mass. Use actual component or bundle mass, or a supported lot-specific constituent estimate for mixed outcomes. Report the unexplained difference."
+      inputs:
+        - "allowable moisture state and scale uncertainty"
+        - "stock and cutting records"
+        - "weighed shipments and constituents"
+        - "reusable returns and waste fates"
+      output: "kg of poplin by cohort and destination and unexplained mass difference"
+      source_ids:
+        - nistir-apparel-glossary-1995
+        - ec-garment-traceability-2017
+        - sdf-cut-and-sew
+    - id: trim_reconciliation
+      applies_to: "actual bill of materials"
+      rule: "Reconcile each purchased or received trim on its original lot and unit basis with stock change, installed trim, unused returns and losses including rework. Stock and weighings, or counted units and documented per-unit conversion where used, establish consumption."
+      inputs:
+        - "actual bill of materials"
+        - supplier
+        - ownership
+        - issues
+        - returns
+        - rejects
+        - "mass and counts"
+      output: "net cohort usage and reconciliation gap for each trim"
+      source_ids:
+        - ec-garment-traceability-2017
+        - nistir-apparel-glossary-1995
+    - id: calc_stationary_gas
+      applies_to: "Metered supply, actual stationary firing and gas-side loss"
+      rule: "Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals. In-scope steam production is an internal use stage. For measured external steam use the supplier delivery record and keep the supplier’s boiler outside the direct foreground."
+      inputs:
+        - cp_stationary_gas
+        - "applicable outlet"
+        - "custody and activity evidence"
+      output: "Attributed MJ of supply and kg of independently identified species by source and fate before normalization"
+      source_ids:
+        - epa-ap42-natural-gas-2026
+        - ipcc-gas-stationary-carbon
+    - id: calc_sewing_maintenance
+      applies_to: "Actual sewing-maintenance supply and discarded needles"
+      rule: "Reconcile opening stores and receipts against closing stores, unused supplier returns and confirmed issues. Match issues to installed amounts and actual use including attributable rework. Separate usable carryover, internal machine charge and recovery. Assign shared use with documented causal operating data over all supported loads. Report independently measured and verified separate needles or fragments at waste handover. Add other observed waste or release only after confirming its identity, transferred or emitted quantity and fate. Normalize matched raw totals once."
+      inputs:
+        - sewing_maintenance
+        - fabric_and_trim_stock
+        - defects_and_material_fate
+      output: "Actual attributable oil mass, needle count, and separate discarded mass in original units before normalization"
+      source_ids:
+        - juki-ddl8700
+    - id: calc_pressing_steam_water
+      applies_to: "Press-water supply and evidenced fates"
+      rule: "Reconcile external fresh makeup, opening and closing generator stock, verified recovery or return and disjoint actual losses and discharges. Internal return adds no fresh supply. Match measured blowdown to its actual receiver and link any direct discharge only by measured compatible outlet and constituent. Attribute concurrent covered steam duty across verified users; normalize the matched input and separate discharge totals once."
+      inputs:
+        - line_energy_and_steam
+        - defects_and_material_fate
+      output: "Attributed fresh and transferred water in m3 and reconciled internal ledger"
+      source_ids:
+        - us-doe-steam-sourcebook
+    - id: normalize_to_first_release
+      applies_to: "all inventory rows"
+      rule: "Divide each measured or supported and attributable cohort total by positive N. Preserve each exchange's numerator unit. Keep direct and allocated contributions traceable, and reconcile the supporting stock dispositions and site meter totals before division."
+      inputs:
+        - "exchange amount with original unit"
+        - "attributable portion and N"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - unsd-cpc-3-2025
+        - sdf-cut-and-sew
+  data_quality_requirements:
+    - id: quality_order_alignment
+      applies_to: "scope and acceptance"
+      requirement: "Match the factory, line, style, order and size record across the approved specification, fabric lot, work in process and both release and custody ledgers. Document size mix and sampling decisions, and reconcile authorizations and releases even if handoff occurs later."
+      evidence: "signed or authenticated order, technical pack, inspection sheets and release authorizations, handoff reconciliation"
+    - id: quality_site_measurements
+      applies_to: "fabric mass, material quantities and utilities"
+      requirement: "Document calibration and measurement state for scales and meters, the actual electricity and steam coverage, the treatment route and each shared allocation. Disclose unmeasured quantities and cutoffs. Set site-specific tolerances based on documented measurement uncertainty and investigate unresolved differences."
+      evidence: "calibration records, original weights, actual meter footprint, event logs and disposition receipts"
+    - id: quality_quantitative_limits
+      applies_to: "transferred values and site evidence"
+      requirement: "No transferable fabric mass, cutting yield, trim usage, energy intensity, defect fraction or inspection threshold is established for this scope. Derive actual values and acceptance limits from the matched site and the approved order; disclose uncertainty and the limits of transfer."
+      evidence: "lot data, agreed inspection thresholds, meter readings and source scope"
+validation_rules:
+  - rule_id: validate_route_and_contract
+    applies_to: "applicability"
+    rule: "Require the service contract, fabric title, manufacturing fee, fixed factory, approved woven cotton poplin and nonprotective shirt specification. Record missing evidence and check the actual site and route against the excluded activities and gate."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ec-garment-traceability-2017
+      - sdf-cut-and-sew
+  - rule_id: validate_reference_release
+    applies_to: "count and release"
+    rule: "Require one selected service reference and a positive count of unique first accepted releases. Check that holds, retained samples, unaccepted rejects, recuts, repeated inspections, return records and duplicate releases do not inflate that count. Reconcile actual inspection disposition, authorized released quantity and returned physical quantity."
+    source_ids:
+      - unsd-cpc-3-2025
+      - sdf-cut-and-sew
+  - rule_id: validate_balances_and_coverage
+    applies_to: "physical inventory and utility coverage"
+    rule: "Trace the cohort back to material bills, actual issue, carryover and cutting records. Reconcile measured fabric and trim masses or counts, net electricity and conditional pressing steam supply, reject and offcut routes, and responsibility for treatment. Flag incomplete rows or unmatched totals outside documented uncertainty."
+    source_ids:
+      - ec-garment-traceability-2017
+      - nistir-apparel-glossary-1995
+      - sdf-cut-and-sew
+  - rule_id: validate_pressing_and_maintenance
+    applies_to: "Stationary gas supplies, outlets and results"
+    rule: "Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. Independently check the matched steam water ledger and each documented maintenance grade, stock or retired-material receiver."
+    source_ids:
+      - epa-ap42-natural-gas-2026
+      - ipcc-gas-stationary-carbon
+      - us-doe-steam-sourcebook
+      - juki-ddl8700
+  - rule_id: validate_linkage_and_claims
+    applies_to: "native identities and downstream use"
+    rule: "Independently verify the native service flow and its count basis as well as the physical and utility exchange identities and compatible units. Record uncovered checks and verify that customer materials, actual waste treatment and shared loads are each linked once. Require separate evidence for full product footprint, wear performance, safety or certification claims."
+    source_ids:
+      - unsd-cpc-3-2025
+      - unsd-cpc-apparel-goods-2025
+      - ec-garment-traceability-2017
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the defined service after applicable evidence and review requirements are fulfilled"
+  downstream_use: "Link once as the factory conversion service in a matching garment model. Keep customer material mass, loss and custody records aligned with the garment model's upstream linkage."
+  allowed_use: "The declared site, service ownership and gate, fabric and shirt construction, observed size mix and pressing supply under comparable operating and documented release conditions"
+  excluded_use: "Complete garment product footprint or comparison, other apparel construction, own-account goods supply, protective performance, durability or certification claims"
+  required_metadata: "Contract and ownership, factory and period, production lots and release rules, fabric and trim specifications and actual quantities, stock and disposition closure, utility source coverage and shared-load allocation"
+  required_quality_disclosure: "Positive accepted release count, completeness, temporal and technological representativeness, physical balances and uncertainty, gap resolution, database linkage status and location of upstream custody material burdens"
+  update_trigger: "Change in contract custody, fabric or garment construction, represented size mix, process or utilities, site and period, release criteria, or residual management route"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "PDF pp. 473 and 476 establish Division 88 title and separate service fee and distinguish subclasses 88213, 88214, 88221, 88222 and 88223."
+  - id: "unsd-cpc-apparel-goods-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0, Division 28](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/28)"
+    used_for: "Group 282 identifies nonfur apparel as goods and supports its separation from the service."
+  - id: "ec-garment-traceability-2017"
+    type: "literature"
+    reference: "[European Commission, Background Analysis on Transparency and Traceability in the Garment Value Chain](https://international-partnerships.ec.europa.eu/document/download/f39d9410-45e7-4b85-9176-ebf1be7d4356_en?filename=european_commission_study_on_background_analysis_on_transparency_and_traceability_in_the_garment_value_chain.pdf&prefLang=el)"
+    used_for: "Product ownership and contracting, printed p. iii, distinguishes buyer-supplied fabric and specifications in CMT from full-package manufacturing."
+  - id: "nistir-apparel-glossary-1995"
+    type: "handbook"
+    reference: "[NISTIR 5572, Apparel Manufacturing Glossary for Application Protocol Development](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5572.pdf)"
+    used_for: "Entries for marker, marker efficiency, bundle and tailoring inform cutting and sewing inventory and measurement terminology."
+  - id: "sdf-cut-and-sew"
+    type: "literature"
+    reference: "[SDF Clothing, Cut and Sew Service](https://sdfltd.com/cut-and-sew-service/)"
+    used_for: "Factory service example for buyer fabric, woven shirts, trim attachment, line checks, pressing, final inspection and a separate CMT price. Supplier values for pricing, quality and process performance are specific to its offer."
+  - id: "juki-ddl8700"
+    type: "literature"
+    reference: "[JUKI DDL-8700 Instruction Manual, Specifications and §§6, 8](https://juki.com/pub/media/wysiwyg/products/DDL-8700_manual.pdf)"
+    used_for: "Documents a compatible separately supplied oil and needle system for an industrial lockstitch machine. Actual assembly equipment and article issue control applicability."
+  - id: "us-doe-steam-sourcebook"
+    type: "official_guidance"
+    reference: "[US Department of Energy, Improving Steam System Performance, 2nd ed., Section 2 and Appendix B glossary](https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf#page=59)"
+    used_for: "Distinguishes steam system makeup, condensate return and blowdown. Site records determine the actual configuration and fates."
+  - id: "epa-ap42-natural-gas-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis."
+  - id: "ipcc-gas-stationary-carbon"
+    type: "official_guidance"
+    reference: "[IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4)"
+    used_for: "Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7ed44f0f6ac328e68cd061ea16212585386dffaa68457b28b4153a686445e3c8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6755"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6755
+          line: 58
+          column: 1
+        end:
+          offset: 9914
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identifiable customer-owned finished rolls of woven cotton poplin and documented order specifications received at the factory custody gate, with trims issued by lot and supplying party |\n| starting_condition_role | Custody receipt and stock control of fabric ready to cut are the foreground start |\n| product_classification_scope | Contract manufacturing on customer-owned physical inputs, with a separate fee and customer ownership of the resulting shirts |\n| recursive_input_rule | Keep spreading, cutting, bundle transfers, pressing, rework and staged stock internal. Keep custody flows distinct from the service and prevent recursive links to the service output. |\n| upstream_dataset_requirement | Link actual operator-provided inputs, utilities and attributable treatment. Preserve the custody inventory so customer-supplied fabric and trims, including measured consumption through rejected work and cutting loss, can be linked exactly once in the integrated garment model. |\n| disclosure | Record eligibility, declared gates, meter and cohort coverage, any actual subcontract or separately modelled stage, net material usage, custody and waste destinations, and the node holding each upstream material burden. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_fee_title` | contract eligibility | Verify a distinct manufacturing fee and customer title to the main fabric and shirts through the first factory release. Reconcile customer-provided fabric with custody records and identify the supplier and owner of each trim. Compare the actual contract with the defined one-factory woven shirt route. | `unsd-cpc-3-2025`, `ec-garment-traceability-2017`, `sdf-cut-and-sew` |\n| `boundary_factory_operations` | factory foreground and gates | Include receipt inspection, fabric staging, marker making, spreading, cutting and bundling, sewing, specified fusing and trim attachment, thread trimming, pressing, inspection and recorded release. Include attributable setup, operating loads, downtime, cleaning, rework and reject handling. Record any activity performed elsewhere and resolve site representativeness before applying this single-factory method. | `nistir-apparel-glossary-1995`, `sdf-cut-and-sew` |\n| `boundary_custody_links` | retained materials and transfers | Track returned shirts and usable returns by custody. Link customer material production once at the declared node with measured consumed and lost amounts; preserve gross movements and stock for reconciliation. Treat rejected transfers according to documented status and route. Where the operator accounts for treatment, link attributable treatment once. | `unsd-cpc-3-2025`, `ec-garment-traceability-2017` |\n| `boundary_route_exclusions` | related scopes | Distinguish woven shirt manufacture from knitwear, fur, fabric production, wet treatment and separate decoration. Keep own-account goods and downstream garment activity separately modelled. | `unsd-cpc-3-2025`, `unsd-cpc-apparel-goods-2025`, `sdf-cut-and-sew` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 59
+          text: "# Contract manufacture of woven cotton button-front shirts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6755
+              line: 58
+              column: 1
+            end:
+              offset: 6776
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32037"
+      family: "allocation"
+      span:
+        start:
+          offset: 32037
+          line: 468
+          column: 1
+        end:
+          offset: 33862
+          line: 476
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_shared` | equipment and utilities | Use direct batch measurements first. Reconcile overlapping electricity meters before attributing energy by stage. Allocate shared equipment and support only to eligible use with justified causal records such as metered load times actual duty. Use elapsed time alone only when equipment loads are demonstrably comparable. Account for the full shared reading across served orders, disclose unassigned load and test sensitivity to the chosen driver. | `sdf-cut-and-sew`, `nistir-apparel-glossary-1995` |\n| `allocate_order_effort` | setup, rejected work and rework | Assign cutting preparation, startup, tests, recuts, failed lots and authorized rework to the relevant order or documented production pool serving the same declared style. Retain the actual extra material, energy and treatment. Reinspection or rework creates at most one first accepted service item for a shirt. Where no eligible pieces are released, retain the evidence and resolve the failed order's attribution before producing a normalized factor. | `sdf-cut-and-sew`, `nistir-apparel-glossary-1995` |\n| `allocate_custody_and_waste` | custody and residuals | A customer-owned shirt or documented usable returned cloth is a custody transfer and provides no co-product credit for this service. Follow the evidenced recovery or treatment route and its contractual responsibility once. If a separately marketable co-product actually arises, document the basis, ownership, mass, destination and allocation in a separately justified multi-output model. Keep the fee as contract evidence; shared burdens follow measured physical drivers. | `unsd-cpc-3-2025`, `ec-garment-traceability-2017` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 59
+          text: "# Contract manufacture of woven cotton button-front shirts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32037
+              line: 468
+              column: 1
+            end:
+              offset: 32077
+              line: 468
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_49394"
+      family: "validation"
+      span:
+        start:
+          offset: 49394
+          line: 509
+          column: 1
+        end:
+          offset: 52001
+          line: 519
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route_and_contract` | applicability | Require the service contract, fabric title, manufacturing fee, fixed factory, approved woven cotton poplin and nonprotective shirt specification. Record missing evidence and check the actual site and route against the excluded activities and gate. | `unsd-cpc-3-2025`, `ec-garment-traceability-2017`, `sdf-cut-and-sew` |\n| `validate_reference_release` | count and release | Require one selected service reference and a positive count of unique first accepted releases. Check that holds, retained samples, unaccepted rejects, recuts, repeated inspections, return records and duplicate releases do not inflate that count. Reconcile actual inspection disposition, authorized released quantity and returned physical quantity. | `unsd-cpc-3-2025`, `sdf-cut-and-sew` |\n| `validate_balances_and_coverage` | physical inventory and utility coverage | Trace the cohort back to material bills, actual issue, carryover and cutting records. Reconcile measured fabric and trim masses or counts, net electricity and conditional pressing steam supply, reject and offcut routes, and responsibility for treatment. Flag incomplete rows or unmatched totals outside documented uncertainty. | `ec-garment-traceability-2017`, `nistir-apparel-glossary-1995`, `sdf-cut-and-sew` |\n| `validate_pressing_and_maintenance` | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. Independently check the matched steam water ledger and each documented maintenance grade, stock or retired-material receiver. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`, `us-doe-steam-sourcebook`, `juki-ddl8700` |\n| `validate_linkage_and_claims` | native identities and downstream use | Independently verify the native service flow and its count basis as well as the physical and utility exchange identities and compatible units. Record uncovered checks and verify that customer materials, actual waste treatment and shared loads are each linked once. Require separate evidence for full product footprint, wear performance, safety or certification claims. | `unsd-cpc-3-2025`, `unsd-cpc-apparel-goods-2025`, `ec-garment-traceability-2017` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 59
+          text: "# Contract manufacture of woven cotton button-front shirts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 49394
+              line: 509
+              column: 1
+            end:
+              offset: 49416
+              line: 509
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_fee_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6755"
+      source_span:
+        start:
+          offset: 8178
+          line: 75
+          column: 1
+        end:
+          offset: 8600
+          line: 75
+          column: 423
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_factory_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6755"
+      source_span:
+        start:
+          offset: 8601
+          line: 76
+          column: 1
+        end:
+          offset: 9130
+          line: 76
+          column: 530
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_custody_links"
+      identity_kind: "explicit"
+      unit_id: "normative_6755"
+      source_span:
+        start:
+          offset: 9131
+          line: 77
+          column: 1
+        end:
+          offset: 9601
+          line: 77
+          column: 471
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_route_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_6755"
+      source_span:
+        start:
+          offset: 9602
+          line: 78
+          column: 1
+        end:
+          offset: 9912
+          line: 78
+          column: 311
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_then_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_32037"
+      source_span:
+        start:
+          offset: 32150
+          line: 472
+          column: 1
+        end:
+          offset: 32710
+          line: 472
+          column: 561
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_order_effort"
+      identity_kind: "explicit"
+      unit_id: "normative_32037"
+      source_span:
+        start:
+          offset: 32711
+          line: 473
+          column: 1
+        end:
+          offset: 33277
+          line: 473
+          column: 567
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_custody_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_32037"
+      source_span:
+        start:
+          offset: 33278
+          line: 474
+          column: 1
+        end:
+          offset: 33860
+          line: 474
+          column: 583
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route_and_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_49394"
+      source_span:
+        start:
+          offset: 49489
+          line: 513
+          column: 1
+        end:
+          offset: 49859
+          line: 513
+          column: 371
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference_release"
+      identity_kind: "explicit"
+      unit_id: "normative_49394"
+      source_span:
+        start:
+          offset: 49860
+          line: 514
+          column: 1
+        end:
+          offset: 50301
+          line: 514
+          column: 442
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balances_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_49394"
+      source_span:
+        start:
+          offset: 50302
+          line: 515
+          column: 1
+        end:
+          offset: 50793
+          line: 515
+          column: 492
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_pressing_and_maintenance"
+      identity_kind: "explicit"
+      unit_id: "normative_49394"
+      source_span:
+        start:
+          offset: 50794
+          line: 516
+          column: 1
+        end:
+          offset: 51472
+          line: 516
+          column: 679
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_linkage_and_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_49394"
+      source_span:
+        start:
+          offset: 51473
+          line: 517
+          column: 1
+        end:
+          offset: 51999
+          line: 517
+          column: 527
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6755"
+      source_span:
+        start:
+          offset: 6755
+          line: 58
+          column: 1
+        end:
+          offset: 6776
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6755"
+      source_span:
+        start:
+          offset: 6804
+          line: 62
+          column: 1
+        end:
+          offset: 8085
+          line: 69
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32037"
+      source_span:
+        start:
+          offset: 32037
+          line: 468
+          column: 1
+        end:
+          offset: 32077
+          line: 468
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_49394"
+      source_span:
+        start:
+          offset: 49394
+          line: 509
+          column: 1
+        end:
+          offset: 49416
+          line: 509
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7ed44f0f6ac328e68cd061ea16212585386dffaa68457b28b4153a686445e3c8"
+  generated_content_sha256: "sha256:6f7f38ce5e9131f0334c1e428e65174e507495bef54e7237c3d1779cc28ed9d0"

@@ -1,10 +1,1061 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88769"
-  title: "Other general-purpose machinery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-general-purpose-machinery-manufacturing-services"
+  classification_refs: "See the manifest and canonical CPC 3.0 mapping for the classification relation and decision."
+  covered_products: "Paid factory conversion of customer-owned copper tube and aluminium fin stock to an accepted new complete coil dedicated to industrial air conditioning."
+  excluded_products: "Provider-owned goods, standalone exchangers, whole machines, other 88769 technologies, boilers, vehicle radiators, feedstock manufacture, repair, installation and use."
+  representative_product: "New customer-owned copper-tube aluminium-fin air-to-refrigerant coil, accepted and handed back at the factory as a dedicated industrial air-conditioning part."
+  production_route: "Matched receipt and custody of the two principal materials, shop conversion, factory verification and first accepted factory handback under the same paid conversion order."
+  market_state: "Completed conversion service for a new uninstalled coil of the declared configuration."
+functional_unit:
+  what: "Completed fee-paid conversion of customer-owned copper tube and aluminium fin stock into a new dedicated industrial air-conditioning heat-exchange coil."
+  how_much: "Service for one distinct complete coil of the declared configuration first accepted and handed back at the factory."
+  how_well: "The order-linked factory acceptance record identifies a conforming new complete coil, its destination equipment class and its custody return."
+  how_long_or_cycle: "One closed set of comparable order lots from identified receipt through first factory acceptance and handback, with their attributable resource and fate accounts reconciled."
+  reference_flow_link: "coil_conversion_service"
+system_boundary:
+  rules:
+    - rule_id: eligible_order
+      applies_to: "Declared conversion order"
+      rule: "Tie both principal material lots, physical coil identity, dedicated part role, continuous title, accepted factory handback and separately paid fee to the same order. Hold a disputed or incomplete chain."
+      source_ids:
+        - unsd-cpc30-2025
+        - unsd-cpc30-43941
+        - aomeisen-issuer-bse-2025
+        - aomeisen-accountant-bse-2025
+    - rule_id: receipt_to_handback
+      applies_to: "Processing factory"
+      rule: "Include documented receipt and internal handling, attributable preparation and shop conversion, inspection, standby, same-order rework and in-boundary losses until first accepted factory handback. Record outward waste and customer returns at their actual custody gates and link subsequent treatment separately. Exclude downstream transport, mounting and operation from the foreground."
+      source_ids:
+        - aomeisen-accountant-bse-2025
+        - eu-pef-2021
+    - rule_id: linked_materials
+      applies_to: "Joined coil study"
+      rule: "Keep owner material crossing quantities visible and reconcile their inventory separately. Count actual upstream supply and any pre-gate freight once in linked accounts and prevent duplication at physical handback."
+      source_ids:
+        - unsd-cpc30-2025
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Receipt at the processing factory of traceable new copper tube and aluminium fin stock under the same separately paid conversion order with customer title."
+  starting_condition_role: "Principal physical inputs enter processor custody and open the foreground service account. Their upstream supply remains visible as a separate background interface."
+  product_classification_scope: "Initial fee-based conversion to a new dedicated industrial air-conditioning coil, ending at its first accepted factory handback."
+  recursive_input_rule: "Keep same-order in-shop transfers and rework inside one foreground. Distinct outsourced steps require their own non-overlapping boundary and evidence or an unresolved interface."
+  upstream_dataset_requirement: "Retain quantities of owner material inputs and inbound freight separately for a linked study. Carry compatible upstream material, provider supplies, utilities and treatment exactly once in the appropriate linked system."
+  disclosure: "State order and title evidence, receipt and handback times, configuration, physical custody, losses and destination evidence, included site supplies and shared activities, and any background interfaces still unresolved."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract conversion service for an accepted industrial air-conditioning heat-exchange coil"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "factory location and period"
+    - "matching customer order and material lots"
+    - "coil configuration and revision"
+    - "evaporator or condenser role and documented dedication to industrial air conditioning"
+    - "continuous customer title to both materials and work in progress and finished coil"
+    - "separate paid conversion evidence"
+    - "new uninstalled complete state"
+    - "acceptance and factory handback identifiers and dates"
+    - "closed cohort accepted count"
+    - "measurement and allocation and fate coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_reference
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique complete coil once at matched first factory acceptance and handback. For a lot, use the evidenced accepted quantity and deduplicate split, corrected and repeated records."
+  - id: net_custody_mass
+    applies_to: "Copper and aluminium custody"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Keep individual material masses on a consistent net basis using traceable weighing, tare and material content evidence. Record coil gross and net readings separately if packaging is present. Mass supports closure and does not replace the item denominator."
+  - id: electricity_units
+    applies_to: "Electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Retain the meter unit and conversion lineage. For a report in MJ multiply attributable kWh by 3.6 exactly once."
+  - id: closed_positive_count
+    applies_to: "Reference normalization"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Divide only by a finite positive N of accepted and handed-back coils from the same closed site, route, role, configuration and accounting period. Uncertain membership or zero N leaves per-item quantities unresolved."
+process_map:
+  - id: coil_order
+    name: "Factory conversion of an industrial air-conditioning coil"
+    inclusion: "required"
+    inclusion_condition: "Match the completed paid order, principal material custody, dedicated part, first acceptance and factory handback."
+    role: "Fee-paid environmental foreground and companion physical ledger."
+    quantitative_reference: "1 item of completed service per accepted and handed-back coil"
+process_inventory:
+  - id: coil_order
+    label: "Factory conversion of an industrial air-conditioning coil"
+    inputs:
+      product:
+        - row_id: copper_tube_in
+          role: "Copper tube received into custody"
+          name: "Customer-owned new copper tube"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record lot-linked net copper tube crossing into shop custody from the customer."
+          amount:
+            expression: "Net incoming mass from the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-accountant-bse-2025
+            ranges: []
+        - row_id: aluminium_fin_stock_in
+          role: "Aluminium fin stock received into custody"
+          name: "Customer-owned aluminium fin foil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the incoming foil lot issued for the fins of coils in the cohort."
+          amount:
+            expression: "Net incoming foil mass from the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-accountant-bse-2025
+            ranges: []
+        - row_id: grid_electricity
+          role: "Electricity supplied at the shop gate"
+          name: "Grid electricity supplied to the conversion factory"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record grid electricity attributable to qualifying shop activity and its auxiliaries. Match the actual grid and voltage from site evidence. Disclose and trace onsite generation separately when present."
+          amount:
+            expression: "Reconciled directly metered and physically attributed quantity divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: tap_water
+          role: "Municipal water supplied at the shop gate"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass / kg"
+          description: "Include evidenced municipal piped tap water attributable to the jobs. Keep internal recirculation outside the exchanged quantity and record other supply sources separately if present."
+          amount:
+            expression: "Reconciled net mass of water supplied divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: coil_forming_lubricant
+          role: "Separately issued coil-forming lubricant"
+          name: "Separately issued coil-forming lubricant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only an identified as-supplied lubricant actually issued for in-gate fin forming, tube forming or expansion. Keep any supplier-applied material integral to incoming stock with that stock."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+            ranges: []
+        - row_id: coil_cleaning_agent
+          role: "Separately issued coil-cleaning material"
+          name: "Separately issued coil-cleaning material"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified cleaner consumed in the declared shop and order. Distinguish actual cleaning supply, water makeup and reused solution."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+                - epa-metal-products-2003
+            ranges: []
+        - row_id: coil_joining_filler
+          role: "Separately issued coil-joining filler"
+          name: "Separately issued coil-joining filler"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where the qualified order requires a separately issued joining filler, retain the verified material, lot and actual supplied form. Keep the part retained at the joint distinct from the separate material input in the custody balance."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+            ranges: []
+        - row_id: coil_joining_flux
+          role: "Separately issued coil-joining flux"
+          name: "Separately issued coil-joining flux"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only separately used and identified flux for an evidenced operation. Flux already present in a received combined joining product remains in that product quantity."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: coil_conversion_service
+          role: "Completed paid conversion service"
+          name: "Contract conversion service for an accepted industrial air-conditioning heat-exchange coil"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count each qualifying completed service at the first accepted and matched factory handback."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-2025
+            ranges: []
+        - row_id: coil_custody_out
+          role: "Accepted coil handed back as customer property"
+          name: "Customer-owned finished industrial air-conditioning heat-exchange coil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the new, dedicated complete coil as a physical custody output, independent of the fee-based service reference."
+          amount:
+            expression: "Net accepted coil mass excluding packaging divided by N. Retain component-level copper and aluminium for closure."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-bse-2025
+            ranges: []
+        - row_id: copper_tube_return
+          role: "Usable copper tube returned"
+          name: "Unused customer-owned copper tube"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record identifiable unused material returned as usable stock under the order. Keep material actually sent for waste treatment distinct."
+          amount:
+            expression: "Net mass of evidenced usable copper tube returned divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-accountant-bse-2025
+            ranges: []
+        - row_id: aluminium_foil_return
+          role: "Usable aluminium foil returned"
+          name: "Unused customer-owned aluminium fin foil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record identifiable unused foil returned as usable stock, with its custody return and actual site ledger."
+          amount:
+            expression: "Net mass of evidenced usable aluminium fin foil returned divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-accountant-bse-2025
+            ranges: []
+      waste:
+        - row_id: copper_offcut
+          role: "Segregated copper offcuts sent for treatment"
+          name: "Copper Scrap"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "4fbbb5f1-560a-4052-ba0c-652c5dfc282e"
+          property_unit: "Mass / kg"
+          description: "Use for discarded segregated copper offcuts only. Retain evidence of contamination, receiver and treatment destination. Use the selected identity only for compatible copper scrap sorted for secondary smelting. For other fates verify a separate native identity."
+          amount:
+            expression: "Net mass of this distinct stream delivered for treatment divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: aluminium_offcut
+          role: "Segregated aluminium offcuts sent for treatment"
+          name: "Aluminium Scrap"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "96c5f842-ea53-419b-b1cd-c02c479efb45"
+          property_unit: "Mass / kg"
+          description: "Use for discarded segregated foil offcuts only. Retain material state, custody and actual receiver evidence. Use the selected identity for compatible segregated fabrication scrap with verified recovery handoff. For other fates verify a separate native identity."
+          amount:
+            expression: "Net mass of this distinct stream delivered for treatment divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_treatment
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: rejected_coil
+          role: "Finally rejected coil sent for treatment"
+          name: "Rejected copper-tube aluminium-fin coil waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an intact finally rejected coil delivered as waste. Keep it outside the accepted count. Separately discarded metal fractions use their individually evidenced streams and are not counted again here."
+          amount:
+            expression: "Net mass of intact rejected coils delivered for the documented waste route divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: coil_spent_forming_oil
+          role: "Spent coil-forming oil sent for treatment"
+          name: "Spent coil-forming oil sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only an independently transferred and identified spent oil stream. Recoverable or recirculated oil stays in the inventory ledger. Oil in another manifested waste remains in that waste quantity."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+                - epa-metal-products-2003
+            ranges: []
+        - row_id: coil_washwater_to_treatment
+          role: "Coil cleaning effluent transferred for treatment"
+          name: "Coil cleaning effluent transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an actual outlet to an identified treatment receiver. Record transferred effluent separately from internal reuse and environmental discharge."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+                - epa-metal-products-2003
+            ranges: []
+        - row_id: coil_captured_stage_residue
+          role: "Separately transferred coil-stage capture residue"
+          name: "Separately transferred coil-stage capture residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an identified separately removed and transferred residue from actual coil forming, cleaning or joining controls. Verify its as-transferred state and handling. Keep loaded media or blended waste in the actual single transfer it belongs to. Additional observed utilities, consumables, packaging, waste or releases require their own exchange identity, compartment where applicable, measured quantity and attributed fate. Document absence, detection limitations and unresolved quantities separately. Report recorded effluent transferred to treatment separately from a direct release, and trace the corresponding electricity and water without counting internal loops or shared auxiliaries twice."
+          amount:
+            expression: "Divide the verified net mass attributable to the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - aomeisen-issuer-prospectus-2025
+                - epa-metal-products-2003
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_first
+    applies_to: "Shared factory resources"
+    rule: "Subdivide or directly meter first. For a genuinely shared measured pool, use complete contemporaneous job records and a physical driver verified to track that resource, such as measured attributable equipment time for a demonstrably comparable load. Include provider-stock jobs and other eligible users in the pool denominator. Reconcile setup, standby and common loads. Hold an unsupported share."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: retain_failure
+    applies_to: "Rework, rejects and unfinished stock"
+    rule: "Carry attributable attempts, same-order rework and final rejects with the closed service cohort. Count the accepted output once, including after rework. Segregate unresolved pending work and its identifiable resources. Verify any opening or closing carryover before closing the cohort."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: custody_no_credit
+    applies_to: "Customer return, scrap and recoverable materials"
+    rule: "Record first accepted coil and unused customer stock as custody returns. Classify discard and any independently marketed recovered material with evidence of title, receiving route and the applicable treatment or multi-output method. Avoid a substitution or recovery credit based on scrap price or presumed recyclability. Document an unresolved disposition or allocation and withhold an affected modeled result."
+    source_ids:
+      - unsd-cpc30-2025
+      - aomeisen-accountant-bse-2025
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_gate
+      process_id: "coil_order"
+      flow_role: "Conversion service and handback"
+      record_type: "Order, fee, custody and acceptance ledger"
+      raw_fields: "order and material lot IDs, customer title terms, finished coil unique IDs or controlled lot counts, configuration and function, acceptance and custody timestamps, separate conversion payment or completed settlement and exception status"
+      collection_method: "Join purchaser agreement, processor receipt, job trace, acceptance and first handback, separate payable conversion and actual payment or completed settlement for the same order."
+      unit: "item"
+      frequency: "Each intake, disposition and fee closeout"
+      temporal_coverage: "Receipt through first accepted handback and ledger close"
+      site_scope: "One shop, role and configuration, including applicable failed or reworked attempts"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Reconciled signed records and traceable links across all events"
+    - protocol_id: cp_metal_ledger
+      process_id: "coil_order"
+      flow_role: "Copper tube, aluminium fin foil, physical coil and usable returns"
+      record_type: "Custody, weighing and stock ledger"
+      raw_fields: "material, lot, ownership, incoming and outgoing gross and tare, net mass, packaging, separately evidenced metal shares and opening and closing attributable stock"
+      collection_method: "Reconcile scale and store records by origin, lot and material. Accept measured composition or traceable weight evidence and record uncertainty."
+      unit: "kg by material and stream"
+      frequency: "Each issue, weigh, return or stock close"
+      temporal_coverage: "Matched site processing interval with documented carryover"
+      site_scope: "Receipt point, shop stores and handback gate"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Calibrated scale, tare, part content evidence and lot reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "coil_order"
+      flow_role: "Purchased grid electricity"
+      record_type: "Meter and machine-activity ledger"
+      raw_fields: "meter ID and scope, voltage and grid region, interval and readings, all served jobs, direct load, setup and idle, allocation driver and auxiliary inclusion"
+      collection_method: "Join records to the cohort and reconcile disjoint submeters and shared pools to purchased supply. Check any generation or imported utility already covered elsewhere."
+      unit: "kWh"
+      frequency: "Meter interval and job or pool close"
+      temporal_coverage: "During actual cohort work and validated shared intervals"
+      site_scope: "Workshop supply meters, feeders and identified pools"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Calibration and time coverage, meter reconciliation and validated driver"
+    - protocol_id: cp_water
+      process_id: "coil_order"
+      flow_role: "Supplied municipal tap water"
+      record_type: "Water meter or documented issue ledger"
+      raw_fields: "supply identity, net incoming reading, measured mass or documented density if volume is converted, makeup and recirculation, discharge or handoff route and coverage period"
+      collection_method: "Reconcile supply records to jobs, preserve conversion basis and track supplied water and actual fate. Keep internal circulation separate."
+      unit: "kg"
+      frequency: "Each measurable issue or pool interval"
+      temporal_coverage: "Actual processing and reconciled water-account interval"
+      site_scope: "Factory supply and accountable workshop boundary"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Supply and meter documentation, unit conversion evidence and water reconciliation"
+    - protocol_id: cp_treatment
+      process_id: "coil_order"
+      flow_role: "Offcuts, article rejection and residual destinations"
+      record_type: "Disposition, weighing and receiver ledger"
+      raw_fields: "material and lot, mixture and contamination, mass and unit, ownership, hazardous classification if documented, receiver, route, inventory carryover and acceptance or transfer ID"
+      collection_method: "Reconcile removal notes and receiver evidence with calibrated quantities. Split offcuts, intact rejects, usable returns and other specifically measured streams."
+      unit: "kg by stream"
+      frequency: "Each disposition and stock close"
+      temporal_coverage: "Actual lot interval and verified common collection period"
+      site_scope: "Shop storage, transfer gate and matched receiver"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Waste manifest, acceptance of transfer, measurement and actual treatment evidence"
+    - protocol_id: cp_coil_stages
+      process_id: "coil_order"
+      flow_role: "Actual forming, cleaning and joining"
+      record_type: "Job records, equipment and material ledger, outlet and manifests"
+      raw_fields: "order and coil role, actual operation and timing, equipment and energy source, forming lubricant, cleaner, filler and flux lot and form, stock issues and returns, retained material, recirculation and fate, actual outlet and controls, species concentration, matched discharge volume and detection limits"
+      collection_method: "Match actual in-gate stages to job, equipment, consumables, controls and terminal fates. Subdivide dedicated or shared equipment only where coverage is demonstrated and match release or transfer to actual operation and interval."
+      unit: "kg, original units and emitted mass"
+      frequency: "Each relevant forming, cleaning, drying, joining and transfer or monitoring interval"
+      temporal_coverage: "Matched accepted order histories of the same configuration and role"
+      site_scope: "Actual in-gate operations and their terminal outlets or handoffs"
+      aggregation_rule: "Reconciled distinct net use, releases and transfers, with unresolved amounts visible"
+      quality_evidence: "Job, meter and material evidence, controls, monitoring coverage and receiver proof"
+    - protocol_id: cp_coverage
+      process_id: "coil_order"
+      flow_role: "Remaining utilities, each material and each emission"
+      record_type: "Foreground completeness and monitoring log"
+      raw_fields: "actual identity, activity, interval, measurement and unit, receiving compartment or offsite destination, reason for absence, detection threshold and uncertainty"
+      collection_method: "Compare utility and purchase records, workshop activity and environmental monitoring. Record named individual exchanges separately and document missing evidence."
+      unit: "Measured unit for each atomic exchange"
+      frequency: "Each cohort and changed scope"
+      temporal_coverage: "Matched intervals and supported monitoring overlap"
+      site_scope: "Shop and actual release boundaries"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Record provenance, monitoring coverage and reconciled exclusions"
+  calculation_rules:
+    - id: count_accepted
+      applies_to: "Reference service"
+      rule: "N equals the number of distinct complete coils of the same declared configuration and role, linked to the qualified fee, acceptance and first factory handback. Use unique serials or reconcile mutually exclusive accepted lot quantities."
+      inputs:
+        - Order
+        - title
+        - "material issue"
+        - conformance
+        - "custody return and paid settlement records"
+      output: "Positive count N in item for the closed cohort"
+      source_ids:
+        - unsd-cpc30-2025
+        - aomeisen-issuer-bse-2025
+    - id: allocate_pool
+      applies_to: "One distinct shared material or utility pool"
+      rule: "Attribute the reconciled measured pool quantity multiplied by the job's eligible measured physical driver divided by the sum of that driver across every job served. Record the driver test, finite positive denominator, included standby and nonoverlap with direct readings."
+      inputs:
+        - "Measured pool"
+        - "driver evidence and totals for all served jobs"
+      output: "Attributable job share in the original exchange unit"
+      source_ids:
+        - eu-pef-2021
+    - id: reconcile_coil_stages
+      applies_to: "Actual forming, cleaning and drying, and joining"
+      rule: "Reconcile attributable as-supplied use from opening stock plus issues less unused returns and closing stock. Distinguish retained joining material, metal and liquid reuse, captured residue, separate spent oil and cleaning effluent treatment, other transfers and actual environmental release. Count each actual as-transferred waste once, including capture retained on a carrier. Attribute shared loads only with evidenced coverage and physical driver. Verify actual purchased heat, electric heating or site firing. For evidenced firing reconcile net fuel supply separately from actual burned quantity and nonburn fate."
+      inputs:
+        - cp_coil_stages
+        - cp_electricity
+        - cp_water
+        - cp_treatment
+        - allocate_pool
+      output: "Raw attributable stage usage, actual fates and differences"
+      source_ids:
+        - aomeisen-issuer-prospectus-2025
+        - epa-metal-products-2003
+    - id: quantify_coil_stage_release
+      applies_to: "Evidenced actual air or water discharge"
+      rule: "Use actual terminal species mass or multiply compatible concentration by net discharged volume for the same outlet, interval and conditions, with unit conversion. An estimate must match actual operation, material, phase or particle fraction, controls, factor activity and coverage. Use compatible fuel and equipment factors only for verified actual in-gate firing activity. Keep treatment transfers separate from direct air or water discharge. Include only verified named species as separate elementary flows and retain detection limits, coverage and unreconciled amounts. Supplied composition or an operation's presence cannot establish released mass."
+      inputs:
+        - cp_coil_stages
+        - cp_coverage
+        - cp_treatment
+        - reconcile_coil_stages
+      output: "Attributable emitted mass by species, compartment and outlet, with coverage gaps"
+      source_ids:
+        - aomeisen-issuer-prospectus-2025
+        - epa-metal-products-2003
+        - eu-pef-2021
+    - id: normalize_item
+      applies_to: "All inventory rows"
+      rule: "Divide each attributable exchange's direct and eligible allocated totals by positive N. Preserve original and reported numerator units and convert electricity from kWh to MJ only when that reporting unit is used."
+      inputs:
+        - "Matched cohort exchange totals"
+        - "conversion lineage"
+        - reconcile_coil_stages
+        - "quantify_coil_stage_release and N"
+      output: "Quantity per 1 item reference flow"
+      source_ids:
+        - eu-pef-2021
+    - id: close_each_metal
+      applies_to: "Copper and aluminium custody reconciliation"
+      rule: "For each metal separately, reconcile opening stock plus net receipts against closing stock, accepted coils' metal content, unused returns, final rejected metal, segregated offcuts and other evidenced exits. Convert constituents on a consistent mass basis. Report the residual and uncertainty without using it as a measured flow."
+      inputs:
+        - "Net measured masses"
+        - "separable content evidence"
+        - "stock movement and actual fates"
+      output: "Separate copper and aluminium closure residuals in kg"
+      source_ids:
+        - aomeisen-accountant-bse-2025
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: title_and_acceptance
+      applies_to: "Each included order and counted item"
+      requirement: "Demonstrate continuous customer title, separately paid conversion, dedicated new complete part, first factory acceptance and handback on the same matched order."
+      evidence: "Signed agreement, matched customer material lots, fee and settlement proof, part identity and accepted return."
+    - id: period_and_scope
+      applies_to: "Cohort, site and roles"
+      requirement: "Verify consistent configuration and role, same shop boundary, complete measurement periods, deduplicated accepted count and documented carryover. Explain any different monitoring vintage and hold an unsupported result."
+      evidence: "Job timeline, measuring intervals, chosen physical driver and cohort closeout."
+    - id: material_and_destination
+      applies_to: "Material, waste and emissions"
+      requirement: "Report separate metal closures, measured losses, accountable disposition, and uncertainty. Document directly observed absence, measured results and missing evidence individually."
+      evidence: "Weigh records, content evidence, receiver confirmation, release records and uncertainty evidence."
+    - id: native_and_quantities
+      applies_to: "Each modeled flow"
+      requirement: "Confirm flow type, identity, property, unit and applicable condition before native binding. The public business sources provide no transferable environmental ranges or standard coil mass."
+      evidence: "Site measurement and source lineage, direct native dataset evidence and unresolved inventory record."
+validation_rules:
+  - rule_id: validate_order_gate
+    applies_to: "Service scope"
+    rule: "Verify both input titles, continuing finished output title, distinct conversion-only payment, dedicated industrial part, same-order new complete state and first accepted factory handback. Exclude provider-stock sales, work on already used coils and field work. Treat missing transaction links as inconclusive."
+    source_ids:
+      - unsd-cpc30-2025
+      - unsd-cpc30-43941
+      - aomeisen-issuer-bse-2025
+      - aomeisen-accountant-bse-2025
+  - rule_id: validate_denominator
+    applies_to: "Reference and normalizations"
+    rule: "Check for exactly one service reference in item, a finite positive and deduplicated N and compatible inventory periods. Verify the accepted coil as a custody transfer and check that failed or reworked activity is included only once without adding a service unit."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: validate_closure
+    applies_to: "Metal, utility and waste accounts"
+    rule: "Check separate metal closures against stated measurement uncertainty and reconcile pool totals and recorded destinations. Verify no duplicate stock, offcuts, rejected articles, return quantities or background burdens. Withhold values affected by unresolved records."
+    source_ids:
+      - aomeisen-accountant-bse-2025
+      - eu-pef-2021
+  - rule_id: validate_binding
+    applies_to: "Native data and review coverage"
+    rule: "Require direct verified compatibility for the service identity and each bound exchange. Report evidence accepted, checks performed and skipped, material findings and completeness. A valid schema and a goods code do not establish entitlement to bind or use the service dataset."
+    source_ids:
+      - unsd-cpc30-2025
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Conversion foreground in a model of the same dedicated industrial air-conditioning coil, with owner material, upstream transport and outgoing treatment connected once as needed."
+  allowed_use: "Compatible paid conversion job with equivalent site scope, accepted configuration and role, continuous title and verified environmental data."
+  excluded_use: "Provider-stock goods sale, whole machinery, standalone exchanger, repair, installation or operation, certification, design and pressure or performance claims."
+  required_metadata: "Site and vintage, configuration and function, dated receipt and handback, order and title evidence, accepted denominator, disposition, scope and links to foreground measurement and background."
+  required_quality_disclosure: "Actual measurement coverage and uncertainty, outstanding native identities, allocations, exclusions, shared pool and material reconciliation, and missing receiver evidence."
+  update_trigger: "Change in title model, fee composition, part function, configuration, shop route, utility or waste coverage, or acceptance and custody gate."
+data_sources:
+  - id: "unsd-cpc30-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and payment perimeter and the 88769 service subclass."
+  - id: "unsd-isic4-2819"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4, class 2819](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2819)"
+    used_for: "Manufacture of heat exchangers and parts of general-purpose machinery."
+  - id: "unsd-cpc30-43941"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 subclass 43941](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/43941)"
+    used_for: "Physical goods context for a documented part of air-conditioning machines in subclass 43912."
+  - id: "aomeisen-issuer-bse-2025"
+    type: "literature"
+    reference: "[Aomeisen and Cinda Securities, first BSE inquiry reply, 3 March 2025, pp. 166–168](https://www.bse.cn/disclosure/2025/2025-03-03/1740987034_368184.pdf)"
+    used_for: "Reported actual contract amendments, processing-only route and contrasting provider-stock sale."
+  - id: "aomeisen-accountant-bse-2025"
+    type: "literature"
+    reference: "[WUYIGE Certified Public Accountants, second BSE inquiry response, 9 May 2025, subsection on Guangdong Aosen's changes of business model, pp. 48–54](https://www.bse.cn/disclosure/2025/2025-05-09/1746787347_697823.pdf)"
+    used_for: "Accountant's review of copper tube and aluminium foil supply, custody risk, the deposit and distinction between the two business models."
+  - id: "aomeisen-second-bse-2025"
+    type: "literature"
+    reference: "[Aomeisen and Cinda Securities, second BSE inquiry reply, 9 May 2025, pp. 57–62](https://qxb-pdf-osscache.qixin.com/AnBaseinfo/950f40619ebf07c56509339c75d8ad5e.pdf#page=61)"
+    used_for: "Named processing shop, material custody and separate commercial application context including special air conditioning."
+  - id: "aomeisen-issuer-prospectus-2025"
+    type: "literature"
+    reference: "[Aomeisen issuer prospectus, 2025, printed pp. 1-1-107 to 1-1-109](https://qxb-pdf-osscache.qixin.com/AnBaseinfo/5d38380395d36e1c36f3d51f65320949.pdf#page=109)"
+    used_for: "Generic description of fin stamping, tube forming and expansion, degreasing and drying, joining and equipment alternatives. Actual job configuration, firing and quantities need separate evidence."
+  - id: "epa-metal-products-2003"
+    type: "official_guidance"
+    reference: "[US EPA, Metal Products and Machinery Effluent Guidelines development document, 2003](https://www.epa.gov/sites/default/files/2015-11/documents/mp-m_dd_2003.pdf), §4.2.2.1 and Chapter 5"
+    used_for: "Distinguishes actual forming oil and cleaning liquids, recovery and waste treatment. Provides no values for this order."
+  - id: "aosen-fin-coil-catalogue"
+    type: "literature"
+    reference: "[Zhejiang Aosen Machinery, finned heat exchanger catalogue](https://cn.aosen-group.com/product/re-jiao-huan-qi/)"
+    used_for: "Copper-tube aluminium-fin product family and distinct foil types, without contract or lot-level warranty."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, Environmental Footprint method](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Foreground data quality, physical allocation hierarchy and separately evidenced material and treatment interfaces."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e3553015ae2bf4567de128eb5ff34a7647e36035090c5ac2e7b03fdbd6a4df22"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7993"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7993
+          line: 60
+          column: 1
+        end:
+          offset: 10523
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt at the processing factory of traceable new copper tube and aluminium fin stock under the same separately paid conversion order with customer title. |\n| starting_condition_role | Principal physical inputs enter processor custody and open the foreground service account. Their upstream supply remains visible as a separate background interface. |\n| product_classification_scope | Initial fee-based conversion to a new dedicated industrial air-conditioning coil, ending at its first accepted factory handback. |\n| recursive_input_rule | Keep same-order in-shop transfers and rework inside one foreground. Distinct outsourced steps require their own non-overlapping boundary and evidence or an unresolved interface. |\n| upstream_dataset_requirement | Retain quantities of owner material inputs and inbound freight separately for a linked study. Carry compatible upstream material, provider supplies, utilities and treatment exactly once in the appropriate linked system. |\n| disclosure | State order and title evidence, receipt and handback times, configuration, physical custody, losses and destination evidence, included site supplies and shared activities, and any background interfaces still unresolved. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_order` | Declared conversion order | Tie both principal material lots, physical coil identity, dedicated part role, continuous title, accepted factory handback and separately paid fee to the same order. Hold a disputed or incomplete chain. | `unsd-cpc30-2025`, `unsd-cpc30-43941`, `aomeisen-issuer-bse-2025`, `aomeisen-accountant-bse-2025` |\n| `receipt_to_handback` | Processing factory | Include documented receipt and internal handling, attributable preparation and shop conversion, inspection, standby, same-order rework and in-boundary losses until first accepted factory handback. Record outward waste and customer returns at their actual custody gates and link subsequent treatment separately. Exclude downstream transport, mounting and operation from the foreground. | `aomeisen-accountant-bse-2025`, `eu-pef-2021` |\n| `linked_materials` | Joined coil study | Keep owner material crossing quantities visible and reconcile their inventory separately. Count actual upstream supply and any pre-gate freight once in linked accounts and prevent duplication at physical handback. | `unsd-cpc30-2025`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 90
+          text: "# Contract manufacture of copper-tube aluminium-fin coils for industrial air conditioning"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7993
+              line: 60
+              column: 1
+            end:
+              offset: 8014
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23584"
+      family: "allocation"
+      span:
+        start:
+          offset: 23584
+          line: 356
+          column: 1
+        end:
+          offset: 25079
+          line: 364
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_first` | Shared factory resources | Subdivide or directly meter first. For a genuinely shared measured pool, use complete contemporaneous job records and a physical driver verified to track that resource, such as measured attributable equipment time for a demonstrably comparable load. Include provider-stock jobs and other eligible users in the pool denominator. Reconcile setup, standby and common loads. Hold an unsupported share. | `eu-pef-2021` |\n| `retain_failure` | Rework, rejects and unfinished stock | Carry attributable attempts, same-order rework and final rejects with the closed service cohort. Count the accepted output once, including after rework. Segregate unresolved pending work and its identifiable resources. Verify any opening or closing carryover before closing the cohort. | `eu-pef-2021` |\n| `custody_no_credit` | Customer return, scrap and recoverable materials | Record first accepted coil and unused customer stock as custody returns. Classify discard and any independently marketed recovered material with evidence of title, receiving route and the applicable treatment or multi-output method. Avoid a substitution or recovery credit based on scrap price or presumed recyclability. Document an unresolved disposition or allocation and withhold an affected modeled result. | `unsd-cpc30-2025`, `aomeisen-accountant-bse-2025`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 90
+          text: "# Contract manufacture of copper-tube aluminium-fin coils for industrial air conditioning"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23584
+              line: 356
+              column: 1
+            end:
+              offset: 23624
+              line: 356
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36597"
+      family: "validation"
+      span:
+        start:
+          offset: 36597
+          line: 400
+          column: 1
+        end:
+          offset: 38232
+          line: 409
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_order_gate` | Service scope | Verify both input titles, continuing finished output title, distinct conversion-only payment, dedicated industrial part, same-order new complete state and first accepted factory handback. Exclude provider-stock sales, work on already used coils and field work. Treat missing transaction links as inconclusive. | `unsd-cpc30-2025`, `unsd-cpc30-43941`, `aomeisen-issuer-bse-2025`, `aomeisen-accountant-bse-2025` |\n| `validate_denominator` | Reference and normalizations | Check for exactly one service reference in item, a finite positive and deduplicated N and compatible inventory periods. Verify the accepted coil as a custody transfer and check that failed or reworked activity is included only once without adding a service unit. | `eu-pef-2021` |\n| `validate_closure` | Metal, utility and waste accounts | Check separate metal closures against stated measurement uncertainty and reconcile pool totals and recorded destinations. Verify no duplicate stock, offcuts, rejected articles, return quantities or background burdens. Withhold values affected by unresolved records. | `aomeisen-accountant-bse-2025`, `eu-pef-2021` |\n| `validate_binding` | Native data and review coverage | Require direct verified compatibility for the service identity and each bound exchange. Report evidence accepted, checks performed and skipped, material findings and completeness. A valid schema and a goods code do not establish entitlement to bind or use the service dataset. | `unsd-cpc30-2025`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 225
+              line: 8
+              column: 1
+            end:
+              offset: 314
+              line: 8
+              column: 90
+          text: "# Contract manufacture of copper-tube aluminium-fin coils for industrial air conditioning"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36597
+              line: 400
+              column: 1
+            end:
+              offset: 36619
+              line: 400
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "eligible_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7993"
+      source_span:
+        start:
+          offset: 9392
+          line: 75
+          column: 1
+        end:
+          offset: 9745
+          line: 75
+          column: 354
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "receipt_to_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_7993"
+      source_span:
+        start:
+          offset: 9746
+          line: 76
+          column: 1
+        end:
+          offset: 10227
+          line: 76
+          column: 482
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "linked_materials"
+      identity_kind: "explicit"
+      unit_id: "normative_7993"
+      source_span:
+        start:
+          offset: 10228
+          line: 77
+          column: 1
+        end:
+          offset: 10521
+          line: 77
+          column: 294
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_23584"
+      source_span:
+        start:
+          offset: 23697
+          line: 360
+          column: 1
+        end:
+          offset: 24158
+          line: 360
+          column: 462
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_23584"
+      source_span:
+        start:
+          offset: 24159
+          line: 361
+          column: 1
+        end:
+          offset: 24522
+          line: 361
+          column: 364
+    - pointer: "/allocation_rules/2"
+      rule_id: "custody_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_23584"
+      source_span:
+        start:
+          offset: 24523
+          line: 362
+          column: 1
+        end:
+          offset: 25077
+          line: 362
+          column: 555
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_order_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_36597"
+      source_span:
+        start:
+          offset: 36692
+          line: 404
+          column: 1
+        end:
+          offset: 37145
+          line: 404
+          column: 454
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_36597"
+      source_span:
+        start:
+          offset: 37146
+          line: 405
+          column: 1
+        end:
+          offset: 37484
+          line: 405
+          column: 339
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_36597"
+      source_span:
+        start:
+          offset: 37485
+          line: 406
+          column: 1
+        end:
+          offset: 37859
+          line: 406
+          column: 375
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_binding"
+      identity_kind: "explicit"
+      unit_id: "normative_36597"
+      source_span:
+        start:
+          offset: 37860
+          line: 407
+          column: 1
+        end:
+          offset: 38230
+          line: 407
+          column: 371
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7993"
+      source_span:
+        start:
+          offset: 7993
+          line: 60
+          column: 1
+        end:
+          offset: 8014
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7993"
+      source_span:
+        start:
+          offset: 8042
+          line: 64
+          column: 1
+        end:
+          offset: 9319
+          line: 71
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23584"
+      source_span:
+        start:
+          offset: 23584
+          line: 356
+          column: 1
+        end:
+          offset: 23624
+          line: 356
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36597"
+      source_span:
+        start:
+          offset: 36597
+          line: 400
+          column: 1
+        end:
+          offset: 36619
+          line: 400
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e3553015ae2bf4567de128eb5ff34a7647e36035090c5ac2e7b03fdbd6a4df22"
+  generated_content_sha256: "sha256:b3d88fa3e1e4b0f9bba77ec26e172ec112c19998287a28d8bdd913a940d6b74f"

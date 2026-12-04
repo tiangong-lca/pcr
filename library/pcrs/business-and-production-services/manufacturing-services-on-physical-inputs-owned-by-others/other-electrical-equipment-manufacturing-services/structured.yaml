@@ -1,10 +1,1009 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88759"
-  title: "Other electrical equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-electrical-equipment-manufacturing-services"
+  classification_refs: "Narrower route under CPC 3.0 Other electrical equipment manufacturing services. The service follows ISIC Rev.4 2790. The adapter is a static converter within a separate goods subclass. See the manifest and sources."
+  covered_products: "Paid first workshop assembly of a new complete external single-output AC/DC switching adapter from customer-owned board material, specified electronic constituents and its matching enclosure."
+  excluded_products: "Adapter sale, incomplete board or component work, used-product repair, upstream component manufacture, other power equipment manufacture, separate logistics, field installation and use."
+  representative_product: "One identified, enclosed adapter receiving AC and supplying regulated DC to a separate device, returned as a complete new article to its owner following contract assembly."
+  production_route: "Receive and reconcile consigned parts, complete the board and enclosure integration with provider inspection, then reconcile physical return and the owner's first acceptance."
+  market_state: "Completed paid manufacturing service with the same-order new article first returned and accepted. The article is a customer-owned physical transfer."
+functional_unit:
+  what: "Paid workshop assembly of the customer's specified external AC/DC power adapter."
+  how_much: "One accepted complete adapter assembly service for one uniquely identified newly assembled adapter."
+  how_well: "The returned article is complete at the agreed configuration and the owner records first acceptance against the agreed inspection and functional release evidence."
+  how_long_or_cycle: "One completed order cycle from workshop receipt to first documented physical return and owner's acceptance, including attributable provider correction before acceptance."
+  reference_flow_link: "accepted_adapter_assembly"
+system_boundary:
+  rules:
+    - rule_id: boundary_custody
+      applies_to: "adapter_contract_assembly"
+      rule: "Begin at receipt of the consigned parts. Include actual receipt checks, staging, in-shop movements, actual circuit-board assembly or integration and enclosure assembly, attributable extraction or local support, workshop inspection, corrective work and packaging needed for handback. Keep the manufacture of the enclosure and any already completed board work outside the foreground gate. When board assembly is in the same eligible contractor order, include that actual work once. A board-only order remains outside the route."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - honor-prospectus-2020
+        - eu-ilcd-general-lca
+    - rule_id: boundary_first_acceptance
+      applies_to: "accepted_adapter_assembly; completed_adapter_return"
+      rule: "Require physical return of the complete new adapter and the first affirmative acceptance against the same order. Date the service to the later of these records. When the owner inspects at its own receiving site, use the result to determine the service count. Record separate transport and independent receiving laboratory activity in the owner's model. Include only actual provider release checks and any expressly contracted and attributable checks in the service inventory, with an identified location and no duplication."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - honor-prospectus-2020
+        - eu-ilcd-general-lca
+    - rule_id: boundary_disposition
+      applies_to: "owner materials, rework and residuals"
+      rule: "Record usable return, rejected article returned in custody, authorized waste transfer and stock held at close as distinct outcomes. Record each observed elementary release separately by species and receiving compartment. Use a treatment link for waste transferred to a receiver. Record an evidence-backed absence or an explicit missing-data decision."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - eu-ilcd-general-lca
+boundary_abstraction:
+  declared_starting_condition: "The contractor receives the separately identified customer-owned printed circuit board, remaining required electronic parts and matching enclosure under the same order. Record the board as bare, partially populated or ready for final integration, and retain part revisions and custody records."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "A complete external regulated AC/DC power adapter is first assembled on customer-owned principal physical inputs for a processing fee. Board-only work and own-account manufacture have different declared outputs."
+  recursive_input_rule: "Keep internal moves, intermediate adapters, rejected units sent back for correction, and returned rework in one traced cohort. Carry already counted activities once. A distinct previous manufacturing step enters only through its actual upstream interface."
+  upstream_dataset_requirement: "Retain the quantity, identity and provenance of the owner-provided board, separately issued electronics and enclosure as physical interfaces. The owner's full article model links each original upstream chain once. The service inventory links attributable provider supplies, workshop electricity and residual treatment once. Avoid bringing the finished power adapter as an input to its own first manufacture."
+  disclosure: "State who provided and owned each principal part, what condition the board entered in, which site did each operation, whether inspection happened before or after physical return, what burdens are covered, and how any material data gaps affect the inventory."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted contract assembly service for an external AC/DC power adapter"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Order and model revision"
+    - "serial or lot and unit-level release key"
+    - "separate processing fee and title during work and handback"
+    - "identities and receipt state of the printed board and required electronic parts and enclosure"
+    - "actual supply split"
+    - "workshop and report period"
+    - "declared adapter configuration and inspection criteria revision"
+    - "first actual return and positive acceptance references"
+    - "closed-cohort counts"
+    - "rejected or returned dispositions and work in progress"
+    - "energy and material coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_service_count
+    applies_to: "accepted_adapter_assembly"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each qualified unit once after first physical return and positive owner acceptance. Deduplicate by order and serial or by an auditable lot-level accepted-unit key. Require positive N for a normalized result. Exclude failed, held and cancelled units from N."
+  - id: workshop_electricity
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record actual electricity consumed by eligible assembly, inspection and attributable shared activities. Convert to MJ only where needed using 1 kWh = 3.6 MJ. Keep plate rating and operating-mode tests separate from measured facility consumption."
+  - id: physical_mass
+    applies_to: "all custody transfers and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use tared net mass by part or finished configuration. A measured per-piece lot mass may be multiplied by the reconciled count for that same lot. Record the article and packaging separately and keep mass outside the service count."
+  - id: matched_normalization
+    applies_to: "foreground exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Divide the attributable quantity for each exchange once by N for the same closed cohort, workshop, configuration and incoming board readiness. Keep the dated acceptance denominator record and physical transfer ledgers for reconciliation."
+process_map:
+  - id: adapter_contract_assembly
+    name: "Contract adapter assembly, verification and first accepted return"
+    inclusion: "required"
+    inclusion_condition: "A paid full-assembly order with customer-owned principal inputs and one closed cohort of compatible external adapter units."
+    role: "foreground"
+    quantitative_reference: "accepted_adapter_assembly"
+process_inventory:
+  - id: adapter_contract_assembly
+    label: "Contract adapter assembly, verification and first accepted return"
+    inputs:
+      product:
+        - row_id: owner_bare_pcb
+          role: "Bare rigid single- or double-sided PCB"
+          name: "Bare rigid single- or double-sided PCB"
+          flow_type: "product"
+          flow_ref:
+            uuid: "b1ef3167-cee7-5ed1-bd78-984ef71812e3"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use for owner-supplied unpopulated rigid single- or double-sided boards when the actual construction matches the native flow. Link lot, material, board layer class and net mass to the job. Record any distinct multilayer or flexible board separately."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_parts_stock
+              source_ids:
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: owner_mlcc
+          role: "Multilayer ceramic capacitor"
+          name: "Multilayer ceramic capacitor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the capacitor is a separately issued owner part for board assembly inside the order. Use lot-specific net mass and part count. Keep any capacitor already included in an incoming populated assembly within that assembly's mass."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: ethanol_soldering_flux
+          role: "Ethanol-based liquid soldering flux"
+          name: "Ethanol-based liquid soldering flux"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for separately issued ethanol-based liquid flux only when identified by the actual bill of materials and composition evidence for in-house work. Flux contained in purchased solder paste or a populated board already received has no separate input."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-power-supply-assessment
+            ranges: []
+        - row_id: solder_paste_sac305
+          role: "SAC305 solder paste"
+          name: "SAC305 solder paste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where the workshop documents consumption of this paste grade in the eligible assembly. Reconcile issued and returned paste with attached material and actual separate residue. Record a different alloy grade or formulation in a separate flow row."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+        - row_id: owner_pcba
+          role: "Populated printed circuit board assembly (PCBA)"
+          name: "Populated printed circuit board assembly (PCBA)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "19e4057c-9e0d-5f65-a453-3b31d6396865"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for a customer-issued, already-populated surface-mount board where the native board description matches. Record lot, revision, input readiness and net mass. Where populated in the same foreground process, record the original incoming board and its native constituents and keep the resulting board internal."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_parts_stock
+              source_ids:
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: owner_enclosure
+          role: "Empty moulded adapter enclosure"
+          name: "Empty moulded adapter enclosure"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the matched empty enclosure as one already-formed, separately supplied physical article, with its grade, mass and part revision. Record loose parts independently when they are separately issued."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: dc_output_cord
+          role: "DC output cord assembly"
+          name: "DC output cord assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include an independently issued cord assembly on the documented configuration. Record its part, material and supply split. Where included in the input board assembly, count its mass within that board only."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: handback_carton
+          role: "Corrugated handback carton"
+          name: "Corrugated handback carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for a single-use corrugated carton consumed by the workshop for this handback. Identify the lot and grade and weigh it separately from the adapter. Track a reusable container according to its documented cycle."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - honor-prospectus-2020
+                - eu-ilcd-general-lca
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries."
+          amount:
+            expression: "Multiply attributable cohort kWh by 3.6, then divide by N for MJ per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_shop_energy
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_adapter_assembly
+          role: "Accepted contract assembly service for an external AC/DC power adapter"
+          name: "Accepted contract assembly service for an external AC/DC power adapter"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "This reference product flow is the paid service. One qualifying unique unit is counted at first accepted complete handback. Preserve the separate physical adapter return record."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: completed_adapter_return
+          role: "Completed external AC/DC power adapter"
+          name: "Completed external AC/DC power adapter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the owner's finished accepted article as a custody output, using the unpackaged, agreed configuration at release and traceable tared mass. Its service quantity is already carried by the reference flow."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: unused_board_return
+          role: "Unused populated adapter board returned to owner"
+          name: "Unused populated adapter board returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when an originally issued populated board leaves in usable unused condition and is returned to the owner. Exclude internal store returns and final waste transfers."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - eu-ilcd-general-lca
+            ranges: []
+        - row_id: rejected_adapter_return
+          role: "Rejected assembled adapter returned to owner"
+          name: "Rejected assembled adapter returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a rejected assembly handed back to the owner as the final custody disposition of the job. Track an interim rejected return followed by correction under the original job key and record only the final physical disposition in the cohort totals."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - honor-prospectus-2020
+            ranges: []
+        - row_id: carton_handover
+          role: "Used corrugated carton transferred with adapter"
+          name: "Used corrugated carton transferred with adapter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the included corrugated carton transferred to the owner when physical mass closure includes packaging. Link to the same intake carton identity and keep the packaging mass out of the adapter net mass."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+      waste:
+        - row_id: spent_ethanol_flux
+          role: "Separately collected spent ethanol-based soldering flux"
+          name: "Separately collected spent ethanol-based soldering flux"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the actual separately received spent flux. Identify waste grade and as-transferred net mass. Distinguish captured residue, material retained in the board, unused returns and residue combined into another waste stream."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-power-supply-assessment
+            ranges: []
+        - row_id: discarded_sac305_paste
+          role: "Separately collected discarded SAC305 paste"
+          name: "Separately collected discarded SAC305 paste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the verified existing alloy grade leaves as measured unused or spent paste in a separate waste transfer. Do not include metal already carried in discarded boards or complete units."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alpha-sac305-disposal
+            ranges: []
+        - row_id: board_scrap
+          role: "Scrap populated adapter circuit board"
+          name: "Scrap populated adapter circuit board"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for a separated populated board sent as waste. Record owner disposal authority, net mass, whether it was removed or never installed, transfer date and the actual receiver. A board still inside an intact waste adapter belongs only to that waste article."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+        - row_id: rejected_adapter_waste
+          role: "Intact rejected external adapter sent to waste treatment"
+          name: "Intact rejected external adapter sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when an intact rejected assembly is authorized for disposal and transferred to the documented waste receiver. Keep it separate from customer rejects physically held or returned in custody."
+          amount:
+            expression: "Divide attributable cohort net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+      elementary:
+        - row_id: ethanol_to_air
+          role: "Ethanol released to outdoor air"
+          name: "Ethanol released to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the released ethanol species from actual included flux application and soldering, based on a compatible measured mass or validated constituent balance and documented actual outlet. Keep post-control channel and fugitive scopes disjoint from retained, removed or destroyed amounts."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sdapcd-soldering-operations
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_cohort
+    applies_to: "assembly burdens and losses"
+    rule: "Trace attributable activities to their original eligible unit or lot, including rejects, replacements, retesting and cancelled starts with incurred work. Group closed jobs only for compatible same-site and same-model assembly routes. Carry actual records from open jobs into their eventual cohort once. A closed cohort with zero acceptances is disclosed separately and has no per-item result."
+    source_ids:
+      - eu-ilcd-general-lca
+  - rule_id: allocation_shared
+    applies_to: "workshop electricity and common support"
+    rule: "Subdivide with measured equipment intervals where practicable. For shared variable loads use observed equipment energy or logged time with measured load by operating state. Assign shared base loads with an evidenced physical driver over the same interval and reconcile the eligible share plus other work and unallocated amounts to the source meter. Use sensitivity analysis for a material driver assumption."
+    source_ids:
+      - eu-ilcd-general-lca
+  - rule_id: allocation_transfer
+    applies_to: "consigned inputs, returned articles and waste"
+    rule: "Keep customer custody receipts and returns traceable to the declared service and its owner. They add no second service or co-product allocation. Attribute authorized waste and actual treatment without automatic recycling credit. Separately document an evidenced marketable co-product and apply the consuming study's disclosed multifunctionality method only where it exists."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - eu-ilcd-general-lca
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_gate
+      process_id: "adapter_contract_assembly"
+      flow_role: "service and physical handback"
+      record_type: "contract, custody and acceptance ledger"
+      raw_fields: "processing order, billed line, settlement or invoice, owner and title, adapter model and revision, input IDs, consignment note, work stage, unit ID or lot key, dispatch and actual receipt dates, inspection and positive acceptance revision and date, rejected and open status"
+      collection_method: "Join the contract, fee, material issue, build, physical return and owner's acceptance records by order and unit or reconcilable lot. Check duplicate checks and lot reversals."
+      unit: "item"
+      frequency: "each order and disposition event"
+      temporal_coverage: "documented receipt through terminal disposition, including work in progress later accepted"
+      site_scope: "provider workshop and linked recipient confirmation"
+      aggregation_rule: "count only unique qualifying first accepted units in the same closed cohort"
+      quality_evidence: "dated acceptance, traceable unit or lot reconciliation, material custody, actual fee record and approval authority"
+    - protocol_id: cp_parts_stock
+      process_id: "adapter_contract_assembly"
+      flow_role: "component inputs, stock and physical return"
+      record_type: "stock, weighing and disposition ledger"
+      raw_fields: "opening quantity, issue and receipts, recovered or reissued parts, closing quantity, condition, net and tare mass, scale check, installed parts, owner, custody return and scrap tickets"
+      collection_method: "Link board, case and actual additions to the parts list and lot, weigh materials and article, reconcile original stock issue and final physical disposition, and divide attributable totals by N."
+      unit: "kg and part counts"
+      frequency: "each issue, return, closing and disposition"
+      temporal_coverage: "same matched cohort and carryover attributable to it"
+      site_scope: "workshop and traceable receipt or waste receiver"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "scale verification, supplier or measured lot data, matched bill of materials, waste ticket, stock reconciliation"
+    - protocol_id: cp_shop_energy
+      process_id: "adapter_contract_assembly"
+      flow_role: "measured production and release energy"
+      record_type: "timed power and equipment ledger"
+      raw_fields: "meter ID, interval start and end, readings, equipment and line, job or lot, activity state, common load evidence, meter overlap, site supply"
+      collection_method: "Collect attributable equipment meter readings and trace any shared metered interval to logged activity. Union non-overlapping direct intervals and add the reconciled shared share once. Convert the total to MJ for the native electricity flow, then divide by N. Keep functional test output readings as separate conformance evidence."
+      unit: "kWh, converted to MJ"
+      frequency: "by metered interval and attributable trial, correction or test"
+      temporal_coverage: "consumption for all covered cohort activity, including attributable carryover"
+      site_scope: "identified workshop and any contracted off-site check with its own ledger"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "original meter readings, operating-state logs, coverage and attribution check"
+    - protocol_id: cp_residuals
+      process_id: "adapter_contract_assembly"
+      flow_role: "physical residuals and releases"
+      record_type: "disposition and measurement ledger"
+      raw_fields: "lot, identity, net mass, custody or authorization, destination, dates, handling links, measured release species and compartment if present; flux and paste actual supplier grade and solvent mass fraction, separate issue/return, net waste, verified retained/removed quantities, compatible gas-flow/period, covered unit count and capture boundaries"
+      collection_method: "Check segregated weights or measured substance releases against direct records and match off-site shipments to receiver documentation."
+      unit: "kg by material or substance"
+      frequency: "each movement or measured period"
+      temporal_coverage: "all eligible cohort activities and their documented residual interfaces"
+      site_scope: "workshop, recipient custody and named waste receiver"
+      aggregation_rule: "sum by actual outgoing material or elementary identity, without adding internal recirculation"
+      quality_evidence: "inspection and waste receipts, authorization, metering or justified quality limitation"
+  calculation_rules:
+    - id: calc_first_count
+      applies_to: "reference flow denominator"
+      rule: "N is the count of unique eligible units in the closed cohort for which actual physical return and first positive owner acceptance both exist. Require N greater than zero."
+      inputs:
+        - "Qualifying order and unit or audited lot key"
+        - "physical return"
+        - "first owner acceptance"
+      output: "accepted assembly service count in item"
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - honor-prospectus-2020
+    - id: calc_exchange
+      applies_to: "inventory and custody per unit"
+      rule: "For each exchange i divide total attributable quantity A_i by N once. Keep source units. Convert kWh to MJ only where required using factor 3.6. A missing value remains unknown."
+      inputs:
+        - "disjoint attributable observations"
+        - "matched N and original units"
+      output: "one amount per reference flow for each physical exchange"
+      source_ids:
+        - eu-ilcd-general-lca
+    - id: calc_component_balance
+      applies_to: "charged and returned pieces and masses"
+      rule: "Reconcile each original receipt or stock issue to installed mass, return to owner or unused stock, authorized discard, documented release where applicable, or closing held stock. Identify residual difference against measurement uncertainty. Include separately identified pre-existing eligible carryover where the cohort opens with it. Deduplicate internal moves and replacements."
+      inputs:
+        - "lot issues"
+        - "observed complete articles by status"
+        - "unused returns"
+        - "failed articles"
+        - "waste and held stock"
+      output: "component and article balance with disclosed difference"
+      source_ids:
+        - honor-prospectus-2020
+        - eu-ilcd-general-lca
+    - id: reconcile_flux_residue_and_air
+      applies_to: "ethanol_soldering_flux; spent_ethanol_flux; discarded_sac305_paste; ethanol_to_air"
+      rule: "Link actual in-house batches and documented board readiness. From recognized supplier composition and weighed issue and returns, reconcile net ethanol entering the process against verified retained mass, separate residue and capture/destroyed mass. Use representative measured outdoor emitted mass or a validated closed constituent balance including both the post-control duct and supported fugitive pathways. A measured mass concentration requires matched gas volume and interval. Do not equate unexplained residual or stock difference to ethanol release. Keep purchased populated board burdens outside in-house operations, without duplicating its embedded paste, flux or wastes. Pass reconciled raw amounts to the common normalization."
+      inputs:
+        - cp_parts_stock
+        - cp_residuals
+        - calc_first_count
+      output: "raw attributable kg with distinct fate basis"
+      source_ids:
+        - epa-power-supply-assessment
+        - sdapcd-soldering-operations
+        - alpha-sac305-disposal
+  data_quality_requirements:
+    - id: dq_contract
+      applies_to: "service eligibility"
+      requirement: "Substantiate a real paid manufacturing order on customer-owned principal physical inputs through the accepted owner return. Resolve the accepted completion and exact workshop scope from dated same-order records."
+      evidence: "contract and invoice or settlement, title and stocks, approved job and both gate records"
+    - id: dq_population
+      applies_to: "reference and exchanges"
+      requirement: "Use one compatible site and configuration, preserving revision and incoming board readiness. Account for each unit and all consumed resources within the same closed cohort, including attributable failed starts and corrections. State unmapped records, time gaps and effects."
+      evidence: "cohort reconciliation, job revisions, first acceptance record, rejected-unit and stock logs"
+    - id: dq_meter_material
+      applies_to: "energy and materials"
+      requirement: "Validate meter and scale basis and quantify data coverage, overlaps, estimated shares and material discrepancies. Label measured, calculated, explicitly absent and missing separately."
+      evidence: "source meter intervals, calibration or cross-check, supplier or tared data, allocation and uncertainty record"
+validation_rules:
+  - rule_id: validation_identity
+    applies_to: "service and declared unit"
+    rule: "Reject an order without evidence of an identifiable fee, owner consignment of the principal board, required electronic parts and enclosure, and continuous owner title through the returned goods. Verify that the accepted article is a complete external regulated AC/DC adapter. An inspection record alone cannot establish eligibility."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - unsd-isic4-other-electrical
+      - honor-prospectus-2020
+  - rule_id: validation_gate
+    applies_to: "accepted_adapter_assembly; completed_adapter_return"
+    rule: "Join actual physical return and first positive owner acceptance to the same identified complete unit. Validate unique eligible keys and positive N. Reject any held, failed or duplicate unit counted as output. Report acceptance and physical return separately when they occur on different dates."
+    source_ids:
+      - honor-prospectus-2020
+      - eu-ilcd-general-lca
+  - rule_id: validation_balance
+    applies_to: "electricity and physical outputs"
+    rule: "Reconcile normalized exchanges to source units, activity intervals and the same denominator. Verify returns and waste as mutually exclusive terminal dispositions, and balance the case, board and complete article ledger within a disclosed measurement uncertainty. Record gaps and skip claims of completeness when evidence is missing."
+    source_ids:
+      - eu-ilcd-general-lca
+  - rule_id: validation_scope
+    applies_to: "consumption of dataset"
+    rule: "Check that component upstream chains, separate transport, owner verification and waste treatment are each represented only once in the combined product model. Mark unresolved native identity or quantity evidence before consumption. Report site and time representativeness and any excluded environment compartments."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - eu-ilcd-general-lca
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Link one eligible provider assembly service and matched material custody interfaces to a representative owner product inventory."
+  allowed_use: "Gate-to-gate modelling of documented same-route workshops and comparable adapter configurations after checking material readiness, acceptance scope and energy attribution."
+  excluded_use: "Full cradle-to-gate adapter supply without connecting owner inputs, whole-device production, downstream use, product compliance or performance claims, and all other services under the subclass."
+  required_metadata: "Site and period, model and board state, buyer ownership and fee, declared process and gate, first acceptance count, part and output custody basis, shared utility driver, treatment and gaps."
+  required_quality_disclosure: "Reporting cohort and records, unverified native IDs, unmeasured exchanges, measured and modelled shares, stock and dispositions reconciliation, missing coverage and reassessment limits."
+  update_trigger: "Change in principal ownership, board receipt state, release configuration, assembly location, attributed tests, rejection and residual fate, major material or utility modelling change, or incompatible handback basis."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, printed pp. 473 and 482](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 title, processing fee, activity alignment and service subclass."
+  - id: "unsd-isic4-other-electrical"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev.4 2790](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2790)"
+    used_for: "Activity classification of a finished regulated solid-state AC/DC supply and separation from component-type converters."
+  - id: "unsd-isic4-distribution"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev.4 2710](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2710)"
+    used_for: "Exclusion of solid-state converters from distribution, transformer and control apparatus manufacture."
+  - id: "unsd-cpc3-static-converters"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 subclass 46122](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/46122)"
+    used_for: "Static converter as a goods description, distinct from the processing service."
+  - id: "honor-prospectus-2020"
+    type: "literature"
+    reference: "[Shenzhen Honor Electronic 2020 prospectus, section 6, printed pp. 1-1-91–93, 1-1-97–100, 1-1-108–111](https://static.cninfo.com.cn/finalpage/2020-08-03/1208116497.PDF)"
+    used_for: "Actual customer issue of printed boards, electronic components and structural parts, fee and finished adapter assembly distinguished from board-only batches, stock accounting, inspection and acceptance."
+  - id: "eu-ilcd-general-lca"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, General guide for life cycle assessment, detailed guidance, 2010](https://op.europa.eu/en/publication-detail/-/publication/325e9630-8447-4b96-b668-5291d913898e)"
+    used_for: "Foreground boundaries, cut-off, unit process accounting, allocation and documented representativeness."
+  - id: "epa-power-supply-assessment"
+    type: "official_guidance"
+    reference: "[U.S. EPA EPA/600/S-95/025](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003VL4.TXT), Manufacturing Process and Table 1"
+    used_for: "Actual observed ethanol-based flux and waste transfers in a power-supply plant. Apply only to matched in-house stages."
+  - id: "alpha-sac305-disposal"
+    type: "literature"
+    reference: "MacDermid Alpha, ALPHA OM355 SAC305 SDS §13 and solder paste recycling. https://www.macdermidalpha.com/sites/default/files/sds_pdfs/NA/248334_ALPHA%20ASSEMBLY%20SDS%20GHS%20UN_ENGLISH%20%28US%29.PDF#page=9; https://www.macdermidalpha.com/products/circuit-board-assembly/solder-recycling"
+    used_for: "Supports separately managed verified SAC305 surplus, with actual licensed receiving route verified independently."
+  - id: "sdapcd-soldering-operations"
+    type: "official_guidance"
+    reference: "[San Diego County APCD, Soldering Operations](https://www.sdapcd.org/content/dam/sdapcd/documents/permits/emissions-calculation/soldering/APCD-Soldering-Operations.pdf#page=1), pp. 1–2"
+    used_for: "Constituent balance and bounded applicability; evidence must distinguish capture and removal."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6a3689416390cde0f29ec3c51e7d617f22148352eff2e100127646e50978eae0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7665"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7665
+          line: 59
+          column: 1
+        end:
+          offset: 11228
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The contractor receives the separately identified customer-owned printed circuit board, remaining required electronic parts and matching enclosure under the same order. Record the board as bare, partially populated or ready for final integration, and retain part revisions and custody records. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | A complete external regulated AC/DC power adapter is first assembled on customer-owned principal physical inputs for a processing fee. Board-only work and own-account manufacture have different declared outputs. |\n| recursive_input_rule | Keep internal moves, intermediate adapters, rejected units sent back for correction, and returned rework in one traced cohort. Carry already counted activities once. A distinct previous manufacturing step enters only through its actual upstream interface. |\n| upstream_dataset_requirement | Retain the quantity, identity and provenance of the owner-provided board, separately issued electronics and enclosure as physical interfaces. The owner's full article model links each original upstream chain once. The service inventory links attributable provider supplies, workshop electricity and residual treatment once. Avoid bringing the finished power adapter as an input to its own first manufacture. |\n| disclosure | State who provided and owned each principal part, what condition the board entered in, which site did each operation, whether inspection happened before or after physical return, what burdens are covered, and how any material data gaps affect the inventory. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_custody | adapter_contract_assembly | Begin at receipt of the consigned parts. Include actual receipt checks, staging, in-shop movements, actual circuit-board assembly or integration and enclosure assembly, attributable extraction or local support, workshop inspection, corrective work and packaging needed for handback. Keep the manufacture of the enclosure and any already completed board work outside the foreground gate. When board assembly is in the same eligible contractor order, include that actual work once. A board-only order remains outside the route. | unsd-cpc3-notes-2025; honor-prospectus-2020; eu-ilcd-general-lca |\n| boundary_first_acceptance | accepted_adapter_assembly; completed_adapter_return | Require physical return of the complete new adapter and the first affirmative acceptance against the same order. Date the service to the later of these records. When the owner inspects at its own receiving site, use the result to determine the service count. Record separate transport and independent receiving laboratory activity in the owner's model. Include only actual provider release checks and any expressly contracted and attributable checks in the service inventory, with an identified location and no duplication. | unsd-cpc3-notes-2025; honor-prospectus-2020; eu-ilcd-general-lca |\n| boundary_disposition | owner materials, rework and residuals | Record usable return, rejected article returned in custody, authorized waste transfer and stock held at close as distinct outcomes. Record each observed elementary release separately by species and receiving compartment. Use a treatment link for waste transferred to a receiver. Record an evidence-backed absence or an explicit missing-data decision. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 311
+              line: 9
+              column: 53
+          text: "# Contract assembly of external AC/DC power adapters"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7665
+              line: 59
+              column: 1
+            end:
+              offset: 7686
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27248"
+      family: "allocation"
+      span:
+        start:
+          offset: 27248
+          line: 371
+          column: 1
+        end:
+          offset: 28819
+          line: 379
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_cohort | assembly burdens and losses | Trace attributable activities to their original eligible unit or lot, including rejects, replacements, retesting and cancelled starts with incurred work. Group closed jobs only for compatible same-site and same-model assembly routes. Carry actual records from open jobs into their eventual cohort once. A closed cohort with zero acceptances is disclosed separately and has no per-item result. | eu-ilcd-general-lca |\n| allocation_shared | workshop electricity and common support | Subdivide with measured equipment intervals where practicable. For shared variable loads use observed equipment energy or logged time with measured load by operating state. Assign shared base loads with an evidenced physical driver over the same interval and reconcile the eligible share plus other work and unallocated amounts to the source meter. Use sensitivity analysis for a material driver assumption. | eu-ilcd-general-lca |\n| allocation_transfer | consigned inputs, returned articles and waste | Keep customer custody receipts and returns traceable to the declared service and its owner. They add no second service or co-product allocation. Attribute authorized waste and actual treatment without automatic recycling credit. Separately document an evidenced marketable co-product and apply the consuming study's disclosed multifunctionality method only where it exists. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 311
+              line: 9
+              column: 53
+          text: "# Contract assembly of external AC/DC power adapters"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27248
+              line: 371
+              column: 1
+            end:
+              offset: 27288
+              line: 371
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36702"
+      family: "validation"
+      span:
+        start:
+          offset: 36702
+          line: 407
+          column: 1
+        end:
+          offset: 38497
+          line: 416
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_identity | service and declared unit | Reject an order without evidence of an identifiable fee, owner consignment of the principal board, required electronic parts and enclosure, and continuous owner title through the returned goods. Verify that the accepted article is a complete external regulated AC/DC adapter. An inspection record alone cannot establish eligibility. | unsd-cpc3-notes-2025; unsd-isic4-other-electrical; honor-prospectus-2020 |\n| validation_gate | accepted_adapter_assembly; completed_adapter_return | Join actual physical return and first positive owner acceptance to the same identified complete unit. Validate unique eligible keys and positive N. Reject any held, failed or duplicate unit counted as output. Report acceptance and physical return separately when they occur on different dates. | honor-prospectus-2020; eu-ilcd-general-lca |\n| validation_balance | electricity and physical outputs | Reconcile normalized exchanges to source units, activity intervals and the same denominator. Verify returns and waste as mutually exclusive terminal dispositions, and balance the case, board and complete article ledger within a disclosed measurement uncertainty. Record gaps and skip claims of completeness when evidence is missing. | eu-ilcd-general-lca |\n| validation_scope | consumption of dataset | Check that component upstream chains, separate transport, owner verification and waste treatment are each represented only once in the combined product model. Mark unresolved native identity or quantity evidence before consumption. Report site and time representativeness and any excluded environment compartments. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 311
+              line: 9
+              column: 53
+          text: "# Contract assembly of external AC/DC power adapters"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36702
+              line: 407
+              column: 1
+            end:
+              offset: 36724
+              line: 407
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 9444
+          line: 74
+          column: 1
+        end:
+          offset: 10087
+          line: 74
+          column: 644
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_first_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 10088
+          line: 75
+          column: 1
+        end:
+          offset: 10764
+          line: 75
+          column: 677
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 10765
+          line: 76
+          column: 1
+        end:
+          offset: 11226
+          line: 76
+          column: 462
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_27248"
+      source_span:
+        start:
+          offset: 27361
+          line: 375
+          column: 1
+        end:
+          offset: 27829
+          line: 375
+          column: 469
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_27248"
+      source_span:
+        start:
+          offset: 27830
+          line: 376
+          column: 1
+        end:
+          offset: 28325
+          line: 376
+          column: 496
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_27248"
+      source_span:
+        start:
+          offset: 28326
+          line: 377
+          column: 1
+        end:
+          offset: 28817
+          line: 377
+          column: 492
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_36702"
+      source_span:
+        start:
+          offset: 36797
+          line: 411
+          column: 1
+        end:
+          offset: 37258
+          line: 411
+          column: 462
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_36702"
+      source_span:
+        start:
+          offset: 37259
+          line: 412
+          column: 1
+        end:
+          offset: 37673
+          line: 412
+          column: 415
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_36702"
+      source_span:
+        start:
+          offset: 37674
+          line: 413
+          column: 1
+        end:
+          offset: 38088
+          line: 413
+          column: 415
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_36702"
+      source_span:
+        start:
+          offset: 38089
+          line: 414
+          column: 1
+        end:
+          offset: 38495
+          line: 414
+          column: 407
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 7665
+          line: 59
+          column: 1
+        end:
+          offset: 7686
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 7714
+          line: 63
+          column: 1
+        end:
+          offset: 9371
+          line: 70
+          column: 275
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27248"
+      source_span:
+        start:
+          offset: 27248
+          line: 371
+          column: 1
+        end:
+          offset: 27288
+          line: 371
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36702"
+      source_span:
+        start:
+          offset: 36702
+          line: 407
+          column: 1
+        end:
+          offset: 36724
+          line: 407
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6a3689416390cde0f29ec3c51e7d617f22148352eff2e100127646e50978eae0"
+  generated_content_sha256: "sha256:0c8bd03f1c9f7498fd48066eda0887b7c32be336521476a8d2dfc02437187155"

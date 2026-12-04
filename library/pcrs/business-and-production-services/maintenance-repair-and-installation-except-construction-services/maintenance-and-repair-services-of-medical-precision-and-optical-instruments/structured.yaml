@@ -1,10 +1,1024 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87154"
-  title: "Maintenance and repair services of medical, precision and optical instruments"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-medical-precision-and-optical-instruments"
+  classification_refs: "CPC 3.0 87154 (narrower)"
+  covered_products: "Completed paid fault repair of an identified standing medical platform scale with authorized post-repair metrology verification and accepted return of the same unit"
+  excluded_products: "Stand-alone verification, household or commercial scales, other medical scale formats, maintenance alone, on-site work, unpaid warranty work, diagnosis-only jobs, rejected jobs, substitutions, upgrades and new manufacture"
+  representative_product: "One completed paid workshop repair of a customer-retained seca 877 standing medical flat platform scale"
+  production_route: "Authorized work order → provider-arranged road parcel pickup and workshop intake → bench fault correction and cleaning → documented authorized verification → road parcel return and acceptance of the same unit"
+  market_state: "Accepted paid repair service. The returned scale remains customer property."
+functional_unit:
+  what: "Restore the documented function of one customer-owned standing medical platform scale by qualifying workshop fault repair"
+  how_much: "One completed and accepted paid repair service for one identified scale"
+  how_well: "Match model and serial or controlled asset key at intake and return. Require completed fault-correction and functional outcome records, acceptable post-repair metrology verification status documented by the authorized party, repair fee evidence and accepted handback."
+  how_long_or_cycle: "One linked job cycle from provider-arranged pickup to accepted handback of the same scale, including same-fault reopenings attributable to the original job and associated waste custody to the first documented transfer. Declare the observation period and closure rule."
+  reference_flow_link: "accepted_scale_repair"
+system_boundary:
+  rules:
+    - rule_id: custody_gate
+      applies_to: "scale_repair"
+      rule: "Include the covered inbound road collection, receipting, inspection and fault correction, attributable cleaning and site energy, post-repair verification, packaging, return and customer acceptance. Include any evidenced outsourced verification within the repair order. Match the same asset across all custody events."
+      source_ids:
+        - seca-nl-repair
+        - seca-de-service-form
+        - key-health-scales
+    - rule_id: scope_separation
+      applies_to: "scale_repair"
+      rule: "Treat prior manufacture and operation of the scale, clinical use, a loaner service, capital equipment, independent testing and unrelated work as outside this operational profile. In a bundled order isolate the actual covered service using job and invoice records. Disclose the scope of each separated activity."
+      source_ids:
+        - unsd-cpc3-87154
+        - unsd-cpc3-83449
+        - seca-us-service
+    - rule_id: failure_closure
+      applies_to: "scale_repair"
+      rule: "Keep failed initial verification, reopened same-fault jobs, extra parts and repeat transport on the eventual accepted job. Track permanently rejected, uneconomic or unresolved jobs separately with their activity and disposition. A later documented new fault qualifies as a new service only if it has its own qualifying start and acceptance."
+      source_ids:
+        - seca-de-service-form
+        - marsden-medical-warranty
+    - rule_id: residual_custody
+      applies_to: "scale_repair"
+      rule: "Record each removed component, cleaning residue and packaging fraction by actual disposition. Include attributable onsite collection and storage to first documented transfer, including when transfer follows scale handback. Use linked carrier and treatment processes for subsequent routing. Record supplier returns and reusable packaging as traceable custody movements."
+      source_ids: []
+    - rule_id: actual_exchanges
+      applies_to: "scale_repair"
+      rule: "Add separate rows for each actual material, waste stream, utility or direct release within the boundary. A documented absence supports zero or non-applicability. Unknown quantity or destination remains a gap. Fuel and emissions already represented by a linked carrier or treatment process are counted there once."
+      source_ids: []
+boundary_abstraction:
+  declared_starting_condition: "Faulted customer-owned standing medical platform scale in its identifiable in-service configuration, accepted for a paid repair and taken into custody at provider-arranged pickup"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Actual workshop fault repair of standing medical platform scales with integral authorized post-repair verification and accepted same-unit return"
+  recursive_input_rule: "Keep the customer asset as a custody transfer and record its received configuration, without recursive production modelling. Assign each subcontracted stage to a documented provider process or direct foreground inventory for the same stage once."
+  upstream_dataset_requirement: "Link actual electricity supply, cleaning supplies, spare parts, packaging and parcel transport to compatible providers. Link evidenced downstream waste carriage and treatment beyond the first receiving gate. Disclose missing links."
+  disclosure: "Declare custody gate, receiving and verification sites, authorization evidence type, inbound and outbound routes, shared-burden drivers, failed-job dispositions, exclusions, waste destinations and unquantified flows."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed workshop repair of one standing medical platform scale"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "scale model"
+    - "intended use and configuration"
+    - "pseudonymized asset key and root work order"
+    - "workshop and observation period"
+    - "fault and performed repair category"
+    - authority
+    - "status and evidence identifier for post-repair verification"
+    - "first pickup and accepted return dates"
+    - "fee record"
+    - "included route and repeat attempts"
+    - "excluded services and failed-job handling"
+    - parts
+    - energy
+    - "waste and data coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_repairs
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique accepted asset-and-root-job pair once. Same-job retests, transport repeats and corrective returns add activity to the same pair. This count is the denominator of attributable foreground activity."
+  - id: bench_energy_basis
+    applies_to: "bench_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Reconcile directly metered and shared electricity within the same meter interval. Convert recorded MJ to kWh by dividing by 3.6. Elapsed time supports attribution only when it comes with a measured load or a validated meter share."
+  - id: shipment_mass_distance
+    applies_to: "inbound_road_parcel, outbound_road_parcel"
+    required_property_ref:
+      name: "Mass-distance"
+      uuid: ""
+    required_unit: "tkm"
+    rule: "Use the attributed gross consignment mass in tonnes and the evidenced road distance in km by leg. Include actual packaging mass for the transported load. Preserve the provider unit and apply an evidenced conversion where necessary."
+process_map:
+  - id: scale_repair
+    name: "Standing medical platform scale workshop repair and accepted return"
+    inclusion: "required"
+    inclusion_condition: "One matched paid order with documented fault repair, authorized verification and accepted return of the same scale"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: scale_repair
+    label: "Standing medical platform scale workshop repair and accepted return"
+    inputs:
+      product:
+        - row_id: inbound_road_parcel
+          role: "Inbound road parcel service"
+          name: "Inbound road parcel freight transport"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "Record the carrier service for collecting the packed customer scale and bringing it to the covered workshop."
+          amount:
+            expression: "Sum the allocated gross consignment tonnes multiplied by evidenced road kilometres for the inbound leg. Split routed segments and keep the carrier dataset basis consistent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - seca-nl-repair
+                - seca-de-service-form
+            ranges: []
+        - row_id: bench_electricity
+          role: "Bench and verification electricity"
+          name: "Low-voltage electricity delivered to the repair facility"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Electricity operates the repair bench and the attributable verification equipment at the included sites."
+          amount:
+            expression: "Sum metered bench and test electricity including repair, rework and allocable bench idle energy. Keep utility supply geography and shared loads traceable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: replacement_load_cell
+          role: "Replacement load cell"
+          name: "Strain-gauge load cell for the declared scale configuration"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "A directly equivalent load cell can restore a localized weighing fault while keeping the same asset and configuration."
+          amount:
+            expression: "Count itemized installed replacement load cells and any issued cells consumed on same-job rework. Separate factory returns and other component types."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - seca-nl-repair
+            ranges: []
+        - row_id: replacement_alkaline_cell
+          role: "Replacement alkaline battery"
+          name: "AA alkaline primary cell"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use an AA alkaline cell row only for that battery type supplied as a repair or test consumable by the provider."
+          amount:
+            expression: "Include only when the job issues and consumes this exact battery type. Classify other actual battery types separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - seca-877
+            ranges: []
+        - row_id: ipa_cleaner
+          role: "Cleaning liquid"
+          name: "Aqueous propan-2-ol solution at 70% by volume"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this formulation only if the site records identify the actual 70% by volume propan-2-ol solution. The input is mass of the whole solution. Record the supplier lot and the concentration basis used for any separate propan-2-ol calculation."
+          amount:
+            expression: "Actual attributable net dispensed solution mass divided by N. Verify the batch and formulation and preserve the original reading. If measured by volume, use the documented density of that solution at compatible conditions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: clean_polyester_wipe
+          role: "Clean wipe"
+          name: "Single-use nonwoven polyester wipe"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Account for the wipe substrate used with evidenced cleaning at intake, bench or return preparation."
+          amount:
+            expression: "Count clean wipes of this composition actually expended, including attributable intake or return cleaning."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: corrugated_box
+          role: "Corrugated shipping box"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual newly consumed boxes or evidenced reuse share attributable to this service. Check the inbound and return provider scope before adding box manufacture or packaging service separately. Keep evidenced recirculated or returned boxes in their actual custody record."
+          amount:
+            expression: "Use packaging mass attributable to actual route use, with pack mass and evidenced uses for reused boxes. Keep other packaging components separate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: outbound_road_parcel
+          role: "Return road parcel service"
+          name: "Outbound road parcel freight transport"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "Record authorized parcel transport back to the customer as a separate leg from inbound transport."
+          amount:
+            expression: "Use the evidenced outbound route and allocated gross return consignment mass. Include repeated return legs attributable to the same job and deduplicate any legs in a contracted provider dataset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - seca-nl-repair
+                - seca-de-service-form
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_scale_repair
+          role: "Accepted repair service"
+          name: "Completed workshop repair of one standing medical platform scale"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The service output is the paid repair completed and accepted for one returned scale. Count one only after matched custody, performed fault repair, authorized post-repair metrology verification, confirmed repair payment and accepted return are evidenced."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - seca-nl-repair
+                - seca-de-service-form
+            ranges: []
+      waste:
+        - row_id: discarded_load_cell
+          role: "Discarded load cell"
+          name: "Discarded strain-gauge load cell from the declared configuration"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Coded component removal and receiving evidence establish whether the load cell becomes a waste flow."
+          amount:
+            expression: "Use net mass actually transferred to a waste receiver. Distinguish supplier returns, retained repair stock and unresolved custody."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: discarded_alkaline_cell
+          role: "Discarded alkaline battery"
+          name: "Discarded AA alkaline primary cell"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account for spent alkaline batteries transferred to the documented receiving stream."
+          amount:
+            expression: "Use net mass handed to the evidenced collection stream. Add a distinct row if a different chemistry occurs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: used_polyester_wipe
+          role: "Used cleaning wipe"
+          name: "Discarded nonwoven polyester wipe with propan-2-ol solution residues"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actually transferred contaminated wipe stream in its as-received condition. Quantify any propan-2-ol retained on the wipe independently of this total wet mass when using a solvent balance. Document receiver and tare."
+          amount:
+            expression: "Record the net mass actually transferred in the separately identified stream. Record the receiving route and exclude wipes sent through another documented pathway from this row."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: discarded_corrugated_box
+          role: "Discarded corrugated box"
+          name: "Discarded corrugated fibreboard shipping box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate corrugated fibreboard discarded inside the service boundary from other packaging."
+          amount:
+            expression: "Count net packaging discarded within the gate. Packaging retained in reuse or handed back as packaging is recorded by custody disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: ipa_to_air
+          role: "Propan-2-ol release to air"
+          name: "Propan-2-ol emission to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this elementary flow only for attributable propan-2-ol released to environmental air within the covered work and residue-handling boundary. Count the same time window and receiving path once."
+          amount:
+            expression: "Supported attributable propan-2-ol mass released to air divided by N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+allocation_rules:
+  - rule_id: direct_before_shared
+    applies_to: "scale_repair"
+    rule: "Trace actual job-specific inputs and outputs first. Where a shared meter supplies several jobs, split the metered residual using interval-matched equipment run time weighted by measured draw, or an independently supported physical driver. Include all eligible jobs in that driver's denominator, including nonqualifying jobs sharing the resource. Reconcile the allocation to the source totals and disclose measured idle loads and their treatment."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: account_attempts
+    applies_to: "scale_repair"
+    rule: "Retain direct burdens for permanently unsuccessful work in a separate attempted-repair account. Report the count and burden of those attempts and open jobs alongside accepted jobs so the resulting dataset is interpreted as accepted-job performance. Share common loads between accepted and other work with the same causal driver. Disclose the treatment of failed jobs and separately report any portfolio comparison across all attempts."
+    source_ids: []
+  - rule_id: residual_no_credit
+    applies_to: "scale_repair"
+    rule: "The service has one reference output. Keep removed components, supplier returns and reusable packs in their evidenced physical fates. Report any sale or external recovery separately from the repair inventory. Do not deduct scrap value, assumed avoided new scale manufacture or disposal credits from measured foreground exchanges."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: routing_and_packaging
+    applies_to: "inbound_road_parcel, outbound_road_parcel, corrugated_box"
+    rule: "Prefer shipment-specific carrier activity. For consolidated movements, allocate by consistently recorded gross consignment mass or the evidenced carrier capacity driver and reconcile the manifest. Allocate reused packaging burden over evidenced uses and disclose the count and loss handling."
+    source_ids:
+      - seca-nl-repair
+      - seca-de-service-form
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "scale_repair"
+      flow_role: "Reference count and custody"
+      record_type: "Job ledger and financial reconciliation"
+      raw_fields: "Root work order, model and intended use, serial or asset token, incoming condition and fault, repair action and functional result, custody events, authorized verification status and record ID, return acceptance, fee evidence, linked visits and terminal outcome"
+      collection_method: "Cross-match work order, intake scan, verification record, return confirmation and settled invoice, receipt or equivalent reconciled evidence of payment of the repair fee. Use de-identified asset and job keys in the shared evidence."
+      unit: "item"
+      frequency: "Per pickup, attempt, verification, handoff and closure"
+      temporal_coverage: "Follow the accepted cohort through closure and include its recorded activity outside the reporting window. Reconcile open, failed and excluded jobs."
+      site_scope: "Named authorized workshop, verification provider, origin and return gates"
+      aggregation_rule: "Count each terminal accepted asset-and-root-job pair once and include earlier same-fault attempts under that key. Separate other dispositions."
+      quality_evidence: "Matched custody, signed or equivalent acceptance, repair fee line and evidence of payment, authorized verification record and linkage log"
+    - protocol_id: cp_energy
+      process_id: "scale_repair"
+      flow_role: "Bench and facility energy"
+      record_type: "Submeter and equipment activity ledger"
+      raw_fields: "Meter and interval ID, kWh or MJ, equipment channel, job and site, timestamps, weighted driver and idle load"
+      collection_method: "Match meter readings to the job-activity log. Separate directly measured job loads and reconcile any shared allocation to the same meter interval."
+      unit: "kWh"
+      frequency: "Per job event and meter interval"
+      temporal_coverage: "All linked events for the same cohort and all jobs served by the shared meter interval"
+      site_scope: "Workshop and any included verification site"
+      aggregation_rule: "Add direct plus allocated eligible kWh. Retain the control total and unknown share."
+      quality_evidence: "Meter record, draw evidence, activity schedule and interval reconciliation"
+    - protocol_id: cp_materials
+      process_id: "scale_repair"
+      flow_role: "Spare parts, cleaning and packaging"
+      record_type: "Job issue, stock and mass ledger"
+      raw_fields: "Asset and root job keys, stock code, supplier and formulation, installed or consumed count and package tare, net measured mass, disposition and reuse exposure"
+      collection_method: "Match stock issue and return against actual installation or consumption. Use traceable weights or actual batch data for mass. Record reusable packaging cycles and resolve unknown composition. For cleaners retain batch or formulation identifier, original amount and unit, concentration convention and matching density and reference temperature where needed. Separate opened stocks, unused returns and the net issue into the cleaning boundary. Match packaging stock and reuse to the provider's actual coverage."
+      unit: "item or kg by exchange"
+      frequency: "At each issue, install, removal, cleaning, pack or stock return"
+      temporal_coverage: "Initial and repeat events through terminal closure"
+      site_scope: "Workshop and provider packing points"
+      aggregation_rule: "Sum actual consumption by exchange for job, including attributable rework and evidenced reuse share. Reconcile unused returns."
+      quality_evidence: "Supplier part record, formulation record, issue and return records, weighing record and pack cycle log"
+    - protocol_id: cp_transport
+      process_id: "scale_repair"
+      flow_role: "Collection and return"
+      record_type: "Carrier leg and handoff ledger"
+      raw_fields: "Leg ID, root job, gross shipment mass, mode, route length, billed basis, co-load driver, custody timestamps and transport dataset scope"
+      collection_method: "Join waybill, scale weight with packaging and carrier leg records. Use an evidenced road distance for each included leg and identify subcontracted transport already represented."
+      unit: "tkm"
+      frequency: "Each pickup, transfer and outbound return"
+      temporal_coverage: "Every included leg for the matched cohort, including repeats"
+      site_scope: "Origin, workshop, verification site if used and return point"
+      aggregation_rule: "Sum attributed tonne-kilometres by actual direction and counted leg, using the same source boundary for allocation."
+      quality_evidence: "Waybill, carrier route evidence, load reconciliation and paired handoff"
+    - protocol_id: cp_residuals
+      process_id: "scale_repair"
+      flow_role: "Residuals and direct releases"
+      record_type: "Removal, waste and release ledger"
+      raw_fields: "Root job, material and destination, net mass, storage transfer date, waste acceptance record, measured or balanced cleaner release and retained fractions"
+      collection_method: "Join part removal, weighing and receiver records across the custody interval. Check storage changes, supplier returns and evidence for directly emitted solvent, keeping an unresolved fate visible. For propan-2-ol retain identity, kg of the constituent in each disjoint stock or fate and the receiving path, plus measurement basis and uncertainty. Use separately evidenced residual fraction or constituent mass on wipes, retained in waste liquor, recovered or otherwise transferred. Keep confirmed wet wipe net mass as the waste exchange."
+      unit: "kg by exchange"
+      frequency: "Per removal, waste transfer and release monitoring interval"
+      temporal_coverage: "Through first evidenced transfer of each attributable waste, including transfers after handback"
+      site_scope: "Workshop, linked verification site and first receiver"
+      aggregation_rule: "Sum by atomic stream. Match known mass and count across jobs or documented pooled waste while maintaining fate distinctions."
+      quality_evidence: "Weigh tickets, receiver record, stock and custody reconciliation, measurement or solvent balance with uncertainty"
+  calculation_rules:
+    - id: accepted_count
+      applies_to: "accepted_scale_repair"
+      rule: "N = number of distinct matched asset-and-root-job pairs with actual paid repair, qualifying documented verification and accepted same-unit handback. Stop when N is zero."
+      inputs:
+        - cp_order
+      output: "N accepted service items"
+      source_ids:
+        - seca-nl-repair
+        - seca-de-service-form
+    - id: attributable_quantity
+      applies_to: "scale_repair"
+      rule: "For each exchange sum linked quantities over the accepted cohort, including same-job repeat work, plus allocated shared quantities. Divide by N in the exchange's own unit. Cohort by accepted close date, preserving earlier linked activity."
+      inputs:
+        - cp_order
+        - cp_energy
+        - cp_materials
+        - cp_transport
+        - cp_residuals
+      output: "Quantity per reference flow for each exchange"
+      source_ids:
+        - ghgp-product-allocation
+    - id: energy_share
+      applies_to: "bench_electricity"
+      rule: "Interval job electricity equals direct measured job kWh plus the allocable unassigned interval kWh multiplied by the job's driver share among all interval recipients. Reconcile assigned and explicitly outside-scope or unknown loads to the observed total."
+      inputs:
+        - cp_energy
+        - cp_order
+      output: "Attributable bench kWh by job"
+      source_ids:
+        - ghgp-product-allocation
+    - id: road_leg_work
+      applies_to: "inbound_road_parcel, outbound_road_parcel"
+      rule: "Sum the matched gross mass in tonnes times road route length in km over included legs, applying evidenced shared-movement allocation only once. Retain measured or estimated route coverage separately."
+      inputs:
+        - cp_transport
+        - cp_order
+      output: "Attributable inbound and outbound tkm by job"
+      source_ids:
+        - seca-nl-repair
+        - seca-de-service-form
+    - id: calculate_ipa_release
+      applies_to: "ipa_to_air"
+      rule: "Use a representative released mass measurement when available. Otherwise close a matched job and time boundary in kg of propan-2-ol. Convert solution mass to constituent mass using the verified mass fraction. Where only volume fraction is known, use M_IPA = V_solution × phi_v × rho_IPA, with V_solution the verified solution volume, phi_v the documented volume fraction and rho_IPA the density of neat propan-2-ol at the compatible reference conditions, in kg/L when solution volume is measured in L. Derive V_solution from measured solution mass divided by the actual solution density when needed. A 70% volume fraction does not establish a 70% mass fraction. Add attributable opening constituent stock and gross inputs, then subtract ending constituent stock, unused returns and evidenced non-air transfers on disjoint bases. Resolve constituent retained on wipes, waste liquor, recovery, and any other verified fate. A residual represents an air release only when the relevant fates and receiving air path are substantiated at the stated uncertainty. Record unexplained differences, missing densities and unresolved fates as gaps. Keep overlap with monitored mass or linked waste treatment out of the foreground release amount."
+      inputs:
+        - cp_materials
+        - cp_residuals
+        - "actual concentration convention and densities"
+        - "verified same-constituent masses"
+        - "receiving boundary or monitoring"
+      output: "Attributable kg of propan-2-ol released to documented air compartment before division by N"
+      source_ids:
+        - epa-cleaning-solvent-balance
+        - ghgp-product-allocation
+    - id: attempt_control
+      applies_to: "scale_repair"
+      rule: "Reconcile eligible root orders into accepted, finally failed, excluded or unresolved open outcomes. Assign an event to one outcome and preserve the direct burdens of nonaccepted outcomes separately from the accepted cohort."
+      inputs:
+        - cp_order
+        - cp_energy
+        - cp_materials
+        - cp_transport
+        - cp_residuals
+      output: "Outcome bridge and separate direct burden totals"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_asset
+      applies_to: "cp_order"
+      requirement: "Match one asset token and configuration through all custody and repair events. Require authorization and final verification status from the responsible party and positive fee and accepted-return evidence."
+      evidence: "Intake and return matches, authorized report identifier, final disposition and fee record"
+    - id: dq_complete_cohort
+      applies_to: "scale_repair"
+      requirement: "Report accepted, failed, excluded and open orders for the reporting period. Include pre-period attempts associated with accepted jobs. Disclose unmatched records, missing stages and how unknown burdens affect interpretation."
+      evidence: "Opening and closing order bridge, event ledger and documented exception status"
+    - id: dq_measured_coverage
+      applies_to: "cp_energy, cp_materials, cp_transport, cp_residuals"
+      requirement: "Preserve units, provenance, measured or allocated basis, provider coverage and uncertainty by exchange. Treat unknown material quantities as unresolved rather than zero. No public site intensity range is available for this scope."
+      evidence: "Site meter and weighing records, interval allocation, carrier data and waste receipts"
+    - id: dq_privacy_scope
+      applies_to: "cp_order"
+      requirement: "Retain operational authorization and disposition metadata using job and asset tokens. Keep patient information and instrument readings outside the environmental inventory."
+      evidence: "Redacted evidence manifest, authorized job and verification record references"
+validation_rules:
+  - rule_id: validate_route
+    applies_to: "scale_repair"
+    rule: "Require product evidence of a qualifying standing medical platform scale and work evidence of paid fault repair. Disallow diagnosis-only, independent verification, substitute assets and jobs whose scope or type cannot be distinguished."
+    source_ids:
+      - unsd-cpc3-87154
+      - unsd-cpc3-83449
+      - seca-hospital-care
+  - rule_id: validate_one_output
+    applies_to: "accepted_scale_repair"
+    rule: "Require one reference product output with 1 item, a unique functional-unit reference row and compatible flow support. Reconcile model and asset tokens, verification authority and final status, accepted handback and fee. An invoice, quote, shipment or certificate alone cannot establish output."
+    source_ids:
+      - seca-nl-repair
+      - seca-de-service-form
+      - seca-us-service
+  - rule_id: validate_inventory_cohort
+    applies_to: "scale_repair"
+    rule: "Match each activity and transfer to the accepted cohort or a separately documented residual allocation. Verify that acceptance counts are positive, event and trip keys are unique, failed attempts and same-fault repeats are accounted for, and direct and allocated amounts close to the recorded totals."
+    source_ids: []
+  - rule_id: validate_actual_burdens
+    applies_to: "scale_repair"
+    rule: "Confirm named atomic exchanges, units, geographic and provider scope, applicable flow identities, transport leg coverage and residual fates. Record evidence for zeros. Identify missing material links or unknown fates as incomplete coverage."
+    source_ids: []
+  - rule_id: validate_ipa_and_packaging
+    applies_to: "Propan-2-ol basis and actual packaging coverage"
+    rule: "Verify the measured released mass or the constituent balance with matching concentration, density, phase, stock and residual records. Verify that wet wipe mass is distinct from its retained constituent and that any provider-covered packaging is counted once. Preserve uncertainty and never recast an unexplained difference as an observed release."
+    source_ids:
+      - epa-cleaning-solvent-balance
+      - seca-nl-repair
+      - ghgp-product-allocation
+  - rule_id: validate_method_limit
+    applies_to: "scale_repair"
+    rule: "Report actual validation observations and unresolved method evidence explicitly. A complete environmental inventory check cannot establish calibration, legal conformity, clinical suitability or approval of the instrument."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Foreground or secondary service input for an LCA repair scenario covering the same workshop and asset boundary"
+  allowed_use: "Accepted paid repair of the declared standing medical scale configuration and verification route, with matched service and transport coverage"
+  excluded_use: "New scale supply, repair of other equipment types, independent certification, clinical or metrological decisions, assumed replacement avoidance and population-wide repair averages"
+  required_metadata: "Reference qualifiers, jurisdiction and workshop, observation period and cohort closure, scope and custody gates, transport modes and aggregation, meter allocation, external providers and treatment links, exclusions and unresolved exchanges"
+  required_quality_disclosure: "Job counts by outcome, measured and allocated shares, data completeness by stage, uncertainty and limits, unresolved identities, destination and provider coverage, any separate capital scope"
+  update_trigger: "Changes to asset configuration, service or authorization route, reference acceptance, logistics, parts, cleaning, energy allocation, waste handling or material evidence"
+data_sources:
+  - id: "unsd-cpc3-87154"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC 3.0 Explanatory Notes, pp. 468–469](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=468)"
+    used_for: "Official inclusion of measuring instrument repair and narrower category reasoning"
+  - id: "unsd-cpc3-83449"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC 3.0 Explanatory Notes, p. 428](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=428)"
+    used_for: "Separate technical testing and analysis that leaves the object unchanged"
+  - id: "seca-877"
+    type: "handbook"
+    reference: "[seca 877 manufacturer product profile](https://www.seca.com/en_nl/products/all-products/product-details/seca877.html)"
+    used_for: "Standing flat platform configuration and battery-powered device identity"
+  - id: "seca-hospital-care"
+    type: "handbook"
+    reference: "[seca hospital care technical brochure, seca 877](https://www.seca.com/fileadmin/documents/Marketing_Material/HOSPITALCARE_4-pager_en-calibrated.pdf)"
+    used_for: "Manufacturer's intended medical standing weighing use"
+  - id: "seca-nl-repair"
+    type: "handbook"
+    reference: "[seca Netherlands repair service](https://www.seca.com/en_nl/support/technical-service/repair-service.html)"
+    used_for: "Paid pickup, actual repair, documented reinspection, cleaning and return route"
+  - id: "seca-de-service-form"
+    type: "handbook"
+    reference: "[seca service and pickup form, p. 1](https://www.seca.com/fileadmin/downloads/service/Reparatur/seca_Pick_up_Service_Formular_de.pdf)"
+    used_for: "Model and serial intake fields, flat scale repair fee, separate verification and return freight"
+  - id: "seca-us-service"
+    type: "handbook"
+    reference: "[seca US repair service information, p. 2](https://us.secashop.com/documents/en/seca_SUS_repair_service_information.pdf)"
+    used_for: "Separate service-center and transport route, flat service fee and requested calibration documentation"
+  - id: "key-health-scales"
+    type: "handbook"
+    reference: "[Key Health Solutions medical scale service and equipment list](https://www.keyhealth.uk/service-equipment/weighing-scales-and-height-measures)"
+    used_for: "Independent confirmation that 877 is in medical scale service coverage, with varying delivery and approved partner channels"
+  - id: "marsden-medical-warranty"
+    type: "handbook"
+    reference: "[Marsden medical scale warranty and service terms](https://www.marsden-weighing.co.uk/pages/warranty-policy)"
+    used_for: "Independent evidence that fee-quoted non-warranty repairs are distinguished from free covered workshop work and exchanges"
+  - id: "ghgp-product-allocation"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8–9](https://ghgprotocol.org/product-standard)"
+    used_for: "Site data quality, process subdivision and physical allocation principles used in the operational profile"
+  - id: "epa-cleaning-solvent-balance"
+    type: "method_factor"
+    reference: "[US EPA, Control Techniques Guidelines: Industrial Cleaning Solvents, EPA 453/R-06-001, Appendix C, Fig. C-1 and balance on printed p. C-3](https://www3.epa.gov/airquality/ctg_act/200609_voc_epa453_r-06-001_ind_cleaning_solvents.pdf#page=148)"
+    used_for: "Method for separating solvent from water, contaminants, collected liquor and retained wipe fractions over a defined boundary. No emission factor is adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e52a8a0e68e3c42ea6b44cc1a20babbbec5c4a39bed1cd6ee5be120c4a95e153"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6742"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6742
+          line: 59
+          column: 1
+        end:
+          offset: 10121
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Faulted customer-owned standing medical platform scale in its identifiable in-service configuration, accepted for a paid repair and taken into custody at provider-arranged pickup |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Actual workshop fault repair of standing medical platform scales with integral authorized post-repair verification and accepted same-unit return |\n| recursive_input_rule | Keep the customer asset as a custody transfer and record its received configuration, without recursive production modelling. Assign each subcontracted stage to a documented provider process or direct foreground inventory for the same stage once. |\n| upstream_dataset_requirement | Link actual electricity supply, cleaning supplies, spare parts, packaging and parcel transport to compatible providers. Link evidenced downstream waste carriage and treatment beyond the first receiving gate. Disclose missing links. |\n| disclosure | Declare custody gate, receiving and verification sites, authorization evidence type, inbound and outbound routes, shared-burden drivers, failed-job dispositions, exclusions, waste destinations and unquantified flows. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `custody_gate` | scale_repair | Include the covered inbound road collection, receipting, inspection and fault correction, attributable cleaning and site energy, post-repair verification, packaging, return and customer acceptance. Include any evidenced outsourced verification within the repair order. Match the same asset across all custody events. | seca-nl-repair; seca-de-service-form; key-health-scales |\n| `scope_separation` | scale_repair | Treat prior manufacture and operation of the scale, clinical use, a loaner service, capital equipment, independent testing and unrelated work as outside this operational profile. In a bundled order isolate the actual covered service using job and invoice records. Disclose the scope of each separated activity. | unsd-cpc3-87154; unsd-cpc3-83449; seca-us-service |\n| `failure_closure` | scale_repair | Keep failed initial verification, reopened same-fault jobs, extra parts and repeat transport on the eventual accepted job. Track permanently rejected, uneconomic or unresolved jobs separately with their activity and disposition. A later documented new fault qualifies as a new service only if it has its own qualifying start and acceptance. | seca-de-service-form; marsden-medical-warranty |\n| `residual_custody` | scale_repair | Record each removed component, cleaning residue and packaging fraction by actual disposition. Include attributable onsite collection and storage to first documented transfer, including when transfer follows scale handback. Use linked carrier and treatment processes for subsequent routing. Record supplier returns and reusable packaging as traceable custody movements. |  |\n| `actual_exchanges` | scale_repair | Add separate rows for each actual material, waste stream, utility or direct release within the boundary. A documented absence supports zero or non-applicability. Unknown quantity or destination remains a gap. Fuel and emissions already represented by a linked carrier or treatment process are counted there once. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 54
+          text: "# Workshop repair of standing medical platform scales"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6742
+              line: 59
+              column: 1
+            end:
+              offset: 6763
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21388"
+      family: "allocation"
+      span:
+        start:
+          offset: 21388
+          line: 291
+          column: 1
+        end:
+          offset: 23315
+          line: 300
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | scale_repair | Trace actual job-specific inputs and outputs first. Where a shared meter supplies several jobs, split the metered residual using interval-matched equipment run time weighted by measured draw, or an independently supported physical driver. Include all eligible jobs in that driver's denominator, including nonqualifying jobs sharing the resource. Reconcile the allocation to the source totals and disclose measured idle loads and their treatment. | ghgp-product-allocation |\n| `account_attempts` | scale_repair | Retain direct burdens for permanently unsuccessful work in a separate attempted-repair account. Report the count and burden of those attempts and open jobs alongside accepted jobs so the resulting dataset is interpreted as accepted-job performance. Share common loads between accepted and other work with the same causal driver. Disclose the treatment of failed jobs and separately report any portfolio comparison across all attempts. |  |\n| `residual_no_credit` | scale_repair | The service has one reference output. Keep removed components, supplier returns and reusable packs in their evidenced physical fates. Report any sale or external recovery separately from the repair inventory. Do not deduct scrap value, assumed avoided new scale manufacture or disposal credits from measured foreground exchanges. | ghgp-product-allocation |\n| `routing_and_packaging` | inbound_road_parcel, outbound_road_parcel, corrugated_box | Prefer shipment-specific carrier activity. For consolidated movements, allocate by consistently recorded gross consignment mass or the evidenced carrier capacity driver and reconcile the manifest. Allocate reused packaging burden over evidenced uses and disclose the count and loss handling. | seca-nl-repair; seca-de-service-form |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 54
+          text: "# Workshop repair of standing medical platform scales"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21388
+              line: 291
+              column: 1
+            end:
+              offset: 21428
+              line: 291
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33781"
+      family: "validation"
+      span:
+        start:
+          offset: 33781
+          line: 332
+          column: 1
+        end:
+          offset: 36026
+          line: 343
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | scale_repair | Require product evidence of a qualifying standing medical platform scale and work evidence of paid fault repair. Disallow diagnosis-only, independent verification, substitute assets and jobs whose scope or type cannot be distinguished. | unsd-cpc3-87154; unsd-cpc3-83449; seca-hospital-care |\n| `validate_one_output` | accepted_scale_repair | Require one reference product output with 1 item, a unique functional-unit reference row and compatible flow support. Reconcile model and asset tokens, verification authority and final status, accepted handback and fee. An invoice, quote, shipment or certificate alone cannot establish output. | seca-nl-repair; seca-de-service-form; seca-us-service |\n| `validate_inventory_cohort` | scale_repair | Match each activity and transfer to the accepted cohort or a separately documented residual allocation. Verify that acceptance counts are positive, event and trip keys are unique, failed attempts and same-fault repeats are accounted for, and direct and allocated amounts close to the recorded totals. |  |\n| `validate_actual_burdens` | scale_repair | Confirm named atomic exchanges, units, geographic and provider scope, applicable flow identities, transport leg coverage and residual fates. Record evidence for zeros. Identify missing material links or unknown fates as incomplete coverage. |  |\n| `validate_ipa_and_packaging` | Propan-2-ol basis and actual packaging coverage | Verify the measured released mass or the constituent balance with matching concentration, density, phase, stock and residual records. Verify that wet wipe mass is distinct from its retained constituent and that any provider-covered packaging is counted once. Preserve uncertainty and never recast an unexplained difference as an observed release. | epa-cleaning-solvent-balance; seca-nl-repair; ghgp-product-allocation |\n| `validate_method_limit` | scale_repair | Report actual validation observations and unresolved method evidence explicitly. A complete environmental inventory check cannot establish calibration, legal conformity, clinical suitability or approval of the instrument. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 54
+          text: "# Workshop repair of standing medical platform scales"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33781
+              line: 332
+              column: 1
+            end:
+              offset: 33803
+              line: 332
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 8109
+          line: 74
+          column: 1
+        end:
+          offset: 8519
+          line: 74
+          column: 411
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "scope_separation"
+      identity_kind: "explicit"
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 8520
+          line: 75
+          column: 1
+        end:
+          offset: 8922
+          line: 75
+          column: 403
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "failure_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 8923
+          line: 76
+          column: 1
+        end:
+          offset: 9351
+          line: 76
+          column: 429
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 9352
+          line: 77
+          column: 1
+        end:
+          offset: 9763
+          line: 77
+          column: 412
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 9764
+          line: 78
+          column: 1
+        end:
+          offset: 10119
+          line: 78
+          column: 356
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_21388"
+      source_span:
+        start:
+          offset: 21501
+          line: 295
+          column: 1
+        end:
+          offset: 22016
+          line: 295
+          column: 516
+    - pointer: "/allocation_rules/1"
+      rule_id: "account_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_21388"
+      source_span:
+        start:
+          offset: 22017
+          line: 296
+          column: 1
+        end:
+          offset: 22494
+          line: 296
+          column: 478
+    - pointer: "/allocation_rules/2"
+      rule_id: "residual_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_21388"
+      source_span:
+        start:
+          offset: 22495
+          line: 297
+          column: 1
+        end:
+          offset: 22892
+          line: 297
+          column: 398
+    - pointer: "/allocation_rules/3"
+      rule_id: "routing_and_packaging"
+      identity_kind: "explicit"
+      unit_id: "normative_21388"
+      source_span:
+        start:
+          offset: 22893
+          line: 298
+          column: 1
+        end:
+          offset: 23313
+          line: 298
+          column: 421
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 33876
+          line: 336
+          column: 1
+        end:
+          offset: 34204
+          line: 336
+          column: 329
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_one_output"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 34205
+          line: 337
+          column: 1
+        end:
+          offset: 34606
+          line: 337
+          column: 402
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 34607
+          line: 338
+          column: 1
+        end:
+          offset: 34959
+          line: 338
+          column: 353
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_actual_burdens"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 34960
+          line: 339
+          column: 1
+        end:
+          offset: 35250
+          line: 339
+          column: 291
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_ipa_and_packaging"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 35251
+          line: 340
+          column: 1
+        end:
+          offset: 35754
+          line: 340
+          column: 504
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_method_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 35755
+          line: 341
+          column: 1
+        end:
+          offset: 36024
+          line: 341
+          column: 270
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 6742
+          line: 59
+          column: 1
+        end:
+          offset: 6763
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6742"
+      source_span:
+        start:
+          offset: 6791
+          line: 63
+          column: 1
+        end:
+          offset: 8036
+          line: 70
+          column: 234
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21388"
+      source_span:
+        start:
+          offset: 21388
+          line: 291
+          column: 1
+        end:
+          offset: 21428
+          line: 291
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 33781
+          line: 332
+          column: 1
+        end:
+          offset: 33803
+          line: 332
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e52a8a0e68e3c42ea6b44cc1a20babbbec5c4a39bed1cd6ee5be120c4a95e153"
+  generated_content_sha256: "sha256:810feb0173abe7b51f38740b67517cd53380277aa88d68b52b128b600f1a865b"

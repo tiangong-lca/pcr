@@ -1,10 +1,1036 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94331"
-  title: "Sanitary landfill services, non-hazardous waste"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.sanitary-landfill-services-non-hazardous-waste"
+  classification_refs: "CPC 3.0 94331, narrower scope"
+  covered_products: "Sanitary disposal service for eligible non-hazardous municipal residual waste actually placed in one documented cell, with measured leachate transfer and gas flaring without useful energy output"
+  excluded_products: "Other landfill routes, hazardous or clinical waste, independent collection or transfer, waste incineration, incoming-waste recovery or biological treatment, and third-party leachate treatment as a separate service"
+  representative_product: "Completed sanitary landfill disposal service for a documented cell and placement cohort"
+  production_route: "On-site eligibility and intake, verified placement, attributable operation and aftercare, measured leachate handoff, and monitored gas flaring"
+  market_state: "Completed disposal for the accepted and placed portion, evidenced by an actual disposal receipt linked to the intake and cell placement records"
+functional_unit:
+  what: "Complete sanitary landfill disposal service for eligible ordinary mixed municipal residual waste at the declared cell"
+  how_much: "1 kg of accepted and placed waste by as-received net mass"
+  how_well: "Site acceptance confirmed and actual placement reconciled with the disposal receipt; attributable leachate and gas management and releases inventoried with declared coverage"
+  how_long_or_cycle: "Declared placement window and all attributable follow-up from placement through a separately declared inventory horizon, including covered closure and aftercare"
+  reference_flow_link: "sanitary_disposal_service"
+system_boundary:
+  rules:
+    - rule_id: disposal_gate
+      applies_to: "foreground_system_boundary"
+      rule: "Match pre-acceptance and gate decisions to the load, weighed portion, actual cell placement and actual disposal receipt. Include on-site inspection, handling and attributable work on refused or rehandled loads without assigning those masses any service output. Preserve evidence of sanitary status and eligibility from the actual site and jurisdiction."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - ea-landfill-waste-acceptance
+    - rule_id: placement_to_aftercare
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable placement, cover materials, operation and monitoring, together with closure and aftercare activity within the inventory horizon. Identify separately procured cell construction and closure work and account for attributable burdens as linked inputs without duplicating them. Record observed coverage and estimated future burdens by period."
+      source_ids:
+        - ipcc-2019-solid-waste-disposal
+        - ea-landfill-performance-monitoring
+    - rule_id: leachate_transfer_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Include on-site leachate collection, storage and measured handoff to the actual receiver. Classify the transfer as a technosphere waste exchange. Track external transport and treatment separately from the site's verified direct releases and assign any attributable downstream burdens once within the study boundary."
+      source_ids:
+        - ea-landfill-leachate-monitoring
+        - ea-landfill-performance-monitoring
+    - rule_id: air_release_boundary
+      applies_to: "foreground_system_boundary"
+      rule: "Track internal capture, methane reaching the flare, methane destroyed, flare slip, bypass or venting, and fugitive releases by pathway and interval. Convert only verified releases to elementary exchanges. Keep capture and combustion records as supporting internal data."
+      source_ids:
+        - ipcc-2019-solid-waste-disposal
+        - ea-landfill-performance-monitoring
+        - ea-landfill-surface-gas-monitoring
+boundary_abstraction:
+  declared_starting_condition: "Eligible ordinary mixed residual waste arrives at the declared disposal site with a traceable load and waste description."
+  starting_condition_role: "Carrier movement to the disposal site is upstream. Include attributable on-site verification, weighing, handling and placement; tie completed service to the disposal receipt and actual cell placement."
+  product_classification_scope: "Disposal of accepted ordinary municipal residual waste in one engineered sanitary cell, with measured leachate handoff and monitored gas flaring without useful energy output."
+  recursive_input_rule: "Trace held, split or returned portions to the original load and link each attempt. Keep redeposit and waste movement within the site internal. Count each eligible accepted and placed portion once."
+  upstream_dataset_requirement: "Use compatible electricity, fuel, cover and other evidenced input datasets. Link attributable infrastructure, final-cover and aftercare burdens with documented coverage. Link off-site transport and treatment of transferred leachate separately when required by the study boundary."
+  disclosure: "Declare cell and service boundaries, custody, asset and aftercare coverage, receiving parties, releases, study cut-offs and the end of the inventory horizon."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Flare-only sanitary landfill disposal of non-hazardous municipal residual waste"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Site and cell ID"
+    - "local sanitary and waste acceptance evidence"
+    - "eligible waste category and composition basis"
+    - "placement window and receipt linkage"
+    - "as-received net mass basis"
+    - "custody and title terms"
+    - "leachate handoff and receiving route"
+    - "flare-only route including downtime"
+    - "observed period and post-placement inventory horizon"
+    - "aftercare and release coverage and their uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_mass
+    applies_to: "Reference flow and incoming waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use paired gross and post-unload weights for the same vehicle configuration or a traceable equivalent. Isolate the actually accepted portion when acceptance is partial. Retain received moisture and material disposed with the waste. Remove vehicle, reusable containers and any outbound retained load from the calculation. Preserve source units and use 1 t = 1,000 kg for recorded metric tonnes."
+  - id: gas_mass_basis
+    applies_to: "Methane and carbon dioxide accounting"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Keep gas volumes and composition on compatible reference conditions and wet or dry bases before converting methane or carbon dioxide to mass. Preserve the reported pressure, temperature, moisture convention, meter coverage and conversion basis."
+  - id: water_load_basis
+    applies_to: "Leachate and actual water releases"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Keep leachate volumes, changes in storage, transferred quantity and concentrations distinct. Convert a metered or weighed transfer to the receiver's quantity basis using evidenced density when conversion is required. For water releases use compatible discharge volume and concentration periods and retain the laboratory species and reporting basis."
+process_map:
+  - id: sanitary_cell_disposal
+    name: "Sanitary cell disposal and attributable follow-up"
+    inclusion: "required"
+    inclusion_condition: "One eligible municipal residual waste cohort with traced placement and receipts, measured leachate transfer and monitored flare-only gas route"
+    role: "foreground"
+    quantitative_reference: "sanitary_disposal_service"
+process_inventory:
+  - id: sanitary_cell_disposal
+    label: "Sanitary cell disposal and attributable follow-up"
+    inputs:
+      product:
+        - row_id: cell_grid_electricity
+          role: "Metered grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record net grid electricity consumed by attributable cell operations, monitoring, leachate handling and the gas system. Reconcile submeters with facility totals before sharing common loads."
+          amount:
+            expression: "Attributed electricity consumed divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-landfill-performance-monitoring
+            ranges: []
+        - row_id: offroad_diesel
+          role: "Diesel consumed by cell machinery"
+          name: "Off-road diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use actual stock, issue and equipment activity records for fuel consumed in the cell. Identify the delivered grade and blend."
+          amount:
+            expression: "Attributed litres consumed divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-2006-mobile-combustion
+            ranges: []
+        - row_id: operational_cover_soil
+          role: "Soil used for operational cover"
+          name: "Mineral soil for operational cover"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record mineral soil actually brought in and placed as operational cover when used. Account for source moisture consistently and retain separately managed closure work and any on-site internal movement in the activity ledger."
+          amount:
+            expression: "Attributed as-placed soil kg from evidenced procurement and placement divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-landfill-performance-monitoring
+            ranges: []
+      waste:
+        - row_id: admitted_residual_waste
+          role: "Incoming residual waste in operator custody"
+          name: "Ordinary mixed municipal residual waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the ordinary mixed residual stream taken into operator custody for this service. Trace any held or returned part separately from the mass ultimately accepted and placed."
+          amount:
+            expression: "Net as-received kg in operator custody reconciled to the cohort divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-landfill-waste-acceptance
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: sanitary_disposal_service
+          role: "Completed sanitary disposal service"
+          name: "Flare-only sanitary landfill disposal of non-hazardous municipal residual waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report one product output at the traced disposal receipt for the mass actually accepted and placed. Retain the accepted kilograms as the measure of service extent."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - ea-landfill-waste-acceptance
+            ranges: []
+      waste:
+        - row_id: transferred_raw_leachate
+          role: "Raw leachate transferred for off-site treatment"
+          name: "Untreated municipal landfill leachate"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Match the handoff meter or weight and receiver's acceptance to the affected cell, storage period and load. Treat collected, retained or internally recirculated liquid as an internal quantity until handoff or a verified release."
+          amount:
+            expression: "Attributed leachate m3 accepted by the receiver divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-landfill-leachate-monitoring
+                - ea-landfill-performance-monitoring
+            ranges: []
+        - row_id: returned_residual_waste
+          role: "Residual waste returned after custody"
+          name: "Returned mixed municipal residual waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this exchange only when the operator returns an ordinary mixed residual portion after taking custody. Require a weighed or otherwise reconciled amount and evidence of the recipient and disposition."
+          amount:
+            expression: "Attributed net kg returned divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-landfill-waste-acceptance
+            ranges: []
+      elementary:
+        - row_id: landfill_methane_to_air
+          role: "Landfill-derived methane released to air"
+          name: "Landfill-derived methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for evidenced fugitive, vented and flare-slip methane in one air exchange with separately auditable component ledgers. Use individual origin or compartment exchanges when required by the dataset and supported by evidence."
+          amount:
+            expression: "Sum of non-overlapping methane releases in kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-2019-solid-waste-disposal
+                - ea-landfill-surface-gas-monitoring
+                - ea-landfill-performance-monitoring
+            ranges: []
+        - row_id: landfill_biogenic_carbon_dioxide
+          role: "Biogenic landfill carbon dioxide released to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record evidenced biogenic carbon dioxide emitted from landfill gas and methane oxidation or flaring where within the inventory scope. Identify origin, source component and accounting method, and track unsupported origin as a quality gap."
+          amount:
+            expression: "Attributed kg of biogenic carbon dioxide released divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-2019-solid-waste-disposal
+            ranges: []
+        - row_id: diesel_fossil_carbon_dioxide
+          role: "Fossil carbon dioxide from site diesel use"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the actual in-scope machinery fuel and its fossil fraction to quantify direct combustion carbon dioxide. Check that upstream or bundled equipment data do not count those emissions again."
+          amount:
+            expression: "Attributed direct fossil carbon dioxide kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-2006-mobile-combustion
+            ranges: []
+        - row_id: landfill_flare_nox_as_no2
+          role: "Nitrogen oxides as NO2 from the landfill flare to air"
+          name: "Nitrogen oxides as NO2 from the landfill flare to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the single supported NOx mass reported as NO2 at the operating in-scope flare outlet. Trace the active interval, measurement basis, controls and dated waste cohort. Keep separately reported components of the same NOx aggregate out of that aggregate's modeled coverage."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_flare_pollutants
+              source_ids:
+                - ea-lftgn05-flare
+            ranges: []
+        - row_id: landfill_flare_co
+          role: "Carbon monoxide from the landfill flare to air"
+          name: "Carbon monoxide from the landfill flare to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for supported carbon monoxide release at the actual in-scope flare outlet. Tie the release to actual combustion and the affected period. Gas collection, vented landfill gas and gas routed to a generator or useful heat system are separate pathways."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_flare_pollutants
+              source_ids:
+                - ea-lftgn05-flare
+            ranges: []
+        - row_id: ammonium_to_surface_water
+          role: "Ammonium ion in an evidenced direct surface-water release"
+          name: "Ammonium ion to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this exchange for a specific evidenced direct surface-water release only where the actual laboratory method or independently supported speciation resolves ammonium ion, NH4+. Preserve the original mass basis. Use the recorded species mass as NH4+ or convert a confirmed NH4+-specific as-N load to NH4+ mass. Off-site treatment transfers and ambient surveillance remain separate."
+          amount:
+            expression: "Attributed kg NH4+ from matched direct discharge divided by accepted cohort kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_leachate_species
+              source_ids:
+                - ea-landfill-leachate-monitoring
+                - ea-landfill-performance-monitoring
+            ranges: []
+        - row_id: total_ammoniacal_n_to_surface_water
+          role: "Total ammoniacal nitrogen as N to surface water"
+          name: "Total ammoniacal nitrogen as N to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an analytically defined total ammoniacal nitrogen load measured on the actual attributable direct outlet and report mass as N. Match the aggregate assay definition to the chosen inventory identity. Use only one modeled coverage for the same nitrogen in the same discharge interval. Where compatible aggregate identity or released quantity is unresolved, retain the evidence and flag the gap."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_leachate_species
+              source_ids:
+                - ea-landfill-leachate-monitoring
+                - ea-landfill-performance-monitoring
+            ranges: []
+        - row_id: chloride_to_surface_water
+          role: "Chloride in an evidenced direct surface-water release"
+          name: "Chloride to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this exchange only when a specific observed, attributable surface-water release has reconciled volume and chloride concentration data. A leachate sample or monitoring-well concentration alone provides no released mass."
+          amount:
+            expression: "Attributed chloride kg from flow-weighted constituent loads divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-landfill-leachate-monitoring
+                - ea-landfill-performance-monitoring
+            ranges: []
+allocation_rules:
+  - rule_id: no_useful_gas_output
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign the service's attributable burdens to sanitary disposal. Captured gas, flared gas, retained waste and leachate for treatment provide no co-product or substitution credit under this route. Use a different model when useful gas, heat, electricity or recovered materials are produced."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-landfill-performance-monitoring
+  - rule_id: direct_then_physical_allocation
+    applies_to: "foreground_burden_allocation"
+    rule: "Use direct cell or cohort evidence first. Split genuinely shared meters, machinery and materials using causal physical activity such as metered run time, equipment work or actually placed cover. For shared gas or leachate, use historically and spatially matched contributions from contributing cells and cohorts. Disposal mass alone cannot apportion delayed releases across cohorts with different waste composition, age or exposure. Preserve the shared total, allocation weights, evidence and material uncertainty."
+    source_ids:
+      - ipcc-2019-solid-waste-disposal
+      - ea-landfill-leachate-monitoring
+      - ea-landfill-performance-monitoring
+  - rule_id: long_lived_assets
+    applies_to: "foreground_burden_allocation"
+    rule: "Account for the declared share of cell-specific closure, aftercare and infrastructure inputs without charging the whole facility to one intake window. Use direct attribution or a justified lifetime throughput or other physical driver for the benefiting cells and disclose asset boundary, remaining life, excluded burdens and sensitivity."
+    source_ids:
+      - ea-landfill-performance-monitoring
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_disposal_register
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Intake, placement and exceptions"
+      record_type: "Gate, weighbridge, cell and disposal records"
+      raw_fields: "Load and portion IDs, arrival, waste category and origin, eligibility and custody status, scale ID, gross and tare, receipt ID, accepted mass, placement time and cell, hold or return and destination"
+      collection_method: "Reconcile calibrated scale evidence with actual disposal receipts and the placement log. Retain terminal status and cross-window exceptions."
+      unit: "kg"
+      frequency: "Each load or independently weighed portion"
+      temporal_coverage: "Intake through placement or terminal exception"
+      site_scope: "Declared gate, cell and equivalent exit points"
+      aggregation_rule: "Deduplicate by accepted and placed portion, then sum accepted kg"
+      quality_evidence: "Scale verification, receipt and placement linkage, and documented rejection or return"
+    - protocol_id: cp_site_resources
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Attributed operations, shared resources and aftercare"
+      record_type: "Meters, issue, stock, work and asset records"
+      raw_fields: "Meter and equipment IDs, dates and tasks, electricity, fuel grade and quantity, cover material quantity, activity driver, maintenance or closure work and asset coverage"
+      collection_method: "Reconcile meter readings, fuel issues and materials to their physical activity and scope. Distinguish direct use from shared or estimated quantities."
+      unit: "kWh, L, kg"
+      frequency: "Each meter interval, stock period or work event"
+      temporal_coverage: "Placement operations and attributable follow-up within the inventory horizon"
+      site_scope: "Declared cell and identified shared facilities"
+      aggregation_rule: "Assign direct and justified shared totals separately, then normalize per reference flow"
+      quality_evidence: "Calibration, stock balance, contractor records and allocation pool reconciliation"
+    - protocol_id: cp_leachate_register
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Collected leachate and water releases"
+      record_type: "Meter, transport, laboratory, storage and receiver records"
+      raw_fields: "Cell and meter IDs, segregated water path, storage and transfer dates and quantities, receiver acceptance, discharge route, release volume, constituent concentration, sampling interval, detection limit and units"
+      collection_method: "Reconcile net storage and measured handoff to receiver. Match release volume, sampling coverage, analytical basis and receiving compartment."
+      unit: "m3, kg, mg/L"
+      frequency: "Each transfer and relevant measured interval or sampling event"
+      temporal_coverage: "Observed period and separately modelled remaining horizon"
+      site_scope: "Cell leachate, documented storage and handoff, and identified receiving compartment"
+      aggregation_rule: "Reconcile storage and transfer; sum verified non-overlapping release loads per reference flow"
+      quality_evidence: "Meter verification, receiver records, discharge evidence, and laboratory QA"
+    - protocol_id: cp_gas_register
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Methane pathways and flare releases"
+      record_type: "Capture meters, flare records, releases and cohort model inputs"
+      raw_fields: "Time and cell or meter coverage, gas volume and methane fraction with common basis, capture, flare feed, outlet evidence, outage and vented periods, surface surveys, deposition history, composition and missing intervals"
+      collection_method: "Check time and spatial alignment. Record destruction or slip using supported evidence for the actual interval. Use separate measurement and modelling lineages and document their overlap."
+      unit: "m3, kg, fraction"
+      frequency: "Each available meter interval, test, survey or outage"
+      temporal_coverage: "Dated observations and separately modelled intervals through horizon"
+      site_scope: "Declared cell, mapped shared gas system and corresponding release footprint"
+      aggregation_rule: "Reconcile pathways in kg methane by interval and cohort, then normalize per reference flow"
+      quality_evidence: "Meter and composition QA, representativeness, outage records and model sensitivity"
+    - protocol_id: cp_leachate_species
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Direct water discharge and analytical nitrogen form"
+      record_type: "Discharge meter and matched laboratory record"
+      raw_fields: "Actual discharge point and surface-water compartment, interval or event, volume, laboratory method and method scope, species or analytically defined aggregate, unit as species or element, QA and detection limit"
+      collection_method: "Align actual outlet volume and representative sampling. Record whether the measured analyte resolves NH4+ or reports total ammoniacal nitrogen. Confirm supported identity and original basis before conversion. Document transferred or retained liquid and ambient surveillance separately."
+      unit: "m3, mg/L, kg as species or as N"
+      frequency: "Each actual release event or representative matched interval"
+      temporal_coverage: "Observed release periods attributed to the declared dated cohort"
+      site_scope: "Actual external water crossing and meter and sampling points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Traceable outlet and receiving medium evidence, volume and sampling alignment, laboratory scope and uncertainty"
+    - protocol_id: cp_flare_pollutants
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Actual flare outlet analyte and emission mass"
+      record_type: "Flare mode, stack measurements and gas system register"
+      raw_fields: "Flare and discharge point ID, cohort and gas-feed share, test and interval, active firing and start and stop state, supplementary fuel if used, control condition, analyte and reporting basis, concentration and simultaneous volume or flow and time, temperature, pressure, moisture and O2, detection limit and uncertainty"
+      collection_method: "Verify active flaring, actual outlet and representative operating state. Pair each pollutant concentration with measured gas volume or attributable measured mass. Put readings on a compatible basis before weighting shared activity to the same dated cohort."
+      unit: "kg, mg/m3, m3, h"
+      frequency: "Each tested or representative operating interval by flare"
+      temporal_coverage: "Matched flare operation serving the declared placement cohort within its horizon"
+      site_scope: "Actual flare outlet and source and control points, excluding collection vents and energy users"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated gas and concentration evidence, compatible reference conditions, mode logs, cohort assignment evidence and detection limits"
+    - protocol_id: cp_aftercare_register
+      process_id: "sanitary_cell_disposal"
+      flow_role: "Closure, aftercare and capital coverage"
+      record_type: "Work documentation, asset registers and model records"
+      raw_fields: "Service period, placed waste age and composition, covered tasks, measured or estimated quantities, horizon, data coverage, deterioration or change assumptions and attribution weights"
+      collection_method: "Match dated site records to the placement cohort and justify the forecast and uncertainty for unobserved intervals."
+      unit: "years, kg, kWh, m3"
+      frequency: "Each change, reporting interval or incurred work event"
+      temporal_coverage: "Through the declared post-placement inventory horizon"
+      site_scope: "Declared cell and identifiable shared assets"
+      aggregation_rule: "Keep observed and forecast contributions distinct before aggregating per reference flow"
+      quality_evidence: "Traceable scenario, coverage statement, activity confirmation and sensitivity"
+  calculation_rules:
+    - id: accepted_cohort_denominator
+      applies_to: "Disposal service and waste balance"
+      rule: "A is the positive sum of as-received net kg for unique eligible portions with matched acceptance, actual placement and disposal receipt. For incoming ordinary waste reconcile opening hold plus received net kg to accepted and placed kg, documented exports or returns, evidenced losses and closing hold. Isolate portions that cross the placement window, and carry forward their original IDs and attributable work. Review unexplained residuals against documented scale and reconciliation uncertainty; withhold intensity when A is zero or the accepted mass is unverified."
+      inputs:
+        - Intake
+        - "placement and exception ledger"
+        - "calibrated weights and disposal receipts"
+      output: "Accepted cohort kg and reconciled mass difference"
+      source_ids:
+        - ea-landfill-waste-acceptance
+    - id: normalize_cell_exchanges
+      applies_to: "All inventory rows"
+      rule: "For each applicable exchange sum attributable quantities for the same eligible placement cohort during the declared accounting periods and divide by A. Include attributable zero-acceptance handling work and modelled follow-up within the declared horizon. Keep the service reference at 1 kg. Distinguish observation time from deposition time and project aftercare to the stated horizon for those same accepted kilograms."
+      inputs:
+        - "Accepted cohort kg"
+        - "attributed operations"
+        - "release records and follow-up scenarios"
+      output: "Exchange intensities per reference flow"
+      source_ids:
+        - ea-landfill-waste-acceptance
+        - ipcc-2019-solid-waste-disposal
+        - ea-landfill-performance-monitoring
+    - id: reconcile_leachate
+      applies_to: "Collected leachate and direct water releases"
+      rule: "Reconcile opening storage and measured net inflows to closing storage, measured off-site handoff and other evidenced fates in compatible units. Use net values for internal recirculation. For each confirmed direct discharge interval, multiply compatible discharge volume by a representative concentration for each evidenced constituent, convert to kg on the recorded species basis and sum non-overlapping intervals. Track missing data and non-detects using a documented approach and sensitivity. Groundwater and surface-water surveillance concentrations alone cannot supply an attributable discharge load."
+      inputs:
+        - "Collection meters"
+        - storage
+        - "receiver records"
+        - "discharge volumes"
+        - "laboratory and monitoring evidence"
+      output: "Waste m3 transferred and constituent kg released by compartment before normalization"
+      source_ids:
+        - ea-landfill-leachate-monitoring
+        - ea-landfill-performance-monitoring
+    - id: reconcile_methane
+      applies_to: "Landfill methane and flare slip"
+      rule: "Adapt the IPCC first-order decay framework to the dated placement cohort using waste composition and declared parameter sources, with measured cell or site evidence where representative. For each compatible interval, reconcile generated methane with capture and uncaptured methane, accounting for any evidenced change in stock or other fate. Reconcile captured methane to flare inlet, captured-system leak or vent and any documented stock change. On the uncaptured pathway apply justified cover oxidation only to the corresponding methane. Sum non-overlapping fugitive methane reaching air, captured-system release and flare inlet methane minus evidenced methane destroyed. Use a measured emissions estimate in place of a modelled component only for its evidenced footprint and period. Investigate incompatible or negative balances and exclude duplicated pathways."
+      inputs:
+        - "Dated cohort mass and composition"
+        - "model parameters"
+        - "gas volume and methane fractions"
+        - "actual flare record"
+        - "destruction or outlet evidence"
+        - "bypass and fugitive evidence"
+      output: "Methane kg by pathway and time interval before normalization"
+      source_ids:
+        - ipcc-2019-solid-waste-disposal
+        - ea-landfill-surface-gas-monitoring
+        - ea-landfill-performance-monitoring
+    - id: reconcile_flare_pollutants
+      applies_to: "Flare NOx as NO2, CO and supported measured analytes"
+      rule: "Use measured species mass or sum matched concentration in mg/m3 times discharged volume in m3 and multiply by 10^-6 for kg. Align moisture, temperature, pressure and oxygen bases. Restore concentrations corrected to reference oxygen to the oxygen basis of the measured volume, or use a demonstrably equivalent matched volume. Use representative operating modes, retain tested and untested coverage, and allocate a shared flare load once to the dated cohort on evidenced gas contributions. Keep collection leakage and vents, generator or useful heat exhaust, and the separate methane and carbon dioxide pathway ledgers distinct. Compliance limits do not supply a release mass."
+      inputs:
+        - cp_flare_pollutants
+        - cp_gas_register
+        - accepted_cohort_denominator
+      output: "kg by flare, analyte and matched period before normalization"
+      source_ids:
+        - ea-lftgn05-flare
+        - ipcc-2019-solid-waste-disposal
+    - id: reconcile_ammonium_basis
+      applies_to: "ammonium_to_surface_water, total_ammoniacal_n_to_surface_water"
+      rule: "For the same actual outlet interval multiply the representative concentration in mg/L by the measured compatible volume in m3 and by 10^-3 to obtain kg on the reported analytical basis. Use kg NH4+ for correctly identified species. If the method resolves NH4+ but reports its mass as N, multiply kg as N by the molar mass ratio M(NH4+)/M(N), approximately 18.039/14.007. Retain compatible total ammoniacal nitrogen as kg N without converting it to NH4+. If both assays exist preserve both original measurements, with one modeled coverage of each nitrogen contribution. Normalize attributable quantities by positive A."
+      inputs:
+        - cp_leachate_species
+        - cp_leachate_register
+        - accepted_cohort_denominator
+      output: "kg NH4+ or compatible aggregate kg as N per reference flow"
+      source_ids:
+        - ea-landfill-leachate-monitoring
+        - ea-landfill-performance-monitoring
+    - id: estimate_combustion_co2
+      applies_to: "Diesel-derived fossil carbon dioxide"
+      rule: "Use attributable fuel and a compatible fossil carbon basis or documented off-road factor with units matched to the actual fuel. Link direct exhaust once. Keep separately evidenced biogenic carbon dioxide from landfill and flare or other biogenic combustion apart from fossil emissions and document any unknown origin or coverage."
+      inputs:
+        - "Diesel use"
+        - "fuel properties and applicable factor or direct inventory evidence"
+      output: "Direct fossil carbon dioxide kg before normalization"
+      source_ids:
+        - ipcc-2006-mobile-combustion
+        - ipcc-2019-solid-waste-disposal
+  data_quality_requirements:
+    - id: receipt_and_cohort_coverage
+      applies_to: "Accepted net mass and eligibility"
+      requirement: "Establish the cell and cohort definition before averaging. Verify each credited portion against eligibility, acceptance and placement. Retain all rejected, held, returned and resubmitted loads and explain allocations and uncertainty across periods."
+      evidence: "Site authorization and criteria, scale verification, linked load, placement and disposal records, and reconciled mass ledger"
+    - id: delay_and_uncertainty
+      applies_to: "Gas and water releases and aftercare"
+      requirement: "Distinguish the deposition interval, observations and extrapolation length. Record observed and estimated portions, gaps, composition fit, differences among cells and periods, assumed capture, oxidation and flare-destruction coverage, and uncertainty from the remaining modelled tail. Disclose the inventory horizon separately from any impact-assessment time horizon."
+      evidence: "Scenario and factor provenance, time-matched gas and water measurements, aftercare records and sensitivity to material assumptions"
+    - id: exchange_coverage
+      applies_to: "Resource and release inventory"
+      requirement: "Identify the actual site flows not illustrated by the cards. Add material evidenced fuels, reagents, maintenance materials, air pollutants, water constituents and waste streams as separate atomic exchanges with verified identities where available. Document all omitted or unresolved material exchanges. Distinguish evidenced absence from missing observations, ambiguous attribution or non-detects."
+      evidence: "Meter and analysis coverage, evidence for individual releases, discharge route, applicable characterization scope and quality statement"
+validation_rules:
+  - rule_id: verify_service_and_basis
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require one service output for 1 kg, with the ordinary residual waste exchange recorded separately. Verify site sanitary classification, eligibility, scale method and unique receipt-to-placement linkage for all credited mass. Test consistency of time window, cell and denominators; flag closure gaps and custody exceptions."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-landfill-waste-acceptance
+  - rule_id: verify_route_and_release_fates
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify the receiver and transfers, actual direct discharge and its compartment, and the flare-only gas route. Flag claimed energy or other co-product output, credit based on equipment capacity, water releases inferred from transfer or monitoring concentration alone, or methane counted in both a model and a direct observation for the same interval and pathway."
+    source_ids:
+      - ipcc-2019-solid-waste-disposal
+      - ea-landfill-leachate-monitoring
+      - ea-landfill-performance-monitoring
+  - rule_id: verify_gas_and_horizon
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require consistent methane mass bases across generation, capture, oxidation, destruction, bypass and release. Flag flows beyond the observed physical or stated model bounds, unsupported zero values, incompatible coverage, and datasets lacking the observation period, inventory horizon or uncertainty disclosure."
+    source_ids:
+      - ipcc-2019-solid-waste-disposal
+      - ea-landfill-surface-gas-monitoring
+      - ea-landfill-performance-monitoring
+  - rule_id: verify_flare_and_nitrogen_basis
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require supported flare activity, stack basis, assigned mass and nonoverlapping paths. Separately require actual direct water discharge, measured analyte and compatible native mass basis. A total ammonia result alone cannot establish an NH4+ release, and an air or water monitoring concentration alone cannot supply a mass. Flag missing applicable releases and overlap as incomplete."
+    source_ids:
+      - ea-lftgn05-flare
+      - ea-landfill-leachate-monitoring
+  - rule_id: verify_study_use_and_coverage
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify attribution, assets and aftercare coverage, transfer links, separate constituent identities and disclose validation limitations. Withhold comparison when essential releases, absent routes, asset or aftercare burdens materially affect the intended comparison and remain unresolved."
+    source_ids:
+      - ipcc-2019-solid-waste-disposal
+      - ea-landfill-leachate-monitoring
+      - ea-landfill-performance-monitoring
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Use for an equivalent ordinary non-hazardous municipal residual stream treated by the declared sanitary, measured-leachate and flare-only route when its geography, composition, technology, inventory horizon and coverage are suitable."
+  excluded_use: "Waste generation or collection inventory, hazardous or clinical waste, other landfill routes, waste-to-energy claims, regulatory compliance assessment and comparisons that depend on unresolved material coverage or different inventory horizons."
+  required_metadata: "Reference qualifiers, site and cell, accepted net mass and placement period, receipts, material composition, routes and custody, observed period and forecast intervals, inventory horizon, aftercare, allocation, release and asset coverage."
+  required_quality_disclosure: "Temporal and spatial representativeness, metering and analytical uncertainty, calculation and extrapolation assumptions, treatment of non-detects, actual or estimated exchanges, verified absence, unresolved gaps and sensitivity."
+  update_trigger: "Change of accepted waste, cell or legal criteria, gas recovery or flare route, leachate receiver or release, available site evidence, material allocations, or model horizon and important parameter values."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, [CPC Version 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), 30 June 2025, pp. 513–516"
+    used_for: "Classification of sanitary disposal and adjacent services."
+  - id: "ea-landfill-waste-acceptance"
+    type: "official_guidance"
+    reference: "Environment Agency, [Accept the right waste](https://www.gov.uk/guidance/landfill-operators-environmental-permits/accept-the-right-waste)"
+    used_for: "Examples of evidence for local eligibility, accepted loads and exceptions."
+  - id: "ipcc-2019-solid-waste-disposal"
+    type: "method_factor"
+    reference: "IPCC, [2019 Refinement, Volume 5, Chapter 3: Solid Waste Disposal](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf), §§ 3.2.1–3.2.3 and 3.7"
+    used_for: "First-order decay, composition, delayed methane generation, recovery and oxidation, and uncertainty. Adapt the national-inventory framework to dated site cohorts for this foreground study."
+  - id: "ea-landfill-performance-monitoring"
+    type: "official_guidance"
+    reference: "Environment Agency, [Monitor and report your performance](https://www.gov.uk/guidance/landfill-operators-environmental-permits/monitor-and-report-your-performance)"
+    used_for: "Site leachate, flare and gas monitoring evidence, and the distinction between surveillance, operations and aftercare."
+  - id: "ea-lftgn05-flare"
+    type: "official_guidance"
+    reference: "[Environment Agency, LFTGN 05: Guidance for monitoring enclosed landfill gas flares, Table 2.1, §§5.1–5.4 and Annex 1](https://assets.publishing.service.gov.uk/media/5a7e4e21e5274a2e8ab47286/LFTGN05.pdf)"
+    used_for: "Names measured flare CO and NOx as NO2 and describes compatible concentration and volume bases for emission mass. Use applicable site data."
+  - id: "ea-landfill-leachate-monitoring"
+    type: "official_guidance"
+    reference: "[Environment Agency, LFTGN 02: Monitoring of landfill leachate, groundwater and surface water, Table 7.4 and Appendix 13](https://assets.publishing.service.gov.uk/media/5a7ece0840f0b62305b8349c/LFTGN02.pdf)"
+    used_for: "Distinguishes direct-discharge points and surveillance stations and records ammoniacal nitrogen as N. The documented analytical scope determines eligible species or aggregate."
+  - id: "ea-landfill-surface-gas-monitoring"
+    type: "official_guidance"
+    reference: "Environment Agency, [LFTGN 07: Monitoring landfill gas surface emissions](https://www.gov.uk/government/publications/monitoring-landfill-gas-surface-emissions-lftgn-07)"
+    used_for: "Evidence for area and time coverage of methane measurements at the landfill surface."
+  - id: "ipcc-2006-mobile-combustion"
+    type: "method_factor"
+    reference: "IPCC, [2006 Guidelines, Volume 2, Chapter 3: Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), § 3.3"
+    used_for: "Fuel consumption and carbon dioxide accounting for off-road machinery, with factor applicability checks."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e09a1aeefb8d68746296f5eb998003fd40c2c6b2babb3b0c034828f14db1a390"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6225"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6225
+          line: 58
+          column: 1
+        end:
+          offset: 9401
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Eligible ordinary mixed residual waste arrives at the declared disposal site with a traceable load and waste description. |\n| starting_condition_role | Carrier movement to the disposal site is upstream. Include attributable on-site verification, weighing, handling and placement; tie completed service to the disposal receipt and actual cell placement. |\n| product_classification_scope | Disposal of accepted ordinary municipal residual waste in one engineered sanitary cell, with measured leachate handoff and monitored gas flaring without useful energy output. |\n| recursive_input_rule | Trace held, split or returned portions to the original load and link each attempt. Keep redeposit and waste movement within the site internal. Count each eligible accepted and placed portion once. |\n| upstream_dataset_requirement | Use compatible electricity, fuel, cover and other evidenced input datasets. Link attributable infrastructure, final-cover and aftercare burdens with documented coverage. Link off-site transport and treatment of transferred leachate separately when required by the study boundary. |\n| disclosure | Declare cell and service boundaries, custody, asset and aftercare coverage, receiving parties, releases, study cut-offs and the end of the inventory horizon. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `disposal_gate` | Match pre-acceptance and gate decisions to the load, weighed portion, actual cell placement and actual disposal receipt. Include on-site inspection, handling and attributable work on refused or rehandled loads without assigning those masses any service output. Preserve evidence of sanitary status and eligibility from the actual site and jurisdiction. | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |\n| `placement_to_aftercare` | Include attributable placement, cover materials, operation and monitoring, together with closure and aftercare activity within the inventory horizon. Identify separately procured cell construction and closure work and account for attributable burdens as linked inputs without duplicating them. Record observed coverage and estimated future burdens by period. | `ipcc-2019-solid-waste-disposal`, `ea-landfill-performance-monitoring` |\n| `leachate_transfer_boundary` | Include on-site leachate collection, storage and measured handoff to the actual receiver. Classify the transfer as a technosphere waste exchange. Track external transport and treatment separately from the site's verified direct releases and assign any attributable downstream burdens once within the study boundary. | `ea-landfill-leachate-monitoring`, `ea-landfill-performance-monitoring` |\n| `air_release_boundary` | Track internal capture, methane reaching the flare, methane destroyed, flare slip, bypass or venting, and fugitive releases by pathway and interval. Convert only verified releases to elementary exchanges. Keep capture and combustion records as supporting internal data. | `ipcc-2019-solid-waste-disposal`, `ea-landfill-performance-monitoring`, `ea-landfill-surface-gas-monitoring` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 9
+              column: 1
+            end:
+              offset: 366
+              line: 9
+              column: 82
+          text: "# Flare-only sanitary landfill disposal of non-hazardous municipal residual waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6225
+              line: 58
+              column: 1
+            end:
+              offset: 6246
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22124"
+      family: "allocation"
+      span:
+        start:
+          offset: 22124
+          line: 316
+          column: 1
+        end:
+          offset: 23666
+          line: 324
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `no_useful_gas_output` | Assign the service's attributable burdens to sanitary disposal. Captured gas, flared gas, retained waste and leachate for treatment provide no co-product or substitution credit under this route. Use a different model when useful gas, heat, electricity or recovered materials are produced. | `unsd-cpc3-notes-2025`; `ea-landfill-performance-monitoring` |\n| `direct_then_physical_allocation` | Use direct cell or cohort evidence first. Split genuinely shared meters, machinery and materials using causal physical activity such as metered run time, equipment work or actually placed cover. For shared gas or leachate, use historically and spatially matched contributions from contributing cells and cohorts. Disposal mass alone cannot apportion delayed releases across cohorts with different waste composition, age or exposure. Preserve the shared total, allocation weights, evidence and material uncertainty. | `ipcc-2019-solid-waste-disposal`; `ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring` |\n| `long_lived_assets` | Account for the declared share of cell-specific closure, aftercare and infrastructure inputs without charging the whole facility to one intake window. Use direct attribution or a justified lifetime throughput or other physical driver for the benefiting cells and disclose asset boundary, remaining life, excluded burdens and sensitivity. | `ea-landfill-performance-monitoring` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 9
+              column: 1
+            end:
+              offset: 366
+              line: 9
+              column: 82
+          text: "# Flare-only sanitary landfill disposal of non-hazardous municipal residual waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22124
+              line: 316
+              column: 1
+            end:
+              offset: 22164
+              line: 316
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38941"
+      family: "validation"
+      span:
+        start:
+          offset: 38941
+          line: 362
+          column: 1
+        end:
+          offset: 41303
+          line: 372
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `verify_service_and_basis` | Require one service output for 1 kg, with the ordinary residual waste exchange recorded separately. Verify site sanitary classification, eligibility, scale method and unique receipt-to-placement linkage for all credited mass. Test consistency of time window, cell and denominators; flag closure gaps and custody exceptions. | `unsd-cpc3-notes-2025`; `ea-landfill-waste-acceptance` |\n| `verify_route_and_release_fates` | Verify the receiver and transfers, actual direct discharge and its compartment, and the flare-only gas route. Flag claimed energy or other co-product output, credit based on equipment capacity, water releases inferred from transfer or monitoring concentration alone, or methane counted in both a model and a direct observation for the same interval and pathway. | `ipcc-2019-solid-waste-disposal`; `ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring` |\n| `verify_gas_and_horizon` | Require consistent methane mass bases across generation, capture, oxidation, destruction, bypass and release. Flag flows beyond the observed physical or stated model bounds, unsupported zero values, incompatible coverage, and datasets lacking the observation period, inventory horizon or uncertainty disclosure. | `ipcc-2019-solid-waste-disposal`; `ea-landfill-surface-gas-monitoring`; `ea-landfill-performance-monitoring` |\n| verify_flare_and_nitrogen_basis | Require supported flare activity, stack basis, assigned mass and nonoverlapping paths. Separately require actual direct water discharge, measured analyte and compatible native mass basis. A total ammonia result alone cannot establish an NH4+ release, and an air or water monitoring concentration alone cannot supply a mass. Flag missing applicable releases and overlap as incomplete. | ea-lftgn05-flare, ea-landfill-leachate-monitoring |\n| `verify_study_use_and_coverage` | Verify attribution, assets and aftercare coverage, transfer links, separate constituent identities and disclose validation limitations. Withhold comparison when essential releases, absent routes, asset or aftercare burdens materially affect the intended comparison and remain unresolved. | `ipcc-2019-solid-waste-disposal`; `ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 9
+              column: 1
+            end:
+              offset: 366
+              line: 9
+              column: 82
+          text: "# Flare-only sanitary landfill disposal of non-hazardous municipal residual waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38941
+              line: 362
+              column: 1
+            end:
+              offset: 38963
+              line: 362
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "disposal_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6225"
+      source_span:
+        start:
+          offset: 7670
+          line: 73
+          column: 1
+        end:
+          offset: 8101
+          line: 73
+          column: 432
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "placement_to_aftercare"
+      identity_kind: "explicit"
+      unit_id: "normative_6225"
+      source_span:
+        start:
+          offset: 8102
+          line: 74
+          column: 1
+        end:
+          offset: 8564
+          line: 74
+          column: 463
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "leachate_transfer_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6225"
+      source_span:
+        start:
+          offset: 8565
+          line: 75
+          column: 1
+        end:
+          offset: 8989
+          line: 75
+          column: 425
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "air_release_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6225"
+      source_span:
+        start:
+          offset: 8990
+          line: 76
+          column: 1
+        end:
+          offset: 9399
+          line: 76
+          column: 410
+    - pointer: "/allocation_rules/0"
+      rule_id: "no_useful_gas_output"
+      identity_kind: "explicit"
+      unit_id: "normative_22124"
+      source_span:
+        start:
+          offset: 22218
+          line: 320
+          column: 1
+        end:
+          offset: 22598
+          line: 320
+          column: 381
+    - pointer: "/allocation_rules/1"
+      rule_id: "direct_then_physical_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_22124"
+      source_span:
+        start:
+          offset: 22599
+          line: 321
+          column: 1
+        end:
+          offset: 23261
+          line: 321
+          column: 663
+    - pointer: "/allocation_rules/2"
+      rule_id: "long_lived_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_22124"
+      source_span:
+        start:
+          offset: 23262
+          line: 322
+          column: 1
+        end:
+          offset: 23664
+          line: 322
+          column: 403
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_service_and_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_38941"
+      source_span:
+        start:
+          offset: 39017
+          line: 366
+          column: 1
+        end:
+          offset: 39430
+          line: 366
+          column: 414
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_route_and_release_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_38941"
+      source_span:
+        start:
+          offset: 39431
+          line: 367
+          column: 1
+        end:
+          offset: 39939
+          line: 367
+          column: 509
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_gas_and_horizon"
+      identity_kind: "explicit"
+      unit_id: "normative_38941"
+      source_span:
+        start:
+          offset: 39940
+          line: 368
+          column: 1
+        end:
+          offset: 40393
+          line: 368
+          column: 454
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_flare_and_nitrogen_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_38941"
+      source_span:
+        start:
+          offset: 40394
+          line: 369
+          column: 1
+        end:
+          offset: 40867
+          line: 369
+          column: 474
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_study_use_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_38941"
+      source_span:
+        start:
+          offset: 40868
+          line: 370
+          column: 1
+        end:
+          offset: 41301
+          line: 370
+          column: 434
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6225"
+      source_span:
+        start:
+          offset: 6225
+          line: 58
+          column: 1
+        end:
+          offset: 6246
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6225"
+      source_span:
+        start:
+          offset: 6274
+          line: 62
+          column: 1
+        end:
+          offset: 7616
+          line: 69
+          column: 175
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22124"
+      source_span:
+        start:
+          offset: 22124
+          line: 316
+          column: 1
+        end:
+          offset: 22164
+          line: 316
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38941"
+      source_span:
+        start:
+          offset: 38941
+          line: 362
+          column: 1
+        end:
+          offset: 38963
+          line: 362
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e09a1aeefb8d68746296f5eb998003fd40c2c6b2babb3b0c034828f14db1a390"
+  generated_content_sha256: "sha256:187ff9c13a8f7c5915b12fd7b752197700ad74fb7885c019b7ff5785ee168b09"

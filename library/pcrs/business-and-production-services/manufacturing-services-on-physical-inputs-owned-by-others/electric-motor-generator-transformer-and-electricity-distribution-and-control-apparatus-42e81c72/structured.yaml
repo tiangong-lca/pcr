@@ -1,10 +1,960 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88751"
-  title: "Electric motor, generator, transformer and electricity distribution and control apparatus manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.electric-motor-generator-transformer-and-electricity-distribution-and-control-apparatus-42e81c72"
+  classification_refs: "CPC 3.0 88751, narrower scope limited to the declared new stator conversion"
+  covered_products: "One separately paid new stator conversion using the customer's new principal core and conductor stock, with retained title and gate acceptance and handback"
+  excluded_products: "Used-unit repair or rewinding, provider-owned goods, core/wire/loose-coil-only work, complete motors and other electrical apparatus, drives, programming, installation, use, mobile, aerospace or military equipment"
+  representative_product: "One completed conversion service documented against one first-accepted complete stator for a civilian stationary industrial induction motor"
+  production_route: "Single-site contract manufacture on new buyer-owned inputs, from intake and release records through gate handback"
+  market_state: "New manufacture, fee separately evidenced, customer's unpackaged stator accepted and handed back at the factory gate"
+functional_unit:
+  what: "Completed fee-based stator conversion service for one declared stator class"
+  how_much: "1 item of service for one first-accepted complete stator"
+  how_well: "A gate release signed under the contract and linked to the customer's acceptance and recorded handback, the new part identifier, and the customer-owned principal material lots"
+  how_long_or_cycle: "One factory job cycle from input intake through first accepted gate handback, including in-scope attempts before handback"
+  reference_flow_link: "completed_stator_service"
+system_boundary:
+  rules:
+    - rule_id: sb_title_gate
+      applies_to: "intake and factory gate"
+      rule: "Begin at provider intake of the owned stock. Include attributable on-site reception, conversion, internal handling, inspection, holds and pre-acceptance rework, release and handback. End at the first accepted unpackaged gate handback. Keep outside transportation, packing for subsequent shipping, upstream stock production and use outside this foreground boundary."
+      source_ids:
+        - un-cpc-3-0-notes-2025
+        - cpi-contract-manufacturing
+        - windtech-custom-stators
+    - rule_id: sb_route_limits
+      applies_to: "stand-alone new stator contract"
+      rule: "Confirm both inputs and output belong to the customer and the charge is for conversion. Separate prior-service work, provider-owned goods, manufacturing of a different article and outsourced conversion outside the declared facility from the scoped route. A covered job cannot skip an indispensable off-site conversion operation to fit this single-site profile."
+      source_ids:
+        - un-cpc-3-0-notes-2025
+        - un-isic4-2710
+        - un-cpc-3-0-46131
+        - usitc-hts-8503-2026
+        - eriks-actual-rewind-case
+    - rule_id: sb_direct_exchanges
+      applies_to: "exchanges at the facility boundary"
+      rule: "Include utilities, actual consumables, residuals and direct releases attributable to the matched cohort. Use a separate atomic row for each additional material, utility, waste or measured or defensibly calculated emission actually present. Document recipient or environmental compartment. Missing records remain gaps, with absence supported by site evidence."
+      source_ids:
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Intake of new customer-owned laminated electrical-steel cores and new enamelled copper winding wire for a segregated fee order, with traceable intake weights and stock records"
+  starting_condition_role: "Beginning of on-site conversion and custody accounting, while original production of the received items is upstream"
+  product_classification_scope: "One complete new stator exclusively for the declared stationary civilian induction motor application, with the principal stock and output owned by its customer throughout"
+  recursive_input_rule: "Record each transferred input at receipt and link its upstream dataset once in any combined customer study. Record provider supplies, utility and actual treatment datasets once each at their appropriate boundary. Keep customer material production outside the standalone service inventory so the downstream model can add it once."
+  upstream_dataset_requirement: "Match supplier or background dataset to delivered material state and geography, actual electricity supply and documented residual destination. Disclose any missing link or use of secondary data and its effect."
+  disclosure: "Declare facility, dates, cohort definition, new state, proof of title and fee, plant utility boundary, treatment destinations, outside processes, data gaps and allocation assumptions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract stator conversion service for one first-accepted complete new stator"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "manufacturing site and region"
+    - "reporting window and cohort ID"
+    - "order and fee evidence ID"
+    - "customer stock/title record IDs for the core and conductor and complete stator"
+    - "opaque stator specification identifier and revision"
+    - "new and dedicated to a civilian stationary industrial induction motor"
+    - "part identifier"
+    - "first acceptance and release and handback references and dates"
+    - "source period and boundary of inventory and shared plant measurements"
+    - "excluded items and unresolved data"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_service
+    applies_to: "completed_stator_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "One eligible unique stator with first accepted gate handback gives one service item. Join site, order and traceable part ID. Separate release revisions, attempts, invoices and lots from service count. Use only a positive count from the matched cohort."
+  - id: physical_transfer_mass
+    applies_to: "customer custody and waste records"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use calibrated net weights or traceable lot weighing. Deduct tared containers and packaging. Keep gross physical transfers, constituent masses and residual destination records explicit, independent of the service count."
+  - id: amount_electricity
+    applies_to: "purchased electricity for the matched cohort"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Retain actual kWh register readings and timestamps. If using MJ, apply 1 kWh = 3.6 MJ once to reconciled electricity. Use the same energy basis for the cohort and the plant control total."
+process_map:
+  - id: contract_stator_conversion
+    name: "New stator conversion and gate handback"
+    inclusion: "required"
+    inclusion_condition: "The evidenced single-site fee, stock title and acceptance requirements are met"
+    role: "Account for conversion burdens and report the separate customer-owned material custody movements"
+    quantitative_reference: "1 item of completed service"
+process_inventory:
+  - id: contract_stator_conversion
+    label: "New stator conversion and gate handback"
+    inputs:
+      product:
+        - row_id: customer_core_in
+          role: "Core received"
+          name: "Customer-owned new laminated electrical-steel stator core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The customer transfers custody of its new stator core at intake."
+          amount:
+            expression: "Use net received mass attributable to the cohort. Reconcile lot quantities, unused returns, stock changes and all dispositions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-notes-2025
+            ranges: []
+        - row_id: customer_conductor_in
+          role: "Conductor received"
+          name: "Customer-owned new enamelled copper winding wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "New customer-owned winding wire crosses the intake gate in a traceable lot."
+          amount:
+            expression: "Use net received wire mass excluding spools. Reconcile receipts, returns, stock changes, material incorporated and wire residuals. Track enamel within the as-received wire mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-notes-2025
+            ranges: []
+        - row_id: epoxy_insulation_in
+          role: "Provider-supplied insulating resin"
+          name: "Electrical insulating epoxy resin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the exact resin or ready-to-use formulation that is actually issued and used for electrical insulation. For an approved two-component system with separate measured issue, record the verified resin component here and the separately identified hardener on its own row. When the actual supply is a single formulation, record that product once with its supplier identity and measured net amount."
+          amount:
+            expression: "Use the separately measured resin mass for a separately issued two-component system, or net consumed mass of the actual formulation when supplied as one material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: epoxylite_c234_hardener_in
+          role: "Epoxylite C 234 electrical-insulating epoxy hardener"
+          name: "Epoxylite C 234 electrical-insulating epoxy hardener"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when the qualified new-stator specification calls for Epoxylite E 234 resin and separately identified C 234 Hardener, and the actual hardener label, supplier record, lot and factory issue confirm it. Weigh the separately issued hardener net of tare and reconcile stock and usable returns. Record the E 234 resin by its own verified identity in epoxy_insulation_in. A kit total can cross-check the components once they are separately weighed. Use the actual supplied product alone for a single premixed formulation."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_epoxy_component_issue
+              source_ids:
+                - elantas-epoxylite-e234-c234
+                - elantas-industrial-motor-epoxy
+            ranges: []
+        - row_id: grid_power_in
+          role: "Purchased electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "This exchange covers the purchased electricity assigned to the reported cohort."
+          amount:
+            expression: "Use attributable metered electricity from the recorded facility supply. Include the matched share of actual support and release activities and check against the meter control total."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_stator_service
+          role: "Completed conversion service"
+          name: "Contract stator conversion service for one first-accepted complete new stator"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "First accepted gate handback of the identified stator completes the paid service and triggers the sole reference output."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-notes-2025
+            ranges: []
+        - row_id: accepted_stator_transfer
+          role: "Accepted customer stator handed back"
+          name: "New complete stationary industrial induction motor stator"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Handback returns the completed physical stator to the customer or designated agent."
+          amount:
+            expression: "Record net physical handback mass, with the same part ID as the service count and no packing mass. Check mass against the constituent ledger independently of counting the service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-notes-2025
+            ranges: []
+        - row_id: unused_core_return
+          role: "Unused core returned"
+          name: "Unused laminated electrical-steel stator core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the documented handback of a customer's unused core when it crosses the gate."
+          amount:
+            expression: "Use documented net mass signed back to customer custody. Keep returned unused cores separate from accepted stators and rejected items."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: unused_conductor_return
+          role: "Unused conductor returned"
+          name: "Unused enamelled copper winding wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account for unused customer wire actually transferred back through the gate."
+          amount:
+            expression: "Use net mass of actual unused material returned, excluding spools. Reconcile returned stock separately from processed residuals."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: wire_offcut_waste
+          role: "Wire offcuts sent to treatment"
+          name: "Discarded enamelled copper winding wire offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include discarded wire offcuts dispatched as a segregated waste stream."
+          amount:
+            expression: "Use weighed waste mass and document custody, carrier, destination and treatment. Record waste only where the evidence supports that status."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: steel_core_waste
+          role: "Steel residual sent to treatment"
+          name: "Discarded laminated electrical-steel core scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include segregated discarded steel-core material sent to the evidenced recipient."
+          amount:
+            expression: "Use weighed steel-core scrap and documented disposal or recovery route. Exclude intact stator rejects kept in the separate row."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_stator_waste
+          role: "Intact reject sent to treatment"
+          name: "Discarded nonconforming complete induction motor stator"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track an intact rejected stator when it leaves for documented waste treatment."
+          amount:
+            expression: "Use intact net reject mass dispatched as waste. Where disassembled and dispatched as separate streams, weigh the destinations separately and count the parent only as an internal record."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: epoxy_residual_waste
+          role: "Epoxy residual sent to treatment"
+          name: "Discarded uncured electrical insulating epoxy resin"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an actually segregated, transferred uncured electrical-insulating epoxy waste. Record the source formulation and whether the residue is unmixed resin or a mixed uncured formulation, tracking distinct waste streams separately. Identifiable unmixed C 234 and cured epoxy have their own waste entries."
+          amount:
+            expression: "Use the weighed mass of the identified actual uncured waste formulation, with documented classification and first receiver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_unmixed_c234_hardener
+          role: "Separately discarded unmixed Epoxylite C 234 hardener"
+          name: "Separately discarded unmixed Epoxylite C 234 hardener"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identifiable unmixed C 234 hardener actually transferred as separate waste. Track measured mass, waste classification, any holding stock, actual receiver and route. Use the actual mixed uncured stream when components have been combined."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_epoxy_component_issue
+              source_ids:
+                - elantas-epoxylite-e234-c234
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_cured_epoxy_drips
+          role: "Segregated cured electrical-insulating epoxy residue"
+          name: "Segregated cured electrical-insulating epoxy residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for weighed cured drips or other distinct solid cured epoxy actually separated and transferred for a documented waste route. Identify the originating formulation, lot and receiver. Leave epoxy retained in an intact accepted or rejected stator in its article account, and keep mixed waste on its actual stream."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_epoxy_component_issue
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: alloc_plant_load
+    applies_to: "directly measured and shared consumption"
+    rule: "Subdivide by job and use direct meters first. For residual shared loads, use a documented physical driver causally related to each measured pool, such as logged occupied equipment time for a stable shared load. Use concurrent totals for all jobs in the pool, include idle loads where attributable and reconcile allocations to the pool. Disclose the driver, residual, uncertainty and sensitivity to a plausible alternative."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: alloc_custody
+    applies_to: "independently balanced service and customer transfers"
+    rule: "Attribute conversion burdens to the completed service, including eligible failed attempts. Record the accepted physical item and unused stock returns as non-reference custody transfers. Carry customer input production once in the linked customer model. Do not split burdens by the stator's sale price or the combined mass of transfers."
+    source_ids:
+      - un-cpc-3-0-notes-2025
+      - ghgp-product-standard-2011
+  - rule_id: alloc_residue
+    applies_to: "waste, residual transfers and any co-product"
+    rule: "Use actual authorized use or destination evidence to distinguish a verified usable output from waste or unused stock. Record a distinct output for an evidenced co-product, retain weights and receiver evidence and test the chosen causal allocation after subdivision. Attribute treatment of documented waste to the route before calculating the service intensity. Avoid automatic scrap credits, netting against incoming material, or allocating burdens to waste by mass."
+    source_ids:
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cohort
+      process_id: "contract_stator_conversion"
+      flow_role: "eligibility and completed service"
+      record_type: "order, fee and signed gate ledger"
+      raw_fields: "site, job and part IDs, specification revision, title clauses and materials ownership, separate fee and paid invoice reference, new/use declaration, job attempt, release/pass, acceptance and handback IDs and dates, reject/hold status"
+      collection_method: "Match order, customer stock records, paid conversion line and signed release and handback to one traceable complete stator. Resolve repeat entries and holds before the reporting close."
+      unit: "item"
+      frequency: "Each intake, disposition and first handback"
+      temporal_coverage: "Declared handback window and all related attempts, including earlier stock and job records"
+      site_scope: "One declared facility and one stator class/revision"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Order and title documents, separate fee evidence, customer or authorized representative sign-off, unique job/part reconciliation"
+    - protocol_id: cp_materials
+      process_id: "contract_stator_conversion"
+      flow_role: "material and custody reconciliation"
+      record_type: "net weigh and stock ledger"
+      raw_fields: "identity and owner, material and part IDs, opening/closing stock and work in progress, received and issued mass, tare, returned and accepted mass, internal recovery, discard, measurement uncertainty"
+      collection_method: "Join calibrated net weighs and inventory movements to same job lots. Track component masses through accepted or rejected items using traceable as-built material records. Distinguish internal reuse from a boundary crossing."
+      unit: "kg"
+      frequency: "Each movement and inventory close"
+      temporal_coverage: "All matched cohort activity and adjacent stock boundaries"
+      site_scope: "Segregated job ledger within the declared facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration and tare record, lot-to-part reconciliation, closure and unexplained variance log"
+    - protocol_id: cp_energy
+      process_id: "contract_stator_conversion"
+      flow_role: "electricity and attributable shared load"
+      record_type: "supply meter and subsidiary job-meter ledger"
+      raw_fields: "timestamps, opening/closing registers, meter ID and unit, facility supplier and region, job-time link, shared pool and complete driver totals, excluded loads"
+      collection_method: "Read verified task meters and rolls of shared meter intervals. Reconcile to plant registers or purchases and explain unassigned energy, intervals and conversion."
+      unit: "kWh"
+      frequency: "Each measured period or job interval and billing close"
+      temporal_coverage: "All matched cohort processing intervals, with concurrent facility control totals"
+      site_scope: "Actual declared site and included asset pool"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration, invoice or plant meter agreement, overlap reconciliation and allocation record"
+    - protocol_id: cp_epoxy_component_issue
+      process_id: "contract_stator_conversion"
+      flow_role: "Actual resin, separately supplied hardener and their material fates"
+      record_type: "Approved winding insulation specification, supplier and lot records, weighed issue and waste ledger"
+      raw_fields: "Job and part ID, resin and hardener labels and lots, matched specification, current SDS and receipt, ownership, tared issue and usable return, opening and closing unmixed and mixed stock, application and cure batch, retained and rejected items, segregated waste state, actual receiver"
+      collection_method: "Use actual component issue weights and record when a ready-to-use formulation is supplied. Trace the mixture internally through use, retained stock or first separate waste transfer. Keep uncured and cured states and actual recipient evidence identifiable."
+      unit: "kg"
+      frequency: "Each receipt, issue, return, cure, stock cutoff and relevant actual transfer"
+      temporal_coverage: "Matched accepted and attributable cohort activity including recorded rework"
+      site_scope: "Declared material stores, processing station and verified first waste destination"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier labels, matching specification and SDSs, verified weighing or same-lot quantity records, stock and receiver trace"
+    - protocol_id: cp_disposition
+      process_id: "contract_stator_conversion"
+      flow_role: "hold, rework, rejects, residuals and releases"
+      record_type: "nonconformance, residual manifest and direct-release ledger"
+      raw_fields: "job or lot ID, dates, disposition and status, segregated net amounts, material or compound identity, waste classification and recipient, compartment and measurement basis, outstanding quantities"
+      collection_method: "Trace repeated work to the original job, match dispatch to recipient evidence, track hold and reopen events, and use measured or permitted source records for direct releases where applicable."
+      unit: "kg"
+      frequency: "Each event or measured interval"
+      temporal_coverage: "Matched jobs, disposition records and reconciliation to the period cut-off"
+      site_scope: "Declared site and verified outgoing destinations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed disposition and receiver evidence, permit or test records when applicable, inventory tie-out and cutoff notes"
+  calculation_rules:
+    - id: calc_cohort_count
+      applies_to: "completed_stator_service"
+      rule: "Count unique site/order/part identities with qualifying first accepted handback in the window. Keep unresolved holds outside the denominator, bridge their work and burden on a retained job ledger and apply on closure once. Repeated inspection, release, handback documentation and rework generate no extra item."
+      inputs:
+        - cp_cohort
+        - cp_disposition
+      output: "Positive count of completed service items for the cohort"
+      source_ids:
+        - un-cpc-3-0-notes-2025
+    - id: calc_quantity_intensity
+      applies_to: "all inventory rows"
+      rule: "Sum each atomic exchange across the matched cohort after any causal allocation and divide by the positive completed service count. Link earlier attempts and attributable terminal rejects of the same closed production cohort to that numerator once, including those with no accepted item of their own. Isolate unmatched or open work and reconcile it with the site total. If no eligible delivery closes, retain the numerator with its cohort and report the service intensity as unavailable."
+      inputs:
+        - cp_cohort
+        - cp_materials
+        - cp_energy
+        - cp_disposition
+      output: "Each reconciled atomic quantity per service item"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_stock_closure
+      applies_to: "physical materials and part transfers"
+      rule: "For each material, opening stock plus receipts must reconcile to closing stock, unused returns, net material in accepted parts, rejected parts returned as customer property for a documented non-waste destination, other verified transfers, segregated waste and any separately evidenced losses or releases. Count work in progress within stock and internal recovery once. Treat each exit as one disposition, including rejects sent as waste. Check accepted total net mass against recorded material content, keeping physical transfers independent of service count. Investigate residuals beyond the documented combined measurement uncertainty and avoid arbitrary tolerances."
+      inputs:
+        - cp_materials
+        - cp_disposition
+        - "accepted part records"
+      output: "Per-material balance and reasons for remaining differences"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_epoxy_component_balance
+      applies_to: "Electrical insulating epoxy, hardener and separate residues"
+      rule: "Reconcile weighed receipts and opening stock of each actual supplied component with closing stock, usable returns and net attributable use. Verify each mix batch and trace retained material in accepted or rejected parts, held mixture, individually evidenced disposal and any independently quantified release. Do not count a kit or internal mixed batch again as supply. Where the supplied product is one material account for its actual physically assigned flows without inferred components. Normalize each eligible exchange by positive calc_cohort_count."
+      inputs:
+        - cp_epoxy_component_issue
+        - cp_materials
+        - cp_disposition
+        - calc_cohort_count
+      output: "kg of each attributable material or waste per completed service item"
+      source_ids:
+        - elantas-epoxylite-e234-c234
+        - ghgp-product-standard-2011
+    - id: calc_power_control
+      applies_to: "grid_power_in"
+      rule: "Bring job readings and pooled shares onto one electricity basis. The sum of direct and allocated work, other jobs, and disclosed residuals must reconcile to the matching facility pool for each interval. Convert reconciled kWh to MJ once using 3.6 MJ per kWh."
+      inputs:
+        - cp_energy
+        - "concurrent facility records"
+      output: "Validated energy numerator and disclosed unassigned electricity"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "transaction and first acceptance"
+      requirement: "Require primary documents for both customer stock inputs, continuous customer ownership through handback, separate conversion fee and one new accepted stator at the declared gate."
+      evidence: "Order and title terms, segregated intake, paid invoice line, signed first release, acceptance and handback"
+    - id: dq_matched_records
+      applies_to: "time, geography, technology and measurement"
+      requirement: "Match the site, revision, job identity, product class, delivered window and actual work intervals. Keep control totals, calibrated net and meter measurements, chronological custody evidence and treatment destinations."
+      evidence: "Matched source register, calibration records, allocation numerator and denominator, uncertainty and closure log"
+    - id: dq_missing
+      applies_to: "quantity gaps and comparisons"
+      requirement: "Site records are required for the service numerator and denominator. Published examples supply no validated numerical ranges for this route. Identify each missing or estimated flow, justify any secondary background factor and record observed uncertainty and its effect. Treat zero as a documented absence."
+      evidence: "Completeness register, collected values and source provenance, model sensitivity and unresolved gaps"
+validation_rules:
+  - rule_id: val_gate_proof
+    applies_to: "classification and reference"
+    rule: "Reject applicability when the new, complete dedicated stator, customer principal inputs and continuous title, separate conversion charge, or first accepted factory gate handback cannot be documented. Check cohort scope against the declared use and exclusions."
+    source_ids:
+      - un-cpc-3-0-notes-2025
+      - un-isic4-2710
+      - un-cpc-3-0-46131
+      - usitc-hts-8503-2026
+  - rule_id: val_count_burden
+    applies_to: "normalization"
+    rule: "Independently rebuild the positive unique service count from eligible handbacks and tie the numerator to the same closed cohort, including attributable rework and rejects. Confirm only completed_stator_service is the quantitative reference and physical transfer mass remains a separate exchange."
+    source_ids: []
+  - rule_id: val_closure
+    applies_to: "material and site electricity"
+    rule: "Review opening/closing stock, weigh evidence, held items and dispositions. Reconcile site pools to measurements, and disclose and investigate unexplained stock or energy differences before treating the result as complete. Verify observed exchanges, justified absences and destinations separately."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: val_epoxy_component_fates
+    applies_to: "Electrical insulation input, actual fates and any evidenced emissions"
+    rule: "Verify actual product and approved pair where used, physically separate issue, stock, cure state and first documented receiver. Check that kit, components and mixed material are counted once, and intact stator or mixed waste contents are not repeated as separate waste. Identify any material cure release only with compatible independently quantified actual substance, outlet, interval and control evidence."
+    source_ids:
+      - elantas-epoxylite-e234-c234
+      - ghgp-product-standard-2011
+  - rule_id: val_readiness
+    applies_to: "native exchange binding and downstream use"
+    rule: "Verify native flow identity, type and property/unit compatibility for any TIDAS link. Mark incomplete any deliverable with unresolved material identities, essential missing quantities or unresolved ownership/denominator evidence. Foreground checks alone cannot establish a completed motor inventory, product performance, compliance or a comparative claim."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate contract conversion service for a declared new industrial induction motor stator"
+  downstream_use: "Add scoped conversion to a customer materials and downstream motor part model while retaining trackable physical custody exchanges"
+  allowed_use: "Retrospective reporting for one evidenced comparable stator class and matching service gate, per first accepted item handed back"
+  excluded_use: "Whole motor, operational energy, procurement of a stator as provider-owned goods, repair, design, safety or performance claims, a market average, or comparison of unmatched cohorts"
+  required_metadata: "Declared site and geography, handback dates and cohort, title and fee evidence, traceable identities and specification revision, material and energy balances, methods and residual destinations"
+  required_quality_disclosure: "Coverage, measurement and allocation uncertainty, rework/reject and hold treatment, tolerance basis, absent or missing flows, background data sources and outstanding native identities"
+  update_trigger: "Change of ownership model, accepted gate, stator class, responsible site, electricity basis, boundary or documented major residual treatment"
+data_sources:
+  - id: "un-cpc-3-0-notes-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 482, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Exact service leaf and division 88 outsourcing, fee and ownership conditions"
+  - id: "un-isic4-2710"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, ISIC Rev. 4 class 2710, https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2710"
+    used_for: "Activity context for electric motor manufacturing. The PCR is limited to new dedicated stators."
+  - id: "un-cpc-3-0-46131"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 code 46131, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/46131"
+    used_for: "Goods context for a dedicated electric-motor part"
+  - id: "usitc-hts-8503-2026"
+    type: "official_guidance"
+    reference: "US International Trade Commission, Harmonized Tariff Schedule 2026 revision 2, chapter 85 heading 8503, https://learning.usitc.gov/hts-docs/documents/Chapter%2085.pdf"
+    used_for: "Official identification of stators as parts of electric motors. Goods context only, with no service eligibility or tariff inference."
+  - id: "cpi-contract-manufacturing"
+    type: "extension_guidance"
+    reference: "CPI Manufacturing, Contract Manufacturing Services, https://consultingpoint-tx.com/services/contract-manufacturing/"
+    used_for: "Primary evidence of industrial motor contract manufacturing, stator work and the option to use customer-supplied materials"
+  - id: "windtech-custom-stators"
+    type: "extension_guidance"
+    reference: "Windtech Inc., Services, Custom Stators and Custom Lamination Cores, https://www.windtech.com/index.php/services-2/"
+    used_for: "Independent primary evidence of manufacture and testing of complete custom stators at an operating facility and the option for customer-supplied laminations"
+  - id: "eriks-actual-rewind-case"
+    type: "extension_guidance"
+    reference: "ERIKS, A record rewind for ERIKS Chesterfield, https://eriks.co.uk/en/know-how-hub/blogs/engineering-repair-replace/record-rewind-for-ERIKS-Chesterfield/"
+    used_for: "Documented excluded repair of a stator after prior equipment service"
+  - id: "elantas-industrial-motor-epoxy"
+    type: "literature"
+    reference: "[ELANTAS PDG, Industrial Motors, Epoxylite resins, pp. 2–3](https://www.elantas.com/fileadmin/elantas/companies/elantas_pgd/products/sales_brochures/elantas_pdg_industrial_motors_brochure__8-12___2_.pdf#page=2)"
+    used_for: "Manufacturer confirms stator impregnation and different electrical insulation products. Actual new-stator compatibility comes from the declared specification."
+  - id: "elantas-epoxylite-e234-c234"
+    type: "literature"
+    reference: "[ELANTAS PDG, Epoxylite E 234 Technical Data Sheet, R02, p. 2, material as supplied](https://res.cloudinary.com/eisinc/image/upload/product/elantas-pdg-inc/E234APAIL_Brochure.pdf#page=2)"
+    used_for: "Manufacturer-authored sheet identifies E 234 resin and C 234 hardener as separate supplied components for motor-winding impregnation. Use current matching supplier documentation and shop measurements for the job."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 6–10, https://ghgprotocol.org/product-standard"
+    used_for: "Boundary evidence, primary inventory records, consistency and allocation hierarchy as methodological context"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:973b3e8b8ad2666c30882356c6c383d33ff5b940aa10a21edbb997a67b150e89"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6568"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6568
+          line: 59
+          column: 1
+        end:
+          offset: 9570
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Intake of new customer-owned laminated electrical-steel cores and new enamelled copper winding wire for a segregated fee order, with traceable intake weights and stock records |\n| starting_condition_role | Beginning of on-site conversion and custody accounting, while original production of the received items is upstream |\n| product_classification_scope | One complete new stator exclusively for the declared stationary civilian induction motor application, with the principal stock and output owned by its customer throughout |\n| recursive_input_rule | Record each transferred input at receipt and link its upstream dataset once in any combined customer study. Record provider supplies, utility and actual treatment datasets once each at their appropriate boundary. Keep customer material production outside the standalone service inventory so the downstream model can add it once. |\n| upstream_dataset_requirement | Match supplier or background dataset to delivered material state and geography, actual electricity supply and documented residual destination. Disclose any missing link or use of secondary data and its effect. |\n| disclosure | Declare facility, dates, cohort definition, new state, proof of title and fee, plant utility boundary, treatment destinations, outside processes, data gaps and allocation assumptions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_title_gate` | intake and factory gate | Begin at provider intake of the owned stock. Include attributable on-site reception, conversion, internal handling, inspection, holds and pre-acceptance rework, release and handback. End at the first accepted unpackaged gate handback. Keep outside transportation, packing for subsequent shipping, upstream stock production and use outside this foreground boundary. | `un-cpc-3-0-notes-2025`, `cpi-contract-manufacturing`, `windtech-custom-stators` |\n| `sb_route_limits` | stand-alone new stator contract | Confirm both inputs and output belong to the customer and the charge is for conversion. Separate prior-service work, provider-owned goods, manufacturing of a different article and outsourced conversion outside the declared facility from the scoped route. A covered job cannot skip an indispensable off-site conversion operation to fit this single-site profile. | `un-cpc-3-0-notes-2025`, `un-isic4-2710`, `un-cpc-3-0-46131`, `usitc-hts-8503-2026`, `eriks-actual-rewind-case` |\n| `sb_direct_exchanges` | exchanges at the facility boundary | Include utilities, actual consumables, residuals and direct releases attributable to the matched cohort. Use a separate atomic row for each additional material, utility, waste or measured or defensibly calculated emission actually present. Document recipient or environmental compartment. Missing records remain gaps, with absence supported by site evidence. | `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 336
+              line: 10
+              column: 1
+            end:
+              offset: 426
+              line: 10
+              column: 91
+          text: "# Contract manufacture of new industrial induction motor stators from customer-owned stock"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6568
+              line: 59
+              column: 1
+            end:
+              offset: 6589
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22062"
+      family: "allocation"
+      span:
+        start:
+          offset: 22062
+          line: 313
+          column: 1
+        end:
+          offset: 23735
+          line: 321
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_plant_load` | directly measured and shared consumption | Subdivide by job and use direct meters first. For residual shared loads, use a documented physical driver causally related to each measured pool, such as logged occupied equipment time for a stable shared load. Use concurrent totals for all jobs in the pool, include idle loads where attributable and reconcile allocations to the pool. Disclose the driver, residual, uncertainty and sensitivity to a plausible alternative. | `ghgp-product-standard-2011` |\n| `alloc_custody` | independently balanced service and customer transfers | Attribute conversion burdens to the completed service, including eligible failed attempts. Record the accepted physical item and unused stock returns as non-reference custody transfers. Carry customer input production once in the linked customer model. Do not split burdens by the stator's sale price or the combined mass of transfers. | `un-cpc-3-0-notes-2025`, `ghgp-product-standard-2011` |\n| `alloc_residue` | waste, residual transfers and any co-product | Use actual authorized use or destination evidence to distinguish a verified usable output from waste or unused stock. Record a distinct output for an evidenced co-product, retain weights and receiver evidence and test the chosen causal allocation after subdivision. Attribute treatment of documented waste to the route before calculating the service intensity. Avoid automatic scrap credits, netting against incoming material, or allocating burdens to waste by mass. | `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 336
+              line: 10
+              column: 1
+            end:
+              offset: 426
+              line: 10
+              column: 91
+          text: "# Contract manufacture of new industrial induction motor stators from customer-owned stock"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22062
+              line: 313
+              column: 1
+            end:
+              offset: 22102
+              line: 313
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33410"
+      family: "validation"
+      span:
+        start:
+          offset: 33410
+          line: 351
+          column: 1
+        end:
+          offset: 35622
+          line: 361
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_gate_proof` | classification and reference | Reject applicability when the new, complete dedicated stator, customer principal inputs and continuous title, separate conversion charge, or first accepted factory gate handback cannot be documented. Check cohort scope against the declared use and exclusions. | `un-cpc-3-0-notes-2025`, `un-isic4-2710`, `un-cpc-3-0-46131`, `usitc-hts-8503-2026` |\n| `val_count_burden` | normalization | Independently rebuild the positive unique service count from eligible handbacks and tie the numerator to the same closed cohort, including attributable rework and rejects. Confirm only `completed_stator_service` is the quantitative reference and physical transfer mass remains a separate exchange. | |\n| `val_closure` | material and site electricity | Review opening/closing stock, weigh evidence, held items and dispositions. Reconcile site pools to measurements, and disclose and investigate unexplained stock or energy differences before treating the result as complete. Verify observed exchanges, justified absences and destinations separately. | `ghgp-product-standard-2011` |\n| val_epoxy_component_fates | Electrical insulation input, actual fates and any evidenced emissions | Verify actual product and approved pair where used, physically separate issue, stock, cure state and first documented receiver. Check that kit, components and mixed material are counted once, and intact stator or mixed waste contents are not repeated as separate waste. Identify any material cure release only with compatible independently quantified actual substance, outlet, interval and control evidence. | elantas-epoxylite-e234-c234, ghgp-product-standard-2011 |\n| `val_readiness` | native exchange binding and downstream use | Verify native flow identity, type and property/unit compatibility for any TIDAS link. Mark incomplete any deliverable with unresolved material identities, essential missing quantities or unresolved ownership/denominator evidence. Foreground checks alone cannot establish a completed motor inventory, product performance, compliance or a comparative claim. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 336
+              line: 10
+              column: 1
+            end:
+              offset: 426
+              line: 10
+              column: 91
+          text: "# Contract manufacture of new industrial induction motor stators from customer-owned stock"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33410
+              line: 351
+              column: 1
+            end:
+              offset: 33432
+              line: 351
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_title_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6568"
+      source_span:
+        start:
+          offset: 8085
+          line: 74
+          column: 1
+        end:
+          offset: 8580
+          line: 74
+          column: 496
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_route_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_6568"
+      source_span:
+        start:
+          offset: 8581
+          line: 75
+          column: 1
+        end:
+          offset: 9113
+          line: 75
+          column: 533
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_direct_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_6568"
+      source_span:
+        start:
+          offset: 9114
+          line: 76
+          column: 1
+        end:
+          offset: 9568
+          line: 76
+          column: 455
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_plant_load"
+      identity_kind: "explicit"
+      unit_id: "normative_22062"
+      source_span:
+        start:
+          offset: 22175
+          line: 317
+          column: 1
+        end:
+          offset: 22696
+          line: 317
+          column: 522
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_22062"
+      source_span:
+        start:
+          offset: 22697
+          line: 318
+          column: 1
+        end:
+          offset: 23166
+          line: 318
+          column: 470
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_residue"
+      identity_kind: "explicit"
+      unit_id: "normative_22062"
+      source_span:
+        start:
+          offset: 23167
+          line: 319
+          column: 1
+        end:
+          offset: 23733
+          line: 319
+          column: 567
+    - pointer: "/validation_rules/0"
+      rule_id: "val_gate_proof"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 33505
+          line: 355
+          column: 1
+        end:
+          offset: 33904
+          line: 355
+          column: 400
+    - pointer: "/validation_rules/1"
+      rule_id: "val_count_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 33905
+          line: 356
+          column: 1
+        end:
+          offset: 34245
+          line: 356
+          column: 341
+    - pointer: "/validation_rules/2"
+      rule_id: "val_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 34246
+          line: 357
+          column: 1
+        end:
+          offset: 34625
+          line: 357
+          column: 380
+    - pointer: "/validation_rules/3"
+      rule_id: "val_epoxy_component_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 34626
+          line: 358
+          column: 1
+        end:
+          offset: 35195
+          line: 358
+          column: 570
+    - pointer: "/validation_rules/4"
+      rule_id: "val_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 35196
+          line: 359
+          column: 1
+        end:
+          offset: 35620
+          line: 359
+          column: 425
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6568"
+      source_span:
+        start:
+          offset: 6568
+          line: 59
+          column: 1
+        end:
+          offset: 6589
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6568"
+      source_span:
+        start:
+          offset: 6617
+          line: 63
+          column: 1
+        end:
+          offset: 8012
+          line: 70
+          column: 201
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22062"
+      source_span:
+        start:
+          offset: 22062
+          line: 313
+          column: 1
+        end:
+          offset: 22102
+          line: 313
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 33410
+          line: 351
+          column: 1
+        end:
+          offset: 33432
+          line: 351
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:973b3e8b8ad2666c30882356c6c383d33ff5b940aa10a21edbb997a67b150e89"
+  generated_content_sha256: "sha256:0c975cc092c1b3ff284bd1d0d24c554c8fa0f952d03340e54cf1ea292ee19787"

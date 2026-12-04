@@ -1,37 +1,75 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-special-purpose-machinery-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-special-purpose-machinery-manufacturing-services"
 title:
-  en-US: "Other special-purpose machinery manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "First completion of new papermaking press rolls from customer-owned cores"
+  zh-CN: "使用委托方自有辊芯首次制成新造纸压榨辊"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88779"
     title: "Other special-purpose machinery manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "Separately paid first workshop completion of a new synthetic-resin-covered press-section roll for paper or paperboard manufacture using a continuously customer-owned unused, incomplete metal core. Requires first accepted handback of the complete dedicated part. Document cover-stock ownership separately and verify customer acquisition and issue at conversion start when it is a second principal input. The canonical association and any acceptance evidence are governed by classifications/mappings/cpc-3.0-to-pcr.yaml."
+  evidence_limits: "The customs rulings document the nonfunctional incoming article or completed dedicated metal-core resin-covered article in different cases. The court judgment documents actual model-linked accepted paid roll-body work but does not establish its exact subtype, input state, material or ownership. Independent supplied-core offers distinguish new conversion from used-roll work but do not prove the full scope of an individual press-roll order. No transferable site intensities, ranges or disposition splits are established. Verify same-order identity, incoming and final states, actual continuous title, principal cover-stock acquisition and issue where applicable, distinct settled fee and first acceptance in each modeled cohort."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "The native count property and linked unit group are independently verified. A compatible native product flow for the qualifying first completion service is unverified."
+  unresolved_flow_uuids:
+    - row_id: "owner_core_in"
+      reason: "Verify the actual part identity, its material and received-state boundaries, and compatible mass support."
+    - row_id: "resin_cover_compound_in"
+      reason: "Verify the identified polyurethane supply form, grade and compatible native product flow."
+    - row_id: "bonding_adhesive_in"
+      reason: "Verify the actual separately issued adhesive, material identity, and exchange unit."
+    - row_id: "grid_electricity_in"
+      reason: "Verify the actual grid supply, voltage and accounting identity at the workshop."
+    - row_id: "process_water_in"
+      reason: "Verify the actual supplied water identity and metering boundary."
+    - row_id: "completion_service"
+      reason: "Verify a native product flow specific to the qualifying completion service and compatibility with the independently verified count property."
+    - row_id: "accepted_roll_out"
+      reason: "Verify the dedicated finished article flow and mass compatibility independently from the service."
+    - row_id: "unused_core_return"
+      reason: "Verify the actual returned core identity and the evidenced custody fate."
+    - row_id: "rejected_roll_return"
+      reason: "Verify that the rejected resin-covered article was actually transferred to its owner, and verify the physical exchange identity."
+    - row_id: "resin_cover_scrap_out"
+      reason: "Verify cured polyurethane scrap, first documented waste fate and compatible native waste flow."
+    - row_id: "steel_core_scrap_out"
+      reason: "Verify the actual core steel identity, segregation and waste fate."
+    - row_id: "process_wastewater_out"
+      reason: "Verify the wastewater stream and actual recipient or treatment system."
+updated_at_utc: "2026-11-30T16:46:12.453Z"

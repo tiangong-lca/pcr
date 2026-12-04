@@ -1,0 +1,50 @@
+{
+  "code": "88759",
+  "reviewer": "/root/amend_94900",
+  "authorCommit": "c3abc737b7f3339fee936b30a81f6c8faff1a4ac",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "sha256": {
+    "manifest.yaml": "2298450aaa481df3edc264d86f0db685bcc23559ba58d45650ea04609e05fab3",
+    "pcr.en-US.md": "cccc6167b660bf037f65219018e9f74d5270ad98b159be338dac58745c9aac90",
+    "pcr.zh-CN.md": "ed117cddc5c0c1cac7f1804ad470f8c7fee90c1118b8933c80fdb6d39cdf5c96",
+    "structured.yaml": "af2f6002c8b76f2b535ec876c2b2978c160540710c3a53a8c99e017a1ada4f5d"
+  },
+  "disposition": "amend",
+  "checks": {
+    "exactFourGitObjectHashesMatchAuthor": true,
+    "frozenDirectParent": true,
+    "gitDiffCheck": "pass",
+    "referenceDefinitionsIdentical": true,
+    "inventoryRows": [
+      "ethanol_soldering_flux",
+      "spent_ethanol_flux",
+      "discarded_sac305_paste",
+      "ethanol_to_air"
+    ],
+    "projectionRule": "reconcile_flux_residue_and_air",
+    "projectionProtocol": "cp_residuals"
+  },
+  "findings": [
+    "Original positive first accepted complete adapter count and the repair, separate board-only, and upstream populated board boundaries remain unchanged.",
+    "Flux input is limited to actual separate issue from verified in-house work. Waste, retained, captured/destroyed and post-control outdoor ethanol fates are disjoint; a compatible concentration-volume interval or closed actual constituent balance is required.",
+    "The sole citation attached to discarded_sac305_paste does not verify this specific waste article. The EPA report's Table 1 concerns waste flux from wave soldering; its separate SMT operation uses unspecified solder paste without reported paste waste. Add suitable primary evidence such as the supplier's SAC305 SDS section 13 without carrying a disposal presumption to the modeled job."
+  ],
+  "sources": [
+    {
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003VL4.TXT",
+      "locator": "Manufacturing Process and Table 1",
+      "judgment": "Supports a documented ethanol-based liquid and separate drained flux waste in a historical case, not SAC305 or an actual spent paste stream."
+    },
+    {
+      "url": "https://www.sdapcd.org/content/dam/sdapcd/documents/permits/emissions-calculation/soldering/APCD-Soldering-Operations.pdf#page=1",
+      "locator": "Process Description, Emissions Information and Assumptions/Limitations, pp. 1–2",
+      "judgment": "Supports actual species content, matched activity, and independently accounting for capture and removal."
+    },
+    {
+      "url": "https://www.macdermidalpha.com/sites/default/files/sds_pdfs/NA/248334_ALPHA%20ASSEMBLY%20SDS%20GHS%20UN_ENGLISH%20%28US%29.PDF#page=9",
+      "locator": "OM355 SAC305 SDS §13, p. 9",
+      "judgment": "Primary exact paste example supports separate surplus paste disposal as a possibility. This is a proposed evidence repair, not an actual job recipient or formulation."
+    }
+  ],
+  "requiredCorrection": "Source the separately discarded SAC305 paste example with primary evidence specific to the paste and retain the actual-job dispatch condition."
+}

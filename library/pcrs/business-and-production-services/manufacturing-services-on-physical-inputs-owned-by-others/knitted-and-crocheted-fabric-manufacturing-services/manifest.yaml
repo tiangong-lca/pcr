@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.knitted-and-crocheted-fabric-manufacturing-services
 title:
-  en-US: "Knitted and crocheted fabric manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract circular knitting of cotton single-jersey greige fabric"
+  zh-CN: "棉单面平针坯布圆纬编来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -22,16 +22,61 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88214"
     title: "Knitted and crocheted fabric manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  unresolved_flow_identities:
+    - row_id: customer_yarn_in
+      reason: "Confirm a native product flow for the actual undyed 100% cotton yarn lot specification and Mass/kg."
+    - row_id: electricity
+      reason: "Verify the actual supplier geography, voltage, technology, and native energy-property/unit chain."
+    - row_id: ester_needle_oil
+      reason: "Confirm a native product matching the actual ester-based formulation and Mass/kg."
+    - row_id: mineral_needle_oil
+      reason: "Confirm a native product matching the actual mineral-oil-based formulation and Mass/kg."
+    - row_id: steel_latch_needle
+      reason: "Confirm the native product matches the actual steel latch needle and verify count property or collect a native conversion."
+    - row_id: knitting_service_output
+      reason: "Identify a dedicated toll knitting service product flow supporting throughput Mass/kg; a fabric goods flow is unsuitable."
+    - row_id: accepted_greige_transfer
+      reason: "Confirm an undyed cotton single-jersey greige fabric product flow compatible with Mass/kg, used only for custody."
+    - row_id: unused_customer_yarn_return
+      reason: "Confirm the actual returned undyed 100% cotton yarn identity and Mass/kg; link to the same lot and input flow when appropriate."
+    - row_id: yarn_end_waste
+      reason: "Confirm a dedicated waste identity for discarded cotton yarn tails and Mass/kg."
+    - row_id: greige_clip_waste
+      reason: "Confirm a waste identity matching actual cotton greige clips with Mass/kg."
+    - row_id: rejected_greige_waste
+      reason: "Confirm a waste identity for condemned cotton single-jersey greige fabric and Mass/kg."
+    - row_id: captured_cotton_lint
+      reason: "Confirm captured cotton knitting lint as a waste with Mass/kg and the actual receiver."
+    - row_id: spent_steel_latch_needle
+      reason: "Confirm the actual waste identity and native count or measured mass conversion for treatment."
+    - row_id: spent_needle_oil
+      reason: "Verify actual composition, disposal class, native waste identity and Mass/kg."
+  unresolved_foreground_evidence:
+    - Contract ownership and greige acceptance terms, release records and moisture conditions remain site-specific.
+    - Matched order, machine, yarn, inspection, energy, oil, needle and residual records are required. No representative default quantities, acceptance thresholds or universal ranges were established for this narrow service and gate.
+    - Determine support utilities, oil on fabric versus removed oil, customer-return and waste dispositions, and any direct environmental releases from applicable site evidence.
+    - Confirm native service identity and Mass basis compatibility before binding the reference flow. The standard Mass property and native unit group were verified independently of exchange identity.
+  source_limitations:
+    - The Textiles BREF documents knitting and lubrication across technologies and is not a route-specific source of consumption or retention defaults.
+    - The published knitting trial is design evidence for a documented machine and fabric set, not a contract quality limit or a representative production inventory.
+    - ASTM D5430 supports agreed visual grading and roll acceptance; the order sets inspection options and pass criteria.

@@ -1,10 +1,972 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88215"
-  title: "Made-up textile article manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.made-up-textile-article-manufacturing-services"
+  classification_refs: "See manifest classification reference and canonical mapping for category and decision context."
+  covered_products: "Fee-based fabrication of new lined stationary two-finger Euro-pleat interior curtain panels from customer-owned finished woven face fabric."
+  excluded_products: "Own-account curtain goods, other heading designs, unlined panels, operable blinds, valances, apparel, fabric formation or finishing, existing-curtain alteration, field measuring, separately commissioned design or installation."
+  representative_product: "One fully sewn and pressed lined stationary interior panel with a two-finger Euro-pleat heading and documented dimensional and workmanship acceptance."
+  production_route: "Workroom custody and stock control, layout and matching, cutting, seaming and lining, two-finger pleating and finishing, pressing and authorized release."
+  market_state: "Accepted fabrication service at workroom release. Customer-owned panel available for handback."
+functional_unit:
+  what: "Fabricate a new lined stationary interior curtain panel from customer-owned finished woven face fabric at an identified workroom."
+  how_much: "One qualifying panel at its first accepted workshop release."
+  how_well: "Meets the approved finished width and drop using the agreed measurement convention, two-finger Euro-pleat count and spacing, lining and attachment specification, hem, seam, face direction and pattern matching where applicable."
+  how_long_or_cycle: "One completed fabrication cycle from documented custody receipt to first authorized workshop release, including pre-release rework."
+  reference_flow_link: "curtain_fabrication_service"
+system_boundary:
+  rules:
+    - rule_id: eligible_owner_and_fee
+      applies_to: "contract and work order"
+      rule: "Require a contract showing customer title to the supplied face fabric and resulting panel through release and a fabrication fee identifiable separately from own-account curtain goods. Confirm title and supplying party for separately recorded inputs."
+      source_ids:
+        - unsd-cpc-3-2025
+        - christys-workroom-services
+        - rm-coco-workroom-terms
+    - rule_id: workroom_operations
+      applies_to: "foreground and gate"
+      rule: "Include checking incoming lot, face side and direction, layout for the required match, cutting, sewing seams and hems, lining, forming the declared heading, pressing, final measurement and inspection, and authorization to release. Include attributable setup, shared loads, recuts, pre-release rework and in-scope residue handling. Close service at first conforming release before later packing for dispatch, delivery or installation. Reconcile later material handback using the same panel identifier."
+      source_ids:
+        - window-wares-workroom
+        - window-wares-com-form
+        - window-wares-euro-pleat-spec
+        - rm-coco-workroom-terms
+    - rule_id: custody_and_burden_links
+      applies_to: "physical inputs, panel and residuals"
+      rule: "Keep gross custody receipts, net material usage and physical outputs traceable by order and lot. Record ownership and physically established reuse, return, transfer or waste destination. In the integrated textile model account for customer material production and treatment once at the declared nodes. A fabrication fee indicates commercial scope and provides no inventory quantity or allocation basis."
+      source_ids:
+        - unsd-cpc-3-2025
+        - window-wares-com-form
+        - rm-coco-workroom-terms
+    - rule_id: scope_exclusions
+      applies_to: "related activities and goods"
+      rule: "Exclude own-account sale, unlined or other heading routes, blinds, valances, apparel, primary textile production and finishing, and existing-panel alteration. Distinguish independently ordered design, field measuring, packing for dispatch, offsite transport, installation and use from workroom fabrication."
+      source_ids:
+        - unsd-cpc-3-2025
+        - unsd-cpc-curtain-goods
+        - christys-workroom-services
+        - window-wares-euro-pleat-spec
+boundary_abstraction:
+  declared_starting_condition: "Workroom acceptance of traceable customer-owned finished woven face fabric that is ready for layout, with approved work order and declared material sources."
+  starting_condition_role: "Workroom custody receipt and intake checks start the foreground."
+  product_classification_scope: "Fee-based fabrication on customer-owned physical inputs through first accepted workshop release of the finished customer-owned panel."
+  recursive_input_rule: "Keep cut parts, work in process, sewing, rework and internal movement within the named workroom. Declared outside services must be assessed against the single-workroom eligibility criterion. Keep custody material separate from the fabrication service and avoid a link back to that service as an input."
+  upstream_dataset_requirement: "Link operator-supplied material, actual utility and in-scope treatment at their applicable upstream boundaries. Record customer material custody and measured amounts consumed, lost and returned. Link upstream production of customer textiles exactly once in the integrated assessment, including attributed cutting loss and failed work."
+  disclosure: "Declare owner, material sources, workroom, cohort and cutoff, inclusion at the workshop gate, each burden linkage, records for physical handback and treatment, gaps and allocation."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract fabrication service for a lined stationary two-finger Euro-pleat curtain panel"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "workroom and cohort interval"
+    - "fee and retained title"
+    - "work order and unique panel line or ID"
+    - "finished width and drop with measurement points and agreed tolerances"
+    - "sewn two-finger Euro-pleat heading and stationary use"
+    - "face-fabric composition and construction with finish and lot"
+    - "lining specification and supplying party"
+    - "thread and accessory specification and ownership"
+    - "face and pattern direction plus match and alignment requirements or documented absence of pattern"
+    - "dated measured final acceptance and approver"
+    - "pressing route and residual fates with custody handback reconciliation"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_panels
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each qualifying panel at its first valid recorded workshop release. Join the order line, panel ID, acceptance result and dated release authorization. Reconcile voided records, holds and recuts before counting. Count panels individually even when one order specifies a pair."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Normalize measured and attributable cohort exchanges by the same positive accepted count. Keep measured fabric mass, pattern repeat, cut width, and electricity as numerator evidence in their original units."
+  - id: fabric_net_mass
+    applies_to: "face fabric, lining and their residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use net calibrated weights with tare and measurement condition recorded. If measuring homogeneous fabric by dimensions, multiply actual measured length and corresponding width in m by lot-measured areal mass in g/m² and divide by 1000. Align usable versus gross width with weighing and account for selvage and unusable defects. Weight irregular offcuts directly."
+  - id: electricity_meter_basis
+    applies_to: "electricity supply"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Read attributable consumption in kWh on the declared metering boundary. Use the physical conversion 1 kWh = 3.6 MJ when the linked dataset uses MJ. Retain original readings and scope."
+process_map:
+  - id: curtain_workroom_fabrication
+    name: "Workroom custody, cutting, sewing, pressing and first release"
+    inclusion: "required"
+    inclusion_condition: "Identified workroom, eligible customer-owned fabric and an approved lined stationary two-finger Euro-pleat panel order"
+    role: "Foreground service with operation-level evidence reconciled to the workroom cohort"
+    quantitative_reference: "1 item of the eligible fabrication service"
+process_inventory:
+  - id: curtain_workroom_fabrication
+    label: "Workroom custody, cutting, sewing, pressing and first release"
+    inputs:
+      product:
+        - row_id: woven_face_fabric
+          role: "Finished woven drapery face fabric"
+          name: "Finished woven drapery face fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the customer-owned fabric by roll, lot and actual fibre composition and weave. Record physical receipts assigned to the cohort, its opening and closing stock, and net consumption including pattern matching, selvage, recuts and rejected work. Keep usable returns in the physical account. Link upstream production for the actually used or lost quantity at the declared node."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-com-form
+                - rm-coco-workroom-terms
+            ranges: []
+        - row_id: woven_lining
+          role: "Woven curtain lining fabric"
+          name: "Woven curtain lining fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the lining type actually sewn into this panel and reconcile installed and wasted quantities to net issues. Separate receipts and upstream burden links for customer-supplied versus operator-supplied lining, even when the lining is included in the service charge."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - christys-workroom-services
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: polyester_thread
+          role: "Polyester sewing thread"
+          name: "Polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for verified polyester thread. Record lot, supplying party, net spool issue and return excluding spool tare, and sewing and rework consumption. Enter a separately identified exchange for a different thread composition."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: cotton_buckram
+          role: "Woven cotton buckram heading stiffener"
+          name: "Woven cotton buckram heading stiffener"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where the bill of materials specifies this construction and composition. Track net issue by owner and lot, including replacements and actual cutting loss. Record different stiffener materials as separate exchanges."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: stainless_pin
+          role: "Stainless steel drapery pin"
+          name: "Stainless steel drapery pin"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record each verified stainless steel pin attached in the workshop before release, and record replacements, losses and returns. Link counted inputs to a compatible flow or document a lot-specific net mass per pin for a mass-based supplier flow. Exclude separate site hardware."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: steel_hem_weight
+          role: "Steel curtain hem weight"
+          name: "Steel curtain hem weight"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row only when a steel weight is documented and fitted during fabrication. Record the net mass, count, ownership and replacements. Use a separate identified row for any other actual weight material."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: low_voltage_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Where supplied at low voltage, account for the measured or supported attributable cutting, sewing, electric pressing and support electricity. Separate direct loads and the shared portion and reconcile both to nonoverlapping supply meter readings."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-workroom
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: pressing_tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use only if potable tap water is supplied to an electric steam press. Track actual make-up water and reconcile verified retained water, returns or discharges. Trace other water sources as distinct supplies."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-euro-pleat-spec
+                - rm-coco-workroom-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: curtain_fabrication_service
+          role: "Contract fabrication service for a lined stationary two-finger Euro-pleat curtain panel"
+          name: "Contract fabrication service for a lined stationary two-finger Euro-pleat curtain panel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Each eligible panel yields one service item at its first valid authorized workshop release. Record panel ID, conformity and release date before handback."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - window-wares-workroom
+                - window-wares-euro-pleat-spec
+            ranges: []
+        - row_id: accepted_panel_custody
+          role: "Accepted lined stationary two-finger Euro-pleat curtain panel"
+          name: "Accepted lined stationary two-finger Euro-pleat curtain panel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the qualifying physical quantity made available at release. Reconcile later owner or delegate pickup and any held stock without moving this exchange to the pickup date. Reconcile unique ID, condition, count and net sewn panel mass excluding packaging. Preserve the customer's title in the material record."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-curtain-goods
+                - rm-coco-workroom-terms
+            ranges: []
+        - row_id: usable_face_fabric_return
+          role: "Reusable woven drapery face fabric returned to owner"
+          name: "Reusable woven drapery face fabric returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net mass of usable remnants and uncut lengths returned to the owner by lot. Record remnants used in the same cohort as internal stock reduction when issued, and material held for a later job as carryover until actually used or returned."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-com-form
+                - rm-coco-workroom-terms
+            ranges: []
+        - row_id: usable_lining_return
+          role: "Reusable woven curtain lining returned to supplying owner"
+          name: "Reusable woven curtain lining returned to supplying owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record lining physically transferred back to its supplying owner by lot and net mass where evidenced. Keep untouched lining stock retained by the workroom as stock."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - christys-workroom-services
+                - rm-coco-workroom-terms
+            ranges: []
+        - row_id: rejected_panel_custody
+          role: "Unaccepted lined stationary two-finger Euro-pleat curtain panel"
+          name: "Unaccepted lined stationary two-finger Euro-pleat curtain panel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record an unaccepted panel physically returned as an article under the owner's instructions and record its associated material mass. Keep its status and linked disposition explicit and exclude it from accepted service count."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rm-coco-workroom-terms
+            ranges: []
+      waste:
+        - row_id: face_cutting_waste
+          role: "Discarded woven face-fabric offcut"
+          name: "Discarded woven face-fabric offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separated face fabric cutting waste, including unusable pattern-match and selvage offcuts. Preserve collection identity and treatment route. Segregated recycled offcuts sent as waste remain in the evidenced waste route."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - window-wares-workroom
+                - rm-coco-workroom-terms
+            ranges: []
+        - row_id: lining_cutting_waste
+          role: "Discarded woven lining-fabric offcut"
+          name: "Discarded woven lining-fabric offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separated lining offcuts by actual lot and fate. Keep removed lining material separate where it is genuinely sorted and document it as constituent mass only where it remains in a separately weighed discarded panel."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - christys-workroom-services
+                - rm-coco-workroom-terms
+            ranges: []
+        - row_id: discarded_panel
+          role: "Discarded sewn lined Euro-pleat curtain panel"
+          name: "Discarded sewn lined Euro-pleat curtain panel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the net weight of an assembled panel that is actually discarded. Retain its panel ID and document destination. Use any separately estimated constituent masses only to reconcile inputs, with no duplicate waste exchange."
+          amount:
+            expression: "Attributable cohort total divided by first accepted release count"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rm-coco-workroom-terms
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_and_shared_attribution
+    applies_to: "workshop resources"
+    rule: "Assign dedicated stock and equipment readings directly to the order. For common equipment and support electricity, use a causal driver such as measured operating load multiplied by logged active time and separately justified standby time. Reconcile attributed and remaining activity to the common meter, including unrelated orders. Disclose any proxy, unassigned share and sensitivity."
+    source_ids:
+      - window-wares-workroom
+      - window-wares-euro-pleat-spec
+  - rule_id: rework_and_failed_work
+    applies_to: "preparation and rejected material"
+    rule: "Assign layout tests, recuts, repair and attributable failed work to the same order or documented fabrication cohort. Use the persistent panel ID for replacement cuts and inspection events. Count at most one first valid accepted release for the qualifying panel. If the cohort has no qualifying release, retain its burden and resolve attribution before issuing a per-item result."
+    source_ids:
+      - window-wares-workroom
+      - rm-coco-workroom-terms
+  - rule_id: retained_material_and_fates
+    applies_to: "custody and recovered material"
+    rule: "Record usable remnants and customer-owned panels by custody and actual destination. Their transfer creates no automatic co-product allocation or avoided-material credit. Keep intra-cohort reuse internal. Assign evidenced offsite treatment and its transport according to the declared boundary responsibility once. Separately justify and disclose any multifunctional model for an actual recovered product sold independently."
+    source_ids:
+      - unsd-cpc-3-2025
+      - window-wares-com-form
+      - rm-coco-workroom-terms
+dataset_production:
+  collection_protocols:
+    - protocol_id: order_panel_release_evidence
+      process_id: "curtain_workroom_fabrication"
+      flow_role: "Eligibility, acceptance and panel custody"
+      record_type: "Contract, approved work order, inspection, release and pickup records"
+      raw_fields: "fee, title conditions, owner and workroom, order and discrete panel IDs, placement and dimensions, measurement method and tolerances, heading and lining, fabric directions and match, individual inspection results, hold or rework history, release approval, pickup and recipient"
+      collection_method: "Tie each fabric intake and approved panel specification to the first valid release. Measure finished face width and drop at the stated points and check heading, lining, edges, seams, facing and pattern alignment against the approved order. Document approval by the designated inspector and reconcile later pickup."
+      unit: "item, mm where specified, inspection status and event dates"
+      frequency: "Each intake, inspection, release, reversal and pickup"
+      temporal_coverage: "Approved order and linked intake through release, with later custody reconciliation recorded separately"
+      site_scope: "Identified workroom and designated release point"
+      aggregation_rule: "Count first valid accepted releases by unique panel. Compare approved release quantity, held panels and handback quantity without adding any pickup to the reference count."
+      quality_evidence: "Signed or authenticated fee and title terms, order and change approvals, timestamped check results, approval and handback evidence"
+    - protocol_id: fabric_trim_stock_evidence
+      process_id: "curtain_workroom_fabrication"
+      flow_role: "Face fabric, lining and separately identified supplies"
+      record_type: "Receiving, stock, cutting and bill of materials ledger"
+      raw_fields: "owner and supplier, fibre and weave, finish, actual usable width, measured areal mass, roll and lot ID, face orientation and vertical and horizontal repeat where applicable, cut dimensions, net receipts and issues, stock opening and closing, rework and returns, trim identity and quantities, scale tare and measurement state"
+      collection_method: "Match physical roll labels and work order to the layout. Weigh actual net receipts, issues, remnants and applicable supplies by material and owner. Where supported use actual measured length, width and same lot mass per area. Capture stock across the same deadlines and weigh or count each different trim."
+      unit: "kg, m, g/m² and item for counted accessories"
+      frequency: "Each input receipt, cut, issue, rework movement and stock close"
+      temporal_coverage: "From intake through matched stock and work-in-process cutoffs"
+      site_scope: "Declared workroom receiving, cutting, sewing and stock locations"
+      aggregation_rule: "Reconcile stock start, receipts, stock end, incorporated material, verified returns and measured losses by physical material and ownership. Keep internal stock movements separate from crossing the foreground."
+      quality_evidence: "Roll and trim identification, calibrated measurements, approved layout, cutting records and linked stock ledger"
+    - protocol_id: workroom_utility_evidence
+      process_id: "curtain_workroom_fabrication"
+      flow_role: "Electricity and actual press resource use"
+      record_type: "Meter readings, circuit map and process duty logs"
+      raw_fields: "utility source and voltage, meter IDs and times, equipment and load, operating and standby intervals, pressing mode, relevant water and actual discharge or evaporation data, direct and shared amounts"
+      collection_method: "Read workroom meters and where available equipment-level meters. Join cutting, sewing, pressing and rework time with measured loads and meter coverage. Identify shared loads and close them against parent supply. Track electric steam press make-up water and its actual destinations if used."
+      unit: "kWh, hours, m3 where measured, original supplier units"
+      frequency: "Each meter interval, attributable work event and utility stock close"
+      temporal_coverage: "Matched workshop activity, setup, standby, rework and cohort cutoff"
+      site_scope: "Identified workroom, equipment circuits and documented shared support"
+      aggregation_rule: "Sum independent quantities by actual utility supply. Reconcile stage loads and shared portions with the total and keep internal recirculation out of purchased flows."
+      quality_evidence: "Timestamped readings, calibration or metering specification, work logs, supplier records and attribution calculation"
+    - protocol_id: remnant_rework_fate_evidence
+      process_id: "curtain_workroom_fabrication"
+      flow_role: "Recut material, retained articles, return and waste"
+      record_type: "Defect, stock, handback and waste disposition ledger"
+      raw_fields: "roll and panel identifiers, original failure and action, amount and specific material of recut or replacement, usable returns and carryover, net weight and destination of each sorted waste, composite rejects, recipient, dates and approval"
+      collection_method: "Trace rework and each subsequent inspection to the same panel. Separate retained or returned offcuts from discarded offcuts, and sorted residues from whole-panel rejects. Use calibrated net weight and documented actual custody recipient or licensed treatment where required by the applicable jurisdiction."
+      unit: "item by panel disposition, kg by material and fate"
+      frequency: "Each rework, residue sorting, disposition, stock close and transfer"
+      temporal_coverage: "Same order cohort through documented release and disposition reconciliation"
+      site_scope: "Identified workroom and verifiable subsequent recipients"
+      aggregation_rule: "Use one physical disposition for each quantity. Carry unresolved holds as stock at cutoff and reconcile eventual disposition where known."
+      quality_evidence: "Panel defect records, weights, signed handback, inventory counts and waste transfer or treatment evidence"
+  calculation_rules:
+    - id: first_release_count
+      applies_to: "service denominator"
+      rule: "Set N to the number of unique panel IDs whose first valid authorized conforming workshop release is in the cohort. Replace voided records with their resolved disposition and exclude holds, unaccepted rejects and repeat checks. Reconcile pair orders and identifiers after recuts."
+      inputs:
+        - "Approved order"
+        - "panel ID"
+        - "pass status"
+        - "dated release and disposition history"
+      output: "N qualifying first releases"
+      source_ids:
+        - window-wares-workroom
+        - window-wares-euro-pleat-spec
+        - rm-coco-workroom-terms
+    - id: material_balance_by_lot
+      applies_to: "face fabric, lining and each accessory"
+      rule: "For each material and owning party, reconcile opening stock including work in process plus actual receipts to closing stock including work in process plus material leaving in panels, usable transfers, separated waste and other verified loss. Keep component quantities in discarded assemblies for reconciliation only. Return unused material and retained stock outside net consumption. For measured uniform fabric use length in m times corresponding width in m times actual areal mass in g/m² divided by 1000 when net weighing is unavailable. Report the unexplained difference and documented uncertainty."
+      inputs:
+        - "Identified stock and cutoff"
+        - "tare and dimensions"
+        - "actual lot areal mass if used"
+        - "cut and rework records"
+        - "weighed materials"
+        - "panel components and unique dispositions"
+      output: "Attributed net amount and unexplained balance by material, unit and owner"
+      source_ids:
+        - window-wares-com-form
+        - window-wares-euro-pleat-spec
+        - rm-coco-workroom-terms
+    - id: normalize_to_accepted_panel
+      applies_to: "all inventory rows"
+      rule: "Divide each measured or supported attributable total by the same positive N. Retain the numerator unit. Reconcile same-supply submeter readings and common load portions before normalization. For custody inputs use physical quantities attributable to the release cohort with documented stock adjustment. Calculate net consumption for the upstream model separately by excluding unused custody returns. Preserve once-only upstream links and document both quantities."
+      inputs:
+        - "Measured exchanges and unit"
+        - "identified cohort attribution"
+        - "N from first valid release records"
+      output: "Attributable exchange quantity per reference flow"
+      source_ids:
+        - unsd-cpc-3-2025
+        - window-wares-workroom
+        - rm-coco-workroom-terms
+  data_quality_requirements:
+    - id: quality_matched_order
+      applies_to: "scope, fabric and acceptance"
+      requirement: "Match supplier and owner, workroom and timing, material lots, approval and release record. Record the agreed fit and workmanship limits and resulting measurements. Aggregate comparable panel configurations only, or stratify by size, face fabric and lining and disclose the mix."
+      evidence: "Approved specifications and tolerances, order and fabric tickets, panel identity, inspection and release authorization"
+    - id: quality_balance_and_meters
+      applies_to: "material and utility coverage"
+      requirement: "Document measuring range, tare, calibration, relevant uncertainty, meter scope, utility source and actual material disposition. Establish acceptable reconciliation tolerance from documented site uncertainty and investigate unexplained differences. Disclose gaps and assess sensitivity to material and shared-load estimates."
+      evidence: "Original readings, specifications and calibration, stock counts, utility boundary and linked transfer evidence"
+    - id: quality_value_limits
+      applies_to: "applicability of numerical data"
+      requirement: "The workroom documents support process and specifications. Derive dimensions and acceptance limits from the approved order and resource and fate quantities from matched site records. No transferable pattern allowance, yardage, cut yield, electricity, rework proportion, price or inspection value is established here."
+      evidence: "Order, measured site data and boundary comparison to technical sources"
+validation_rules:
+  - rule_id: validate_eligible_contract
+    applies_to: "applicability"
+    rule: "Require proof of the workroom, actual fabrication fee and customer title to face fabric and finished curtain. Verify that the approved new lined stationary two-finger Euro-pleat panel, intake and first release fit the defined route. Record unresolved scope evidence."
+    source_ids:
+      - unsd-cpc-3-2025
+      - unsd-cpc-curtain-goods
+      - christys-workroom-services
+      - window-wares-euro-pleat-spec
+      - rm-coco-workroom-terms
+  - rule_id: validate_one_service_item
+    applies_to: "reference flow and acceptance"
+    rule: "Require one service reference definition, the linked service output, eligible positive N and matching denominators. Check panel width, drop, heading, lining and matching evidence against agreed thresholds. Reconcile unique valid releases against holds, rejected pieces, recuts, re-inspections and custody to prevent duplicate service units."
+    source_ids:
+      - window-wares-workroom
+      - window-wares-euro-pleat-spec
+      - rm-coco-workroom-terms
+  - rule_id: validate_custody_balances
+    applies_to: "stock, exchanges and fates"
+    rule: "Reconcile the same cohort's measured material inputs, stock, finished panels, offcuts and actual destinations by lot and ownership. Trace count-based accessory quantities to compatible units where applied. Confirm actual utilities and reconcile nonoverlapping equipment and allocated load. Leave unsupported destinations, uncovered resources and unexplained differences explicit."
+    source_ids:
+      - window-wares-com-form
+      - window-wares-euro-pleat-spec
+      - rm-coco-workroom-terms
+  - rule_id: validate_claims_and_linkage
+    applies_to: "database identities and downstream scope"
+    rule: "Verify a distinct native service identity and declared count support. Independently verify physical, utility and waste exchange identities and bases. Disclose gaps in database linkage and original data coverage. Link attributable material and treatment burdens once in the integrated model. Require separate evidence for the complete product life cycle, optical or thermal performance, durability and compliance."
+    source_ids:
+      - unsd-cpc-3-2025
+      - unsd-cpc-curtain-goods
+      - window-wares-euro-pleat-spec
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the declared workroom fabrication service after applicable evidence and review."
+  downstream_use: "Link the workshop conversion once in a compatible panel study and reconcile its custody material and treatment links with the product model."
+  allowed_use: "Site and time period, eligibility conditions, matching panel construction and fabric/lining specification, declared pressing supply and acceptance requirements."
+  excluded_use: "Own-account curtain goods, installation and use, other headings or alteration routes, full product footprint, performance claims and comparisons without matching dimensions, construction and acceptance."
+  required_metadata: "Title and fee terms, scope and gate, workroom and dates, order and construction, unique first releases, metering and allocation, stock balance, owner handback and residue destinations, locations of upstream links."
+  required_quality_disclosure: "Coverage and representativeness, acceptance measurement, calibration and limits, reconciliation and uncertainty, exclusions or gaps and verified identities and compatible units."
+  update_trigger: "Change in customer custody, scope, site, face fabric or lining, heading and dimensions, workroom equipment, acceptance and release practice, metering or routing of residuals."
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "PDF pp. 473 and 476 establish ownership, fee and made-up textile article manufacturing service scope."
+  - id: "unsd-cpc-curtain-goods"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0, Curtains and interior blinds, class 2713](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/2713)"
+    used_for: "Class 2713 and subclass 27130 identify curtains as made-up textile goods distinct from the fabrication service."
+  - id: "window-wares-workroom"
+    type: "handbook"
+    reference: "[Window Wares Custom In-House Workroom](https://windowwares.com/workroom/)"
+    used_for: "Customer-material fabrication, pattern matching, hemming, lining, heading and workroom inspection example."
+  - id: "window-wares-com-form"
+    type: "handbook"
+    reference: "[Window Wares Customer's Own Material Identification Form](https://windowwares.com/wp-content/uploads/2026/05/COM-Form.pdf)"
+    used_for: "Work order, line, pattern, colour, amount, facing and direction for intake and lot traceability."
+  - id: "window-wares-euro-pleat-spec"
+    type: "handbook"
+    reference: "[Window Wares 2026 Workroom Wholesale Price List](https://windowwares.com/wp-content/uploads/2026/10/Finished-Product-Price-List-8.18.26.pdf)"
+    used_for: "Printed pp. 1–2 document lined two-finger Euro-pleat construction, stationary application, height and width, lining, stiffener, thread, pinning and hemming. Its values are specific to the example."
+  - id: "christys-workroom-services"
+    type: "handbook"
+    reference: "[Christy's Draperies Workroom Services](https://christysdraperies.com/workroom-services-1/)"
+    used_for: "Customer-supplied fabric and a panel construction charge covering labour and lining, with alteration offered separately."
+  - id: "rm-coco-workroom-terms"
+    type: "handbook"
+    reference: "[RM COCO Custom Creations workroom reference, March 2025](https://rmcoco.com/Resources/Forms/Pricelist_Custom-Creations_March2025_2.pdf)"
+    used_for: "PDF pp. 2, 3 and 4 document workroom ordering, pattern and lot variation, customer-owned fabric intake, order acknowledgment as work order, and rework and shipment arrangements."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0c46aca30c115fc85543c1f5bf3ba73a49560446c0e79838c8000036ba4f19e1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6558"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6558
+          line: 58
+          column: 1
+        end:
+          offset: 10144
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Workroom acceptance of traceable customer-owned finished woven face fabric that is ready for layout, with approved work order and declared material sources. |\n| starting_condition_role | Workroom custody receipt and intake checks start the foreground. |\n| product_classification_scope | Fee-based fabrication on customer-owned physical inputs through first accepted workshop release of the finished customer-owned panel. |\n| recursive_input_rule | Keep cut parts, work in process, sewing, rework and internal movement within the named workroom. Declared outside services must be assessed against the single-workroom eligibility criterion. Keep custody material separate from the fabrication service and avoid a link back to that service as an input. |\n| upstream_dataset_requirement | Link operator-supplied material, actual utility and in-scope treatment at their applicable upstream boundaries. Record customer material custody and measured amounts consumed, lost and returned. Link upstream production of customer textiles exactly once in the integrated assessment, including attributed cutting loss and failed work. |\n| disclosure | Declare owner, material sources, workroom, cohort and cutoff, inclusion at the workshop gate, each burden linkage, records for physical handback and treatment, gaps and allocation. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_owner_and_fee` | contract and work order | Require a contract showing customer title to the supplied face fabric and resulting panel through release and a fabrication fee identifiable separately from own-account curtain goods. Confirm title and supplying party for separately recorded inputs. | `unsd-cpc-3-2025`, `christys-workroom-services`, `rm-coco-workroom-terms` |\n| `workroom_operations` | foreground and gate | Include checking incoming lot, face side and direction, layout for the required match, cutting, sewing seams and hems, lining, forming the declared heading, pressing, final measurement and inspection, and authorization to release. Include attributable setup, shared loads, recuts, pre-release rework and in-scope residue handling. Close service at first conforming release before later packing for dispatch, delivery or installation. Reconcile later material handback using the same panel identifier. | `window-wares-workroom`, `window-wares-com-form`, `window-wares-euro-pleat-spec`, `rm-coco-workroom-terms` |\n| `custody_and_burden_links` | physical inputs, panel and residuals | Keep gross custody receipts, net material usage and physical outputs traceable by order and lot. Record ownership and physically established reuse, return, transfer or waste destination. In the integrated textile model account for customer material production and treatment once at the declared nodes. A fabrication fee indicates commercial scope and provides no inventory quantity or allocation basis. | `unsd-cpc-3-2025`, `window-wares-com-form`, `rm-coco-workroom-terms` |\n| `scope_exclusions` | related activities and goods | Exclude own-account sale, unlined or other heading routes, blinds, valances, apparel, primary textile production and finishing, and existing-panel alteration. Distinguish independently ordered design, field measuring, packing for dispatch, offsite transport, installation and use from workroom fabrication. | `unsd-cpc-3-2025`, `unsd-cpc-curtain-goods`, `christys-workroom-services`, `window-wares-euro-pleat-spec` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 80
+          text: "# Contract fabrication of lined stationary two-finger Euro-pleat curtain panels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6558
+              line: 58
+              column: 1
+            end:
+              offset: 6579
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24249"
+      family: "allocation"
+      span:
+        start:
+          offset: 24249
+          line: 326
+          column: 1
+        end:
+          offset: 25927
+          line: 334
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_and_shared_attribution` | workshop resources | Assign dedicated stock and equipment readings directly to the order. For common equipment and support electricity, use a causal driver such as measured operating load multiplied by logged active time and separately justified standby time. Reconcile attributed and remaining activity to the common meter, including unrelated orders. Disclose any proxy, unassigned share and sensitivity. | `window-wares-workroom`, `window-wares-euro-pleat-spec` |\n| `rework_and_failed_work` | preparation and rejected material | Assign layout tests, recuts, repair and attributable failed work to the same order or documented fabrication cohort. Use the persistent panel ID for replacement cuts and inspection events. Count at most one first valid accepted release for the qualifying panel. If the cohort has no qualifying release, retain its burden and resolve attribution before issuing a per-item result. | `window-wares-workroom`, `rm-coco-workroom-terms` |\n| `retained_material_and_fates` | custody and recovered material | Record usable remnants and customer-owned panels by custody and actual destination. Their transfer creates no automatic co-product allocation or avoided-material credit. Keep intra-cohort reuse internal. Assign evidenced offsite treatment and its transport according to the declared boundary responsibility once. Separately justify and disclose any multifunctional model for an actual recovered product sold independently. | `unsd-cpc-3-2025`, `window-wares-com-form`, `rm-coco-workroom-terms` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 80
+          text: "# Contract fabrication of lined stationary two-finger Euro-pleat curtain panels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24249
+              line: 326
+              column: 1
+            end:
+              offset: 24289
+              line: 326
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35402"
+      family: "validation"
+      span:
+        start:
+          offset: 35402
+          line: 361
+          column: 1
+        end:
+          offset: 37538
+          line: 370
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_contract` | applicability | Require proof of the workroom, actual fabrication fee and customer title to face fabric and finished curtain. Verify that the approved new lined stationary two-finger Euro-pleat panel, intake and first release fit the defined route. Record unresolved scope evidence. | `unsd-cpc-3-2025`, `unsd-cpc-curtain-goods`, `christys-workroom-services`, `window-wares-euro-pleat-spec`, `rm-coco-workroom-terms` |\n| `validate_one_service_item` | reference flow and acceptance | Require one service reference definition, the linked service output, eligible positive N and matching denominators. Check panel width, drop, heading, lining and matching evidence against agreed thresholds. Reconcile unique valid releases against holds, rejected pieces, recuts, re-inspections and custody to prevent duplicate service units. | `window-wares-workroom`, `window-wares-euro-pleat-spec`, `rm-coco-workroom-terms` |\n| `validate_custody_balances` | stock, exchanges and fates | Reconcile the same cohort's measured material inputs, stock, finished panels, offcuts and actual destinations by lot and ownership. Trace count-based accessory quantities to compatible units where applied. Confirm actual utilities and reconcile nonoverlapping equipment and allocated load. Leave unsupported destinations, uncovered resources and unexplained differences explicit. | `window-wares-com-form`, `window-wares-euro-pleat-spec`, `rm-coco-workroom-terms` |\n| `validate_claims_and_linkage` | database identities and downstream scope | Verify a distinct native service identity and declared count support. Independently verify physical, utility and waste exchange identities and bases. Disclose gaps in database linkage and original data coverage. Link attributable material and treatment burdens once in the integrated model. Require separate evidence for the complete product life cycle, optical or thermal performance, durability and compliance. | `unsd-cpc-3-2025`, `unsd-cpc-curtain-goods`, `window-wares-euro-pleat-spec` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 80
+          text: "# Contract fabrication of lined stationary two-finger Euro-pleat curtain panels"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35402
+              line: 361
+              column: 1
+            end:
+              offset: 35424
+              line: 361
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "eligible_owner_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6558"
+      source_span:
+        start:
+          offset: 8083
+          line: 75
+          column: 1
+        end:
+          offset: 8465
+          line: 75
+          column: 383
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "workroom_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6558"
+      source_span:
+        start:
+          offset: 8466
+          line: 76
+          column: 1
+        end:
+          offset: 9125
+          line: 76
+          column: 660
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "custody_and_burden_links"
+      identity_kind: "explicit"
+      unit_id: "normative_6558"
+      source_span:
+        start:
+          offset: 9126
+          line: 77
+          column: 1
+        end:
+          offset: 9671
+          line: 77
+          column: 546
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "scope_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_6558"
+      source_span:
+        start:
+          offset: 9672
+          line: 78
+          column: 1
+        end:
+          offset: 10142
+          line: 78
+          column: 471
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_and_shared_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_24249"
+      source_span:
+        start:
+          offset: 24362
+          line: 330
+          column: 1
+        end:
+          offset: 24864
+          line: 330
+          column: 503
+    - pointer: "/allocation_rules/1"
+      rule_id: "rework_and_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_24249"
+      source_span:
+        start:
+          offset: 24865
+          line: 331
+          column: 1
+        end:
+          offset: 25362
+          line: 331
+          column: 498
+    - pointer: "/allocation_rules/2"
+      rule_id: "retained_material_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_24249"
+      source_span:
+        start:
+          offset: 25363
+          line: 332
+          column: 1
+        end:
+          offset: 25925
+          line: 332
+          column: 563
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_35402"
+      source_span:
+        start:
+          offset: 35497
+          line: 365
+          column: 1
+        end:
+          offset: 35948
+          line: 365
+          column: 452
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_one_service_item"
+      identity_kind: "explicit"
+      unit_id: "normative_35402"
+      source_span:
+        start:
+          offset: 35949
+          line: 366
+          column: 1
+        end:
+          offset: 36439
+          line: 366
+          column: 491
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_custody_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_35402"
+      source_span:
+        start:
+          offset: 36440
+          line: 367
+          column: 1
+        end:
+          offset: 36966
+          line: 367
+          column: 527
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_claims_and_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_35402"
+      source_span:
+        start:
+          offset: 36967
+          line: 368
+          column: 1
+        end:
+          offset: 37536
+          line: 368
+          column: 570
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6558"
+      source_span:
+        start:
+          offset: 6558
+          line: 58
+          column: 1
+        end:
+          offset: 6579
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6558"
+      source_span:
+        start:
+          offset: 6607
+          line: 62
+          column: 1
+        end:
+          offset: 7990
+          line: 69
+          column: 198
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24249"
+      source_span:
+        start:
+          offset: 24249
+          line: 326
+          column: 1
+        end:
+          offset: 24289
+          line: 326
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35402"
+      source_span:
+        start:
+          offset: 35402
+          line: 361
+          column: 1
+        end:
+          offset: 35424
+          line: 361
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0c46aca30c115fc85543c1f5bf3ba73a49560446c0e79838c8000036ba4f19e1"
+  generated_content_sha256: "sha256:8fb8e2a693491053de8218cf0752080e10c47ff8ccb927df55fa3c0c93961d06"

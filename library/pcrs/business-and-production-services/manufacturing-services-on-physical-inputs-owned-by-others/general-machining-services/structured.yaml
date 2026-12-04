@@ -1,10 +1,1104 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88732"
-  title: "General machining services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.general-machining-services"
+  classification_refs: "CPC 3.0 General machining services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Separately paid job-shop milling of a new, uncoated, customer-owned aluminum blank through its first dimensional acceptance as a customer-owned intermediate."
+  excluded_products: "Other standalone machining routes, coating and metal treatment, primary metal conversion, forging or casting, repair, engineering design services, manufacture of finished gears or dedicated machinery, weapons and weapons parts, assembly, and sales of goods."
+  representative_product: "One documented milling stage on a traceable new aluminum-alloy blank intended for later assembly or finishing."
+  production_route: "Fixed-shop intake and custody, job-attributable milling and handling, dimensional inspection and first conforming release."
+  market_state: "Completed fee service and an intermediate released back to the owner's control for downstream work."
+functional_unit:
+  what: "Deliver the contracted milling stage on the customer's aluminum blank through first conforming release."
+  how_much: "One completed service for one distinct intermediate first accepted to the order."
+  how_well: "Match the same blank and intermediate to the specified stage, job, revision and lot. Retain actual pre- and post-stage dimensional measurements, the controlling inspection record, conformity status, authorization and receipt or handoff reference. Measurements serve as audit evidence of the performed service."
+  how_long_or_cycle: "From documented custody intake through first conforming shop release, including attributable setup, failed attempts, rework, inspection and handling before the gate. Closing evidence may be received later and must point to that release."
+  reference_flow_link: "milling_service"
+system_boundary:
+  rules:
+    - rule_id: b_title
+      applies_to: "order, customer property and handback"
+      rule: "Match the executed service order and fee evidence to the lot receipt, intermediate and first authorized release. Establish customer ownership of the blank and the intermediate throughout. Identify the residual's actual owner separately when chips or rejected items are retained, returned or transferred."
+      source_ids:
+        - unsd-cpc3-2025
+        - hamilton-cnc-terms-2023
+        - ism-job-machining-terms
+    - rule_id: b_stage
+      applies_to: "shop_milling"
+      rule: "Include receipt, attributable setup and fixturing, milling, pre-release handling and cleaning, inspection, rework and onsite controls, where documented as part of the same milling stage. End at first conforming release to the owner's control, including owner-authorized shop release later corroborated by a linked receipt. Exclude earlier blank manufacture, independent processing and freight or further work beyond the declared site gate. Record in-gate handling and fixture use from actual events."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2592
+        - ez-overflow-machining
+        - epa-metal-products-2003
+    - rule_id: b_rejects
+      applies_to: "failed attempts and open job work"
+      rule: "Retain all attributable pre-release attempts and terminal rejects in the event history. Trace any later acceptance of the same reworked item back to the earlier work and count the item once. Carry unresolved WIP and its burdens by lot and job until disposition."
+      source_ids:
+        - ism-job-machining-terms
+        - jrc-ilcd-2010
+    - rule_id: b_outlets
+      applies_to: "milling residuals, water and air"
+      rule: "Separate internal circulation, held residuals, in-site capture, offsite transfers and direct environmental releases. Assign each actual destination from site evidence. For air, distinguish recirculated or captured mist, vented emissions and substantiated fugitive releases. For liquids, distinguish returned or recirculated fluid, offsite waste, sewer transfer and direct outfall. Record conditional exchanges only with identified material or substance, route and evidence."
+      source_ids:
+        - epa-metal-products-2003
+        - niosh-mwf-1998
+boundary_abstraction:
+  declared_starting_condition: "New uncoated aluminum-alloy blank at fixed-shop custody intake, with customer title, identified lot, confirmed incoming geometry and state and a separately paid milling stage."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "General dimensional machining service for an intermediate. Later product identity and the end-use of the accepted item are outside this service classification."
+  recursive_input_rule: "Treat customer blank production as an upstream owner-material stage. Keep WIP movements, in-shop fluid circulation and attributable correction within this service. Trace uniquely linked carry-in from this same stage without repeating its burdens."
+  upstream_dataset_requirement: "In the owner's product model, link actual blank production, inbound logistics, attributable losses and the purchased milling service once. Supply burdens of purchased utilities and consumed materials and external treatment belong to their identified linked datasets."
+  disclosure: "Declare site, ownership and fee, intake and release, job, revision, lot, alloy and geometry, trace and sampling coverage, fixtures, meter and stock boundaries, held and failed work, and actual residual destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Job-shop milling service for a first-accepted aluminum intermediate"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "site and measured period with cohort key"
+    - "executed milling order and distinct fee"
+    - "owner and custody through return"
+    - "blank lot and declared alloy"
+    - "new uncoated state and geometry family"
+    - "job and revision"
+    - "paired actual dimensions and net masses with measurement state"
+    - "inspection and first acceptance with gate release"
+    - "quantities of unsuccessful and reworked attempts and returned and outstanding pieces"
+    - "utility and fixture and outlet coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "milling_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each qualifying piece once using its first documented positive dimensional acceptance and release to the owner's control. A signed lot release may qualify covered pieces only when the inspection plan and trace keys establish their inclusion. Contractual acceptance by lapse of time alone cannot establish a positive dimensional clearance. Count a first article only if it is released as an eligible intermediate. Billed, planned, dispatched, held and rejected counts are separate."
+  - id: paired_dimensions
+    applies_to: "matched blank and released intermediate"
+    required_property_ref:
+      name: "Length as recorded"
+      uuid: ""
+    required_unit: "mm or auditable recorded length unit"
+    rule: "Match actual intake and release measurements to the same reference features where comparable. Record inspection revision, measurement units, key, coverage, instrument identity and disposition. Keep observed dimensions for audit of identity, geometry family and first release."
+  - id: net_metal
+    applies_to: "input, intermediate, solid residuals and stock"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use calibrated measured net masses after subtracting observed tare. Keep actual surface condition and separate coolant or other adhering matter using defensible evidence. Record wet chip mass and measured or supported net alloy fraction separately. Declare the residual uncertainty of comparable metal-basis values."
+  - id: electricity_units
+    applies_to: "grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh, MJ"
+    rule: "Use actual in-scope electrical readings. If measured power is integrated, retain interval coverage and elapsed time. Convert 1 kWh to 3.6 MJ once when needed. Verify the equipment, fixture and meter boundary against the actual job. Before binding grid_power to a native exchange, verify the selected flow’s declared property slot and document that the native unit and amount basis preserve the attributable metered electricity. Retain the native property identity and leave the binding unresolved until compatibility is verified. [doe-energy-uses; doe-energy-intensity]"
+  - id: same_cohort
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "declared row unit"
+    rule: "Divide each attributable cohort exchange by its positive count Q of first-accepted units once. Report separately by site, job and revision, alloy designation and geometry family. Preserve cohort raw masses, counts and source intervals."
+process_map:
+  - id: shop_milling
+    name: "Fixed-shop milling and first acceptance"
+    inclusion: "required"
+    inclusion_condition: "One fixed shop and a traceable job and revision cohort with custody, work, acceptance and outlet records by lot, alloy and geometry family."
+    role: "foreground"
+    quantitative_reference: "milling_service"
+process_inventory:
+  - id: shop_milling
+    label: "Fixed-shop milling and first acceptance"
+    inputs:
+      product:
+        - row_id: blank_in
+          role: "Customer-owned uncoated aluminum-alloy blank"
+          name: "Customer-owned uncoated aluminum-alloy blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use traceable incoming net mass with the lot, alloy and new uncoated condition. Carry qualified opening WIP in the custody ledger with its prior burden once."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - hamilton-cnc-terms-2023
+            ranges: []
+        - row_id: grid_power
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use attributable measured job, fixture-related and supporting loads. Include on-site extraction, fluid circulation and compressed-air electricity where used, with verified meter coverage and without overlapping totals."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - doe-energy-uses
+                - doe-energy-intensity
+            ranges: []
+        - row_id: fluid_concentrate
+          role: "Water-miscible cutting-fluid concentrate"
+          name: "Water-miscible cutting-fluid concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used, record the attributable as-supplied mass of the identified purchased formulation from issues, stock and reuse records. Track recirculated fluid within the boundary."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-metal-products-2003
+                - niosh-mwf-1998
+            ranges: []
+        - row_id: tap_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
+          property_unit: "Volume / m3"
+          description: "If tap water is supplied to the declared stage, use attributable measured volume. Retain the supply point and supported allocation, and exclude internal circulation from the intake."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_supplies
+              source_ids:
+                - epa-metal-products-2003
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: milling_service
+          role: "Job-shop milling service for a first-accepted aluminum intermediate"
+          name: "Job-shop milling service for a first-accepted aluminum intermediate"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The service output represents one eligible intermediate at first documented conforming release. This row carries the completed service count. The physical intermediate is an independently measured custody movement."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ez-overflow-machining
+            ranges: []
+        - row_id: intermediate_return
+          role: "First-accepted uncoated milled aluminum-alloy intermediate"
+          name: "First-accepted uncoated milled aluminum-alloy intermediate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately measured net aluminum-alloy mass for accepted customer-owned pieces returned or released to the owner's control."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - hamilton-cnc-terms-2023
+                - ez-overflow-machining
+            ranges: []
+        - row_id: unused_return
+          role: "Unused uncoated aluminum-alloy blank returned to owner"
+          name: "Unused uncoated aluminum-alloy blank returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record measured net mass of identifiable unused stock returned as customer material. Record evidence of unused disposition and its lot."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ism-job-machining-terms
+            ranges: []
+        - row_id: reject_return
+          role: "Nonconforming milled aluminum-alloy intermediate returned to owner"
+          name: "Nonconforming milled aluminum-alloy intermediate returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass for rejected pieces returned to the owner as retained property for disposition. When a piece goes to waste treatment, use the appropriate waste outlet instead of this custody-return row."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ism-job-machining-terms
+            ranges: []
+      waste:
+        - row_id: chips_waste
+          role: "Waste aluminum-alloy milling chips"
+          name: "Waste aluminum-alloy milling chips"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For chips transferred as waste, retain measured net transfer mass in the condition handed over and its supported alloy component for reconciliation. Trace lot, owner, processor and route. Internal holdings belong in the stock ledger. Report any independently evidenced product or owner custody outlet with its actual identity and without duplicate waste mass."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ism-job-machining-terms
+                - epa-metal-products-2003
+            ranges: []
+        - row_id: reject_scrap
+          role: "Discarded aluminum-alloy workpiece"
+          name: "Discarded aluminum-alloy workpiece"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When disposition records establish a final discard, record separately weighed aluminum workpiece mass, owner authorization and receipt at the actual destination. Include the burden of the attributable rejected attempt."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ism-job-machining-terms
+            ranges: []
+        - row_id: spent_fluid
+          role: "Spent cutting fluid"
+          name: "Spent cutting fluid"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "62b6a738-fb6a-4570-a95a-9255ec0dcb2b"
+          property_unit: "Mass / kg"
+          description: "Use for attributable spent fluid from wet CNC milling physically sent offsite for treatment as this waste. Keep quantity in transfer condition. Trace fluid retained for internal recirculation separately."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_outlets
+              source_ids:
+                - epa-metal-products-2003
+            ranges: []
+        - row_id: oily_water_transfer
+          role: "Oily machining wastewater transferred for treatment"
+          name: "Oily machining wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use when a distinct oily aqueous stream leaves for external treatment, including documented sewer transfer if used. Keep actual volume and recipient evidence. A direct environmental outlet requires separate substance-specific release records."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-metal-products-2003
+            ranges: []
+        - row_id: captured_mist_residue
+          role: "Discarded cutting-fluid mist condensate"
+          name: "Discarded cutting-fluid mist condensate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record when captured mist condensate is managed as a distinct waste outlet. When drained to an already recorded waste stream or returned to service, enter the capture as an internal movement only. Keep observed fate and net transfer mass."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-mwf-1998
+                - epa-metal-products-2003
+            ranges: []
+      elementary:
+        - row_id: aluminum_air
+          role: "Aluminum particulates emitted to outdoor air"
+          name: "Aluminum particulates emitted to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for site-attributable aluminum mass actually released to outdoor air, measured or supported for the evidenced compartment. Record ventilated outlet or fugitive route separately, distinct from captured dust and indoor exposure data."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-mwf-1998
+            ranges: []
+        - row_id: mineral_oil_air
+          role: "Mineral oil aerosol emitted to outdoor air"
+          name: "Mineral oil aerosol emitted to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only if the actual fluid contains mineral oil and outdoor release of this constituent is demonstrated with attributable mass. Separate captured mist, other reported substances and workplace exposure measurements."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-mwf-1998
+            ranges: []
+        - row_id: aluminum_freshwater
+          role: "Aluminum directly released to freshwater"
+          name: "aluminium"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-a732-0050c2490048"
+          property_unit: "Mass / kg"
+          description: "Use for aluminum in a documented direct discharge to freshwater only. Match quantified aluminum concentrations and compatible discharge volumes to site, outlet and period. Retain other receiving compartments separately with their applicable identities."
+          amount:
+            expression: "Attributable cohort amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_outlets
+              source_ids:
+                - epa-metal-products-2003
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "shop_milling"
+    rule: "Use subdivision and direct records first. Charge identifiable setup, idle, fixture use, trial, failed and reworked effort to the jobs that caused it. Keep each site's job, revision, alloy and geometry families separate. Move open WIP with its burden once to the eventual cohort. Retain terminal rejects and their burdens in a positive cohort when causally attributable to the job. Hold standalone failed jobs at zero delivered service and disclose their burdens and treatment separately. Include a failed job's burden in a positive job only where a documented causal link makes it part of that job's attempt history."
+    source_ids:
+      - doe-energy-intensity
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "metered support, fixtures and supplies"
+    rule: "Match fixture use by fixture, equipment, job and dated use log. Record consumed fixture materials from actual issues and attribute any modeled shared fixture burden using verified use over the supported life. For each shared meter or stock interval identify all served jobs and use a justified physical driver, such as measured job operating duration with representative observed loads, or validated consumption records. Reconcile direct and shared amounts and report idle, unmatched quantities and uncertainty. Use no tariff, fee or part count as a substitute for measured or justified attribution."
+    source_ids:
+      - doe-energy-uses
+      - doe-energy-intensity
+      - jrc-ilcd-2010
+  - rule_id: a_owner_material
+    applies_to: "customer blank and intermediate"
+    rule: "Treat the blank, accepted intermediate and authorized material returns as physical custody. Separately identify processor-bought consumables and the milling service. Count the owner's upstream blank and associated material losses once in the combined product model."
+    source_ids:
+      - unsd-cpc3-2025
+      - hamilton-cnc-terms-2023
+      - jrc-ilcd-2010
+  - rule_id: a_residual
+    applies_to: "aluminum chips and rejects"
+    rule: "Classify each measured outlet using the documented recipient and management route. Link waste treatment where a waste is transferred, even when materials may later be recovered. Review multifunctionality only for demonstrably useful output with evidence of specifications, recipient and actual use. Apply the study method's documented hierarchy and avoid automatic substitution or recycling credits from a shipment, sale price or transfer receipt."
+    source_ids:
+      - ism-job-machining-terms
+      - epa-metal-products-2003
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "shop_milling"
+      flow_role: "commercial fee and material custody"
+      record_type: "executed order, invoice and trace ledger"
+      raw_fields: "order and invoice keys, machining fee and billing basis, owner and site, exact service stage, custody receipts and releases, allotments, job and revision, lot, alloy designation, incoming condition, geometry family, parts or segregated sublots, time and disposition"
+      collection_method: "Join executed order and fee records to customer material issue, shop receipt and custody return records. Confirm continuing ownership and distinguish any separate stock or accessory line"
+      unit: "item, currency as billed"
+      frequency: "Each order, billing event and custody movement"
+      temporal_coverage: "Intake to authorized release and billing closure"
+      site_scope: "Fixed shop and linked owner custody records"
+      aggregation_rule: "Preserve unique custody keys and their status. Keep commercial quantity outside the inventory denominator"
+      quality_evidence: "Executed terms, invoice or payment evidence, material certificate and signed trace records"
+    - protocol_id: cp_acceptance
+      process_id: "shop_milling"
+      flow_role: "paired dimensions and first accepted count"
+      record_type: "inspection and disposition ledger"
+      raw_fields: "item or sublot keys, observed incoming and released dimensions and units, reference feature keys, instrument and calibration, revision, sample coverage, attempt and rework history, acceptance and gate event, approval and handoff reference"
+      collection_method: "Match actual measurements and the inspection plan to the same lot and piece or physically segregated sublot. Trace each counted piece to a positive authorized release"
+      unit: "item, mm or recorded length unit"
+      frequency: "Each intake inspection, attempt and disposition"
+      temporal_coverage: "Covered cohort through first documented release, with linked earlier attempts and receipt corroboration"
+      site_scope: "Receiving, inspection and release at the fixed shop"
+      aggregation_rule: "Count each accepted key once. Keep held, failed, reworked, unused and dispatched records as distinct states"
+      quality_evidence: "Paired dimensional evidence, gauge checks, signed clearance and custody disposition"
+    - protocol_id: cp_metal
+      process_id: "shop_milling"
+      flow_role: "alloy mass and WIP closure"
+      record_type: "weigh, stock and residue records"
+      raw_fields: "item and lot keys, alloy, gross mass, tare and measurement condition, input, accepted, unused and rejected states, wet chip mass, alloy fraction, captured-metal mass, stock movements, calibration and uncertainty"
+      collection_method: "Use traceable calibrated net weighing by lot at intake and disposition. Document attribution and alloy content for fluid-bearing chips, captured material and any measured release"
+      unit: "kg, kg/kg for composition"
+      frequency: "Each lot movement, residue event and stock close"
+      temporal_coverage: "Opening through closing inventories and matched dispositions"
+      site_scope: "Blank custody, WIP and residual holding areas at the shop"
+      aggregation_rule: "Reconcile amounts separately by lot and alloy on comparable metal basis. Keep internal movements from adding external mass"
+      quality_evidence: "Scale and tare tickets, sample or assay basis, event ledger, stock verification and closure record"
+    - protocol_id: cp_power_fixture
+      process_id: "shop_milling"
+      flow_role: "electricity and fixtures"
+      record_type: "equipment event log, meter and fixture ledger"
+      raw_fields: "machine and fixture keys, setup, run, standby, attempted work and inspection intervals, meter branch, timestamped readings or measured load, shared-user events, fixture issue, return, service history and consumed quantity"
+      collection_method: "Match time-aligned metering and equipment or fixture records to jobs, branch hierarchy and support equipment. Identify direct loads before sharing any aggregate reading"
+      unit: "kWh, MJ, kW and h, kg and item for fixture records"
+      frequency: "Each fixture event and matched meter interval"
+      temporal_coverage: "Site job windows, including allocated standby, failed attempts, carry-in and shared users"
+      site_scope: "Job equipment, fixture custody and measured support boundaries"
+      aggregation_rule: "Reconcile direct, shared, idle and unmatched energy to unduplicated source totals. Attribute consumed fixtures from actual records and report unresolved shares"
+      quality_evidence: "Meter map and checks, time synchronization, job logs, fixture records and shared-driver evidence"
+    - protocol_id: cp_supplies
+      process_id: "shop_milling"
+      flow_role: "cutting fluid and other attributable inputs"
+      record_type: "purchase, issue and fluid stock ledger"
+      raw_fields: "formulation and supplier, batch, as-supplied mass, metered water, separately recorded consumables, effective stock changes, users and documented reuse"
+      collection_method: "Match measured issues and returns to stock differences, jobs and measurement basis. Use supported shared-stock attribution. Calculate attributable net external additions and actual losses once, keeping circulation in the ledger"
+      unit: "kg or m3 as recorded"
+      frequency: "Each issue, return, replenishment or stock close"
+      temporal_coverage: "Cohort intervals and all users of shared fluid stock"
+      site_scope: "Site supply, machine and shared fluid circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock, invoices, equipment records and measured issue or stock evidence"
+    - protocol_id: cp_outlets
+      process_id: "shop_milling"
+      flow_role: "chips, other residuals and release pathways"
+      record_type: "transfer, treatment and outlet records"
+      raw_fields: "stream, owner, physical state, net weight, containment, recipient, documented fate, source or outfall, receiving compartment, concentration, flow, duration, detection limits, and separate capture or fugitive coverage"
+      collection_method: "Match chip, reject and liquid movements to receiver records. Link constituent-specific air or water measurements to the actual outlet and covered time. Document recirculation, capture and verified absence separately. Assign each stream once and report detection limits, coverage and uncertainty"
+      unit: "kg, m3, concentration in recorded units and h"
+      frequency: "Each transfer, monitoring period and stock close"
+      temporal_coverage: "Matched cohort and measurement intervals with supported attribution"
+      site_scope: "Site residual handling, air sources and water outlets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh and receiver tickets, outlet map, inspections or monitoring, composition, control and treatment evidence"
+  calculation_rules:
+    - id: c_reference
+      applies_to: "milling_service"
+      rule: "Q is the count of distinct positively released pieces in the closed eligible cohort. Require Q greater than zero and retain the first accepted release per piece. The reference service is 1 item."
+      inputs:
+        - cp_order
+        - cp_acceptance
+      output: "Accepted key list, positive Q and one service reference"
+      source_ids:
+        - unsd-cpc3-2025
+        - ez-overflow-machining
+        - ism-job-machining-terms
+    - id: c_metal
+      applies_to: "lot alloy reconciliation"
+      rule: "On a comparable metal basis add net receipts and opening unused stock, WIP and held residues. Subtract accepted and other returned masses, external solid and liquid residuals on the same basis, attributable direct metal releases and closing unused stock, WIP and held residues. Use a separate aluminum component balance for constituent-only data unless a supported conversion to the same alloy basis is available. Include each physical disposition once and report the unexplained difference with uncertainty. For fluid-bearing streams convert to net alloy component only from measured or justified composition of the same stream. A paired blank-minus-intermediate difference is a check on loss, not a chip volume, fluid or emission measurement."
+      inputs:
+        - cp_order
+        - cp_acceptance
+        - cp_metal
+        - cp_outlets
+      output: "Lot-level reconciliation with measured masses, actual fates, measured state and uncertainty"
+      source_ids:
+        - hamilton-cnc-terms-2023
+        - ism-job-machining-terms
+        - epa-metal-products-2003
+    - id: c_share
+      applies_to: "shared site energy and materials"
+      rule: "Use directly matched amounts plus each unduplicated shared interval total times the cohort's evidenced physical driver share of all applicable users. Confirm interval and driver boundaries, preserve job-related losses, and reconcile the attributed, idle and unmatched amounts to source totals."
+      inputs:
+        - cp_power_fixture
+        - cp_supplies
+        - cp_order
+      output: "Attributable energy, fixture and supply amounts with residual checks"
+      source_ids:
+        - doe-energy-uses
+        - doe-energy-intensity
+        - jrc-ilcd-2010
+    - id: c_release
+      applies_to: "direct environmental release"
+      rule: "For each supported substance and outlet sum measured mass or compatible concentration times matched discharged volume. Record units and interval coverage, distinguish captured and released material, and quantify fugitive releases only with a supported site method. Report unresolved pathways and detection-limit handling explicitly."
+      inputs:
+        - cp_outlets
+        - cp_power_fixture
+        - cp_metal
+      output: "Attributable direct substance mass by compartment, method and coverage"
+      source_ids:
+        - epa-metal-products-2003
+        - niosh-mwf-1998
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each matched attributable numerator by the same positive Q once. The normalized service is one item and physical custody exchanges retain their measured units per reference flow. Keep each job, revision, alloy and geometry family visible."
+      inputs:
+        - cp_order
+        - cp_acceptance
+        - cp_metal
+        - cp_power_fixture
+        - cp_supplies
+        - cp_outlets
+      output: "Per-reference inventory with auditable matched raw quantities"
+      source_ids:
+        - jrc-ilcd-2010
+        - doe-energy-intensity
+  data_quality_requirements:
+    - id: dq_route
+      applies_to: "fee, custody and dimensional acceptance"
+      requirement: "Verify the separate fee, retained title and the eligible intermediate. Preserve actual dimensional evidence and join it to the first conforming release for every counted item or evidenced lot."
+      evidence: "Executed order and billing evidence, custody ledger, measurement records, signed release and recipient record"
+    - id: dq_metal
+      applies_to: "metal mass and cohort"
+      requirement: "Reconcile measured input, WIP, accepted and other outputs, chip and other loss by compatible material basis. Retain raw weights and actual tare, wet chip and supported net alloy component, rejected and reworked histories, and uncertainty."
+      evidence: "Traceable weigh and stock records, coverage and composition evidence, release and disposition identifiers"
+    - id: dq_power
+      applies_to: "job, electricity and fixture attribution"
+      requirement: "Demonstrate time-aligned attribution of actual metered energy and fixture use. Reconcile the meter hierarchy and shared allocation, and disclose unmatched coverage and sensitivity."
+      evidence: "Meter and equipment mapping, meter checks, dated fixture and job logs, shared-user and stock records"
+    - id: dq_outlets
+      applies_to: "removal, treatment and environmental releases"
+      requirement: "Verify actual outlet identity, transfer destination, treatment and air or water monitoring boundary. Identify evidenced absence, measured, below detection, supported estimate or unresolved pathways separately."
+      evidence: "Recipient or treatment evidence, transfer tickets, source map, monitoring data, detection limits and method coverage"
+validation_rules:
+  - rule_id: v_applicability
+    applies_to: "scope and ownership"
+    rule: "Require an executed machining-only order with fee evidence and continuous customer title. Verify the traceable new uncoated blank and the first acceptance of an intermediate. Reject unseparated assembly, coating, repair, finished gear or equipment manufacture and sales."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2592
+      - hamilton-cnc-terms-2023
+      - ism-job-machining-terms
+  - rule_id: v_reference
+    applies_to: "milling_service"
+    rule: "Confirm one service output of 1 item based on a positive Q of unique first-accepted pieces with demonstrated revision, actual dimensional evidence and release. Reject payment counts, replacements as duplicate claims, and unresolved holds from the count. Verify shared lot clearance covers each piece claimed."
+    source_ids:
+      - ez-overflow-machining
+      - ism-job-machining-terms
+  - rule_id: v_mass
+    applies_to: "custody and alloy balance"
+    rule: "Reconcile keyed counts and measured comparable net masses by alloy and stage. Verify failed and reworked histories and carryover. Investigate consequential unexplained differences and preserve actual condition, tare, recovery and uncertainty."
+    source_ids:
+      - hamilton-cnc-terms-2023
+      - epa-metal-products-2003
+  - rule_id: v_attribution
+    applies_to: "electricity, fixtures and shared amounts"
+    rule: "Match job and fixture evidence to equipment and the measurement boundary. Verify source intervals and all used denominators, reconcile shared and direct amounts without overlap, and preserve burdens of failed and reworked attempts. Require evidence for any material stock attribution."
+    source_ids:
+      - doe-energy-uses
+      - doe-energy-intensity
+      - jrc-ilcd-2010
+  - rule_id: v_fate
+    applies_to: "site outlets and reuse"
+    rule: "Verify the actual metal, liquid and air fates, supported quantities and their trace to the cohort. Require destination and measurement coverage and distinguish offsite transfers from elementary releases. Treat consequential undocumented releases as incomplete. Reject unsupported recovery credits."
+    source_ids:
+      - ism-job-machining-terms
+      - epa-metal-products-2003
+      - niosh-mwf-1998
+      - jrc-ilcd-2010
+  - rule_id: v_identity
+    applies_to: "native exchange linkage and comparability"
+    rule: "Verify native exchange identity, field and property compatibility before native package reuse. Comparisons require equivalent service stage, gate, acceptance coverage, alloy and geometry, loss accounting, and measured allocation and outlets."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Reuse as the job-shop milling stage of an owner's product model. Link the actual customer blank and associated losses, later stages and external treatment once according to study boundaries."
+  allowed_use: "An evidenced applicability match of the paid milling stage, fixed shop, new uncoated blank, declared job and revision, alloy and geometry family, item basis, gate, attribution and residual fates."
+  excluded_use: "Full aluminum or finished-product inventory, final use performance, unrelated machining routes, consolidated mixed-alloy or mixed-geometry intensity, or proxy for an unresolved meter, site or outlet."
+  required_metadata: "Reference qualifiers, trace keys, site and date, job, revision and geometry family, lot and alloy, acceptance and measurement coverage, actual inventories and allocation, stock and outlets, uncertainty, linked upstream and treatment records."
+  required_quality_disclosure: "Disclose unresolved identities, unsupported pathways and significant residuals, monitoring and fixture and energy attribution coverage, and any separately reported failed jobs. The cited commercial and technical sources establish no representative consumption, loss, emission or yield range on this matched accepted-item basis. Obtain study-specific values from primary records."
+  update_trigger: "Change to fee or title, incoming condition, job or revision, alloy or geometry family, first acceptance gate, equipment or fixture use, meter attribution, fluid handling or residual outlet."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473, 481 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee, general machining and neighboring categories including finished gear manufacturing services."
+  - id: "unsd-isic4-2592"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 2592](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2592)"
+    used_for: "Corroborates milling as a metal-machining activity, distinct within the class from surface treatment."
+  - id: "ez-overflow-machining"
+    type: "extension_guidance"
+    reference: "[EZ Engineering, CNC Machining Overflow Services](https://ez-engineering.com/overflow-machining/)"
+    used_for: "Existing overflow work, quotations, preference for customer material, first article and return for inspection."
+  - id: "masters-hand-services"
+    type: "extension_guidance"
+    reference: "[Masters Hand, Precision Machining Services](https://mastershandmfg.com/services)"
+    used_for: "Independent offerings of customer-stock machining, milling and aluminum capability."
+  - id: "total-machining-capabilities"
+    type: "extension_guidance"
+    reference: "[Total Manufacturing, Capabilities](https://www.totalmfg.com/capabilities)"
+    used_for: "Independent offering of separately scoped machining-only projects with customer stock."
+  - id: "hamilton-cnc-terms-2023"
+    type: "handbook"
+    reference: "[Hamilton CNC Solutions, General Terms and Conditions, July 2023, §17](https://assets-web.hamiltoncompany.com/About-Us/Terms-and-Conditions/General-Terms-and-Conditions-of-Sale-for-Hamilton-CNC-Solutions-2023.07.pdf?v=1689301439)"
+    used_for: "Paid work on supplied material, machining losses and continuing customer ownership of furnished materials."
+  - id: "ism-job-machining-terms"
+    type: "handbook"
+    reference: "[ISM Zerspanung, Terms and Conditions, customer-supplied materials and job-machining clauses](https://www.ism-zerspanung.de/en/terms)"
+    used_for: "Pure job machining on customer materials, invoicing and acceptance, and conditional legal ownership of chips."
+  - id: "epa-metal-products-2003"
+    type: "official_guidance"
+    reference: "[US EPA, Development Document for the Final Metal Products and Machinery Effluent Guidelines, 2003, §4, pp. 4-19 to 4-20 and §5](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1009WH6.TXT)"
+    used_for: "Evidence for machining chips, fluid inputs and oily or waterborne waste pathways. Quantities and treatment routes depend on the site."
+  - id: "niosh-mwf-1998"
+    type: "official_guidance"
+    reference: "[NIOSH, What You Need to Know About Occupational Exposure to Metalworking Fluids, 1998](https://stacks.cdc.gov/view/cdc/5175)"
+    used_for: "Mist generation, containment and extraction evidence categories. Worker exposure data are different from site-release mass."
+  - id: "doe-energy-uses"
+    type: "official_guidance"
+    reference: "[US DOE, eGuide Step 2.5, Identify Significant Energy Uses](https://www1.eere.energy.gov/manufacturing/eguide/foundational_step_2_5.html)"
+    used_for: "Meter boundaries, equipment submetering and attributable unit-process energy."
+  - id: "doe-energy-intensity"
+    type: "official_guidance"
+    reference: "[US DOE, Energy Intensity Baselining and Tracking Guidance, 2016](https://www.energy.gov/sites/prod/files/2016/02/f29/Energy%20Intensity%20Baselining%20and%20Tracking%20Guidance.pdf)"
+    used_for: "Separating different production loads and compatible energy and delivered-output periods."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "Unit-process LCI, subdivision, allocation, evidence quality and treatment of recoverable output."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6d3e4743b6f2a0af3bd2103aee8bb1d89d64fe33b0fae44119291cddda5f7cff"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8174"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8174
+          line: 62
+          column: 1
+        end:
+          offset: 11550
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | New uncoated aluminum-alloy blank at fixed-shop custody intake, with customer title, identified lot, confirmed incoming geometry and state and a separately paid milling stage. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | General dimensional machining service for an intermediate. Later product identity and the end-use of the accepted item are outside this service classification. |\n| recursive_input_rule | Treat customer blank production as an upstream owner-material stage. Keep WIP movements, in-shop fluid circulation and attributable correction within this service. Trace uniquely linked carry-in from this same stage without repeating its burdens. |\n| upstream_dataset_requirement | In the owner's product model, link actual blank production, inbound logistics, attributable losses and the purchased milling service once. Supply burdens of purchased utilities and consumed materials and external treatment belong to their identified linked datasets. |\n| disclosure | Declare site, ownership and fee, intake and release, job, revision, lot, alloy and geometry, trace and sampling coverage, fixtures, meter and stock boundaries, held and failed work, and actual residual destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_title | order, customer property and handback | Match the executed service order and fee evidence to the lot receipt, intermediate and first authorized release. Establish customer ownership of the blank and the intermediate throughout. Identify the residual's actual owner separately when chips or rejected items are retained, returned or transferred. | unsd-cpc3-2025; hamilton-cnc-terms-2023; ism-job-machining-terms |\n| b_stage | shop_milling | Include receipt, attributable setup and fixturing, milling, pre-release handling and cleaning, inspection, rework and onsite controls, where documented as part of the same milling stage. End at first conforming release to the owner's control, including owner-authorized shop release later corroborated by a linked receipt. Exclude earlier blank manufacture, independent processing and freight or further work beyond the declared site gate. Record in-gate handling and fixture use from actual events. | unsd-cpc3-2025; unsd-isic4-2592; ez-overflow-machining; epa-metal-products-2003 |\n| b_rejects | failed attempts and open job work | Retain all attributable pre-release attempts and terminal rejects in the event history. Trace any later acceptance of the same reworked item back to the earlier work and count the item once. Carry unresolved WIP and its burdens by lot and job until disposition. | ism-job-machining-terms; jrc-ilcd-2010 |\n| b_outlets | milling residuals, water and air | Separate internal circulation, held residuals, in-site capture, offsite transfers and direct environmental releases. Assign each actual destination from site evidence. For air, distinguish recirculated or captured mist, vented emissions and substantiated fugitive releases. For liquids, distinguish returned or recirculated fluid, offsite waste, sewer transfer and direct outfall. Record conditional exchanges only with identified material or substance, route and evidence. | epa-metal-products-2003; niosh-mwf-1998 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 9
+              column: 1
+            end:
+              offset: 288
+              line: 9
+              column: 53
+          text: "# Job-shop milling of customer-owned aluminum blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8174
+              line: 62
+              column: 1
+            end:
+              offset: 8195
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24174"
+      family: "allocation"
+      span:
+        start:
+          offset: 24174
+          line: 333
+          column: 1
+        end:
+          offset: 26624
+          line: 342
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_milling | Use subdivision and direct records first. Charge identifiable setup, idle, fixture use, trial, failed and reworked effort to the jobs that caused it. Keep each site's job, revision, alloy and geometry families separate. Move open WIP with its burden once to the eventual cohort. Retain terminal rejects and their burdens in a positive cohort when causally attributable to the job. Hold standalone failed jobs at zero delivered service and disclose their burdens and treatment separately. Include a failed job's burden in a positive job only where a documented causal link makes it part of that job's attempt history. | doe-energy-intensity; jrc-ilcd-2010 |\n| a_shared | metered support, fixtures and supplies | Match fixture use by fixture, equipment, job and dated use log. Record consumed fixture materials from actual issues and attribute any modeled shared fixture burden using verified use over the supported life. For each shared meter or stock interval identify all served jobs and use a justified physical driver, such as measured job operating duration with representative observed loads, or validated consumption records. Reconcile direct and shared amounts and report idle, unmatched quantities and uncertainty. Use no tariff, fee or part count as a substitute for measured or justified attribution. | doe-energy-uses; doe-energy-intensity; jrc-ilcd-2010 |\n| a_owner_material | customer blank and intermediate | Treat the blank, accepted intermediate and authorized material returns as physical custody. Separately identify processor-bought consumables and the milling service. Count the owner's upstream blank and associated material losses once in the combined product model. | unsd-cpc3-2025; hamilton-cnc-terms-2023; jrc-ilcd-2010 |\n| a_residual | aluminum chips and rejects | Classify each measured outlet using the documented recipient and management route. Link waste treatment where a waste is transferred, even when materials may later be recovered. Review multifunctionality only for demonstrably useful output with evidence of specifications, recipient and actual use. Apply the study method's documented hierarchy and avoid automatic substitution or recycling credits from a shipment, sale price or transfer receipt. | ism-job-machining-terms; epa-metal-products-2003; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 9
+              column: 1
+            end:
+              offset: 288
+              line: 9
+              column: 53
+          text: "# Job-shop milling of customer-owned aluminum blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24174
+              line: 333
+              column: 1
+            end:
+              offset: 24214
+              line: 333
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37430"
+      family: "validation"
+      span:
+        start:
+          offset: 37430
+          line: 376
+          column: 1
+        end:
+          offset: 39794
+          line: 387
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | scope and ownership | Require an executed machining-only order with fee evidence and continuous customer title. Verify the traceable new uncoated blank and the first acceptance of an intermediate. Reject unseparated assembly, coating, repair, finished gear or equipment manufacture and sales. | unsd-cpc3-2025; unsd-isic4-2592; hamilton-cnc-terms-2023; ism-job-machining-terms |\n| v_reference | milling_service | Confirm one service output of 1 item based on a positive Q of unique first-accepted pieces with demonstrated revision, actual dimensional evidence and release. Reject payment counts, replacements as duplicate claims, and unresolved holds from the count. Verify shared lot clearance covers each piece claimed. | ez-overflow-machining; ism-job-machining-terms |\n| v_mass | custody and alloy balance | Reconcile keyed counts and measured comparable net masses by alloy and stage. Verify failed and reworked histories and carryover. Investigate consequential unexplained differences and preserve actual condition, tare, recovery and uncertainty. | hamilton-cnc-terms-2023; epa-metal-products-2003 |\n| v_attribution | electricity, fixtures and shared amounts | Match job and fixture evidence to equipment and the measurement boundary. Verify source intervals and all used denominators, reconcile shared and direct amounts without overlap, and preserve burdens of failed and reworked attempts. Require evidence for any material stock attribution. | doe-energy-uses; doe-energy-intensity; jrc-ilcd-2010 |\n| v_fate | site outlets and reuse | Verify the actual metal, liquid and air fates, supported quantities and their trace to the cohort. Require destination and measurement coverage and distinguish offsite transfers from elementary releases. Treat consequential undocumented releases as incomplete. Reject unsupported recovery credits. | ism-job-machining-terms; epa-metal-products-2003; niosh-mwf-1998; jrc-ilcd-2010 |\n| v_identity | native exchange linkage and comparability | Verify native exchange identity, field and property compatibility before native package reuse. Comparisons require equivalent service stage, gate, acceptance coverage, alloy and geometry, loss accounting, and measured allocation and outlets. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 236
+              line: 9
+              column: 1
+            end:
+              offset: 288
+              line: 9
+              column: 53
+          text: "# Job-shop milling of customer-owned aluminum blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37430
+              line: 376
+              column: 1
+            end:
+              offset: 37452
+              line: 376
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_title"
+      identity_kind: "explicit"
+      unit_id: "normative_8174"
+      source_span:
+        start:
+          offset: 9591
+          line: 77
+          column: 1
+        end:
+          offset: 10015
+          line: 77
+          column: 425
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_8174"
+      source_span:
+        start:
+          offset: 10016
+          line: 78
+          column: 1
+        end:
+          offset: 10626
+          line: 78
+          column: 611
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_rejects"
+      identity_kind: "explicit"
+      unit_id: "normative_8174"
+      source_span:
+        start:
+          offset: 10627
+          line: 79
+          column: 1
+        end:
+          offset: 10981
+          line: 79
+          column: 355
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_8174"
+      source_span:
+        start:
+          offset: 10982
+          line: 80
+          column: 1
+        end:
+          offset: 11548
+          line: 80
+          column: 567
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_24174"
+      source_span:
+        start:
+          offset: 24287
+          line: 337
+          column: 1
+        end:
+          offset: 24971
+          line: 337
+          column: 685
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_24174"
+      source_span:
+        start:
+          offset: 24972
+          line: 338
+          column: 1
+        end:
+          offset: 25682
+          line: 338
+          column: 711
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_owner_material"
+      identity_kind: "explicit"
+      unit_id: "normative_24174"
+      source_span:
+        start:
+          offset: 25683
+          line: 339
+          column: 1
+        end:
+          offset: 26062
+          line: 339
+          column: 380
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_24174"
+      source_span:
+        start:
+          offset: 26063
+          line: 340
+          column: 1
+        end:
+          offset: 26622
+          line: 340
+          column: 560
+    - pointer: "/validation_rules/0"
+      rule_id: "v_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 37525
+          line: 380
+          column: 1
+        end:
+          offset: 37923
+          line: 380
+          column: 399
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 37924
+          line: 381
+          column: 1
+        end:
+          offset: 38317
+          line: 381
+          column: 394
+    - pointer: "/validation_rules/2"
+      rule_id: "v_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 38318
+          line: 382
+          column: 1
+        end:
+          offset: 38652
+          line: 382
+          column: 335
+    - pointer: "/validation_rules/3"
+      rule_id: "v_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 38653
+          line: 383
+          column: 1
+        end:
+          offset: 39055
+          line: 383
+          column: 403
+    - pointer: "/validation_rules/4"
+      rule_id: "v_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 39056
+          line: 384
+          column: 1
+        end:
+          offset: 39473
+          line: 384
+          column: 418
+    - pointer: "/validation_rules/5"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 39474
+          line: 385
+          column: 1
+        end:
+          offset: 39792
+          line: 385
+          column: 319
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8174"
+      source_span:
+        start:
+          offset: 8174
+          line: 62
+          column: 1
+        end:
+          offset: 8195
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8174"
+      source_span:
+        start:
+          offset: 8223
+          line: 66
+          column: 1
+        end:
+          offset: 9518
+          line: 73
+          column: 233
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24174"
+      source_span:
+        start:
+          offset: 24174
+          line: 333
+          column: 1
+        end:
+          offset: 24214
+          line: 333
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37430"
+      source_span:
+        start:
+          offset: 37430
+          line: 376
+          column: 1
+        end:
+          offset: 37452
+          line: 376
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6d3e4743b6f2a0af3bd2103aee8bb1d89d64fe33b0fae44119291cddda5f7cff"
+  generated_content_sha256: "sha256:e4fb4939d24509267df1ae8720d5f42cb04c80df079fcfd719a1091686b4b963"

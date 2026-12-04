@@ -1,37 +1,88 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.medical-and-dental-instrument-and-supply-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.medical-and-dental-instrument-and-supply-manufacturing-services"
 title:
-  en-US: "Medical and dental instrument and supply manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract laboratory completion of new hybrid dentures on customer-owned bars"
+  zh-CN: "客户自有支撑杆新制混合式义齿的委托实验室完工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88907"
     title: "Medical and dental instrument and supply manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+updated_at_utc: "2026-11-30T16:30:57.505Z"
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: bar_in
+        reason_code: lookup_unavailable
+        explanation: No verified native product flow for a customer-issued titanium structural denture bar at intake.
+      - row_id: pmma_blank
+        reason_code: lookup_unavailable
+        explanation: A compatible native flow for the documented prepolymerized PMMA blank and its actual grade was not verified.
+      - row_id: grid_power
+        reason_code: lookup_unavailable
+        explanation: The native flow must match the actual site supply and voltage. No site-specific grid exchange was verified.
+      - row_id: polyethylene_bag
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow for the actual polyethylene dispatch bag was verified.
+      - row_id: hybrid_denture_service
+        reason_code: lookup_unavailable
+        explanation: No verified native service product flow compatible with the item property and first accepted handback.
+      - row_id: accepted_article_return
+        reason_code: lookup_unavailable
+        explanation: No verified native flow for the custody transfer of the complete accepted bar-supported hybrid denture.
+      - row_id: unused_bar_return
+        reason_code: lookup_unavailable
+        explanation: Resolve to the verified bar flow when unchanged and distinguish the unused custody return by exchange role.
+      - row_id: rejected_article_return
+        reason_code: lookup_unavailable
+        explanation: No verified native flow representing the unaccepted composite article in a non-waste custody transfer.
+      - row_id: pmma_offcut
+        reason_code: lookup_unavailable
+        explanation: No verified native waste flow for the segregated PMMA offcut with its documented treatment.
+      - row_id: rejected_article_waste
+        reason_code: lookup_unavailable
+        explanation: No verified native waste flow for the whole rejected bar-supported composite article.
+      - row_id: pmma_machining_dust_waste
+        reason_code: lookup_unavailable
+        explanation: No verified native waste flow for separately collected PMMA machining dust and its actual treatment route.
+      - row_id: pmma_particulate_air
+        reason_code: lookup_unavailable
+        explanation: No verified elementary flow for measured PMMA particulate with the applicable size basis and actual ambient-air compartment.
+  blocking_study_evidence:
+    - No public completed job was available that ties ongoing principal title, separately posted real workshop charge, and the same complete titanium-bar article at its first accepted handback.
+    - Foreground exchange amounts, equipment attribution, residual routing, and any quantitative range require actual sites, measurement and independent scientific review.

@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.other-remediation-services-n-e-c
+version: "0.1.0"
 title:
-  en-US: "Other remediation services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Contracted emergency response to diesel spills on paved surfaces"
+  zh-CN: "铺装地面柴油泄漏应急响应承包服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,88 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94490"
     title: "Other remediation services n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: >-
+    The UNSD explanatory note on page 517 explicitly includes environmental
+    emergency response. This record covers the paid immediate environmental
+    response to one declared accidental petroleum diesel spill confined to a
+    civil paved transport surface, with a confirmed stand-down and first
+    authorized custody evidence. See the canonical CPC mapping for the
+    coverage decision.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: site_grid_electricity
+      reason: "The actual purchase geography, voltage and supply boundary are needed for a compatible grid electricity flow."
+    - row_id: supplied_mains_water
+      reason: "A compatible public mains-water product requires identification of the local supplier, supply gate and volume basis."
+    - row_id: mineral_sorbent
+      reason: "A compatible sorbent identity requires site purchase and composition evidence confirming the actual granular mineral product."
+    - row_id: reconditioned_steel_drum
+      reason: "A compatible count-based reconditioned drum requires product and supply evidence, including actual use or reuse state."
+    - row_id: closed_diesel_response
+      reason: "Native Number of items and Units of items are verified. A Tiangong product flow for the contracted closed response and compatible count-based reference is unverified."
+    - row_id: waste_free_phase_diesel
+      reason: "A compatible free-phase diesel waste flow requires disjoint material identification, waste classification and custody evidence."
+    - row_id: waste_spent_mineral_sorbent
+      reason: "A compatible flow for the contaminated wet mineral sorbent needs actual composition, classification and custody evidence."
+    - row_id: waste_diesel_wastewater
+      reason: "A distinct aqueous diesel-contaminated waste stream requires actual-site composition, classification and custody evidence."
+    - row_id: combustion_co2_air
+      reason: "The reference elementary flow and the receiving air compartment appropriate to the directly modelled activity are unverified."
+    - row_id: "polypropylene_sorbent_pad"
+      name: "Polypropylene oil sorbent pad"
+      reason: "Confirm actual polypropylene pad composition, product mass and compatible native input identity."
+    - row_id: "spent_polypropylene_sorbent_pad"
+      name: "Diesel-contaminated spent polypropylene pad"
+      reason: "Confirm actual contaminated polypropylene waste composition, receiving custody and compatible native waste identity."
+    - row_id: "response_exhaust_biogenic_co2"
+      name: "Biogenic carbon dioxide from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+    - row_id: "response_exhaust_ch4"
+      name: "Methane from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+    - row_id: "response_exhaust_n2o"
+      name: "Nitrous oxide from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+    - row_id: "response_exhaust_co"
+      name: "Carbon monoxide from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+    - row_id: "response_exhaust_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+    - row_id: "response_exhaust_so2"
+      name: "Sulfur dioxide from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+    - row_id: "response_exhaust_pm25"
+      name: "Exhaust particulate matter no larger than 2.5 micrometres from response exhaust to air"
+      reason: "Confirm actual receiving-air compartment, pollutant mass or aggregate basis, and compatible native elementary flow."
+  unresolved_range_evidence:
+    - "polypropylene_sorbent_pad needs measured stock-adjusted dry pad use and representative verified closed incident counts."
+    - "spent_polypropylene_sorbent_pad needs measured loaded-pad quantity net of tare and separate free liquid, and representative verified closed incident counts."
+    - "response_exhaust_biogenic_co2 needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+    - "response_exhaust_ch4 needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+    - "response_exhaust_n2o needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+    - "response_exhaust_co needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+    - "response_exhaust_nox needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+    - "response_exhaust_so2 needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+    - "response_exhaust_pm25 needs matched source category and operating states and measured or applicable factored emissions for representative verified closed incidents."
+  unresolved_atomic_expansion_requirements:
+    - requirement_id: actual_incident_exchange_roster
+      process_id: immediate_diesel_response
+      status: mandatory_refinement_pending_actual_records
+      reason: >-
+        Site and provider records must identify additional fuels, consumables,
+        individually purchased services, disjoint waste fractions and substantiated
+        direct emissions with compatible flow identities and measured or
+        evidence-backed quantities before a complete incident dataset is produced.
+      blocks_dataset_completion: true
+updated_at_utc: "2026-12-04T18:09:42Z"

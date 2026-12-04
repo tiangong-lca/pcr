@@ -1,10 +1,1059 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94211"
-  title: "Collection services of hazardous medical and other biohazardous waste"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-hazardous-medical-and-other-biohazardous-waste"
+  classification_refs: "CPC 3.0 94211, narrower. See the manifest and canonical mapping for the mapping decision."
+  covered_products: "Contracted collection of already sealed, generator-declared hazardous sharps without medicinal contamination from routine non-laboratory hospital care in England"
+  excluded_products: "Nonhazardous refuse, other clinical and hazardous streams, separate consolidation or storage, post-acceptance haulage, treatment, sterilization and disposal"
+  representative_product: "Contracted collection of sealed hazardous hospital sharps waste"
+  production_route: "Documented entry into contracted carrier custody followed by documented first authorized acceptance, with resources of unsuccessful and returned jobs attributed to the same collection cohort"
+  market_state: "Completed collection service verified by the first authorized receiver's acceptance record and matched net mass"
+functional_unit:
+  what: "Contracted collection of eligible sealed hospital sharps waste from carrier custody through first authorized acceptance"
+  how_much: "1 kg of net accepted eligible waste, as weighed and recorded with documented tare"
+  how_well: "Match generator declaration, carrier custody and receiver acceptance to the same eligible material and verify the receiver's authorization for the declared waste"
+  how_long_or_cycle: "One declared cohort of collection jobs followed to recorded closure, including attributable failed attempts and returns"
+  reference_flow_link: "collection_service"
+system_boundary:
+  rules:
+    - rule_id: custody_start
+      applies_to: "contract and carrier"
+      rule: "Use records to distinguish the hospital as generator, the contracted carrier as custodian and the first authorized receiver as accepting party. Keep ownership and contract liability terms separate from custody. Report the collection component when invoices bundle services."
+      source_ids:
+        - wwl-nhs-clinical-waste-specification-2025
+        - ea-hazardous-waste-producer-records
+    - rule_id: first_acceptance
+      applies_to: "carrier and receiver"
+      rule: "End the completed collection at the first documented authorized acceptance of the eligible portion. Preserve the accepted waste as a separate waste output. Receiver activities after acceptance, other independently supplied waste services and empty-container provision or servicing are excluded."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - nhs-sharps-framework-award-2026
+        - ea-hazardous-waste-receiver-records
+    - rule_id: exceptions_and_returns
+      applies_to: "failed attempts, partial acceptance and returns"
+      rule: "A failed job contributes its attributable resource use and zero accepted mass when no acceptance occurs. Account for any custody transfer back out of the carrier only when documented. For a partial or corrected acceptance, count the verified final eligible portion once. Retain the resources of included retries and closed returns within the same cohort."
+      source_ids:
+        - wwl-nhs-clinical-waste-specification-2025
+        - ea-hazardous-waste-receiver-records
+    - rule_id: direct_vehicle_emissions
+      applies_to: "vehicle use within collection"
+      rule: "Account for exhaust from actual attributed road activities in the matched collection cohort. Assign each pool, duty and separately identified species to matching direct evidence or a verified provider scope, including separately verified supplier fuel coverage. Use an inclusive provider inventory only where it matches the declared collection component, cohort, fuel and boundary and identifies the resources and pollutants it covers. Avoid double counting the same fuel or direct release and retain claimed coverage and any gaps in the evidence ledger. A provider total, invoice or aggregate CO₂e cannot establish pollutant-specific coverage."
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - sfc-glec-framework-2025
+    - rule_id: accounting_limit
+      applies_to: "evidence and release boundary"
+      rule: "Use deidentified extracts of existing account and custody records. Show coarse service region and aggregated reporting periods. Leave contents, site identifiers, locations, schedules and access details outside the dataset. An unexplained custody or mass gap is incomplete evidence. Assign no inferred waste release, zero release or downstream fate from that gap."
+      source_ids:
+        - ea-hazardous-waste-producer-records
+        - ea-hazardous-waste-receiver-records
+boundary_abstraction:
+  declared_starting_condition: "An existing hospital record identifies the eligible waste as already sealed and legally hazardous. An existing custody record shows when the contracted provider assumed responsibility."
+  starting_condition_role: "The hospital establishes waste status. Carrier custody starts the contracted foreground chain. Directly attributable carrier work for a collection attempt remains in that job's resource account, including when the attempt did not result in any custody transfer."
+  product_classification_scope: "External hospital collection of the one declared sharps stream through the first documented acceptance by a receiver authorized for that stream."
+  recursive_input_rule: "Follow repeated or corrected records through the originating collection job. A continuation within the same contracted service adds attributable carrier resources but creates no additional first-custody input or duplicate accepted output."
+  upstream_dataset_requirement: "Link evidenced supplies of diesel and electricity to directly modeled activity where used. Treat diesel supply and direct combustion as disjoint scopes. A verified inclusive provider inventory may cover a defined scope under the direct vehicle emissions rule. Record container responsibility and the exclusions."
+  disclosure: "Describe contract roles, any title transfer, authorization evidence status, collection component, measurement basis and tracked exceptions using deidentified and aggregated records."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contracted collection of sealed hazardous hospital sharps waste"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "jurisdiction and generator-declared stream"
+    - "contracted boundary"
+    - "deidentified producer and carrier roles"
+    - "first receiver role and authorization evidence"
+    - "custody and any title terms"
+    - "cohort and closure basis"
+    - "net mass and tare evidence"
+    - "treatment of rejected and returned quantities"
+    - "carrier resource coverage and shared resource basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: net_accepted_mass
+    applies_to: "reference product and eligible accepted waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use the matched receiver's traceable net measurement or subtract the documented corresponding tare from the recorded gross measurement. The measurement basis must exclude the container and other non-waste tare once. Deduct no tare again where a record already reports net. For partial acceptance use a separately supported net mass for the accepted portion."
+  - id: custody_mass_basis
+    applies_to: "admitted, accepted and returned waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Compare portions on the same as-weighed net basis and convert reported mass units to kg before aggregation. A metric tonne is 1,000 kg. Keep scale resolution and record-based uncertainty. Container counts, invoices, billed weight, nominal payload and mixed-load mass provide no substitute for matched accepted net kg."
+process_map:
+  - id: hospital_sharps_collection
+    name: "Contracted hospital sharps collection"
+    inclusion: "required"
+    inclusion_condition: "Eligible single stream, documented entry into carrier custody and qualifying first acceptance, with attributed resource records for the declared cohort"
+    role: "foreground"
+    quantitative_reference: "collection_service"
+process_inventory:
+  - id: hospital_sharps_collection
+    label: "Contracted hospital sharps collection"
+    inputs:
+      product:
+        - row_id: road_diesel
+          role: "Road diesel consumed for the collection service"
+          name: "Road diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Include actual upstream road diesel supplying attributable burn and independently documented noncombustion losses for the collection service, including matched failed jobs and returns. Keep unused fuel and unrelated tasks outside the quantity, retain actual fuel grade, and verify fuel supply coverage with each provider-linked pool."
+          amount:
+            expression: "Divide reconciled attributed upstream-only road diesel litres by the matched positive accepted cohort mass in kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - sfc-glec-framework-2025
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: vehicle_charging_electricity
+          role: "Metered electricity supplied for vehicle charging"
+          name: "Grid electricity delivered to vehicle charging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include metered electricity for vehicles attributable to the service when used. State the meter boundary and account for overlapping meter and invoice records once."
+          amount:
+            expression: "Divide attributed cohort kilowatt-hours at the declared meter boundary by the matched positive accepted cohort mass in kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sfc-glec-framework-2025
+            ranges: []
+      waste:
+        - row_id: admitted_sharps_waste
+          role: "Eligible waste admitted into carrier custody"
+          name: "Sealed hazardous hospital sharps waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the existing records of net eligible waste entering carrier custody. Each portion enters this accounting once under the original job."
+          amount:
+            expression: "Divide the cohort's first-admitted net eligible kilograms by its matched positive accepted kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-hazardous-waste-producer-records
+                - wwl-nhs-clinical-waste-specification-2025
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: collection_service
+          role: "Completed collection service"
+          name: "Contracted collection of sealed hazardous hospital sharps waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The reference product is the contracted collection service measured by the carrier's eligible net kilograms with matched first acceptance."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - ea-hazardous-waste-receiver-records
+            ranges: []
+      waste:
+        - row_id: accepted_sharps_waste
+          role: "Eligible waste accepted by the first authorized receiver"
+          name: "Sealed hazardous hospital sharps waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the physical transfer evidenced by the matched acceptance. Its reported net mass supplies the service denominator and its inventory row represents the material transfer."
+          amount:
+            expression: "Divide the cohort's unique matched net accepted kilograms by the same positive accepted kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-hazardous-waste-receiver-records
+            ranges: []
+        - row_id: returned_sharps_waste
+          role: "Eligible waste returned to recorded external custody"
+          name: "Sealed hazardous hospital sharps waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include eligible waste in this row only when the existing record establishes terminal return from the carrier's custody during the original collection job. Intermediate refused or pending receipts remain part of the open custody record until closure."
+          amount:
+            expression: "Divide documented terminal returned eligible kilograms by the cohort's matched positive accepted kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-hazardous-waste-receiver-records
+                - wwl-nhs-clinical-waste-specification-2025
+            ranges: []
+      elementary:
+        - row_id: fossil_diesel_co2
+          role: "Fossil carbon dioxide emitted to air from collection diesel use"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this conditional exchange for directly modeled fuel-origin fossil CO₂ where the combustion emissions are outside a verified inclusive provider inventory. Confirm actual burned fuel and its fossil carbon basis and keep any supported biogenic and separate reagent carbon disjoint. Use the verified unspecified-air flow for this aggregate vehicle record. Determine the raw mass with the fossil-carbon calculation and normalize through the collection inventory rule."
+          amount:
+            expression: "Sum measured or compatible-factor-based fossil carbon dioxide in kilograms for the directly modeled cohort activity and divide by the matched positive accepted kilograms of eligible waste."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: road_diesel_biogenic_co2
+          role: "Biogenic carbon dioxide from collection vehicle exhaust"
+          name: "Biogenic carbon dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust biogenic carbon dioxide kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: road_diesel_ch4
+          role: "Methane from collection vehicle exhaust"
+          name: "Methane from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust methane kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: road_diesel_n2o
+          role: "Nitrous oxide from collection vehicle exhaust"
+          name: "Nitrous oxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible road source measurement or a factor that explicitly covers this vehicle, fuel, aftertreatment and duties. An unrelated engine process or a coverage omission cannot provide an estimate. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust nitrous oxide kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: road_diesel_co
+          role: "Carbon monoxide from collection vehicle exhaust"
+          name: "Carbon monoxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust carbon monoxide kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+            ranges: []
+        - row_id: road_diesel_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate result with documented NO2-equivalent mass, a verified compatible native flow, and known species coverage. The aggregate cannot stand in for molecular NO2 or NO. If independently supported individual species are used in the same source windows, retain one representation for each overlapping portion. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+                - epa-road-nox-basis
+            ranges: []
+        - row_id: road_diesel_so2
+          role: "Sulfur dioxide from collection vehicle exhaust"
+          name: "Sulfur dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matched measurement of gaseous SO2 or an applicable method using actual fuel sulfur, actual fuel burned and the partition to emitted SO2. Distinguish particulate sulfate and other sulfur fates. A regulatory fuel sulfur limit or total measured sulfur alone does not establish SO2 mass. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust sulfur dioxide kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+                - epa-road-fuel-sulfur
+            ranges: []
+        - row_id: road_diesel_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only a compatible source-specific exhaust aerodynamic PM2.5 result with documented filterable or condensable coverage. Separate brake wear, tyre wear, other road dust and other size fractions when applicable. Do not add overlapping fractions or constituents. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+                - defra-eft-v15
+            ranges: []
+        - row_id: road_diesel_nh3
+          role: "Ammonia from collection road vehicle exhaust"
+          name: "Ammonia from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for measured or matched verified emissions of ammonia from actual road engine operation and exhaust control, including slip from documented selective catalytic reduction if relevant. A purchase or use of urea solution alone does not determine ammonia released. Do not ascribe ammonia from the waste or downstream treatment to the road source."
+          amount:
+            expression: "Attributed direct exhaust ammonia kg divided by positive matched accepted net kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_combustion
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+            ranges: []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "purchased service and vehicle resources"
+    rule: "Assign measured resources that are directly traceable to the contracted collection component first. Traceable collection attempts with no acceptance remain in that component. Treat an invoice as evidence of scope and responsibility. Use measured activity or reconciled consumption for assignment."
+    source_ids:
+      - nhs-sharps-framework-award-2026
+      - wwl-nhs-clinical-waste-specification-2025
+      - sfc-glec-framework-2025
+  - rule_id: shared_resource_pool
+    applies_to: "remaining shared vehicle resource records"
+    rule: "Use non-overlapping pools for each measured resource and comparable vehicle group and period. Use the service's recorded aggregate vehicle-use hours divided by all users' hours for the same measured pool only where hours represent consumption for the comparable vehicle group and duty. Multiply the pool's measured total by that fraction. Check that shares are nonnegative and sum to one across users. Keep the ledger evidence and disclose sensitivity to the sharing basis. Hold any pool lacking a representative driver as a data gap."
+    source_ids:
+      - sfc-glec-framework-2025
+  - rule_id: waste_transfer_no_credit
+    applies_to: "collection product and waste outputs"
+    rule: "Deliver one quantitative service product. Account for accepted and returned waste as custody transfers, with no co-product or avoided-treatment credit assigned to either. Link separate downstream services only outside this inventory."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-hazardous-waste-receiver-records
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract_scope
+      process_id: "hospital_sharps_collection"
+      flow_role: "purchase and scope evidence"
+      record_type: "contract and audited account extract"
+      raw_fields: "deidentified contract and job keys, jurisdiction, producer stream declaration, carrier and receiver roles, receiver authorization status, custody and title terms, container responsibility, separately purchased activities"
+      collection_method: "Cross-check the applicable purchase and transfer terms against the existing declarations and record references in an abstracted register."
+      unit: "record"
+      frequency: "when scope or contractual responsibility changes"
+      temporal_coverage: "terms applicable during the declared cohort"
+      site_scope: "England, recorded at broad service region and role level"
+      aggregation_rule: "Use one applicable version of the terms per job. Separate the collection component from bundled services."
+      quality_evidence: "Versioned contract extract and authorization evidence reference"
+    - protocol_id: cp_custody_mass
+      process_id: "hospital_sharps_collection"
+      flow_role: "custody and matched mass ledger"
+      record_type: "generator declaration, carrier custody and first receiver records"
+      raw_fields: "deidentified job and portion keys, eligibility, event sequence, acceptance or return status, measurement unit, recorded net or matched gross and tare, measurement basis and uncertainty, linked corrective record"
+      collection_method: "Match existing job, custody and acceptance records by abstracted keys. Verify the declared mass basis from traceable measurement records and retain exception flags."
+      unit: "kg"
+      frequency: "each job and each reported custody outcome"
+      temporal_coverage: "defined entry cohort followed to closure"
+      site_scope: "producer, carrier and receiver roles, aggregated service region"
+      aggregation_rule: "Sum portions once per recorded boundary crossing. Retain accepted, returned and unresolved mass separately and count final eligible first acceptance only once."
+      quality_evidence: "Matched acceptance record, mass and tare evidence, exception reconciliation"
+    - protocol_id: cp_carrier_resources
+      process_id: "hospital_sharps_collection"
+      flow_role: "attributed carrier resource ledger"
+      record_type: "fuel consumption, charging and aggregate activity records"
+      raw_fields: "deidentified pool and job keys, carrier and vehicle group, resource type and grade, measured quantity and unit, meter boundary, attributable failed and return activity, pool totals and allocation evidence"
+      collection_method: "Reconcile supplied fuel, net fuel burned, documented noncombustion losses and electricity with the matched cohort account. Verify unused stocks and returns, contribution of eligible duty and supplier boundary and exclude overlaps."
+      unit: "L, kWh"
+      frequency: "each declared resource accounting period"
+      temporal_coverage: "same jobs through closure, including attributable failed attempts and returns"
+      site_scope: "carrier activity at aggregate service region level"
+      aggregation_rule: "Sum each resource separately, with direct quantities and disjoint attributed shares of shared pools."
+      quality_evidence: "Recorded consumption, meter or stock reconciliation, coverage and allocation checks"
+    - protocol_id: cp_direct_combustion
+      process_id: "hospital_sharps_collection"
+      flow_role: "direct vehicle emissions evidence"
+      record_type: "deidentified emissions, fuel composition and provider inventory records"
+      raw_fields: "deidentified cohort and disjoint pool keys, aggregated reporting period and coarse region, actual light or heavy vehicle group and emission standard or model year, effective control and duty, fuel grade, blend, fossil and biogenic carbon and sulfur basis, supply, opening and closing stock, unused returns, net burn and separately evidenced unburned loss fate, covered aggregate starts and running/idle distances or time and condition, species and compartment with measurement or factor units, scope or version, conversion and provider coverage by activity and compound"
+      collection_method: "Match existing representative mass tests or valid factors to the actual vehicle, mode, fuel, control and attributable activity using deidentified records. Verify included provider resource and species coverage using attributable account evidence. Use one evidence route for each disjoint coverage and record raw emitted masses before normalization and evidence for missingness or overlap."
+      unit: "kg per substance, L, kg, km, h or method-compatible count"
+      frequency: "each covered resource accounting period or evidence revision"
+      temporal_coverage: "same attributed jobs and period through closure"
+      site_scope: "aggregated carrier vehicle group and broad service region"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Matched fuel and emissions records, factor and conversion references, recorded scope and non-overlap reconciliation"
+  calculation_rules:
+    - id: eligible_accepted_mass
+      applies_to: "collection_service, accepted_sharps_waste"
+      rule: "Convert recorded amounts to kg. Use confirmed net or the corresponding gross less matched tare. After documented voids and corrections, sum the positive eligible accepted portions once per first documented authorized acceptance."
+      inputs:
+        - cp_contract_scope
+        - cp_custody_mass
+      output: "positive matched accepted mass in kg"
+      source_ids:
+        - ea-hazardous-waste-receiver-records
+    - id: custody_mass_balance
+      applies_to: "admitted_sharps_waste, accepted_sharps_waste, returned_sharps_waste"
+      rule: "For the declared job cohort after closure, subtract accepted and terminal returned eligible mass from first-admitted eligible mass. Compare the residual with the documented combined measurement uncertainty. Require evidence for every custody closure regardless of residual size. Keep an open or otherwise unexplained portion and its associated resources together in an incomplete cohort."
+      inputs:
+        - cp_custody_mass
+      output: "custody reconciliation and net mass residual in kg"
+      source_ids:
+        - ea-hazardous-waste-producer-records
+        - ea-hazardous-waste-receiver-records
+    - id: collection_road_fuel_supply_and_burn
+      applies_to: "Actual road diesel supply and net burn"
+      rule: "Using deidentified vehicle data for the matched cohort, reconcile opening usable fuel plus receipts and transfers in with closing stock, unused returns and transfers out, actual burn and separately evidenced noncombustion losses. Allocate fuel to the actual service duties including failed attempts, returns and retries attributable to the cohort. A dispensed or metered quantity represents burn only when equal on the factor basis after unused returns, unburned drainage, bypass or recirculation and other evidenced unburned losses are removed. For each directly modeled fuel pool, upstream-only supplied litres are attributable burn plus documented attributable unburned loss once. Retain verified unburned loss fate separately and keep unresolved differences and unrelated duty outside the emissions activity record. Use actual separately metered electric duty where applicable, and exclude fuels and direct releases already covered by an inclusive provider for the relevant combinations."
+      inputs:
+        - "Aggregated vehicle and fuel records"
+        - "grade and stock reconciliation"
+        - "covered duty"
+        - "evidenced losses and fate"
+        - "charging coverage and provider scope"
+      output: "Raw attributable upstream supply by grade, reconciled net fuel burn and independently recorded loss fates"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - uk-naei-road-emissions-2024
+        - sfc-glec-framework-2025
+    - id: collection_road_exhaust_mass
+      applies_to: "Diesel road exhaust by source and pollutant"
+      rule: "For an eligible directly modeled activity pool use representative measured exhaust mass for a verified compound or apply a compatible species factor to its matched activity. Match actual light or heavy vehicle class, fuel grade and blend, model year or emission standard and controls, broad geography and period, and represented hot running, loaded or empty duty, start and idle windows. Fuel factors use actual burn only. Distance, start count and time factors use corresponding verified aggregated mode activity, with compatible units and scope. Include an independent increment for starts or idle only where not already covered. Convert computed grams to kg using 1,000 g/kg. For SO2 use actual measured gaseous mass or compatible sulfur-based estimation using actual burned fuel mass, actual sulfur mass fraction and validated conversion to gaseous SO2, disjoint from sulfate and other sulfur paths. Confirm the aggregate NOx reporting convention and particle fraction; retain disjoint chemistry and particulate size coverage. Record attributable NH3 only for compatible evidenced road operations and controls. Fuel-related carbon fractions must share the same basis without overlap, and any separately evidenced reagent-derived carbon quantity stays distinct from fuel. Record unknowns where combined source masses cannot be split. Check each provider scope by covered pool, duty and pollutant. Use only one source representation of each physical release. Retain unresolved species or duties rather than inferring them from all-service fuel or CO2 equivalent."
+      inputs:
+        - "Deidentified duty quantities"
+        - "vehicle technology"
+        - "fuel and controls"
+        - "source measurement or compatible factors and documented provider coverage"
+      output: "Raw attributable release kg by physical road source, species or valid aggregate and evidence gaps"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - uk-naei-road-emissions-2024
+        - defra-eft-v15
+        - epa-road-fuel-sulfur
+        - epa-road-nox-basis
+    - id: collection_intensity
+      applies_to: "hospital_sharps_collection"
+      rule: "For each resource, waste or direct release exchange sum the raw attributable quantities for the matched cohort and divide the total once by its positive net accepted kg. Use the same accepted population and closure period across the output and all numerators."
+      inputs:
+        - cp_carrier_resources
+        - cp_custody_mass
+        - eligible_accepted_mass
+      output: "separate amounts per 1 kg reference flow"
+      source_ids:
+        - sfc-glec-framework-2025
+        - ea-hazardous-waste-receiver-records
+    - id: diesel_fossil_co2_intensity
+      applies_to: "fossil_diesel_co2"
+      rule: "For each directly modeled coverage use matched measured fossil CO₂ mass originating from the fuel or multiply compatible direct fossil CO₂ factor by matched actual attributed net fuel burn. For blends apply the fossil share once, either through conversion to the factor's fossil basis or a compatible actual blend factor. When needed use documented compatible density or net calorific value. Reconcile to the same total fuel-carbon basis with evidenced biogenic release where applicable. Sum the raw fossil CO₂ kg across disjoint directly modeled activity and use the same collection intensity normalization once. Keep provider coverage disjoint."
+      inputs:
+        - cp_carrier_resources
+        - cp_direct_combustion
+        - eligible_accepted_mass
+      output: "raw attributable fossil CO₂ kg for directly modeled pools, with provider coverage recorded separately"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+  data_quality_requirements:
+    - id: matched_and_closed
+      applies_to: "cohort representativeness"
+      requirement: "Define cohort entry and closure, cover all associated attempted jobs and retain any exceptions. Record period and service coverage and disclose if unresolved jobs prevent a representative result."
+      evidence: "Aggregate job count by outcome, linked custody records, cutoff reconciliation and documented missing coverage"
+    - id: mass_basis_and_scope
+      applies_to: "accepted quantity"
+      requirement: "Use comparable net mass after matching tare and stream scope at both boundaries. Flag an aggregate ticket that cannot distinguish the eligible accepted portion as incomplete. Suppress small groups when publication could reveal participating facilities."
+      evidence: "Traceable mass record abstract and matched authorization and acceptance evidence"
+    - id: resource_quality
+      applies_to: "fuel and electricity"
+      requirement: "State consumption coverage, meter boundaries, direct and allocated shares, missing periods and pool uncertainty. Maintain separate source records for each measured resource. Use the diesel or charging exchange only when that resource is evidenced. Disclose any other material vehicle resource as outside these inventory rows and qualify completeness. Treat missing measurements as gaps."
+      evidence: "Reconciled totals, disjoint pools and coverage statement"
+    - id: combustion_quality
+      applies_to: "direct and inclusive provider emissions"
+      requirement: "Keep the actual grade, fossil share basis, fossil-specific measured mass or factor provenance and uncertainties. For provider records disclose the included fuel supply and direct species and substantiate non-overlap. Identify other material emissions separately, including biogenic CO₂ where relevant and material non-CO₂ pollutants. Model each with compatible evidence where available and disclose each material gap and its effect on completeness."
+      evidence: "Matched deidentified direct evidence or provider coverage statement, factor and conversion records, separate species and coverage inventory"
+validation_rules:
+  - rule_id: scope_match
+    applies_to: "study boundary"
+    rule: "Require the generator's narrowed stream declaration, documented carrier and receiver roles and evidence of authority for the accepted stream. Exclude aggregate invoices or waste codes as sole proof of eligibility or completion."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-defra-healthcare-waste-classification-2025
+      - ea-hazardous-waste-receiver-records
+  - rule_id: positive_denominator
+    applies_to: "reference flow and inventory basis"
+    rule: "Require positive net eligible accepted kilograms based on matched measured records and first authorized acceptance. Flag missing or inconsistent tare, duplicate receipts and unsupported partial allocations. Without positive matched kg, retain the records as evidence only."
+    source_ids:
+      - ea-hazardous-waste-receiver-records
+  - rule_id: closure_and_attribution
+    applies_to: "exceptions and carrier resources"
+    rule: "Reproduce the custody reconciliation and calculate each resource once for the identical cohort. Check zero-acceptance attempts, retries, terminal returns and overlap between attributed pools and direct records. Open or unexplained custody and resource gaps prevent claiming complete coverage."
+    source_ids:
+      - wwl-nhs-clinical-waste-specification-2025
+      - ea-hazardous-waste-receiver-records
+      - sfc-glec-framework-2025
+  - rule_id: combustion_completeness
+    applies_to: "attributable diesel activity"
+    rule: "Require actual in-scope diesel pools to resolve to separately evidenced carbon-dioxide and material exhaust quantities on matching actual-duty and fuel bases. Check the direct or verified provider evidence separately by activity and substance, including explicit unresolved gaps. Reproduce unit conversions and the matched net-kg denominator, confirm the fossil share was applied once, and reconcile fuel-supply and direct-emissions coverage. An unsupported factor, unverified provider total, unresolved overlap or material emissions gap prevents a complete inventory claim. Aggregated CO₂ equivalent alone is insufficient evidence of fossil CO₂ mass."
+    source_ids:
+      - ipcc-mobile-combustion-2006
+      - sfc-glec-framework-2025
+  - rule_id: boundary_and_disclosure
+    applies_to: "foreground dataset"
+    rule: "Require separate service and waste exchanges, disclosure of excluded lifecycle stages and a deidentified aggregate evidence view. Reject inferred releases or downstream credits derived from discrepancies or acceptance alone."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ea-hazardous-waste-receiver-records
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Collection-stage component in healthcare waste service inventories"
+  allowed_use: "Use for the equivalent declared stream and first-acceptance boundary after checking period, service, fleet resource and acceptance comparability."
+  excluded_use: "Broader mixed medical waste, clinical care, waste treatment or disposal, specific site or operational reconstruction, and comparative claims made without harmonized scope and evidence"
+  required_metadata: "Jurisdiction, broad region, reporting period, deidentified roles, eligible stream basis, contract perimeter, receiver authorization status, measured net kg basis, cohort and measured resource coverage"
+  required_quality_disclosure: "Tare and measurement evidence, custody closure and reconciliation, attributed and shared resource coverage, direct combustion evidence and any inclusive provider coverage and non-overlap checks, material species gaps, exclusions and unresolved identity or evidence gaps"
+  update_trigger: "Change in eligible stream definition, legal jurisdiction, contract components, first-acceptance boundary, mass basis, fleet resource mix or quality of evidence"
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 513–514](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=513)"
+    used_for: "Primary classification evidence for specialized sharps collection and for separating it from independent waste preparation, consolidation and storage"
+  - id: "ea-defra-healthcare-waste-classification-2025"
+    type: "official_guidance"
+    reference: "[Environment Agency and Defra, Healthcare and related wastes, classification guidance, 2025](https://www.gov.uk/guidance/healthcare-and-related-wastes-how-to-classify#sharps-and-related-waste)"
+    used_for: "England's existing hazardous legal category for non-medicinally contaminated sharps and distinction from broader healthcare waste categories"
+  - id: "nhs-sharps-framework-award-2026"
+    type: "official_guidance"
+    reference: "[Find a Tender, Reusable Clinical and Sharps Waste Management, contract record 006332-2026](https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/ocds-h6vhtk-051ddd)"
+    used_for: "Public record of an awarded NHS collection component bundled with other services. Supports contractual separability, without a collection-only inventory."
+  - id: "wwl-nhs-clinical-waste-specification-2025"
+    type: "standard"
+    reference: "[Wrightington, Wigan and Leigh NHS Trust, Clinical Waste Services specification, sections 2c, 2g and 2p](https://www.wwl.nhs.uk/media/FOI/202425/March%202025/10498%20-%20APPENDIX%20A%20-%20Clinical%20Waste%20Services%20Service%20Requirementv2_Redacted.pdf)"
+    used_for: "Client contract specification for distinguishing consignment, accounts and non-conformance records"
+  - id: "mwl-nhs-waste-report-2025"
+    type: "official_guidance"
+    reference: "[Mersey and West Lancashire Teaching Hospitals NHS Trust, public board papers, Estates and Facilities Annual Report, section 18.5](https://www.merseywestlancs.nhs.uk/media/.resources/689dfb70a76b48.29852908.pdf#page=137)"
+    used_for: "Public hospital report documenting a contracted sharps waste service in use"
+  - id: "ea-hazardous-waste-producer-records"
+    type: "official_guidance"
+    reference: "[Environment Agency, Hazardous waste, producer and holder records](https://www.gov.uk/dispose-hazardous-waste/producers-and-holders#records-you-must-keep)"
+    used_for: "Roles, generator record evidence and correspondence with recipient records in England"
+  - id: "ea-hazardous-waste-receiver-records"
+    type: "official_guidance"
+    reference: "[Environment Agency, Hazardous waste, consignee records](https://www.gov.uk/dispose-hazardous-waste/consignees#records-you-must-keep)"
+    used_for: "First receiver authorization and acceptance, rejection and mass documentation in England"
+  - id: "sfc-glec-framework-2025"
+    type: "method_factor"
+    reference: "[Smart Freight Centre, GLEC Framework v3.2, October 2025](https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3.2_21_10_25_1.pdf)"
+    used_for: "Primary transport resource data and the separation of direct and aggregated transport activity. Cohort normalization is defined by this PCR."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "method_factor"
+    reference: "[IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, volume 2, chapter 3, sections 3.2.1 and 3.2.1.4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Supports fuel-based direct road combustion accounting, fuel/factor compatibility and the distinction between fossil CO₂, biogenic CO₂ and other combustion emissions. No default factor is adopted."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "uk-naei-road-emissions-2024"
+    type: "official_guidance"
+    reference: "[UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html)"
+    used_for: "Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates."
+  - id: "defra-eft-v15"
+    type: "method_factor"
+    reference: "[Defra and devolved administrations, Emission Factors Toolkit v15.0, Appendix B](https://laqm.defra.gov.uk/wp-content/uploads/2026/10/EFTv15.0-user-guide-v1.0.pdf)"
+    used_for: "Supports compatible source regime checks by actual vehicle, road and Euro class and disjoint exhaust and non-exhaust particulate evidence. Use a period-appropriate model with actual fleet inputs."
+  - id: "epa-heavy-road-2026"
+    type: "method_factor"
+    reference: "[US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf)"
+    used_for: "Describes applicable engine, control and mode distinctions for heavy-duty vehicle evidence. A US dataset or averaged factor is not assumed to transfer to an England route."
+  - id: "epa-light-road-2026"
+    type: "method_factor"
+    reference: "[US EPA, MOVES6 Light-Duty Onroad Exhaust Emission Rates, Table 1-1, §§3–5](https://www.epa.gov/system/files/documents/2026-09/420r26008.pdf)"
+    used_for: "Distinguishes light vehicle and operating mode evidence for site matching, including start and running emissions. Does not establish local legal vehicle class or suitable factor for the observed service."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf)"
+    used_for: "Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use."
+  - id: "epa-road-nox-basis"
+    type: "official_guidance"
+    reference: "[US EPA, What pollutants are included in oxides of nitrogen in MOVES?](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves)"
+    used_for: "Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0e26f4f61de946abc8188b029c698e2c09bf4ce76e3f17f0297f640ecd21cf65"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5920"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5920
+          line: 59
+          column: 1
+        end:
+          offset: 10212
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing hospital record identifies the eligible waste as already sealed and legally hazardous. An existing custody record shows when the contracted provider assumed responsibility. |\n| starting_condition_role | The hospital establishes waste status. Carrier custody starts the contracted foreground chain. Directly attributable carrier work for a collection attempt remains in that job's resource account, including when the attempt did not result in any custody transfer. |\n| product_classification_scope | External hospital collection of the one declared sharps stream through the first documented acceptance by a receiver authorized for that stream. |\n| recursive_input_rule | Follow repeated or corrected records through the originating collection job. A continuation within the same contracted service adds attributable carrier resources but creates no additional first-custody input or duplicate accepted output. |\n| upstream_dataset_requirement | Link evidenced supplies of diesel and electricity to directly modeled activity where used. Treat diesel supply and direct combustion as disjoint scopes. A verified inclusive provider inventory may cover a defined scope under the direct vehicle emissions rule. Record container responsibility and the exclusions. |\n| disclosure | Describe contract roles, any title transfer, authorization evidence status, collection component, measurement basis and tracked exceptions using deidentified and aggregated records. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `custody_start` | contract and carrier | Use records to distinguish the hospital as generator, the contracted carrier as custodian and the first authorized receiver as accepting party. Keep ownership and contract liability terms separate from custody. Report the collection component when invoices bundle services. | `wwl-nhs-clinical-waste-specification-2025`, `ea-hazardous-waste-producer-records` |\n| `first_acceptance` | carrier and receiver | End the completed collection at the first documented authorized acceptance of the eligible portion. Preserve the accepted waste as a separate waste output. Receiver activities after acceptance, other independently supplied waste services and empty-container provision or servicing are excluded. | `unsd-cpc3-notes-2025`, `nhs-sharps-framework-award-2026`, `ea-hazardous-waste-receiver-records` |\n| `exceptions_and_returns` | failed attempts, partial acceptance and returns | A failed job contributes its attributable resource use and zero accepted mass when no acceptance occurs. Account for any custody transfer back out of the carrier only when documented. For a partial or corrected acceptance, count the verified final eligible portion once. Retain the resources of included retries and closed returns within the same cohort. | `wwl-nhs-clinical-waste-specification-2025`, `ea-hazardous-waste-receiver-records` |\n| `direct_vehicle_emissions` | vehicle use within collection | Account for exhaust from actual attributed road activities in the matched collection cohort. Assign each pool, duty and separately identified species to matching direct evidence or a verified provider scope, including separately verified supplier fuel coverage. Use an inclusive provider inventory only where it matches the declared collection component, cohort, fuel and boundary and identifies the resources and pollutants it covers. Avoid double counting the same fuel or direct release and retain claimed coverage and any gaps in the evidence ledger. A provider total, invoice or aggregate CO₂e cannot establish pollutant-specific coverage. | `ipcc-mobile-combustion-2006`, `sfc-glec-framework-2025` |\n| `accounting_limit` | evidence and release boundary | Use deidentified extracts of existing account and custody records. Show coarse service region and aggregated reporting periods. Leave contents, site identifiers, locations, schedules and access details outside the dataset. An unexplained custody or mass gap is incomplete evidence. Assign no inferred waste release, zero release or downstream fate from that gap. | `ea-hazardous-waste-producer-records`, `ea-hazardous-waste-receiver-records` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 308
+              line: 9
+              column: 1
+            end:
+              offset: 373
+              line: 9
+              column: 66
+          text: "# Contracted collection of sealed hazardous hospital sharps waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5920
+              line: 59
+              column: 1
+            end:
+              offset: 5941
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24972"
+      family: "allocation"
+      span:
+        start:
+          offset: 24972
+          line: 324
+          column: 1
+        end:
+          offset: 26565
+          line: 332
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_assignment` | purchased service and vehicle resources | Assign measured resources that are directly traceable to the contracted collection component first. Traceable collection attempts with no acceptance remain in that component. Treat an invoice as evidence of scope and responsibility. Use measured activity or reconciled consumption for assignment. | `nhs-sharps-framework-award-2026`, `wwl-nhs-clinical-waste-specification-2025`, `sfc-glec-framework-2025` |\n| `shared_resource_pool` | remaining shared vehicle resource records | Use non-overlapping pools for each measured resource and comparable vehicle group and period. Use the service's recorded aggregate vehicle-use hours divided by all users' hours for the same measured pool only where hours represent consumption for the comparable vehicle group and duty. Multiply the pool's measured total by that fraction. Check that shares are nonnegative and sum to one across users. Keep the ledger evidence and disclose sensitivity to the sharing basis. Hold any pool lacking a representative driver as a data gap. | `sfc-glec-framework-2025` |\n| `waste_transfer_no_credit` | collection product and waste outputs | Deliver one quantitative service product. Account for accepted and returned waste as custody transfers, with no co-product or avoided-treatment credit assigned to either. Link separate downstream services only outside this inventory. | `unsd-cpc3-notes-2025`, `ea-hazardous-waste-receiver-records` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 308
+              line: 9
+              column: 1
+            end:
+              offset: 373
+              line: 9
+              column: 66
+          text: "# Contracted collection of sealed hazardous hospital sharps waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24972
+              line: 324
+              column: 1
+            end:
+              offset: 25012
+              line: 324
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39470"
+      family: "validation"
+      span:
+        start:
+          offset: 39470
+          line: 366
+          column: 1
+        end:
+          offset: 41911
+          line: 376
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_match` | study boundary | Require the generator's narrowed stream declaration, documented carrier and receiver roles and evidence of authority for the accepted stream. Exclude aggregate invoices or waste codes as sole proof of eligibility or completion. | `unsd-cpc3-notes-2025`, `ea-defra-healthcare-waste-classification-2025`, `ea-hazardous-waste-receiver-records` |\n| `positive_denominator` | reference flow and inventory basis | Require positive net eligible accepted kilograms based on matched measured records and first authorized acceptance. Flag missing or inconsistent tare, duplicate receipts and unsupported partial allocations. Without positive matched kg, retain the records as evidence only. | `ea-hazardous-waste-receiver-records` |\n| `closure_and_attribution` | exceptions and carrier resources | Reproduce the custody reconciliation and calculate each resource once for the identical cohort. Check zero-acceptance attempts, retries, terminal returns and overlap between attributed pools and direct records. Open or unexplained custody and resource gaps prevent claiming complete coverage. | `wwl-nhs-clinical-waste-specification-2025`, `ea-hazardous-waste-receiver-records`, `sfc-glec-framework-2025` |\n| `combustion_completeness` | attributable diesel activity | Require actual in-scope diesel pools to resolve to separately evidenced carbon-dioxide and material exhaust quantities on matching actual-duty and fuel bases. Check the direct or verified provider evidence separately by activity and substance, including explicit unresolved gaps. Reproduce unit conversions and the matched net-kg denominator, confirm the fossil share was applied once, and reconcile fuel-supply and direct-emissions coverage. An unsupported factor, unverified provider total, unresolved overlap or material emissions gap prevents a complete inventory claim. Aggregated CO₂ equivalent alone is insufficient evidence of fossil CO₂ mass. | `ipcc-mobile-combustion-2006`, `sfc-glec-framework-2025` |\n| `boundary_and_disclosure` | foreground dataset | Require separate service and waste exchanges, disclosure of excluded lifecycle stages and a deidentified aggregate evidence view. Reject inferred releases or downstream credits derived from discrepancies or acceptance alone. | `unsd-cpc3-notes-2025`, `ea-hazardous-waste-receiver-records` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 308
+              line: 9
+              column: 1
+            end:
+              offset: 373
+              line: 9
+              column: 66
+          text: "# Contracted collection of sealed hazardous hospital sharps waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39470
+              line: 366
+              column: 1
+            end:
+              offset: 39492
+              line: 366
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_start"
+      identity_kind: "explicit"
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 7576
+          line: 74
+          column: 1
+        end:
+          offset: 7979
+          line: 74
+          column: 404
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "first_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 7980
+          line: 75
+          column: 1
+        end:
+          offset: 8421
+          line: 75
+          column: 442
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "exceptions_and_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 8422
+          line: 76
+          column: 1
+        end:
+          offset: 8942
+          line: 76
+          column: 521
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "direct_vehicle_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 8943
+          line: 77
+          column: 1
+        end:
+          offset: 9711
+          line: 77
+          column: 769
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "accounting_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 9712
+          line: 78
+          column: 1
+        end:
+          offset: 10210
+          line: 78
+          column: 499
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_24972"
+      source_span:
+        start:
+          offset: 25085
+          line: 328
+          column: 1
+        end:
+          offset: 25557
+          line: 328
+          column: 473
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_resource_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_24972"
+      source_span:
+        start:
+          offset: 25558
+          line: 329
+          column: 1
+        end:
+          offset: 26193
+          line: 329
+          column: 636
+    - pointer: "/allocation_rules/2"
+      rule_id: "waste_transfer_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_24972"
+      source_span:
+        start:
+          offset: 26194
+          line: 330
+          column: 1
+        end:
+          offset: 26563
+          line: 330
+          column: 370
+    - pointer: "/validation_rules/0"
+      rule_id: "scope_match"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 39565
+          line: 370
+          column: 1
+        end:
+          offset: 39942
+          line: 370
+          column: 378
+    - pointer: "/validation_rules/1"
+      rule_id: "positive_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 39943
+          line: 371
+          column: 1
+        end:
+          offset: 40321
+          line: 371
+          column: 379
+    - pointer: "/validation_rules/2"
+      rule_id: "closure_and_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 40322
+          line: 372
+          column: 1
+        end:
+          offset: 40793
+          line: 372
+          column: 472
+    - pointer: "/validation_rules/3"
+      rule_id: "combustion_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 40794
+          line: 373
+          column: 1
+        end:
+          offset: 41567
+          line: 373
+          column: 774
+    - pointer: "/validation_rules/4"
+      rule_id: "boundary_and_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 41568
+          line: 374
+          column: 1
+        end:
+          offset: 41909
+          line: 374
+          column: 342
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 5920
+          line: 59
+          column: 1
+        end:
+          offset: 5941
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5920"
+      source_span:
+        start:
+          offset: 5969
+          line: 63
+          column: 1
+        end:
+          offset: 7503
+          line: 70
+          column: 199
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24972"
+      source_span:
+        start:
+          offset: 24972
+          line: 324
+          column: 1
+        end:
+          offset: 25012
+          line: 324
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 39470
+          line: 366
+          column: 1
+        end:
+          offset: 39492
+          line: 366
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0e26f4f61de946abc8188b029c698e2c09bf4ce76e3f17f0297f640ecd21cf65"
+  generated_content_sha256: "sha256:23bac7e02737ef9b43f9df7181c635ee6a314666cbb2a62af8589b9120bcbb45"

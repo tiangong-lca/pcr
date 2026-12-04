@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-paper-article-manufacturing-services
 title:
-  en-US: "Other paper article manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll cutting and perforating or punching of customer-owned uncoated paper"
+  zh-CN: "客户自有未涂布纸裁切及打线孔或冲孔加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,76 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88329"
-    title: "Other paper article manufacturing services"
-    mapping_type: exact
+    title: Other paper article manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  scope_note: "Separately paid mechanical cutting and a specified actual perforation or punch on one grade of customer-owned uncoated graphic paper for a ready-to-use unprinted specialty article, through first documented conforming handoff to its continuing owner or authorized recipient. Consult classifications/mappings/cpc-3.0-to-pcr.yaml for the authoritative classification decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/flowproperties/0"
+    unit_group_evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/unitgroups/2"
+    fresh_remote_verification: false
+    semantic_basis: "The retained Mass property links to the Units of mass unit group with kg at reference slot 0. Net accepted paper mass measures the amount of qualified work. Compatibility with an actual native toll-service product flow remains unresolved."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: owner_paper_roll
+        reason_code: manual_review_required
+        explanation: "Verify the actual owner-supplied uncoated graphic paper grade and a compatible mass property."
+      - row_id: owner_paperboard_core
+        reason_code: manual_review_required
+        explanation: "Verify the actual owner paperboard core material, separate custody and compatible mass property."
+      - row_id: converting_electricity
+        reason_code: manual_review_required
+        explanation: "Verify the actual site electricity provider, geography, voltage or supply scope and energy property."
+      - row_id: paper_wrap
+        reason_code: manual_review_required
+        explanation: "If used, verify the specific kraft packaging paper flow and compatible mass property."
+      - row_id: accepted_conversion
+        reason_code: manual_review_required
+        explanation: "Verify a native service exchange for paid cutting and perforating or punching on customer-owned paper, measured by qualifying net kg."
+      - row_id: accepted_owner_sheets
+        reason_code: manual_review_required
+        explanation: "Verify the actual accepted perforated or punched ready-use sheet grade and compatible mass property as a separate property handoff."
+      - row_id: unused_owner_paper
+        reason_code: manual_review_required
+        explanation: "Verify the usable roll paper grade and applicable stock-return exchange in the documented custody configuration."
+      - row_id: returned_paperboard_core
+        reason_code: manual_review_required
+        explanation: "If applicable, verify the reusable paperboard core and actual handoff route."
+      - row_id: usable_nonconforming_paper
+        reason_code: manual_review_required
+        explanation: "Verify the condition-specific paper flow and owner acceptance of a documented non-waste reuse route."
+      - row_id: paper_trim
+        reason_code: manual_review_required
+        explanation: "Verify the uncoated edge trim waste identity and matched receiving or treatment route."
+      - row_id: paper_punch_chads
+        reason_code: manual_review_required
+        explanation: "Where generated, verify the segregated punched paper chads and actual residual path."
+      - row_id: paper_rejects
+        reason_code: manual_review_required
+        explanation: "Verify the discarded uncoated reject paper and actual waste fate."
+      - row_id: spent_paperboard_core
+        reason_code: manual_review_required
+        explanation: "Where discarded, verify the spent paperboard core waste identity and actual receiving route."
+      - row_id: captured_paper_dust
+        reason_code: manual_review_required
+        explanation: "Verify the captured paper particulate waste identity, properties and actual residual fate."
+      - row_id: airborne_paper_particulate
+        reason_code: manual_review_required
+        explanation: "Verify an elementary flow matching measured outdoor suspended paper particulate, particle fraction and emitting compartment."
+    evidence:
+      - "Collect a representative closed site cohort with actual title, payment and first-conformance acceptance, measured lot net mass and material balances, direct and shared energy, particulate metric and routing evidence, and verified custody and receiving records."
+      - "Public sources establish route boundaries and activity relevance. Representative yield, energy, dust and waste ranges, applicable native flow identities, independent translation review and scientific review remain pending."

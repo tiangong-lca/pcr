@@ -1,10 +1,944 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "89330"
-  title: "Metal forging, pressing, stamping, roll forming and powder metallurgy services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.metal-forging-pressing-stamping-roll-forming-and-powder-metallurgy-services"
+  classification_refs: "CPC 3.0 89330, narrower contract aluminium stamping route (unsd-cpc3-89330-2025)"
+  covered_products: "Cold press stamping service using customer-owned uncoated wrought aluminium sheet and a grid-powered press, through first documented acceptance of an unmachined blank"
+  excluded_products: "Other forming routes, casting, separate sheet preparation, machining, heat treatment, coating, assembly, scrap transformation, recognizable articles, own-account goods and downstream logistics and use"
+  representative_product: "One accepted unfinished stamped aluminium blank for unspecified application within civilian industrial equipment"
+  production_route: "Accepted sheet intake and issue, attributable cold stamping and any integral trimming, pre-release rework, inspection and first documented acceptance"
+  market_state: "Fee-based conversion completed at the plant acceptance gate, with customer title to the physical blank"
+functional_unit:
+  what: "Completed contract cold stamping for one drawing-defined aluminium intermediate blank"
+  how_much: "1 accepted blank at the plant acceptance gate"
+  how_well: "Meets the documented acceptance criteria for the declared drawing revision, sheet alloy and temper, and blank condition. Record the inspection decision and evidence for each release lot."
+  how_long_or_cycle: "One completed service cycle in a closed order or traceable matched sublot, through first documented acceptance, including attributable pre-release correction"
+  reference_flow_link: "accepted_cold_stamping_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_contract_and_gate
+      applies_to: "Intake and first acceptance"
+      rule: "Verify the conversion fee, retained customer title, sheet receipt and scope of the drawing. End at first documented acceptance of the unmachined blank at the plant. Match the physical custody record, including later dispatch when it has occurred. Exclude subsequent holding and dispatch activity after acceptance."
+      source_ids:
+        - unsd-cpc3-89330-2025
+    - rule_id: boundary_attributable_operations
+      applies_to: "Site operations and dedicated tooling"
+      rule: "Include attributable receiving, staging and internal handling, setup and tryout, pressing, integral cutting or trimming, inspection, eligible rework, cleanup and on-site residual segregation to the gate. Include covered support electricity and account for the die set and refurbishment on the declared tooling basis. At integrated plants subdivide away extraneous lines, utilities and work."
+      source_ids:
+        - cooper-rossie-gutowski-2017
+        - eu-pef-method-2021
+    - rule_id: boundary_coupled_sheet_and_fate
+      applies_to: "Sheet burdens and residual responsibility"
+      rule: "Account for gross sheet demand net of unused returns and reconciled stock changes in the coupled customer model. This demand includes sheet consumed in failures and scrap. Measure sheet custody within the service foreground and link its upstream impacts once through the customer model. Record actual waste fate after custody transfer and link attributable contractor-responsible treatment once as a downstream waste service."
+      source_ids:
+        - unsd-cpc3-89330-2025
+        - cooper-rossie-gutowski-2017
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned uncoated wrought aluminium sheet accepted into the site against one drawing revision, declared alloy, temper and thickness"
+  starting_condition_role: "Customer material input after upstream sheet manufacture and inbound transport, measured at custody intake"
+  product_classification_scope: "Fee-based grid-powered cold press stamping of a drawing-defined aluminium intermediate through first documented acceptance"
+  recursive_input_rule: "Record staged stock, work in process and usable material reissued within the cohort as internal movement. Link any already processed external input at its actual upstream boundary and verify that it still satisfies the declared starting condition."
+  upstream_dataset_requirement: "Link attributable site electricity, used auxiliaries, tooling and contractor-responsible waste services once. Link upstream sheet manufacture and its supply logistics once in the coupled customer product model, using reconciled sheet quantities."
+  disclosure: "Declare contract, title and custody, site and meter boundaries, drawing and cohort, inventory cutoffs, first acceptance, tooling coverage, residual status and responsibility and unresolved coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract cold stamping service for an accepted aluminium intermediate blank"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "fee and material title terms"
+    - "site and press or line identifier"
+    - "order and sheet lots with observation dates"
+    - "drawing revision"
+    - alloy
+    - temper
+    - "declared sheet thickness and receipt surface condition"
+    - "acceptance criteria and signed result"
+    - "first documented acceptance gate and custody record"
+    - "lubrication status"
+    - "reject and scrap ownership"
+    - "reject and scrap handling responsibility and final destination"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_acceptance
+    applies_to: "Service output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Derive the unique positive accepted count N from signed inspection and acceptance records for the same drawing revision and cohort. Use unique blank IDs or nonoverlapping sublot counts. A corrected blank counts at its first acceptance. Held, unfinished and definitively rejected blanks contribute no accepted count."
+  - id: weigh_metal_streams
+    applies_to: "Sheet, accepted blanks, stocks and metal residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use calibrated net weighing and record tare by container or fixture. Weigh the accepted cohort or use traceably sampled same-specification net mass with actual accepted count and documented uncertainty. Reconcile metal on a common alloy-specific basis. Where oil or contamination is material, document the evidence-backed correction and retain separately the measured as-dispatched mass."
+  - id: convert_metered_energy
+    applies_to: "Site electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Record interval kWh and use 1 kWh = 3.6 MJ when the provider requires MJ. Preserve the original readings, meter coverage and allocated shares."
+process_map:
+  - id: sheet_intake
+    name: "Sheet intake and stock control"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Sheet receipts, reversible stock movements and unused returns"
+    quantitative_reference: "per reference flow"
+  - id: cold_stamping
+    name: "Cold stamping and attributable support"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Press, setup, integral trimming, rework, auxiliary use and attributed tooling"
+    quantitative_reference: "per reference flow"
+  - id: blank_acceptance
+    name: "First acceptance and residual disposition"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Unique accepted service, physical custody and residual disposition"
+    quantitative_reference: "1 Item(s) reference flow"
+process_inventory:
+  - id: sheet_intake
+    label: "Sheet intake and stock control"
+    inputs:
+      product:
+        - row_id: aluminium_sheet_received
+          role: "Uncoated wrought aluminium sheet"
+          name: "Uncoated wrought aluminium sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the net customer-owned sheet received under the covered drawing, by actual alloy, temper and sheet lot. Track opening and closing stock separately."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89330-2025
+                - cooper-rossie-gutowski-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_aluminium_sheet_return
+          role: "Unused uncoated wrought aluminium sheet"
+          name: "Unused uncoated wrought aluminium sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use verified net returns of unissued compliant sheet as customer property. Keep retained stock and used or nonconforming material separate."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89330-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: cold_stamping
+    label: "Cold stamping and attributable support"
+    inputs:
+      product:
+        - row_id: grid_electricity_input
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use synchronized measured press and directly attributable support electricity plus an evidenced share of the remaining parent meter loads. Verify site voltage, period and grid area."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cooper-rossie-gutowski-2017
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: cold_stamping_die_set
+          role: "Cold stamping die set"
+          name: "Cold stamping die set"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the attributable fraction of the actual die set on the documented usage basis. The upstream tooling inventory and any eligible refurbishment carry the attributed burdens. Record onsite work separately only for scope excluded from the linked supplier inventory."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cooper-rossie-gutowski-2017
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: mineral_stamping_oil_input
+          role: "Mineral-based stamping oil"
+          name: "Mineral-based stamping oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the site records this specific lubricant input. Resolve the actual single grade and its net use from the issue, return and stock records. If a different lubricant was used within scope, record its own substance or formulation and actual amount separately."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cooper-rossie-gutowski-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: blank_acceptance
+    label: "First acceptance and residual disposition"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_cold_stamping_service
+          role: "Contract cold stamping service for an accepted aluminium intermediate blank"
+          name: "Contract cold stamping service for an accepted aluminium intermediate blank"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record one completed service item for each unique blank with first documented acceptance in scope. Rework attempts count as resource use in the matched cohort."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89330-2025
+            ranges: []
+        - row_id: accepted_aluminium_blank_custody
+          role: "Accepted unmachined stamped aluminium blank"
+          name: "Accepted unmachined stamped aluminium blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net accepted physical mass against the relevant first acceptance and custody evidence, excluding transport aids and disclosing material residue corrections. Use the physical record for customer custody without a second service function."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89330-2025
+                - cooper-rossie-gutowski-2017
+            ranges: []
+        - row_id: nonconforming_blank_customer_return
+          role: "Nonconforming stamped aluminium blank returned as property"
+          name: "Nonconforming stamped aluminium blank returned as property"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the measured exit as a separate custody transfer only when documentary evidence confirms its return as nonconforming customer material and its status is not waste. Exclude it from the accepted denominator and from the waste reject row."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89330-2025
+            ranges: []
+        - row_id: usable_offcut_customer_return
+          role: "Usable stamped aluminium sheet offcut"
+          name: "Usable stamped aluminium sheet offcut"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only if the identified offcut remains usable material and actually returns to customer custody outside the waste route. Track it as an exit from attributable sheet demand reconciliation and exclude it from the accepted count."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89330-2025
+                - cooper-rossie-gutowski-2017
+            ranges: []
+      waste:
+        - row_id: aluminium_stamping_offcut_waste
+          role: "Waste aluminium stamping offcut"
+          name: "Waste aluminium stamping offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded offcuts as their own stream and retain actual waste status, ownership, destination and any material oil contamination. Exclude internally reissued material, usable customer returns and whole rejected blanks."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cooper-rossie-gutowski-2017
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: rejected_aluminium_blank_waste
+          role: "Discarded nonconforming stamped aluminium blank"
+          name: "Discarded nonconforming stamped aluminium blank"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net waste exits of definitively rejected stamped blanks, with originating order and actual destination. Track held stock and reworked units until disposition. Avoid duplicating material already recorded as offcut waste."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cooper-rossie-gutowski-2017
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: used_mineral_stamping_oil_waste
+          role: "Separately collected used mineral-based stamping oil"
+          name: "Separately collected used mineral-based stamping oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this waste only when the used oil is separately captured and transferred. Track oil retained on outgoing metal, internally recirculated oil and any other measured releases in their actual ledgers without double counting."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cooper-rossie-gutowski-2017
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_shared_electricity
+    applies_to: "Site and line electricity"
+    rule: "Subdivide or meter directly first. Allocate remaining shared loads using evidenced consumption or measured operating-state power and occupied time by order in the same parent-meter intervals. Include attributable idle and support demand and reconcile all measured and assigned shares to the parent reading. Use a measured contributor to partition shared compressor demand if applicable, with air reference conditions documented."
+    source_ids:
+      - cooper-rossie-gutowski-2017
+      - eu-pef-method-2021
+  - rule_id: allocate_die_set
+    applies_to: "New or reused die set and refurbishment"
+    rule: "Identify the actual die set, provider coverage and maintenance. Attribute the full service-related burden of a die dedicated to the completed order when that order uses its entire documented life. For shared or longer-lived tooling, partition the documented tool inventory over its applicable service life with a causal usage share, such as logged comparable tool cycles including tryout and rework. Use verified totals for retired tooling or a documented usable-life estimate and sensitivity for tooling still in service. Match refurbishment to the period it supports, avoid duplication with direct onsite records and disclose missing tool inventory or uncertain life."
+    source_ids:
+      - cooper-rossie-gutowski-2017
+      - eu-pef-method-2021
+  - rule_id: assign_service_burden
+    applies_to: "Service output, stamping failures and custody transfers"
+    rule: "Retain attributable setup, failures, same-order corrections and covered residual handling in the service numerator. Record customer-owned blanks and unused returns as custody movements without a second share of the conversion burden. Couple one service item to one matching accepted customer blank."
+    source_ids:
+      - unsd-cpc3-89330-2025
+      - eu-pef-method-2021
+  - rule_id: assign_residual_fate
+    applies_to: "Sheet offcuts, rejected blanks and waste oil"
+    rule: "Distinguish internal reissue, usable unused returns, nonconforming property returns, and documented waste transfers. Keep distinct residual masses and custody even if streams share a container or receiver. Record unsplit observations and disclose unresolved separation. Require verified transfer status, destination and treatment responsibility. Use the governing study method for any evidenced marketed co-function or recycling allocation and document the linkage once. A scrap receipt or potential recyclability alone supplies no avoided-material credit."
+    source_ids:
+      - cooper-rossie-gutowski-2017
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: record_sheet_stock
+      process_id: "sheet_intake"
+      flow_role: "Receipt, issue, open and close stock, material return"
+      record_type: "Receipt, stock and return ledger"
+      raw_fields: "Order, sheet lot, alloy, temper, drawing, stock state, tare, net mass, receipt and return status"
+      collection_method: "Use calibrated tared scales at receipts, returns and stock cuts. Match usable sheet and metal in work in process to the same order and lot. Cancel internal reissues when combining records."
+      unit: "kg"
+      frequency: "Each transfer and stock cut"
+      temporal_coverage: "Closed order or reconciled cuts"
+      site_scope: "Receiving and shop stores"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Lot trace, calibration, stock reconciliation and customer transfer record"
+    - protocol_id: record_press_electricity
+      process_id: "cold_stamping"
+      flow_role: "Line and attributable support electricity"
+      record_type: "Synchronized meters and occupancy logs"
+      raw_fields: "Parent and submeter IDs, timestamps, kWh, order, operating state and occupied time, study coverage"
+      collection_method: "Measure press and covered support intervals. Reconcile parent and submeter readings and justify any remaining shares with an observed driver."
+      unit: "kWh, kW, h"
+      frequency: "Each interval or test"
+      temporal_coverage: "Matched production through acceptance, including attributable setup, idle and rework"
+      site_scope: "Same receiving, cell, shared support and acceptance areas"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration, meter hierarchy, grid supply and allocation record"
+    - protocol_id: record_die_set
+      process_id: "cold_stamping"
+      flow_role: "Tool provenance, inventory, refurbishment and use"
+      record_type: "Tool register, supplier inventory and job logs"
+      raw_fields: "Tool ID and version, ownership, supplier inventory coverage, maintenance records, cohort and total covered usage, usable-life basis and uncertainty"
+      collection_method: "Match the actual tool and revisions to orders. Verify reused tooling history, estimate remaining service life from documented records when necessary and reconcile maintenance sources."
+      unit: "tool units, usage counts or hours"
+      frequency: "Each tool event and order"
+      temporal_coverage: "Applicable tool life and matched cohort"
+      site_scope: "Tool provider and in-scope site use"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tool ID, scope, auditable usage denominator and sensitivity"
+    - protocol_id: record_stamping_oil
+      process_id: "cold_stamping"
+      flow_role: "Actual optional stamping oil and disposition"
+      record_type: "Material issue and waste ledger"
+      raw_fields: "Actual grade, issue, opening and closing stock, unused returns, separately captured waste, observed residues"
+      collection_method: "Reconcile calibrated net quantities by grade, with supplier density and temperature basis when converting volume. Document dry operation where observed and retain the fate of oil on metal separately from oil sent to a waste receiver."
+      unit: "kg"
+      frequency: "Each issue, return, transfer and stock cut"
+      temporal_coverage: "Same stamping and cleanup cohort"
+      site_scope: "Cell, stores and waste handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier specification, stock data, tare and waste receipt"
+    - protocol_id: record_blank_release
+      process_id: "blank_acceptance"
+      flow_role: "Unique acceptance and custody"
+      record_type: "Inspection traveler and custody ledger"
+      raw_fields: "Order, drawing revision, sheet lot, blank IDs or signed sublot counts, original and subsequent inspection states, gate, acceptance date, net mass and custodian"
+      collection_method: "Match the release and custody records. Count each accepted blank once and measure the accepted lot mass using the method in section 4."
+      unit: "Item(s), kg"
+      frequency: "Each inspection and acceptance"
+      temporal_coverage: "Matched first acceptances within the closed cohort"
+      site_scope: "Plant inspection and custody gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed acceptance, traceable counts, calibrated scale or sampling records"
+    - protocol_id: record_rework_and_fate
+      process_id: "blank_acceptance"
+      flow_role: "Failures, rework, held work, residual and property transfers"
+      record_type: "Travelers, bin tickets and receiver receipts"
+      raw_fields: "Order, lot, action and status, scrap or reject category, opening and closing holds, attributable rework inputs, net mass, owner and actual destination"
+      collection_method: "Trace same-order corrections and meter and material records to the original cohort. Weigh distinct exits and match returns, waste and stock to signed or otherwise verified records."
+      unit: "Item(s), kg"
+      frequency: "Each event, transfer and stock cut"
+      temporal_coverage: "Matched cohort or reconciled cuts"
+      site_scope: "Cell, inspection and onward recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Rework trail, signed transfers, weight documents and fate evidence"
+  calculation_rules:
+    - id: normalize_accepted_blanks
+      applies_to: "Service denominator and foreground exchanges"
+      rule: "Define N as the unique number of blanks first accepted in the matched cohort and require N greater than zero. Divide each attributable cohort exchange total by N using the same stock cuts and accounting period. Include failed attempts and rework in the totals. Report a zero-acceptance cohort and its consumed resources as an exception without calculating a per-item result."
+      inputs:
+        - "Acceptance records"
+        - "matched stock cuts and attributable totals"
+      output: "Inventory per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: reconcile_metal_stock
+      applies_to: "Metal mass and customer sheet demand"
+      rule: "For the same alloy and lot, subtract closing stock and work in process and unused sheet exits from opening stock and work in process plus incoming sheet. Compare this attributable sheet demand to accepted blank metal, offcuts, rejected blank metal and other documented metal exits or losses, each once. Record signed residual and review against documented weighing and sampling uncertainty. Derive yield only from the accepted net metal mass and positive attributable sheet demand for that same cohort."
+      inputs:
+        - "Calibrated net weights"
+        - "stock cuts"
+        - "release and residual records"
+      output: "Attributable sheet demand, accepted mass, signed balance difference and measured yield"
+      source_ids:
+        - cooper-rossie-gutowski-2017
+        - eu-pef-method-2021
+    - id: reconcile_electricity
+      applies_to: "On-site electricity"
+      rule: "Add directly assigned kWh and defensible shares of still-unassigned parent-meter kWh for the same intervals. Reconcile the sum of all covered and other shares to the parent before normalization."
+      inputs:
+        - "Interval readings"
+        - "allocation drivers and meter coverage"
+      output: "Attributable cohort kWh and normalized amount"
+      source_ids:
+        - cooper-rossie-gutowski-2017
+        - eu-pef-method-2021
+    - id: apportion_tool_inventory
+      applies_to: "Applicable die-set and refurbishment inventories"
+      rule: "Multiply each covered tool inventory by the matched cohort usage divided by total applicable lifetime usage. For a fully consumed dedicated tool the share is one. Divide the cohort inventory by N. Show separate service-life coverage and uncertainty for any estimated share."
+      inputs:
+        - "Tool inventory"
+        - "cohort usage"
+        - "lifetime evidence and accepted count"
+      output: "Tool-related inventory per reference flow and sensitivity"
+      source_ids:
+        - cooper-rossie-gutowski-2017
+        - eu-pef-method-2021
+    - id: reconcile_stamping_oil
+      applies_to: "Optional stamping oil"
+      rule: "By actual oil grade, reconcile opening and incoming oil against closing stock and unused returns to obtain net oil used. Account for separately collected spent oil, measured oil leaving on material and any other evidenced outlet. Keep internal recirculation within the ledger and report unsolved differences and missing fate."
+      inputs:
+        - "Grade-specific issue"
+        - stock
+        - "return and fate records"
+      output: "Net oil supplied to the cohort and oil fate evidence"
+      source_ids:
+        - cooper-rossie-gutowski-2017
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: quality_match_order
+      applies_to: "Boundary, numerator and denominator"
+      requirement: "Require one drawing revision, one declared alloy, temper and thickness, consistent custody terms, and traceable metering, stock cuts, rework and accepted releases for the same scope. Reconcile staggered receipt, production and acceptance dates."
+      evidence: "Order and release records, meter and stock trace"
+    - id: quality_quantities
+      applies_to: "Energy, metal, oil, tooling and residues"
+      requirement: "Prefer primary data and report coverage, uncertainty and material gaps. Establish balance tolerances from the observed weighing, sampling and meter uncertainties. The published prototype cases support relevant records and sensitivity checks. Route-specific yield, energy, tool life, oil and waste ranges require matched site evidence."
+      evidence: "Raw records, scale and meter calibration, uncertainty and coverage statement"
+    - id: quality_model_links
+      applies_to: "Service, supply and treatment links"
+      requirement: "Verify native flow identity, unit and property, supplier representativeness, period, technology, location and actual treatment destination before linkage. Support measured or evidenced absence of conditional flows. Disclose unknown or unmeasured flows and their effect on completeness."
+      evidence: "Source crosswalk, supplier and receiver evidence, coverage and exception register"
+validation_rules:
+  - rule_id: validate_contract_acceptance
+    applies_to: "Scope and reference flow"
+    rule: "Require a conversion fee and customer title, covered route and intermediate state, one service reference with a positive deduplicated count, the drawing and signed first acceptance. Trace physical custody separately and reject drawing, inspection or cohort mismatches."
+    source_ids:
+      - unsd-cpc3-89330-2025
+      - eu-pef-method-2021
+  - rule_id: validate_material_and_fate
+    applies_to: "Sheet, blanks, rework and residuals"
+    rule: "Reconcile calibrated metal weights and stocks for the same cohort. Review signed differences against justified uncertainties. Require traceable fate, status and owner for each transfer and verify that internal reissues and reworked accepted units have no duplicate totals. Mark material unclassified exits or unresolved losses as incomplete."
+    source_ids:
+      - cooper-rossie-gutowski-2017
+      - eu-pef-method-2021
+  - rule_id: validate_energy_tooling_and_oil
+    applies_to: "Grid electricity, die-set life and lubrication"
+    rule: "Check parent and submeter reconciliation and kWh conversion, scope and denominator of tooling shares and refurbishment coverage. Verify uptake and fate for oil where used and evidence for unlubricated runs. Mark material coverage gaps and unsupported shares as incomplete."
+    source_ids:
+      - cooper-rossie-gutowski-2017
+      - eu-pef-method-2021
+  - rule_id: validate_downstream_linkage
+    applies_to: "Customer modelling and waste links"
+    rule: "Check one service item per matching accepted blank, one link to upstream sheet based on attributable demand, and no duplicate treatment or unsupported recycling credit. Record verified native compatibility for deployed exchanges and report pending identities separately from quantities."
+    source_ids:
+      - unsd-cpc3-89330-2025
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "Site and cohort-specific foreground unit process for contract cold stamping"
+  downstream_use: "Couple to customer sheet supply and product model using the actual compatible drawing and acceptance basis"
+  allowed_use: "Apply to matching customer-owned input, route, gate and documented attribution and treatment assumptions"
+  excluded_use: "Own-account goods datasets, downstream finished articles and other stamping routes or sites without new evidence"
+  required_metadata: "Site and scope, observation period, contract and custody, specification and acceptance, quantitative reference, physical ledger, provider links, tooling coverage and residual fate"
+  required_quality_disclosure: "Primary data coverage, balance and allocation uncertainty, and pending flow identity, destination and site evidence"
+  update_trigger: "Change to contract or custody, drawing revision or material, line, tooling coverage, acceptance, electricity mix or residual fate"
+data_sources:
+  - id: "unsd-cpc3-89330-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 481 and 487–489](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=488)"
+    used_for: "Subclass 89330 includes non-ferrous stamping to drawings and distinguishes its intermediate output from adjacent services."
+  - id: "unsd-isic4-2591"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Revision 4, class 2591](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2591)"
+    used_for: "Independent activity classification context for metal stamping. CPC 3.0 controls the proposed service relation."
+  - id: "cooper-rossie-gutowski-2017"
+    type: "literature"
+    reference: "[Cooper, Rossie and Gutowski, An Environmental and Cost Analysis of Stamping Sheet Metal Parts, ASME 139(4), 041012, DOI 10.1115/1.4034670](https://dspace.mit.edu/entities/publication/e1f972c9-cfdc-41f0-9ee3-259e0321360b)"
+    used_for: "Direct electricity measurements on hydraulic and mechanical presses, aluminium prototype case studies, Table 2 material data, die-set coverage and scope of sheet losses. The reported prototype results supply no default quantities for this service."
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2.1, 4.4.2 and 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Functional basis, electricity attribution, physical allocation and primary-data quality."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:6f0839ba84326c15bc07777a9598dd3d03883da39d0056f0c985d68654ac7233"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6040"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6040
+          line: 59
+          column: 1
+        end:
+          offset: 8951
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned uncoated wrought aluminium sheet accepted into the site against one drawing revision, declared alloy, temper and thickness |\n| starting_condition_role | Customer material input after upstream sheet manufacture and inbound transport, measured at custody intake |\n| product_classification_scope | Fee-based grid-powered cold press stamping of a drawing-defined aluminium intermediate through first documented acceptance |\n| recursive_input_rule | Record staged stock, work in process and usable material reissued within the cohort as internal movement. Link any already processed external input at its actual upstream boundary and verify that it still satisfies the declared starting condition. |\n| upstream_dataset_requirement | Link attributable site electricity, used auxiliaries, tooling and contractor-responsible waste services once. Link upstream sheet manufacture and its supply logistics once in the coupled customer product model, using reconciled sheet quantities. |\n| disclosure | Declare contract, title and custody, site and meter boundaries, drawing and cohort, inventory cutoffs, first acceptance, tooling coverage, residual status and responsibility and unresolved coverage. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_contract_and_gate` | Intake and first acceptance | Verify the conversion fee, retained customer title, sheet receipt and scope of the drawing. End at first documented acceptance of the unmachined blank at the plant. Match the physical custody record, including later dispatch when it has occurred. Exclude subsequent holding and dispatch activity after acceptance. | `unsd-cpc3-89330-2025` |\n| `boundary_attributable_operations` | Site operations and dedicated tooling | Include attributable receiving, staging and internal handling, setup and tryout, pressing, integral cutting or trimming, inspection, eligible rework, cleanup and on-site residual segregation to the gate. Include covered support electricity and account for the die set and refurbishment on the declared tooling basis. At integrated plants subdivide away extraneous lines, utilities and work. | `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n| `boundary_coupled_sheet_and_fate` | Sheet burdens and residual responsibility | Account for gross sheet demand net of unused returns and reconciled stock changes in the coupled customer model. This demand includes sheet consumed in failures and scrap. Measure sheet custody within the service foreground and link its upstream impacts once through the customer model. Record actual waste fate after custody transfer and link attributable contractor-responsible treatment once as a downstream waste service. | `unsd-cpc3-89330-2025`; `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 8
+              column: 1
+            end:
+              offset: 337
+              line: 8
+              column: 69
+          text: "# Contract cold stamping of aluminium sheet into intermediate blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6040
+              line: 59
+              column: 1
+            end:
+              offset: 6061
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19408"
+      family: "allocation"
+      span:
+        start:
+          offset: 19408
+          line: 282
+          column: 1
+        end:
+          offset: 21981
+          line: 291
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_shared_electricity` | Site and line electricity | Subdivide or meter directly first. Allocate remaining shared loads using evidenced consumption or measured operating-state power and occupied time by order in the same parent-meter intervals. Include attributable idle and support demand and reconcile all measured and assigned shares to the parent reading. Use a measured contributor to partition shared compressor demand if applicable, with air reference conditions documented. | `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n| `allocate_die_set` | New or reused die set and refurbishment | Identify the actual die set, provider coverage and maintenance. Attribute the full service-related burden of a die dedicated to the completed order when that order uses its entire documented life. For shared or longer-lived tooling, partition the documented tool inventory over its applicable service life with a causal usage share, such as logged comparable tool cycles including tryout and rework. Use verified totals for retired tooling or a documented usable-life estimate and sensitivity for tooling still in service. Match refurbishment to the period it supports, avoid duplication with direct onsite records and disclose missing tool inventory or uncertain life. | `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n| `assign_service_burden` | Service output, stamping failures and custody transfers | Retain attributable setup, failures, same-order corrections and covered residual handling in the service numerator. Record customer-owned blanks and unused returns as custody movements without a second share of the conversion burden. Couple one service item to one matching accepted customer blank. | `unsd-cpc3-89330-2025`; `eu-pef-method-2021` |\n| `assign_residual_fate` | Sheet offcuts, rejected blanks and waste oil | Distinguish internal reissue, usable unused returns, nonconforming property returns, and documented waste transfers. Keep distinct residual masses and custody even if streams share a container or receiver. Record unsplit observations and disclose unresolved separation. Require verified transfer status, destination and treatment responsibility. Use the governing study method for any evidenced marketed co-function or recycling allocation and document the linkage once. A scrap receipt or potential recyclability alone supplies no avoided-material credit. | `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 8
+              column: 1
+            end:
+              offset: 337
+              line: 8
+              column: 69
+          text: "# Contract cold stamping of aluminium sheet into intermediate blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19408
+              line: 282
+              column: 1
+            end:
+              offset: 19448
+              line: 282
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30723"
+      family: "validation"
+      span:
+        start:
+          offset: 30723
+          line: 322
+          column: 1
+        end:
+          offset: 32491
+          line: 331
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_contract_acceptance` | Scope and reference flow | Require a conversion fee and customer title, covered route and intermediate state, one service reference with a positive deduplicated count, the drawing and signed first acceptance. Trace physical custody separately and reject drawing, inspection or cohort mismatches. | `unsd-cpc3-89330-2025`; `eu-pef-method-2021` |\n| `validate_material_and_fate` | Sheet, blanks, rework and residuals | Reconcile calibrated metal weights and stocks for the same cohort. Review signed differences against justified uncertainties. Require traceable fate, status and owner for each transfer and verify that internal reissues and reworked accepted units have no duplicate totals. Mark material unclassified exits or unresolved losses as incomplete. | `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n| `validate_energy_tooling_and_oil` | Grid electricity, die-set life and lubrication | Check parent and submeter reconciliation and kWh conversion, scope and denominator of tooling shares and refurbishment coverage. Verify uptake and fate for oil where used and evidence for unlubricated runs. Mark material coverage gaps and unsupported shares as incomplete. | `cooper-rossie-gutowski-2017`; `eu-pef-method-2021` |\n| `validate_downstream_linkage` | Customer modelling and waste links | Check one service item per matching accepted blank, one link to upstream sheet based on attributable demand, and no duplicate treatment or unsupported recycling credit. Record verified native compatibility for deployed exchanges and report pending identities separately from quantities. | `unsd-cpc3-89330-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 8
+              column: 1
+            end:
+              offset: 337
+              line: 8
+              column: 69
+          text: "# Contract cold stamping of aluminium sheet into intermediate blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30723
+              line: 322
+              column: 1
+            end:
+              offset: 30745
+              line: 322
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_contract_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 7432
+          line: 74
+          column: 1
+        end:
+          offset: 7835
+          line: 74
+          column: 404
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_attributable_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 7836
+          line: 75
+          column: 1
+        end:
+          offset: 8361
+          line: 75
+          column: 526
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_coupled_sheet_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 8362
+          line: 76
+          column: 1
+        end:
+          offset: 8949
+          line: 76
+          column: 588
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_shared_electricity"
+      identity_kind: "explicit"
+      unit_id: "normative_19408"
+      source_span:
+        start:
+          offset: 19521
+          line: 286
+          column: 1
+        end:
+          offset: 20067
+          line: 286
+          column: 547
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_die_set"
+      identity_kind: "explicit"
+      unit_id: "normative_19408"
+      source_span:
+        start:
+          offset: 20068
+          line: 287
+          column: 1
+        end:
+          offset: 20858
+          line: 287
+          column: 791
+    - pointer: "/allocation_rules/2"
+      rule_id: "assign_service_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_19408"
+      source_span:
+        start:
+          offset: 20859
+          line: 288
+          column: 1
+        end:
+          offset: 21292
+          line: 288
+          column: 434
+    - pointer: "/allocation_rules/3"
+      rule_id: "assign_residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_19408"
+      source_span:
+        start:
+          offset: 21293
+          line: 289
+          column: 1
+        end:
+          offset: 21979
+          line: 289
+          column: 687
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_contract_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_30723"
+      source_span:
+        start:
+          offset: 30818
+          line: 326
+          column: 1
+        end:
+          offset: 31197
+          line: 326
+          column: 380
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_material_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_30723"
+      source_span:
+        start:
+          offset: 31198
+          line: 327
+          column: 1
+        end:
+          offset: 31666
+          line: 327
+          column: 469
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_energy_tooling_and_oil"
+      identity_kind: "explicit"
+      unit_id: "normative_30723"
+      source_span:
+        start:
+          offset: 31667
+          line: 328
+          column: 1
+        end:
+          offset: 32082
+          line: 328
+          column: 416
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_downstream_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_30723"
+      source_span:
+        start:
+          offset: 32083
+          line: 329
+          column: 1
+        end:
+          offset: 32489
+          line: 329
+          column: 407
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 6040
+          line: 59
+          column: 1
+        end:
+          offset: 6061
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6040"
+      source_span:
+        start:
+          offset: 6089
+          line: 63
+          column: 1
+        end:
+          offset: 7359
+          line: 70
+          column: 216
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19408"
+      source_span:
+        start:
+          offset: 19408
+          line: 282
+          column: 1
+        end:
+          offset: 19448
+          line: 282
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30723"
+      source_span:
+        start:
+          offset: 30723
+          line: 322
+          column: 1
+        end:
+          offset: 30745
+          line: 322
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:6f0839ba84326c15bc07777a9598dd3d03883da39d0056f0c985d68654ac7233"
+  generated_content_sha256: "sha256:68e3c719fe1cbd772e035b2f35713d811e3320ea87e32cd6b1fe3439b119030e"

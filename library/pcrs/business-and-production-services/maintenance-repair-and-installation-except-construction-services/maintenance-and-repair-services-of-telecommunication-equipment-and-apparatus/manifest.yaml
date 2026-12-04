@@ -1,37 +1,100 @@
 schema_version: 1
-id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-telecommunication-equipment-and-apparatus
+id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-telecommunication-equipment-and-apparatus"
 title:
-  en-US: "Maintenance and repair services of telecommunication equipment and apparatus"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Bench repair of customer-owned corded analog desk telephones"
+  zh-CN: "客户自有有线模拟台式电话的台架维修"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "87153"
     title: "Maintenance and repair services of telecommunication equipment and apparatus"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "CPC 3.0 87153 narrower subset for paid local bench repair of the physical handset or handset-to-base cord of a customer's conventional corded analog desk telephone, with checked two-way voice and authorized same-base return. Accepted relationships and durable decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Confirm a dedicated completed bench repair service flow with native support for the verified Number of items flow property and Item(s) reference unit. Neither the used nor repaired physical telephone represents the service."
+  unresolved_quantity_evidence:
+    - "Collect site-matched paid jobs, actual same-asset release and custody, failed work and rework, utility metering, parts and waste records, and provider transport and treatment records. No site inventory or transferable route-specific quantity range is available from the cited scope and operations sources."
+  unresolved_inventory_flow_candidates:
+    - row_id: "received_analog_telephone"
+      candidate: "Received customer-owned corded analog desk telephone"
+      rejection_reason: "Confirm a native used corded analog desk telephone in incoming customer custody with item count support."
+    - row_id: "grid_electricity_in"
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the actual supply region, voltage and native energy property against the chosen grid flow."
+    - row_id: "purchased_handset"
+      candidate: "Purchased analog telephone handset assembly"
+      rejection_reason: "Verify the compatible handset assembly by specification, supply state and count support without absorbing the cord."
+    - row_id: "purchased_handset_cord"
+      candidate: "Purchased analog telephone handset-to-base cord"
+      rejection_reason: "Verify the specific handset-to-base cord and its count support; distinguish a wall-to-set line cord."
+    - row_id: "owner_supplied_handset"
+      candidate: "Customer-supplied analog telephone handset assembly"
+      rejection_reason: "Verify customer-supplied analog handset assembly identity, state and native count support for the custody record."
+    - row_id: "owner_supplied_handset_cord"
+      candidate: "Customer-supplied analog telephone handset-to-base cord"
+      rejection_reason: "Verify the compatible customer-supplied cord state and native count support for the custody record."
+    - row_id: "new_dispatch_carton"
+      candidate: "New corrugated board dispatch carton"
+      rejection_reason: "Verify the corrugated dispatch carton specification, supply and compatible mass property when actually used."
+    - row_id: "responsible_residual_road_haul"
+      candidate: "Purchased road freight for separately billed repair residual haulage"
+      rejection_reason: "Confirm the applicable actual road freight model and native transport-work basis, and verify actual coverage in the treatment dataset."
+    - row_id: "completed_analog_bench_repair"
+      candidate: "Completed corded analog desk telephone bench repair service"
+      rejection_reason: "Confirm a dedicated completed same-asset repair service product flow compatible with the verified item basis. A physical telephone is a distinct custody flow."
+    - row_id: "accepted_telephone_custody_out"
+      candidate: "Repaired customer-owned corded analog desk telephone"
+      rejection_reason: "Confirm the repaired used telephone and count basis as the same physical unit in the matched custody transfer."
+    - row_id: "unresolved_telephone_custody_out"
+      candidate: "Unrepaired customer-owned corded analog desk telephone"
+      rejection_reason: "Confirm the unrepaired used telephone identity and count property separately from waste and successful release."
+    - row_id: "removed_handset_return"
+      candidate: "Removed analog telephone handset assembly returned as an article"
+      rejection_reason: "Verify a removed telephone handset returned as an article and its native count basis, including actual recipient and purpose."
+    - row_id: "removed_handset_cord_return"
+      candidate: "Removed analog telephone handset-to-base cord returned as an article"
+      rejection_reason: "Verify the removed cord, native count basis and actual non-waste transfer."
+    - row_id: "discarded_handset"
+      candidate: "Discarded analog telephone handset assembly"
+      rejection_reason: "Verify the actual separated handset waste type, mass property and receiving treatment route."
+    - row_id: "discarded_handset_cord"
+      candidate: "Discarded analog telephone handset-to-base cord"
+      rejection_reason: "Verify the actual separated handset-cord waste and treatment, keeping the composition and mass basis aligned."
+    - row_id: "discarded_intact_telephone"
+      candidate: "Discarded intact corded analog desk telephone"
+      rejection_reason: "Verify the intact analog desk telephone waste identity and compatible treatment and mass property; keep the whole unit distinct from separated parts."
+updated_at_utc: "2026-11-30T02:24:30.735Z"

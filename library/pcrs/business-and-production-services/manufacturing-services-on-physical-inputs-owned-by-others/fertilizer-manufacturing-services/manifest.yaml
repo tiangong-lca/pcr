@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fertilizer-manufacturing-services
 title:
-  en-US: "Fertilizer manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll dry granulation of potassium sulfate fertilizer fines"
+  zh-CN: "硫酸钾肥料细粉委托干法造粒服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,62 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88422"
     title: "Fertilizer manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: "Fee-only dry granulation of customer-owned agricultural potassium sulfate fertilizer fines into one specified grade. See the canonical classification mapping for any accepted relation and its decision evidence."
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: sop_fines_receipt
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the customer-owned agricultural potassium sulfate fertilizer fines at receipt.
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: No compatible grid supply flow was verified for the contracted line and supply point.
+      - row_id: granulation_service
+        reason_code: lookup_unavailable
+        explanation: No native product flow was verified for this fee-only granulation service measured by mass of first accepted granules.
+      - row_id: accepted_granules
+        reason_code: lookup_unavailable
+        explanation: No native flow was verified for the released agricultural potassium sulfate granules with the declared grade and mass basis.
+      - row_id: unused_fines_return
+        reason_code: lookup_unavailable
+        explanation: No native flow was verified for unprocessed agricultural potassium sulfate fines returned in customer custody.
+      - row_id: off_grade_granules_return
+        reason_code: lookup_unavailable
+        explanation: No native flow was verified for the off-grade agricultural potassium sulfate granules returned as material outside the accepted grade.
+      - row_id: discarded_sop_fines
+        reason_code: lookup_unavailable
+        explanation: No native waste flow was verified for the discarded screened potassium sulfate fines and actual treatment destination.
+      - row_id: discarded_sop_granules
+        reason_code: lookup_unavailable
+        explanation: No native waste flow was verified for the rejected potassium sulfate granules and actual treatment destination.
+      - row_id: captured_sop_dust
+        reason_code: lookup_unavailable
+        explanation: No native waste flow was verified for discarded captured potassium sulfate dust distinct from screened fines and direct emissions.
+      - row_id: sop_particulate_air
+        reason_code: lookup_unavailable
+        explanation: No native elementary flow was verified for attributable potassium sulfate particulate with the actual measured air-release compartment and fraction.
+  evidence_limits:
+    - "Public evidence supports the contracted service model, relevant material and agricultural grade, but provides no linked fee and title documents, meter series, custody and first-release kilogram records for one completed qualifying lot."
+    - "Compatible service and inventory flow identities and their formal collection links remain open. Actual site balances, quantitative ranges and independent methodology and translation review are pending."

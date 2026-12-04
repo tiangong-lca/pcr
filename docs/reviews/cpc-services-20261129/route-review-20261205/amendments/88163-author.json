@@ -1,0 +1,62 @@
+{
+  "code": "88163",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/bakery-product-manufacturing-services",
+  "authorCommit": "e24a3d777a6c2d07e138759468fb19a5c7ce9542",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "0c78bdcb6160ecbd2234bfe7fe070b9c778eb319bd04a353766434b540dcd735",
+    "pcr.en-US.md": "b9337f433e0efc2d09ca84fa8a916bd5b7add3d6c5131e1b55142175a4a49239",
+    "pcr.zh-CN.md": "27ffe2be664ca582e9f15d2a3fbe07c88311886f3f4aa48bfda188130f6e178a",
+    "structured.yaml": "5380890966fd5ed4b040c243aeccab992fda9032a8c51b85faa887b88a1996cc"
+  },
+  "sources": [
+    {
+      "id": "epa-ap42-bread-baking-1992",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100AUBP.TXT",
+      "locator": "§2.2.2.5, printed p. 2-9 and §§2.3.1–2.3.2",
+      "judgment": "Describes the independent burner and oven exhaust streams of indirect-fired ovens and separately describes fermentation-derived VOC. Does not supply a facility-specific release or background dataset."
+    },
+    {
+      "id": "epa-ap42-gas-combustion-2026",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "AP-42 §1.4.3, §1.4.5 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Identifies natural gas CH4, N2O, NOx, CO and CO2, and shows distinct equipment, load and control categories as well as standard volume factor units. Boiler/furnace factors need source matching and are not assigned by default to a foundry burner. Applicability to the indirect oven must be justified on the actual profile."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "oven_gas_dataset_coverage"
+    ],
+    "collectionProtocols": [
+      "record_energy"
+    ],
+    "inventoryRows": [
+      "oven_natural_gas"
+    ]
+  },
+  "evidenceGaps": [
+    "No actual linked gas dataset or facility release and meter records were supplied. Exact coverage, source matches and quantities remain unverified.",
+    "Piped natural gas flow search returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ],
+  "reviewNotes": [
+    "Separately modelled burner exhaust requires a verified supply-only oven inlet dataset. Any integrated alternative must match the fuel, equipment, duty and end-use coverage, and determines which applicable burner loads are already covered. Existing fermentation and process gases stay distinct. Original positive accepted cooled and unpackaged bread mass basis and indirect oven scope preserved."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "88163-author-check.json",
+    "checkReceiptSha256": "880442bdeb7f88110a4daaa91dd60f088e1497ac4af099d6c57b02fe4cd04786",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 56,
+      "performed": 89,
+      "skipped": 0
+    },
+    "warnings": 21,
+    "amountRangeWarnings": 21
+  }
+}

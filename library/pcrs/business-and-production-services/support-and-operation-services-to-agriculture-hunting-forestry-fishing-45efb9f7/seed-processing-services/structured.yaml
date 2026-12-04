@@ -1,10 +1,1086 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86112"
-  title: "Seed processing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.seed-processing-services"
+  classification_refs: "CPC 3.0 86112, Seed processing services, narrower"
+  covered_products: "Contract dry mechanical cleaning and grading service for traceable, customer-owned common wheat propagation-seed lots certified at handback"
+  excluded_products: "Production or sale of seed as goods, food or feed crop preparation, active drying, wet cleaning, seed treatment or coating, lot blending and independently sold services"
+  representative_product: "Delivered on-site conditioning service for accepted untreated certified common wheat seed returned to its owner"
+  production_route: "Check and segregate incoming lot → mechanically clean and grade → sample, assess, confirm certification and release → hand back accepted lot"
+  market_state: "Accepted propagation-seed conditioning service at the site handback gate, with recorded lot, valid certification and contract acceptance evidence"
+functional_unit:
+  what: "Deliver dry mechanical cleaning and grading of customer-owned common wheat seed and hand back accepted untreated certified propagation seed"
+  how_much: "Service for 1 kg net accepted seed at handback, as weighed at the handback gate at its recorded moisture content"
+  how_well: "Contract acceptance and official certification valid for the returned lot under the applicable scheme, with lot traceability, varietal identity and purity evidence, and representative physical purity and germination test results"
+  how_long_or_cycle: "One intake-to-handback conditioning cycle, with actual starting and completion times and any incidental holding recorded"
+  reference_flow_link: "conditioning_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_custody
+      applies_to: "service boundary"
+      rule: "Include intake inspection and weighing, lot segregation and line cleanout, mechanical cleaning and grading, attributable on-site handling, representative post-conditioning sampling and acceptance testing, final certification checks, and handback weighing and loading. Include incidental holding and return packaging only when part of the service. Exclude seed growing and outbound distribution past handback."
+      source_ids:
+        - unsd-cpc3-jun2025
+        - oecd-seed-schemes
+        - cfia-seed-sampling
+    - rule_id: boundary_linkage
+      applies_to: "wider seed-product system"
+      rule: "Retain incoming and returned seed in the custody ledger without assigning seed growing or a second saleable seed reference to the service dataset. When a wider model links the service to seed production, reconcile physical yield and ownership and link only the conditioning increments absent from its existing seed-production inventory."
+      source_ids:
+        - unsd-cpc3-jun2025
+    - rule_id: boundary_actual_exchanges
+      applies_to: "actual site activity"
+      rule: "Record actual product, waste and elementary exchanges by identity and destination or compartment. Document the materiality and treatment of plant, equipment and maintenance. A missing card does not authorize omitting an actual relevant exchange."
+      source_ids: []
+    - rule_id: boundary_diesel_exhaust
+      applies_to: "Attributable on-site diesel combustion"
+      rule: "Cover actual in-scope diesel equipment such as a non-road forklift. Include a stationary generator only when it actually supplies the represented service. Model fuel supply to the point of use with foreground releases or use a compatible operation dataset with verified supply and combustion coverage for the same activity. For each equipment and activity share, check dataset version, supply stages and pollutant coverage and assign each burden once. Add exchanges only for evidenced uncovered scope. Reconcile on-site generation with metered grid imports."
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - ipcc-stationary-combustion-2006
+        - epa-mobile-ghg-2023
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned untreated common wheat lot physically received at the conditioner with traceable certification or eligibility for the declared class and accepted into segregated intake"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Dry mechanical cleaning and grading service for segregated propagation-seed lots certified at handback, including inseparable intake, testing, certification checks, acceptance and handback operations"
+  recursive_input_rule: "Link a subcontracted stage only with a matching lot, scope and verified inventory, and reconcile overlapping stages once. Customer seed stays a physical custody record. Link its upstream seed production separately only when modelling the wider seed-product chain."
+  upstream_dataset_requirement: "Use region- and supply-appropriate datasets for actual electricity, fuels, consumed packaging, outsourced acceptance tests, and actual waste transport and treatment within the declared service study boundary. Document material facility or equipment stages and evidence gaps."
+  disclosure: "Declare site and period, contract-included work, lot traceability, certification scheme and evidence at handback, receipt and handback gates, incidental holding, upstream inclusions, exclusions and any shared utilities or equipment."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract dry cleaning and grading service for certified common wheat seed"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "conditioning site and country or region"
+    - "study period"
+    - "species and variety"
+    - "original and final lot identifiers"
+    - "customer ownership and propagation end use"
+    - "incoming certification or eligibility and governing scheme"
+    - "class and version"
+    - "official certification valid for the returned lot and contract acceptance at handback"
+    - "varietal identity and purity evidence"
+    - "physical purity and germination results"
+    - "methods and dates"
+    - "untreated status"
+    - "handback point and bulk or packaged state"
+    - "net accepted handback mass and wet-basis moisture"
+    - "conditioning route"
+    - "custody and reject disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use the net mass of certified accepted seed actually handed back at measured wet-basis moisture. Use the same accepted net handback mass denominator for all attributable exchanges."
+  - id: moisture_basis
+    applies_to: "custody material streams"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record net mass and moisture fraction w on a wet basis for each material stream and stock used in the dry-solids balance. Calculate dry solids as measured wet mass multiplied by (1 - w). Use moisture-corrected mass for reconciliation and disclosed comparison only."
+  - id: quality_basis
+    applies_to: "representative lot tests"
+    required_property_ref:
+      name: "Physical purity; germination; varietal identity and purity"
+      uuid: ""
+    required_unit: "% mass; % seeds tested; scheme record"
+    rule: "Record physical purity as a mass percentage and germination by the applicable test count basis. Record separate scheme evidence of varietal identity and purity. Declare methods, dates, thresholds and governing scheme."
+process_map:
+  - id: dry_conditioning
+    name: "Contract dry cleaning and grading through accepted lot handback"
+    inclusion: "required"
+    inclusion_condition: "Traceable common wheat lots, valid final certification and contract acceptance at handback"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: dry_conditioning
+    label: "Contract dry cleaning and grading through accepted lot handback"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Grid electricity, alternating current"
+          name: "Grid electricity, alternating current"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use metered load for intake and lot handling, line cleanout, screens, aspiration, grading, dust collection and attributable holding and handback. Reconcile shared meters to the same process scope."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: handling_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "For the share requiring separate fuel supply modelling, account for diesel burned by attributable on-site equipment and the supply for documented attributable unburned losses. Reconcile opening and closing stocks, returns, transfers, spills and other unburned losses. Record loss fate separately. Use only physically burned fuel to quantify exhaust. Retain activity and coverage evidence for every qualifying share."
+          amount:
+            expression: "Sum attributable litres burned and documented unburned loss litres for the separately supplied share and divide by M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-mobile-ghg-2023
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: return_bag
+          role: "Woven polypropylene seed sack"
+          name: "Woven polypropylene seed sack"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include newly consumed sacks only when this material is used for contract-included return packaging. Measure total tare or count identical weighed sacks; record reusable containers separately when used."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: purity_test
+          role: "Contract seed physical purity test service"
+          name: "Contract seed physical purity test service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include purchased physical purity tests for represented lots where test scope can be identified. Trace reports and vendor activity to the lot; reconcile any bundled dataset before assigning a burden."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cfia-seed-sampling
+            ranges: []
+        - row_id: germination_test
+          role: "Contract seed germination test service"
+          name: "Contract seed germination test service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include purchased germination tests for represented lots where test scope can be identified. Include applicable repeated tests in activity while retaining each test’s link to its accepted or failed lot."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cfia-seed-sampling
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: conditioning_service
+          role: "Contract dry cleaning and grading service for certified common wheat seed"
+          name: "Contract dry cleaning and grading service for certified common wheat seed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use net certified and accepted seed handed back to the customer to quantify delivered service. Report the normalized quantitative reference as one unit of service per 1 kg reference flow, based on accepted handback mass."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-jun2025
+            ranges: []
+        - row_id: returned_screenings
+          role: "Common wheat seed screenings returned to the owner"
+          name: "Common wheat seed screenings returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual segregated screening mass returned to the owner where this is a material exchange. Identify the custody transfer and fate without claiming an accepted seed output or default avoided burden."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: waste_screenings
+          role: "Discarded common wheat seed screenings"
+          name: "Discarded common wheat seed screenings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh screening material sent to documented disposal where it is a separate stream. Exclude returned material and avoid counting the same waste again in other residue cards."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: waste_chaff
+          role: "Discarded wheat chaff from seed cleaning"
+          name: "Discarded wheat chaff from seed cleaning"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separately collected wheat chaff sent to waste treatment. Use the actual combined material identity where streams are collected together and quantify that mixture once."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: captured_dust
+          role: "Wheat seed cleaning dust sent to treatment"
+          name: "Wheat seed cleaning dust sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use weighed dust from the collection equipment sent as a distinct waste. Link the actual receiving treatment and keep captured mass separate from any direct airborne release."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: pm10_air
+          role: "Particulate matter, PM10, to air"
+          name: "Particulate matter, PM10, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include airborne seed dust from cleaning, grading and associated seed handling where measured or estimated with a defensible site method for the applicable air compartment. Retain size cut, capture controls, release points and uncertainty. Separate diesel exhaust and captured dust transferred as waste. Keep size fractions for the same source disjoint."
+          amount:
+            expression: "Actual attributable exchange amount divided by accepted net handback mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: diesel_co2_fossil
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include the fossil carbon dioxide share from actual diesel combustion as determined by diesel_carbon_origin."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+                - epa-mobile-ghg-2023
+            ranges: []
+        - row_id: diesel_co2_biogenic
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include the biogenic carbon dioxide share separately when the burned fuel contains documented biogenic carbon. Use diesel_carbon_origin."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+                - epa-mobile-ghg-2023
+            ranges: []
+        - row_id: diesel_ch4
+          role: "Methane to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use exhaust methane measurements or a matched methane-specific factor. Check factor source coverage when fugitive fuel losses are recorded separately."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+                - epa-mobile-ghg-2023
+            ranges: []
+        - row_id: diesel_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for nitrous oxide using evidence compatible with the actual engine, fuel and exhaust aftertreatment."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+                - epa-mobile-ghg-2023
+            ranges: []
+        - row_id: diesel_co
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include relevant exhaust carbon monoxide with equipment- and duty-matched evidence."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-nonroad-diesel-2021
+                - epa-ap42-diesel-engines-2025
+            ranges: []
+        - row_id: diesel_nox_as_no2
+          role: "Nitrogen oxides as nitrogen dioxide equivalents to air"
+          name: "Nitrogen oxides as nitrogen dioxide equivalents to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this aggregate only when source evidence and the verified exchange both use the nitrogen dioxide equivalent basis. If a matching aggregate exchange is unavailable, use evidenced speciation and separately matched flows, or retain the original aggregate and identity gap in the ledger. Keep aggregate and speciated coverage mutually exclusive."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-nonroad-diesel-2021
+                - eu-nrmm-nox-basis-2016
+                - epa-ap42-diesel-engines-2025
+            ranges: []
+        - row_id: diesel_so2
+          role: "Sulfur dioxide to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include relevant exhaust sulfur dioxide on the documented fuel sulfur and control basis."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-nonroad-diesel-2021
+                - epa-ap42-diesel-engines-2025
+            ranges: []
+        - row_id: diesel_nmhc
+          role: "Non-methane hydrocarbons to air"
+          name: "Non-methane hydrocarbons to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a measurement or matched method on the non-methane hydrocarbon basis. Preserve the original organic pollutant definition and avoid overlapping methane or other separately reported constituents."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-nonroad-organics-2023
+            ranges: []
+        - row_id: diesel_pm25
+          role: "Primary exhaust particulate matter, PM2.5, to air"
+          name: "Primary exhaust particulate matter, PM2.5, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an evidenced exhaust PM2.5 fraction. Record the cut size, filter and condensable basis. Any additional size fraction for the same source and interval must be disjoint."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-nonroad-diesel-2021
+            ranges: []
+        - row_id: diesel_pm10
+          role: "Primary exhaust particulate matter, PM10, to air"
+          name: "Primary exhaust particulate matter, PM10, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when reporting an evidenced inclusive exhaust PM10 load. Retain finer size results in the ledger when this exchange covers the same source, interval and mass."
+          amount:
+            expression: "Divide the attributable kg of this exhaust exchange by accepted net handback mass M_acc."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_diesel_combustion
+              source_ids:
+                - epa-nonroad-diesel-2021
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_service
+    applies_to: "shared and failed activity"
+    rule: "Assign measured activity directly to the lot or run where possible. Split shared loads using a documented physical driver such as metered run demand and operating time, with site-total reconciliation. Assign normal setup, idle support, rejects, reruns and failed-lot activity to the represented service stratum, retaining the failed activity for review and excluding failed mass from the denominator. Where a stratum has no accepted handback, report unnormalized activity separately."
+    source_ids: []
+  - rule_id: screening_disposition
+    applies_to: "removed material"
+    rule: "Distinguish material returned under customer ownership from waste sent to evidenced treatment. Do not award a default credit for screenings or classify screening mass as accepted seed. Where the provider earns a separately documented co-product revenue, subdivide where practicable and justify and disclose the study allocation or substitution method, with separate inspection of sensitivity and evidence of a receiving use."
+    source_ids: []
+  - rule_id: prevent_overlap
+    applies_to: "integrated study"
+    rule: "Allocate service resources once. Keep customer seed cost and upstream cultivation outside service allocation and reconcile vendor testing, disposal and returned/recovered streams with the upstream and downstream datasets that actually include them."
+    source_ids: []
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "dry_conditioning"
+      flow_role: "Lot custody and handback"
+      record_type: "Scale and stock ledger"
+      raw_fields: "Input and output lot identifiers; intake and handback times; gross and tare; stream fates; opening and closing stock; moisture measurements; sample mass; rework records"
+      collection_method: "Use calibrated scales and traceable stream moisture readings or laboratory results; distinguish internal transfers from site crossings"
+      unit: "kg; wet mass fraction"
+      frequency: "Each weighing or lot event; stock at period boundaries"
+      temporal_coverage: "Full reporting window and traceable carryover"
+      site_scope: "Intake, line and bins through handback"
+      aggregation_rule: "Reconcile by original and final lot, then sum comparable lot results without counting reruns"
+      quality_evidence: "Scale verification, signed custody/handback record, moisture method and stock ledger"
+    - protocol_id: cp_acceptance
+      process_id: "dry_conditioning"
+      flow_role: "Lot release evidence"
+      record_type: "Scheme and laboratory records"
+      raw_fields: "Species; variety; incoming certification or eligibility; final lot number; class and scheme version; varietal identity and purity evidence; sample chain; purity and germination methods, dates, results and cutoffs; valid final certification record and release signoff"
+      collection_method: "Match representative post-conditioning sample and recognized test results to returned lot; confirm certification validity at handback and recheck any retest, recertification and relabelling requirements after rework"
+      unit: "% mass; % seeds tested; certification and release status"
+      frequency: "Each lot release and relevant rework"
+      temporal_coverage: "Complete qualified release records for reported handbacks"
+      site_scope: "Conditioner and contracted testing laboratory as applicable"
+      aggregation_rule: "Include mass in accepted total only after evidence of valid certification and documented contract acceptance"
+      quality_evidence: "Official certification evidence applicable to the final lot, contract acceptance, sampling record, laboratory report and traceable rework history"
+    - protocol_id: cp_diesel_combustion
+      process_id: "dry_conditioning"
+      flow_role: "Attributable fuel and exhaust"
+      record_type: "Equipment, operation, fuel and emission records"
+      raw_fields: "Equipment ID, class, rating, model year or emission tier, controls and state, duty and load, hours, lot or run and interval, burned fuel, supplier and grade, blend and carbon origin, sulfur and applicable density and heating value, measurement or factor evidence, linked dataset version and coverage"
+      collection_method: "Meter actual engine fuel use or reconcile deliveries, equipment issues, refuelling, opening and closing stocks, returns, transfers and recorded unburned losses and their fate on a common basis. Retain unexplained differences as gaps. Link duty and lot logs and shared activity records. Retain test conditions and reporting limits, and factor version, boundary, region, period, equipment, fuel, units and uncertainty. Assign by lot or run when possible. Split shared activity using an evidenced physical driver such as equipment fuel metering or matched load-weighted time. Reconcile attributed shares to fuel and exhaust totals and retain normal setup, idling, rework and failed processing activity under allocate_service."
+      unit: "L or kg fuel, TJ on a net calorific basis or kWh of engine work when required by factor, kg per pollutant"
+      frequency: "Each fuel balance period, equipment duty interval, representative test and factor change"
+      temporal_coverage: "Site, period and represented lot stratum of M_acc, with traceable carryover"
+      site_scope: "Attributable on-site non-road equipment and any actual stationary generator serving the operation"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Fuel specification, calibrated meters or reconciled ledger, lot and duty records, exhaust tests or original factors and linked exchange evidence"
+  calculation_rules:
+    - id: accepted_mass
+      applies_to: "reference flow"
+      rule: "M_acc = sum of net accepted handback mass after subtracting tare from each accepted handback weighing. Include only lots with valid official certification that are accepted and handed back in the represented stratum."
+      inputs:
+        - "cp_custody and cp_acceptance"
+        - "joined by lot"
+      output: "kg accepted seed at recorded handback moisture"
+      source_ids: []
+    - id: normalize_service
+      applies_to: "each inventory numerator"
+      rule: "q_ref = q / M_acc. Use the attributable activity numerator q and positive accepted handback mass M_acc of the same site, period and stratum. Keep the numerator's physical unit."
+      inputs:
+        - "Site ledgers"
+        - accepted_mass
+      output: "exchange amount per 1 kg reference flow"
+      source_ids: []
+    - id: reconcile_material
+      applies_to: "custody streams"
+      rule: "Residual = opening stock + receipts - closing stock - accepted handbacks - nonaccepted handbacks - removed streams - samples consumed or transferred - separately quantified other physical losses. Count mutually exclusive terms and remove internal rework/transfers. Reconcile measured wet masses and repeat on dry-solids basis when moisture differs. Use actual stream moisture, including stock, and explain the remaining residual without closing it with an invented loss."
+      inputs:
+        - cp_custody
+        - "removed-material ledger"
+        - "lot and period boundaries"
+      output: "wet and dry-solids balances with residual and stated tolerance rationale"
+      source_ids: []
+    - id: diesel_fuel_balance
+      applies_to: "Burned fuel and supply activity"
+      rule: "On a common fuel basis, reconcile opening stock plus physical receipts with closing stock, returns, transfers out, documented unburned losses and measured or reconciled fuel burned. Treat internal issues and refuelling as custody transfers within the same balance. Retain unexplained differences as data gaps. Attribute burned fuel and documented handling losses to the represented service, then model any verified uncovered supply burden once."
+      inputs:
+        - cp_diesel_combustion
+        - allocate_service
+      output: "Disjoint burned fuel and attributable unburned loss quantities in L or kg"
+      source_ids:
+        - epa-mobile-ghg-2023
+    - id: diesel_exhaust_load
+      applies_to: "Each applicable foreground exhaust pollutant"
+      rule: "Prefer representative measured mass. For measured concentration in mg/m³ and exhaust volume in m³ on matching moisture and reference conditions, multiply and divide by 1,000,000 for kg, summing by duty interval. For uncovered activity, multiply physically burned fuel or engine work by the matching pollutant factor and convert to kg. With kg/TJ on a net calorific basis, calculate TJ as litres × density in kg/L × net calorific value in MJ/kg ÷ 1,000,000. For work-based factors use measured work or documented hours × rated power in kW × representative load fraction for applicable modes. Divide the product of g/kWh and kWh by 1,000 for kg. Cover idle and transient modes using compatible evidence. Sum attributable disjoint loads in kg and divide by positive M_acc."
+      inputs:
+        - cp_diesel_combustion
+        - normalize_service
+      output: "kg of each pollutant to air per 1 kg reference flow"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - ipcc-stationary-combustion-2006
+        - epa-mobile-ghg-2023
+        - epa-nonroad-diesel-2021
+        - epa-ap42-diesel-engines-2025
+    - id: diesel_carbon_origin
+      applies_to: "Fossil and biogenic carbon dioxide"
+      rule: "Use representative origin-resolved measurements when available. Otherwise use documented fuel composition and apply an origin-specific factor to matching physically burned fuel activity, or multiply kg of carbon oxidized to carbon dioxide for each origin by 44/12. For blends reconcile the blend and component carbon contents on consistent volume, mass or energy bases, applying the origin split once. Document any complete oxidation assumption. Disclose an unsupported split as incomplete coverage. Normalize each origin separately by positive M_acc."
+      inputs:
+        - cp_diesel_combustion
+        - normalize_service
+      output: "Fossil and biogenic kg of carbon dioxide to air per 1 kg reference flow where applicable"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - ipcc-stationary-combustion-2006
+        - epa-mobile-ghg-2023
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "lot traceability"
+      requirement: "Maintain original-to-output lot identifiers, split history, segregation and cleanout. Link any new lot label and samples to its original lot and preserve evidence of varietal identity and purity under the declared scheme."
+      evidence: "Intake and line log, original certificate or eligibility evidence, current certification evidence, revised label when applicable, release records"
+    - id: dq_acceptance
+      applies_to: "comparable release"
+      requirement: "Use lots with valid certification and contract acceptance for propagation. Compare services only when species, certification class and criteria, untreated state, acceptance criteria, moisture basis, contract stages and gate are aligned or differences are transparently reconciled. Single-jurisdiction cutoffs are specific to that scheme."
+      evidence: "Applicable scheme and dated tests, threshold and gate crosswalk, comparison rationale"
+    - id: dq_balance
+      applies_to: "activity and mass"
+      requirement: "Retain the data interval, metering and site coverage, stock carryover, residuals, chosen tolerance with its measurement-uncertainty rationale and data gaps. Resolve unexplained material discrepancy before claiming representativeness."
+      evidence: "Site activity totals, stream mass records, dry-solids checks and signed site reconciliation"
+    - id: dq_diesel_exhaust
+      applies_to: "Fuel and exhaust evidence"
+      requirement: "Match factors to source class, fuel origin and grade, sulfur where relevant, duty, equipment technology and power, emissions tier, controls, pollutant definition, geography and period. Use equipment-specific non-road evidence where available. Use activity on the source factor basis, such as in-scope fuel or engine work for non-road equipment. Road-distance factors do not represent this site duty. For a Tier 1 fallback check IPCC Table 3.3.1 against the actual off-road fleet, control assumptions and methane source coverage. Apply stationary methods only to a documented stationary generator with matching evidence. An emission limit alone supplies no activity or emission load."
+      evidence: "Matched activity and fuel records, original factor and uncertainty, test coverage and reporting limits, linked operation boundary"
+validation_rules:
+  - rule_id: validate_applicability
+    applies_to: "contract and custody"
+    rule: "Verify customer ownership, propagation end use, in-scope species, untreated state, dry mechanical route and actual gate. Flag stages split across sites or duplicated in a wider product model."
+    source_ids:
+      - unsd-cpc3-jun2025
+  - rule_id: validate_quality
+    applies_to: "reference lot"
+    rule: "Link original and final lot tags, incoming certification or eligibility, certification and contract acceptance valid at handback, varietal evidence, physical purity and germination records to the returned lot. Flag missing or invalid final certification, failed or undocumented contract release, incompatible scheme thresholds, undisclosed mixing and missing applicable retesting or relabelling."
+    source_ids:
+      - oecd-seed-schemes
+      - cfia-seed-sampling
+  - rule_id: validate_mass
+    applies_to: "denominator and custody"
+    rule: "Require positive accepted net handback mass on the stated wet basis. Verify identical denominator coverage for inventory, compare stock and reject fates with physical ledgers, and flag unexplained material-balance residuals or a credit without evidenced receiving use."
+    source_ids: []
+  - rule_id: validate_inventory
+    applies_to: "service exchanges"
+    rule: "Check that each relevant exchange has an applicable identity, unit, amount and evidence, with no duplication of direct releases, captured dust, disposal or subcontracted stages. Flag missing site evidence for review and confirm all identities before database-linked use."
+    source_ids: []
+  - rule_id: validate_diesel_exhaust
+    applies_to: "Site diesel activity and coverage"
+    rule: "Reconcile burned fuel, unburned losses, service activity and fuel supply coverage. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species or aggregate basis, air compartment, factor applicability, M_acc coverage and disjoint equipment, interval, pollutant and linked operation coverage. Distinguish diesel exhaust, airborne seed dust and captured dust. Distinguish evidenced inapplicability, non-detection with a reporting limit and missing evidence. Missing applicable emissions make coverage incomplete."
+    source_ids:
+      - ipcc-mobile-combustion-2006
+      - ipcc-stationary-combustion-2006
+      - epa-mobile-ghg-2023
+      - epa-nonroad-diesel-2021
+      - epa-nonroad-organics-2023
+      - epa-ap42-diesel-engines-2025
+      - eu-nrmm-nox-basis-2016
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Site representative unit-process service data with a compatible certification and acceptance gate and distinct upstream and downstream custody links"
+  allowed_use: "Model documented contract dry cleaning and grading of customer-owned common wheat propagation seed per net kg of certified, accepted seed at handback, including eligible return operations"
+  excluded_use: "Standalone wheat-seed production, commodity food or feed cleaning, agricultural cultivation, seed sale, coating or drying services, unconditional proxies for other seed species or regulatory schemes"
+  required_metadata: "Site, geography, reporting period and gate; lot, certification valid at handback and accepted grade or quality evidence; reference basis; return state; route; inventory coverage, upstream links and provider split"
+  required_quality_disclosure: "Moisture basis and mass reconciliation, failed or reworked activity, test and material evidence, omitted or estimated exchanges, allocation driver and custody waste fate, diesel carbon origin, equipment and exhaust coverage"
+  update_trigger: "Change of species, certification class, acceptance or test criteria, contract boundary, technology, utilities, product receiving state or reject disposition, or change in underlying data representativeness"
+data_sources:
+  - id: "unsd-cpc3-jun2025"
+    type: "official_guidance"
+    reference: "[UNSD, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 462](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Distinguishes propagation-seed processing from preparation for primary markets and identifies cleaning and grading within the broader service."
+  - id: "oecd-seed-schemes"
+    type: "standard"
+    reference: "[OECD Seed Schemes Rules and Regulations, Common Rules 7–11 and Cereal Seed Scheme](https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/seeds/rules-and-regulation-eng.pdf)"
+    used_for: "Supports variety and lot identity, certification status, linked identification and controls on processing, sampling, grading and release in the scheme."
+  - id: "cfia-seed-sampling"
+    type: "official_guidance"
+    reference: "[Canadian Food Inspection Agency, Sampling and testing requirements for seed imported into or sold in Canada](https://inspection.canada.ca/en/plant-health/seeds/seed-testing-and-grading/sampling-and-testing)"
+    used_for: "A jurisdiction-specific example of seed lot grading based on purity and germination and evidence from recognized sampling and testing."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC, 2006 Guidelines, Volume 2, chapter 3, §3.3.1, equations 3.3.1–3.3.4 and Table 3.3.1](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=32)"
+    used_for: "Non-road greenhouse gas estimates from fuel or engine work, conditional default factors and separate reagent-related carbon dioxide."
+  - id: "ipcc-stationary-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC, 2006 Guidelines, Volume 2, chapter 2, §2.3 and Tables 2.2–2.5](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11)"
+    used_for: "Stationary source class and fuel applicability, net calorific basis and biomass carbon treatment."
+  - id: "epa-mobile-ghg-2023"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§1.3–4.1, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf#page=5)"
+    used_for: "Carbon origin, gas-specific factors and reconciliation of actual fuel burned with stock changes and unburned fuel."
+  - id: "epa-nonroad-diesel-2021"
+    type: "official_guidance"
+    reference: "[U.S. EPA, EPA-420-R-21-021, §§3–9 and 11, September 2021](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Non-road diesel estimates by equipment, technology, duty, fuel sulfur and exhaust particle size."
+  - id: "epa-nonroad-organics-2023"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Speciation Profiles and Toxic Emission Factors for Nonroad Engines in MOVES4, §3.1](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10186GJ.TXT)"
+    used_for: "Diesel exhaust hydrocarbon reporting definitions and aftertreatment applicability."
+  - id: "epa-ap42-diesel-engines-2025"
+    type: "official_guidance"
+    reference: "[U.S. EPA, AP-42, chapter 3, §§3.3 and 3.4, April 2025](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0)"
+    used_for: "Stationary diesel pollutant methods and applicability by engine class, power, control and fuel."
+  - id: "eu-nrmm-nox-basis-2016"
+    type: "standard"
+    reference: "[Regulation (EU) 2016/1628, Article 3(3)](https://eur-lex.europa.eu/eli/reg/2016/1628/oj)"
+    used_for: "Nitrogen oxides reporting definition on a nitrogen dioxide equivalent basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ddcff64049450ad48191914cfe1a9b57d892b320be8863dea67c9fd834ce3417"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6084"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6084
+          line: 57
+          column: 1
+        end:
+          offset: 9532
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned untreated common wheat lot physically received at the conditioner with traceable certification or eligibility for the declared class and accepted into segregated intake |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Dry mechanical cleaning and grading service for segregated propagation-seed lots certified at handback, including inseparable intake, testing, certification checks, acceptance and handback operations |\n| recursive_input_rule | Link a subcontracted stage only with a matching lot, scope and verified inventory, and reconcile overlapping stages once. Customer seed stays a physical custody record. Link its upstream seed production separately only when modelling the wider seed-product chain. |\n| upstream_dataset_requirement | Use region- and supply-appropriate datasets for actual electricity, fuels, consumed packaging, outsourced acceptance tests, and actual waste transport and treatment within the declared service study boundary. Document material facility or equipment stages and evidence gaps. |\n| disclosure | Declare site and period, contract-included work, lot traceability, certification scheme and evidence at handback, receipt and handback gates, incidental holding, upstream inclusions, exclusions and any shared utilities or equipment. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_custody` | service boundary | Include intake inspection and weighing, lot segregation and line cleanout, mechanical cleaning and grading, attributable on-site handling, representative post-conditioning sampling and acceptance testing, final certification checks, and handback weighing and loading. Include incidental holding and return packaging only when part of the service. Exclude seed growing and outbound distribution past handback. | unsd-cpc3-jun2025; oecd-seed-schemes; cfia-seed-sampling |\n| `boundary_linkage` | wider seed-product system | Retain incoming and returned seed in the custody ledger without assigning seed growing or a second saleable seed reference to the service dataset. When a wider model links the service to seed production, reconcile physical yield and ownership and link only the conditioning increments absent from its existing seed-production inventory. | unsd-cpc3-jun2025 |\n| `boundary_actual_exchanges` | actual site activity | Record actual product, waste and elementary exchanges by identity and destination or compartment. Document the materiality and treatment of plant, equipment and maintenance. A missing card does not authorize omitting an actual relevant exchange. |  |\n| `boundary_diesel_exhaust` | Attributable on-site diesel combustion | Cover actual in-scope diesel equipment such as a non-road forklift. Include a stationary generator only when it actually supplies the represented service. Model fuel supply to the point of use with foreground releases or use a compatible operation dataset with verified supply and combustion coverage for the same activity. For each equipment and activity share, check dataset version, supply stages and pollutant coverage and assign each burden once. Add exchanges only for evidenced uncovered scope. Reconcile on-site generation with metered grid imports. | ipcc-mobile-combustion-2006; ipcc-stationary-combustion-2006; epa-mobile-ghg-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 67
+          text: "# Contract Dry Cleaning and Grading of Certified Common Wheat Seed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6084
+              line: 57
+              column: 1
+            end:
+              offset: 6105
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26054"
+      family: "allocation"
+      span:
+        start:
+          offset: 26054
+          line: 401
+          column: 1
+        end:
+          offset: 27481
+          line: 409
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_service` | shared and failed activity | Assign measured activity directly to the lot or run where possible. Split shared loads using a documented physical driver such as metered run demand and operating time, with site-total reconciliation. Assign normal setup, idle support, rejects, reruns and failed-lot activity to the represented service stratum, retaining the failed activity for review and excluding failed mass from the denominator. Where a stratum has no accepted handback, report unnormalized activity separately. |  |\n| `screening_disposition` | removed material | Distinguish material returned under customer ownership from waste sent to evidenced treatment. Do not award a default credit for screenings or classify screening mass as accepted seed. Where the provider earns a separately documented co-product revenue, subdivide where practicable and justify and disclose the study allocation or substitution method, with separate inspection of sensitivity and evidence of a receiving use. |  |\n| `prevent_overlap` | integrated study | Allocate service resources once. Keep customer seed cost and upstream cultivation outside service allocation and reconcile vendor testing, disposal and returned/recovered streams with the upstream and downstream datasets that actually include them. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 67
+          text: "# Contract Dry Cleaning and Grading of Certified Common Wheat Seed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26054
+              line: 401
+              column: 1
+            end:
+              offset: 26094
+              line: 401
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38850"
+      family: "validation"
+      span:
+        start:
+          offset: 38850
+          line: 449
+          column: 1
+        end:
+          offset: 41168
+          line: 459
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_applicability` | contract and custody | Verify customer ownership, propagation end use, in-scope species, untreated state, dry mechanical route and actual gate. Flag stages split across sites or duplicated in a wider product model. | unsd-cpc3-jun2025 |\n| `validate_quality` | reference lot | Link original and final lot tags, incoming certification or eligibility, certification and contract acceptance valid at handback, varietal evidence, physical purity and germination records to the returned lot. Flag missing or invalid final certification, failed or undocumented contract release, incompatible scheme thresholds, undisclosed mixing and missing applicable retesting or relabelling. | oecd-seed-schemes; cfia-seed-sampling |\n| `validate_mass` | denominator and custody | Require positive accepted net handback mass on the stated wet basis. Verify identical denominator coverage for inventory, compare stock and reject fates with physical ledgers, and flag unexplained material-balance residuals or a credit without evidenced receiving use. |  |\n| `validate_inventory` | service exchanges | Check that each relevant exchange has an applicable identity, unit, amount and evidence, with no duplication of direct releases, captured dust, disposal or subcontracted stages. Flag missing site evidence for review and confirm all identities before database-linked use. |  |\n| `validate_diesel_exhaust` | Site diesel activity and coverage | Reconcile burned fuel, unburned losses, service activity and fuel supply coverage. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species or aggregate basis, air compartment, factor applicability, M_acc coverage and disjoint equipment, interval, pollutant and linked operation coverage. Distinguish diesel exhaust, airborne seed dust and captured dust. Distinguish evidenced inapplicability, non-detection with a reporting limit and missing evidence. Missing applicable emissions make coverage incomplete. | ipcc-mobile-combustion-2006; ipcc-stationary-combustion-2006; epa-mobile-ghg-2023; epa-nonroad-diesel-2021; epa-nonroad-organics-2023; epa-ap42-diesel-engines-2025; eu-nrmm-nox-basis-2016 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 217
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 67
+          text: "# Contract Dry Cleaning and Grading of Certified Common Wheat Seed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38850
+              line: 449
+              column: 1
+            end:
+              offset: 38872
+              line: 449
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6084"
+      source_span:
+        start:
+          offset: 7588
+          line: 72
+          column: 1
+        end:
+          offset: 8099
+          line: 72
+          column: 512
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_6084"
+      source_span:
+        start:
+          offset: 8100
+          line: 73
+          column: 1
+        end:
+          offset: 8509
+          line: 73
+          column: 410
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_6084"
+      source_span:
+        start:
+          offset: 8510
+          line: 74
+          column: 1
+        end:
+          offset: 8815
+          line: 74
+          column: 306
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_diesel_exhaust"
+      identity_kind: "explicit"
+      unit_id: "normative_6084"
+      source_span:
+        start:
+          offset: 8816
+          line: 75
+          column: 1
+        end:
+          offset: 9530
+          line: 75
+          column: 715
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_26054"
+      source_span:
+        start:
+          offset: 26167
+          line: 405
+          column: 1
+        end:
+          offset: 26707
+          line: 405
+          column: 541
+    - pointer: "/allocation_rules/1"
+      rule_id: "screening_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_26054"
+      source_span:
+        start:
+          offset: 26708
+          line: 406
+          column: 1
+        end:
+          offset: 27184
+          line: 406
+          column: 477
+    - pointer: "/allocation_rules/2"
+      rule_id: "prevent_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_26054"
+      source_span:
+        start:
+          offset: 27185
+          line: 407
+          column: 1
+        end:
+          offset: 27479
+          line: 407
+          column: 295
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_38850"
+      source_span:
+        start:
+          offset: 38945
+          line: 453
+          column: 1
+        end:
+          offset: 39210
+          line: 453
+          column: 266
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_quality"
+      identity_kind: "explicit"
+      unit_id: "normative_38850"
+      source_span:
+        start:
+          offset: 39211
+          line: 454
+          column: 1
+        end:
+          offset: 39687
+          line: 454
+          column: 477
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_38850"
+      source_span:
+        start:
+          offset: 39688
+          line: 455
+          column: 1
+        end:
+          offset: 40007
+          line: 455
+          column: 320
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_38850"
+      source_span:
+        start:
+          offset: 40008
+          line: 456
+          column: 1
+        end:
+          offset: 40328
+          line: 456
+          column: 321
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_diesel_exhaust"
+      identity_kind: "explicit"
+      unit_id: "normative_38850"
+      source_span:
+        start:
+          offset: 40329
+          line: 457
+          column: 1
+        end:
+          offset: 41166
+          line: 457
+          column: 838
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6084"
+      source_span:
+        start:
+          offset: 6084
+          line: 57
+          column: 1
+        end:
+          offset: 6105
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6084"
+      source_span:
+        start:
+          offset: 6133
+          line: 61
+          column: 1
+        end:
+          offset: 7515
+          line: 68
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26054"
+      source_span:
+        start:
+          offset: 26054
+          line: 401
+          column: 1
+        end:
+          offset: 26094
+          line: 401
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38850"
+      source_span:
+        start:
+          offset: 38850
+          line: 449
+          column: 1
+        end:
+          offset: 38872
+          line: 449
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ddcff64049450ad48191914cfe1a9b57d892b320be8863dea67c9fd834ce3417"
+  generated_content_sha256: "sha256:7f2459b191017d47828f522af6fe5f5d13e895fbc43c5f68e724fbd0a73fd4b7"

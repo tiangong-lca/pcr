@@ -1,3 +1,4 @@
+import {normalizeSearchWire} from "../lib/search-sorted.ts";
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
 import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
@@ -916,7 +917,8 @@ async function generate() {
   for (const { language, recordCount, logicalWires, layout } of plannedSearches) {
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
     for (const {descriptor, payload} of layout.files) {
-      const expected = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
+      const sourceWires = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
+      const expected = layout.manifest.schemaVersion === 14 ? sourceWires.map(normalizeSearchWire) : sourceWires;
       const restored = await unpackSearchFile(layout.manifest, descriptor, Buffer.from(payload), sha256, decodeBrotliSearchPack);
       if (restored.length !== expected.length || restored.some((data, index) => JSON.stringify(data) !== expected[index]))
         throw new Error("Search transport does not restore exact logical bytes");

@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-hazardous-medical-and-other-biohazardous-waste
 title:
-  en-US: "Collection services of hazardous medical and other biohazardous waste"
-  zh-CN: null
-status: scaffold
+  en-US: Contracted collection of sealed hazardous hospital sharps waste
+  zh-CN: 医院已封闭危险锐器废物的合同收集服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,96 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94211"
-    title: "Collection services of hazardous medical and other biohazardous waste"
-    mapping_type: exact
+    title: Collection services of hazardous medical and other biohazardous waste
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  classification_scope:
+    reason: >-
+      The UN subclass expressly includes specialized sharps collection. This record covers
+      a single declared hospital-origin stream in England and the contracted collection service
+      through first authorized acceptance. See the canonical mapping for the acceptance decision.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: >-
+      The native service product flow and its net accepted mass linkage are unverified.
+      The distinct waste transfer has no verified native flow identity.
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    evidence_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: Mass links to Units of mass and reference slot 0 is kg at factor 1.0.
+  direct_combustion_flow_identity:
+    source: docs/reviews/cpc3-additional34-20261029/native-identity-evidence.json
+    evidence_sha256: 4b0ab931920b8df5643a6d41355f35aa582f9186ee08267238e1c0d5fb17abfd
+    record_pointer: /flows/24
+    row_id: fossil_diesel_co2
+    uuid: 08a91e70-3ddc-11dd-923d-0050c2490048
+    verified_chain: Elementary flow to unspecified air with Mass as the reference flow property and kg as the reference unit.
+  unresolved_range_evidence:
+    - "road_diesel needs grade-specific verified net burn, unused returns and documented attributable unburned loss, matched pool and accepted kilograms."
+    - "fossil_diesel_co2 needs actual fossil-specific source mass or compatible fuel carbon and net burn evidence for the matched cohort. Its retained native mass and unspecified-air link is verified separately."
+    - "road_diesel_biogenic_co2 needs verified actual fuel blend and biogenic carbon basis, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_ch4 needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_n2o needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_co needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_nox needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_so2 needs actual fuel sulfur and burned amount with compatible partition or measured gaseous SO2, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_pm25 needs compatible measured or modeled exhaust mass by aerodynamic cut and distinct coverage, documented provider scope and matched positive accepted net kg."
+    - "road_diesel_nh3 needs matched actual vehicle control, exhaust species-specific measurement or compatible factor and verified activity plus matched positive accepted net kg."
+  unresolved_flow_identities:
+    - row_id: road_diesel
+      name: Road diesel fuel
+      reason: Native product flow, fuel grade and unit linkage are unverified.
+    - row_id: vehicle_charging_electricity
+      name: Grid electricity delivered to vehicle charging
+      reason: Native supply flow at the declared meter boundary and its unit linkage are unverified.
+    - row_id: admitted_sharps_waste
+      name: Sealed hazardous hospital sharps waste
+      reason: Native waste flow for the declared stream at carrier custody entry is unverified.
+    - row_id: collection_service
+      name: Contracted collection of sealed hazardous hospital sharps waste
+      reason: Native service product flow measured by accepted net mass is unverified.
+    - row_id: accepted_sharps_waste
+      name: Sealed hazardous hospital sharps waste
+      reason: Native waste flow for the declared stream at first authorized acceptance is unverified.
+    - row_id: returned_sharps_waste
+      name: Sealed hazardous hospital sharps waste
+      reason: Native waste flow for the declared stream at documented terminal return is unverified.
+    - row_id: "road_diesel_biogenic_co2"
+      name: "Biogenic carbon dioxide from collection vehicle exhaust"
+      reason: "Native elementary biogenic carbon dioxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_ch4"
+      name: "Methane from collection vehicle exhaust"
+      reason: "Native elementary methane identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_n2o"
+      name: "Nitrous oxide from collection vehicle exhaust"
+      reason: "Native elementary nitrous oxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_co"
+      name: "Carbon monoxide from collection vehicle exhaust"
+      reason: "Native elementary carbon monoxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust"
+      reason: "Native elementary nitrogen oxides expressed as nitrogen dioxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_so2"
+      name: "Sulfur dioxide from collection vehicle exhaust"
+      reason: "Native elementary sulfur dioxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_pm25"
+      name: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust"
+      reason: "Native elementary exhaust particulate matter no larger than 2.5 micrometres identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "road_diesel_nh3"
+      name: "Ammonia from collection road vehicle exhaust"
+      reason: "Native elementary ammonia flow, actual air compartment and compatible mass basis are unverified."
+updated_at_utc: "2026-12-04T19:15:35Z"

@@ -1,10 +1,1046 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88772"
-  title: "Metal-forming machinery and machine tools manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.metal-forming-machinery-and-machine-tools-manufacturing-services"
+  classification_refs: "CPC 3.0 Metal-forming machinery and machine tools manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Workshop manufacture of one new complete stand-alone manual metal-cutting machining-centre workholder from a purchaser-owned principal steel plate blank under a separately paid order."
+  excluded_products: "Seller-owned goods, generic plates, incomplete fixtures, cutting tools, automation, assembly or welding fixtures, gauges, previously used fixtures, host machine manufacture, field installation and later workpiece production."
+  representative_product: "Contract manufacture service for one first-accepted manual machining-centre workholder of the declared configuration."
+  production_route: "Documented purchaser-stock receipt, attributable shop conversion and assembly, closure of integral shop acceptance, first purchaser-accepted workshop handback."
+  market_state: "Completed and separately paid manufacturing service, with retained purchaser title and closed workshop handback."
+functional_unit:
+  what: "Complete an ordered shop manufacture service for a new manual workholder for a declared civilian metal-cutting machining centre."
+  how_much: "Service for one complete accepted manual workholder of the declared configuration."
+  how_well: "The complete identified workholder has passed all applicable workshop acceptance requirements under the order and the purchaser or authorized representative has signed or authenticated its unconditional acceptance and handback at the workshop."
+  how_long_or_cycle: "One service cycle from documented shop receipt of the principal purchaser blank through first accepted workshop handback, including attributable earlier attempts and pre-acceptance rework."
+  reference_flow_link: "workholder_service"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "A workshop release is eligible only when the first complete handback is documented under the same conversion order. If a complete unit was released internally but remains subject to purchaser approval elsewhere, keep it outside the accepted cohort for this gate."
+      source_ids: []
+    - rule_id: b_scope
+      applies_to: "contractual and physical applicability"
+      rule: "Require traceable purchaser-owned principal steel plate, retained purchaser title through work in progress and finished workholder, and an identifiable actual job-work payment. Determine eligibility on the same executed order. Treat commercial offers as context for that assessment."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2822
+        - senses-machining-fixtures
+        - cadis-contract-machining
+        - qiaofeng-szse-2024
+    - rule_id: b_workshop
+      applies_to: "shop activity"
+      rule: "Include intake and in-shop handling, attributable conversion and assembly, integral workshop checks, pre-acceptance rework, and onsite collection and segregation of actual residuals. Keep upstream production, independent design or independent inspection, offsite conversion or acceptance, transport, installation, commissioning, fixture use and post-acceptance work outside. If eligible in-shop activity cannot be separated from out-of-scope activity, record the service inventory as incomplete."
+      source_ids:
+        - senses-machining-fixtures
+        - paws-custom-workholding
+        - jrc-ilcd-2010
+    - rule_id: b_accepted_gate
+      applies_to: "complete workholder handback"
+      rule: "Match the complete workholder ID or order-line item key to the authenticated first unconditional workshop acceptance and transfer record. Keep finishing-only work, partial handbacks, held items and units accepted only after shipment outside the reference count."
+      source_ids:
+        - senses-machining-fixtures
+        - cadis-contract-machining
+        - jrc-ilcd-2010
+    - rule_id: b_residue_routes
+      applies_to: "physical transfers and environmental outlets"
+      rule: "Record remaining stock, usable owner returns, rejects and discards by actual fate. Identify captured material as a waste flow when discarded and document any measured or supported direct emissions separately. Link offsite treatment separately with its evidenced destination."
+      source_ids:
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Traceable workshop receipt of unused purchaser-owned steel plate blanks for the principal workholder base under the executed conversion order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Paid first manufacture of a complete stand-alone manual workholder dedicated to the identified civilian metal-cutting machining centre."
+  recursive_input_rule: "Treat internal movement, unfinished work and pre-acceptance rework as activity within the same service. Link the principal steel as a separate upstream supply in the wider product study and prevent double linkage."
+  upstream_dataset_requirement: "A wider product study links evidenced steel, supplemental hardware, energy supply and waste-treatment datasets once, matching the real material, process, geography and time."
+  disclosure: "Declare purchaser title, basis and separation of the conversion fee, stock and workholder keys, gate records, offsite exclusions, shared-source attribution, material balance and observed outlet routes."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract shop manufacture service for a first-accepted manual machining-centre workholder"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "executed order and attributable conversion charge"
+    - "ownership and issue-lot trace of principal unused steel base"
+    - "declared civilian host machining centre and workholder configuration and revision"
+    - "unique workholder ID or traceable order-line item key"
+    - "workshop and period"
+    - "first complete acceptance and workshop handback evidence"
+    - "closed cohort"
+    - "documented scope and coverage for custody and outlet measurements"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique eligible workholder once at first complete accepted workshop handback. Link any batch-level acceptance to the complete list of accepted item keys."
+  - id: net_custody_mass
+    applies_to: "steel substrate, complete workholder and material residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Preserve net weights, tare and recorded material condition. Report finished workholder mass excluding packing and the attributable principal steel mass separately. Distinguish the as-transferred mass of wet chips from the evidenced steel mass used in the principal steel balance."
+  - id: cohort_basis
+    applies_to: "all normalized foreground exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Define positive N as the number of distinct accepted workholders in a closed cohort for the same order, configuration and workshop. Divide matched attributable quantities by N once. Intake counts, billed weight and sample trials are not denominators."
+  - id: energy_conversion
+    applies_to: "purchased electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Keep original meter units, timing and conversion. Use 1 kWh = 3.6 MJ when reporting measured purchased electricity in MJ."
+process_map:
+  - id: shop_manufacture
+    name: "Workshop manufacture through first accepted workholder handback"
+    inclusion: "required"
+    inclusion_condition: "Executed conversion order, retained purchaser title, declared complete manual workholder and first accepted workshop handback"
+    role: "Account for attributable shop quantities, custody and accepted service"
+    quantitative_reference: "workholder_service"
+process_inventory:
+  - id: shop_manufacture
+    label: "Workshop manufacture through first accepted workholder handback"
+    inputs:
+      product:
+        - row_id: principal_steel_blank
+          role: "Purchaser-issued principal blank"
+          name: "Steel plate blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This purchaser-owned, unused stock becomes the main structural base of the handed-back fixture."
+          amount:
+            expression: "Net steel received into custody for the closed cohort divided by N. Trace any steel issued to the job from earlier incoming stock to its original receipt and count it once. Retain the grade and custody ledger. Use separate exchanges when distinct grades occur."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cadis-contract-machining
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased shop electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the actual workshop supply at the metered boundary. Identify consumption from unrelated jobs before assigning any shared source."
+          amount:
+            expression: "Direct plus supported shared purchased electricity attributable to the cohort divided by N. Include evidenced pre-acceptance rework and integral checks."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: steel_bolt
+          role: "Supplementary steel bolts"
+          name: "Steel hex-head bolt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record bolts incorporated into the ordered unit where the site issues this specified type of hardware."
+          amount:
+            expression: "When used, divide net issued steel hex-head bolt mass attributable to the cohort by N. Identify the supplier and the purchase or issue relation. List other actual component types as separate rows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - senses-machining-fixtures
+            ranges: []
+        - row_id: coolant_concentrate
+          role: "Consumed metalworking fluid concentrate"
+          name: "Water-miscible metalworking fluid concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this purchased or issued input only when site records identify its use. Capture and spent fluid have separate fate records."
+          amount:
+            expression: "When used, divide actual attributable concentrate consumption by N, net of recorded unused returns. Identify the product used and account separately for any water."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: mains_water
+          role: "Purchased mains water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This row is for supplied tap water crossing the foreground boundary. A direct abstraction requires an appropriate elementary flow and its own evidence."
+          amount:
+            expression: "When supplied by the public mains, divide attributable net intake by N. If source data are volumetric, preserve readings and the evidence supporting any conversion to mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: corrugated_box
+          role: "Corrugated box for workshop handback"
+          name: "Corrugated cardboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record documented boxes used within the declared service before handback. Any further transport packing is outside this shop gate."
+          amount:
+            expression: "When used before the workshop gate, divide net box mass issued for the accepted cohort by N. Keep this quantity separate from net workholder mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: workholder_service
+          role: "Accepted workshop service"
+          name: "Contract shop manufacture service for a first-accepted manual machining-centre workholder"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This is the quantitative service reference for the complete order outcome. The physical custody return is recorded in its own mass row."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: workholder_handback
+          role: "Physical finished workholder handback"
+          name: "Manual machining-centre workholder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The identified finished assembly returns to the purchaser. Link the physical item to the service event for custody reconciliation and avoid duplicate demand for a separately purchased workholder."
+          amount:
+            expression: "Divide the traceable, net unwrapped physical workholder mass for accepted items by N. Record the purchaser's custody return with no new ownership transfer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: usable_blank_return
+          role: "Unused steel returned in usable condition"
+          name: "Steel plate blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The purchaser receives surplus stock still suitable for use. When reusability is unsupported, preserve the unresolved disposition."
+          amount:
+            expression: "Divide net mass documented as returned to the purchaser as usable plate blanks by N. Retain material state, destination and the linked issue key."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: discarded_steel_swarf
+          role: "Discarded steel chips"
+          name: "Steel machining chips"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Assign only separately captured chips that leave this system for recovery or disposal. Trace wet and dry mass bases without counting either twice."
+          amount:
+            expression: "Divide batch-attributed as-transferred net chip mass by N. Retain entrained fluid state and the evidenced steel fraction separately for custody balance. Document the actual receiving route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_steel_base
+          role: "Discarded rejected steel bases"
+          name: "Rejected steel workholder base"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This stream covers traced rejected structural bases that have left for recovery or disposal. Open rework and usable returns have separate records."
+          amount:
+            expression: "Where a rejected base is discarded as waste, divide its net accounted mass by N for the linked closed cohort. Trace recoverable items returned for further shop work in custody records until final disposition."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: spent_coolant
+          role: "Separately discarded used metalworking fluid"
+          name: "Spent water-miscible metalworking fluid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the documented waste route for this particular fluid. Discharge to a sewer or the environment requires its own evidenced exchange."
+          amount:
+            expression: "When transferred separately, divide the documented site-attributed net mass by N. Exclude any fluid mass already transferred with chips and keep the receiving route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        - row_id: pm10_to_air
+          role: "Evidenced direct PM10 release to air"
+          name: "Particulate matter, PM10, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only direct releases of the evidenced size and compartment attributable to the shop boundary."
+          amount:
+            expression: "If measurements or a documented calculation support this size class and air compartment, divide attributable emitted mass over the covered period by N. Preserve measurement basis and detection limits. Keep unknown releases open and do not transfer captured residues to this row."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "order work and shared shop sources"
+    rule: "Assign traced quantities directly to the cohort. If the meter or activity record spans other orders, subdivide by source and interval first. Allocate each remaining shared quantity using an evidenced causal driver for that source and a denominator covering all activities in the same interval. Disclose driver choice, coverage, reconciliation and sensitivity."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_rework
+    applies_to: "attempts, rejects and replacements"
+    rule: "When rework, a failed trial or a replacement belongs to an accepted order cohort, include its attributable burden and carry its material to the documented fate. Count the previously unaccepted workholder only once after successful completion. Keep independent or wholly failed orders separate when their burdens cannot causally be assigned to the selected cohort."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_residuals
+    applies_to: "owner custody, waste and co-products"
+    rule: "Treat custody transfers and discards according to the evidenced physical outlet. When records demonstrate a distinct usable co-product, declare its function and fate and apply the study's documented allocation procedure. Scrap proceeds, invoice fees and return of title-holder property alone do not justify an allocation or recycling credit."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "shop_manufacture"
+      flow_role: "eligibility, fee and accepted service count"
+      record_type: "executed order and signed handback log"
+      raw_fields: "order and line keys; purchaser and processor roles; title terms; charge reference; issue lot; workholder ID and revision; host category; event dates, disposition and signature"
+      collection_method: "Match custody terms, paid conversion, complete workshop acceptance and handback on the same order and item keys."
+      unit: "item"
+      frequency: "every item and handback event"
+      temporal_coverage: "order receipt through first accepted workshop handback"
+      site_scope: "named processor workshop"
+      aggregation_rule: "Deduplicate eligible workholder IDs to positive N for one closed configuration cohort."
+      quality_evidence: "Executed order, fee evidence, custody register, authenticated acceptance and handback"
+    - protocol_id: cp_steel
+      process_id: "shop_manufacture"
+      flow_role: "physical steel and finished workholder custody"
+      record_type: "weighing and stock ledger"
+      raw_fields: "order, lot and item keys; steel grade; gross, tare and net mass; material condition; event and destination; scale ID; steel fraction method"
+      collection_method: "Tie calibrated weights or verified weight records to each receiving, conversion, status and handback record. Record the measured condition and attributable principal steel mass separately from added hardware and attached residues."
+      unit: "kg"
+      frequency: "every material receipt, transfer, adjustment and handback"
+      temporal_coverage: "full cohort cycle including identified earlier receipts and attempts"
+      site_scope: "same workshop and documented exit"
+      aggregation_rule: "Sum each matched movement once by material and fate, record closing stock, and keep input, finished handback and residuals distinct."
+      quality_evidence: "Scale checks, weight tickets, component records, stock statements and residual reconciliation"
+    - protocol_id: cp_shop_use
+      process_id: "shop_manufacture"
+      flow_role: "electricity and consumed supplies"
+      record_type: "source meter, issue and activity records"
+      raw_fields: "source, location, interval, readings, unit, net issues and returns, associated job, shared driver and aggregate denominator"
+      collection_method: "Read actual meters and shop issue records. Reconcile common sources to all uses over the same interval."
+      unit: "original metered or issued unit"
+      frequency: "per reading interval and issue or return"
+      temporal_coverage: "all attributable shop work and rework for the cohort"
+      site_scope: "named workshop sources"
+      aggregation_rule: "Sum direct and evidenced attributed quantities per exchange."
+      quality_evidence: "Meter/source map, material issues and refunds, shared activities and measurement coverage"
+    - protocol_id: cp_outlet
+      process_id: "shop_manufacture"
+      flow_role: "residual disposal and direct release"
+      record_type: "fate, receiving and environmental records"
+      raw_fields: "cohort and outlet keys; material or substance; measured net amount and unit; destination or compartment; method; coverage; detection limit"
+      collection_method: "Reconcile actual transfer or receiving evidence by stream. Use actual applicable source measurements for direct air releases and retain detection-limit treatment."
+      unit: "kg"
+      frequency: "every transfer and applicable monitoring interval"
+      temporal_coverage: "attributable periods up to workshop handback"
+      site_scope: "onsite collection or documented outlet; external destination by record"
+      aggregation_rule: "Sum each outlet once and distinguish captured or transferred mass from direct release."
+      quality_evidence: "Waste transfer and treatment record, receiving confirmation, monitoring record and any calculation trail"
+  calculation_rules:
+    - id: c_count
+      applies_to: "workholder_service"
+      rule: "N = count of distinct first accepted workshop handback item keys for the closed matching cohort. Aggregate each item once, including when acceptance records were issued against one lot."
+      inputs:
+        - cp_order
+      output: "positive integer N for the eligible cohort"
+      source_ids:
+        - unsd-cpc3-2025
+        - senses-machining-fixtures
+    - id: c_custody
+      applies_to: "purchaser principal steel and residuals"
+      rule: "For a reporting-period balance, reconcile opening assigned steel plus receipts in the period against attributable steel in accepted units, usable returns, steel in discarded chips or rejects, other separately evidenced steel losses and closing assigned stock. Use mutually exclusive fates and weights on the same steel basis. For the whole service cycle, trace earlier receipts and count each receipt only once. Record the difference and its measurement uncertainty."
+      inputs:
+        - cp_steel
+        - cp_outlet
+      output: "auditable custody balance and difference in kg of principal steel"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_shared
+      applies_to: "electricity and other shared shop quantities"
+      rule: "Assign direct quantity plus the sum of each shared source quantity times the eligible driver fraction for that source and interval. Reconcile eligible and other shares to the source total."
+      inputs:
+        - cp_shop_use
+      output: "attributable source totals with allocation basis and uncertainty"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide every attributable same-cohort numerator by positive N once. Use N as the accepted service numerator and preserve the physical row units and original totals."
+      inputs:
+        - cp_order
+        - cp_steel
+        - cp_shop_use
+        - cp_outlet
+      output: "one service item and site-specific quantities per reference flow"
+      source_ids:
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_order
+      applies_to: "scope and first accepted count"
+      requirement: "Demonstrate principal-base trace and full purchaser ownership, distinguish actual conversion payment, and identify first complete accepted workshop handback per unique key."
+      evidence: "Executed order, reconciled fee charge, stock and workholder trace, acceptance and handback"
+    - id: dq_match
+      applies_to: "attribution and completeness"
+      requirement: "Match numerator and count to the same order, configuration, site, and closed cohort, with traced earlier attempts and separate open work. Quantify balance differences and estimate their possible effect on completeness."
+      evidence: "Closed-cohort ledger, item dates, weighing records, meter and source logs"
+    - id: dq_outlet
+      applies_to: "outlet identity and absence"
+      requirement: "Document actual return, treatment or emission fate and basis of each quantity. Distinguish measured, transparently calculated, evidenced absent, below detection and unknown."
+      evidence: "Receiving records, applicable representative monitoring and measurement coverage"
+    - id: dq_identity
+      applies_to: "native dataset linkage"
+      requirement: "Show that each required native dataset flow matches its exchange substance or function, type, property and unit. Preserve unresolved links and acknowledge the resulting gap."
+      evidence: "Verified native flow, property and unit records matched to the authored roles"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "If ownership, payment or the complete first accepted handback cannot be jointly established for the same order and workholder, withhold applicability. If missing site records prevent attributable calculations or outlet reconciliation, mark the inventory incomplete and identify the missing records."
+    source_ids: []
+  - rule_id: v_eligibility
+    applies_to: "executed order"
+    rule: "Reject a standalone goods purchase, generic blank, prior used unit, finish-only order or fixture intended outside metal cutting. Hold applicability unresolved when continuous title, the separately paid activity or essential steel stock cannot be demonstrated."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2822
+      - qiaofeng-szse-2024
+  - rule_id: v_gate
+    applies_to: "workholder_service"
+    rule: "Confirm a unique first unconditional workshop acceptance and handback for each item. Reconcile signs of split dispatch, repeated sign-off, unresolved conditions or prior acceptance before any unique item enters N."
+    source_ids:
+      - senses-machining-fixtures
+      - jrc-ilcd-2010
+  - rule_id: v_boundary
+    applies_to: "same-cohort quantities and residuals"
+    rule: "Verify positive N, finite attributable quantities, matched units, direct versus shared evidence, custody balance and measured or supported outlet routes. Leave an unsupported balance difference or jointly metered scope gap open with its reason and effect."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: v_identity
+    applies_to: "native dataset and comparison claim"
+    rule: "Verify compatible native service and exchange flows before a linked native dataset claim. Compare data only for matching workholder configuration, title and fee route, workshop gate, attribution basis and completeness."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link the documented contract workshop activity to the purchaser's wider workholder study, with evidence for separate upstream supply, transport, installation, use and treatment."
+  allowed_use: "Retrospective site-specific accounting for the same manual metal-cutting workholder service, actual purchaser-owned principal steel and first accepted workshop handback."
+  excluded_use: "Goods-supply, other fixtures, host machine or workpiece inventory, design and operating guidance, fit or performance certification, and acceptance beyond the defined workshop gate."
+  required_metadata: "Executed order and charge scope, purchaser title and issue-lot trail, identified host and fixture configuration, unique item keys, workshop, period and cohort, first acceptance and handback, measurement records, allocation coverage and environmental outlet evidence."
+  required_quality_disclosure: "External sources establish product, activity and market context. No transferable energy, loss, waste or emission ranges are available for this exact route. Report site evidence gaps, uncertain amounts, exclusions, balance differences and unresolved native links."
+  update_trigger: "Change to workholder or host category, principal substrate, ownership, fee scope, site or gate, material fate, attribution method or measurement coverage."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 233, 473 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Subclass 44251 for physical workholders, Division 88 title and fee criteria, and subclass 88772."
+  - id: "unsd-isic4-2822"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 2822](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2822)"
+    used_for: "Independent activity classification for manufacture of machine-tool workholders and exclusion of interchangeable cutting tools."
+  - id: "senses-machining-fixtures"
+    type: "literature"
+    reference: "[SENSES MOLD, custom machining fixtures](https://senses-mold.com/jigs-and-fixtures/machining-fixtures/)"
+    used_for: "First-party offer for complete machining workholders, confirmation of customer-supplied items, agreed checks, workshop release and order-specific physical ownership and payment terms. No principal steel title record for an executed order."
+  - id: "paws-custom-workholding"
+    type: "literature"
+    reference: "[PAWS, custom CNC machining workholding](https://pawsworkholding.com/custom-workholding/)"
+    used_for: "First-party offer for manual CNC milling fixtures, with shop manufacture of stand-alone workholders and separately available turnkey services."
+  - id: "cadis-contract-machining"
+    type: "literature"
+    reference: "[CAD-IS, contract CNC machining and assemblies](https://www.cad-is.com/en/cnc-machining-low-volume)"
+    used_for: "Physical customer-stock option and complete workshop-checked assemblies as separate evidence from its fixture-plate offer."
+  - id: "qiaofeng-szse-2024"
+    type: "official_guidance"
+    reference: "[Qiaofeng and intermediaries, Shenzhen Stock Exchange enquiry response, 2024, pp. 8-1-2-94–96 and 8-1-2-103](https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202404/RAS_202404_161500342F689A7AE6421F86F3D58C72A932EA.pdf)"
+    used_for: "Actual paid outsourcing and purchases in the machining-centre sector. Named base and horizontal-head spindle support work is semi-finishing and the chuck transaction is a purchase."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf)"
+    used_for: "Foreground inventory, source subdivision, allocation, evidence coverage and completeness."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d2c56e13abd56bceb47218446bab8980164ce3ae2d8401c4e74b573e715f6e57"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7696"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7696
+          line: 61
+          column: 1
+        end:
+          offset: 10968
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable workshop receipt of unused purchaser-owned steel plate blanks for the principal workholder base under the executed conversion order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Paid first manufacture of a complete stand-alone manual workholder dedicated to the identified civilian metal-cutting machining centre. |\n| recursive_input_rule | Treat internal movement, unfinished work and pre-acceptance rework as activity within the same service. Link the principal steel as a separate upstream supply in the wider product study and prevent double linkage. |\n| upstream_dataset_requirement | A wider product study links evidenced steel, supplemental hardware, energy supply and waste-treatment datasets once, matching the real material, process, geography and time. |\n| disclosure | Declare purchaser title, basis and separation of the conversion fee, stock and workholder keys, gate records, offsite exclusions, shared-source attribution, material balance and observed outlet routes. |\n\nA workshop release is eligible only when the first complete handback is documented under the same conversion order. If a complete unit was released internally but remains subject to purchaser approval elsewhere, keep it outside the accepted cohort for this gate.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | contractual and physical applicability | Require traceable purchaser-owned principal steel plate, retained purchaser title through work in progress and finished workholder, and an identifiable actual job-work payment. Determine eligibility on the same executed order. Treat commercial offers as context for that assessment. | unsd-cpc3-2025; unsd-isic4-2822; senses-machining-fixtures; cadis-contract-machining; qiaofeng-szse-2024 |\n| b_workshop | shop activity | Include intake and in-shop handling, attributable conversion and assembly, integral workshop checks, pre-acceptance rework, and onsite collection and segregation of actual residuals. Keep upstream production, independent design or independent inspection, offsite conversion or acceptance, transport, installation, commissioning, fixture use and post-acceptance work outside. If eligible in-shop activity cannot be separated from out-of-scope activity, record the service inventory as incomplete. | senses-machining-fixtures; paws-custom-workholding; jrc-ilcd-2010 |\n| b_accepted_gate | complete workholder handback | Match the complete workholder ID or order-line item key to the authenticated first unconditional workshop acceptance and transfer record. Keep finishing-only work, partial handbacks, held items and units accepted only after shipment outside the reference count. | senses-machining-fixtures; cadis-contract-machining; jrc-ilcd-2010 |\n| b_residue_routes | physical transfers and environmental outlets | Record remaining stock, usable owner returns, rejects and discards by actual fate. Identify captured material as a waste flow when discarded and document any measured or supported direct emissions separately. Link offsite treatment separately with its evidenced destination. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 9
+              column: 1
+            end:
+              offset: 354
+              line: 9
+              column: 81
+          text: "# Contract manufacture of manual workholders for metal-cutting machining centres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7696
+              line: 61
+              column: 1
+            end:
+              offset: 7717
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21284"
+      family: "allocation"
+      span:
+        start:
+          offset: 21284
+          line: 287
+          column: 1
+        end:
+          offset: 22689
+          line: 295
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | order work and shared shop sources | Assign traced quantities directly to the cohort. If the meter or activity record spans other orders, subdivide by source and interval first. Allocate each remaining shared quantity using an evidenced causal driver for that source and a denominator covering all activities in the same interval. Disclose driver choice, coverage, reconciliation and sensitivity. | jrc-ilcd-2010 |\n| a_rework | attempts, rejects and replacements | When rework, a failed trial or a replacement belongs to an accepted order cohort, include its attributable burden and carry its material to the documented fate. Count the previously unaccepted workholder only once after successful completion. Keep independent or wholly failed orders separate when their burdens cannot causally be assigned to the selected cohort. | jrc-ilcd-2010 |\n| a_residuals | owner custody, waste and co-products | Treat custody transfers and discards according to the evidenced physical outlet. When records demonstrate a distinct usable co-product, declare its function and fate and apply the study's documented allocation procedure. Scrap proceeds, invoice fees and return of title-holder property alone do not justify an allocation or recycling credit. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 9
+              column: 1
+            end:
+              offset: 354
+              line: 9
+              column: 81
+          text: "# Contract manufacture of manual workholders for metal-cutting machining centres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21284
+              line: 287
+              column: 1
+            end:
+              offset: 21324
+              line: 287
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29465"
+      family: "validation"
+      span:
+        start:
+          offset: 29465
+          line: 326
+          column: 1
+        end:
+          offset: 31121
+          line: 337
+          column: 1
+      markdown: "## 9. Validation Rules\n\nIf ownership, payment or the complete first accepted handback cannot be jointly established for the same order and workholder, withhold applicability. If missing site records prevent attributable calculations or outlet reconciliation, mark the inventory incomplete and identify the missing records.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | executed order | Reject a standalone goods purchase, generic blank, prior used unit, finish-only order or fixture intended outside metal cutting. Hold applicability unresolved when continuous title, the separately paid activity or essential steel stock cannot be demonstrated. | unsd-cpc3-2025; unsd-isic4-2822; qiaofeng-szse-2024 |\n| v_gate | workholder_service | Confirm a unique first unconditional workshop acceptance and handback for each item. Reconcile signs of split dispatch, repeated sign-off, unresolved conditions or prior acceptance before any unique item enters N. | senses-machining-fixtures; jrc-ilcd-2010 |\n| v_boundary | same-cohort quantities and residuals | Verify positive N, finite attributable quantities, matched units, direct versus shared evidence, custody balance and measured or supported outlet routes. Leave an unsupported balance difference or jointly metered scope gap open with its reason and effect. | jrc-ilcd-2010 |\n| v_identity | native dataset and comparison claim | Verify compatible native service and exchange flows before a linked native dataset claim. Compare data only for matching workholder configuration, title and fee route, workshop gate, attribution basis and completeness. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 9
+              column: 1
+            end:
+              offset: 354
+              line: 9
+              column: 81
+          text: "# Contract manufacture of manual workholders for metal-cutting machining centres"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29465
+              line: 326
+              column: 1
+            end:
+              offset: 29487
+              line: 326
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 8845
+          line: 74
+          column: 1
+        end:
+          offset: 9107
+          line: 74
+          column: 263
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 9180
+          line: 78
+          column: 1
+        end:
+          offset: 9624
+          line: 78
+          column: 445
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_workshop"
+      identity_kind: "explicit"
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 9625
+          line: 79
+          column: 1
+        end:
+          offset: 10221
+          line: 79
+          column: 597
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_accepted_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 10222
+          line: 80
+          column: 1
+        end:
+          offset: 10605
+          line: 80
+          column: 384
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_residue_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 10606
+          line: 81
+          column: 1
+        end:
+          offset: 10966
+          line: 81
+          column: 361
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21284"
+      source_span:
+        start:
+          offset: 21397
+          line: 291
+          column: 1
+        end:
+          offset: 21824
+          line: 291
+          column: 428
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_21284"
+      source_span:
+        start:
+          offset: 21825
+          line: 292
+          column: 1
+        end:
+          offset: 22256
+          line: 292
+          column: 432
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_21284"
+      source_span:
+        start:
+          offset: 22257
+          line: 293
+          column: 1
+        end:
+          offset: 22687
+          line: 293
+          column: 431
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 29489
+          line: 328
+          column: 1
+        end:
+          offset: 29787
+          line: 328
+          column: 299
+    - pointer: "/validation_rules/1"
+      rule_id: "v_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 29860
+          line: 332
+          column: 1
+        end:
+          offset: 30210
+          line: 332
+          column: 351
+    - pointer: "/validation_rules/2"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 30211
+          line: 333
+          column: 1
+        end:
+          offset: 30501
+          line: 333
+          column: 291
+    - pointer: "/validation_rules/3"
+      rule_id: "v_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 30502
+          line: 334
+          column: 1
+        end:
+          offset: 30829
+          line: 334
+          column: 328
+    - pointer: "/validation_rules/4"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 30830
+          line: 335
+          column: 1
+        end:
+          offset: 31119
+          line: 335
+          column: 290
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 7696
+          line: 61
+          column: 1
+        end:
+          offset: 7717
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 7745
+          line: 65
+          column: 1
+        end:
+          offset: 8843
+          line: 72
+          column: 219
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 8845
+          line: 74
+          column: 1
+        end:
+          offset: 9107
+          line: 74
+          column: 263
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 9180
+          line: 78
+          column: 1
+        end:
+          offset: 9624
+          line: 78
+          column: 445
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 9625
+          line: 79
+          column: 1
+        end:
+          offset: 10221
+          line: 79
+          column: 597
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 10222
+          line: 80
+          column: 1
+        end:
+          offset: 10605
+          line: 80
+          column: 384
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_7696"
+      source_span:
+        start:
+          offset: 10606
+          line: 81
+          column: 1
+        end:
+          offset: 10966
+          line: 81
+          column: 361
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21284"
+      source_span:
+        start:
+          offset: 21284
+          line: 287
+          column: 1
+        end:
+          offset: 21324
+          line: 287
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 29465
+          line: 326
+          column: 1
+        end:
+          offset: 29487
+          line: 326
+          column: 23
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 29489
+          line: 328
+          column: 1
+        end:
+          offset: 29787
+          line: 328
+          column: 299
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 29860
+          line: 332
+          column: 1
+        end:
+          offset: 30210
+          line: 332
+          column: 351
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 30211
+          line: 333
+          column: 1
+        end:
+          offset: 30501
+          line: 333
+          column: 291
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 30502
+          line: 334
+          column: 1
+        end:
+          offset: 30829
+          line: 334
+          column: 328
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_29465"
+      source_span:
+        start:
+          offset: 30830
+          line: 335
+          column: 1
+        end:
+          offset: 31119
+          line: 335
+          column: 290
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d2c56e13abd56bceb47218446bab8980164ce3ae2d8401c4e74b573e715f6e57"
+  generated_content_sha256: "sha256:6bce9327eee1caf2b6818e4ff7ec74dc8551267989705e3305b68db2c38298ef"

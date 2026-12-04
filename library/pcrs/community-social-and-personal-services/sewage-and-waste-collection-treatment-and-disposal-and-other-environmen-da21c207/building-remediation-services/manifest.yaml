@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.building-remediation-services
+version: "0.1.0"
 title:
-  en-US: "Building remediation services"
-  zh-CN: null
-status: scaffold
+  en-US: "Asbestos remediation of resilient floor tile and adhesive in schools"
+  zh-CN: "学校弹性地砖及其胶黏剂石棉治理服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,63 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94430"
     title: "Building remediation services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: >-
+    The UNSD explanatory note on page 517 covers development and implementation
+    of plans to reduce building contaminants including asbestos. This record
+    covers the paid combined plan and implementation route for the specified
+    school flooring and completed room-group scope. See the canonical CPC mapping
+    for the coverage decision.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: site_grid_electricity
+      reason: "A compatible delivery-level flow requires the actual supplier, supply geography and voltage at the declared site gate."
+    - row_id: supplied_mains_water
+      reason: "The supplied mains-water product requires the actual supplier, geographic scope and native volume support."
+    - row_id: consumed_polyethylene_film
+      reason: "The retained generic at-plant film flow is not a verified match for the actual purchased grade and supply gate."
+    - row_id: purchased_clearance_service
+      reason: "A separate purchased school-floor closeout service and its assignment-based property and unit compatibility are unverified."
+    - row_id: accepted_remediation
+      reason: "Native Area and Units of area are verified. A Tiangong service product with the exact scope, acceptance state and area-based reference is unverified."
+    - row_id: tile_with_adhered_adhesive_waste
+      reason: "No flow is verified for the bonded asbestos-containing tile waste lot at first authorized school-site custody."
+    - row_id: separate_adhesive_waste
+      reason: "The actual distinct adhesive waste state, receiving route and compatible product record require cohort evidence."
+    - row_id: contaminated_water_waste
+      reason: "A compatible specific liquid waste flow requires a documented distinct stream, receiving route and native mass support."
+    - row_id: asbestos_fibres_ambient_air
+      reason: "The asbestos fibre identity, applicable receiving air compartment and compatible elementary flow are unverified."
+    - row_id: "replacement_hepa_filter_elements"
+      name: "Replacement HEPA filter elements for the remediation"
+      reason: "Native replacement filter identity, actual replaceable configuration, dry mass and geographic supply link require verification."
+    - row_id: "asbestos_contaminated_spent_hepa_element"
+      name: "Separately transferred asbestos-contaminated HEPA filter elements"
+      reason: "Native actual contaminated filter waste identity, compatible transfer mass and receiving route remain unverified."
+    - row_id: "separate_asbestos_hepa_captured_debris"
+      name: "Separately transferred asbestos-contaminated HEPA vacuum debris"
+      reason: "Native actual contaminated dry or wet capture waste identity, compatible net mass and recipient linkage remain unverified."
+  unresolved_range_evidence:
+    - "asbestos_fibres_ambient_air needs confirmed attributable outdoor pathway, valid mass evidence or verified actual external-source conversion and net flow, dated background and control coverage, and matched accepted original floor area. Clearance and occupational count bases are not substitutes."
+    - "replacement_hepa_filter_elements needs matched issued part numbers and verified dry mass, return or stock records, provider and shared use coverage and accepted floor area."
+    - "asbestos_contaminated_spent_hepa_element needs verified separately measured net spent filter masses and actual first custody with cohort and accepted floor-area linkage."
+    - "separate_asbestos_hepa_captured_debris needs separate measured and authorized captured debris consignments, verified state and tare, and accepted floor-area linkage."
+  unresolved_atomic_expansion_requirements:
+    - requirement_id: actual_job_exchange_roster
+      process_id: school_floor_remediation
+      status: mandatory_refinement_pending_actual_records
+      reason: >-
+        Additional actual product, service, waste and elementary exchanges need
+        separate atomic identities and attributable quantity records. A generic
+        supplies, residual or emissions row would omit their distinct evidence.
+      blocks_dataset_completion: true
+updated_at_utc: "2026-12-04T19:05:56Z"

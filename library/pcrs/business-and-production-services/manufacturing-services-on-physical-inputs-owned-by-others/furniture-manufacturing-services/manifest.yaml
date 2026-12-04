@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.furniture-manufacturing-services
 title:
-  en-US: "Furniture manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract manufacture of a hardwood dining table from customer-owned lumber"
+  zh-CN: "使用客户自有硬木锯材制造实木餐桌的代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,79 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88901"
     title: "Furniture manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88901 narrower subset for separately paid fixed-workshop manufacture of one new complete, non-upholstered freestanding indoor solid hardwood dining table from the customer's dry pre-milled principal lumber, with customer title through first accepted workshop handback. The canonical mapping records accepted relationships and their decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "The verified native Number of items property and item unit support the service basis. No compatible dedicated service product flow is confirmed."
+  unresolved_quantity_evidence:
+    - "Public creator and workshop evidence supports the narrow route but does not join a specific paid order, continuous title, signed handback and measured workshop inventory. Obtain the matched site records for each modeled order."
+    - "No matched energy, yield, finish usage, emission, waste or fate values or ranges are established. Site ledgers, recovery or waste documentation and measurement closure are required."
+  unresolved_inventory_flow_candidates:
+    - row_id: hardwood_lumber_in
+      candidate: "Prepared dry hardwood lumber"
+      rejection_reason: "Verify native mass support for the actual species, preparation route and observed dry state; a kiln-dried product is not an automatic match."
+    - row_id: unused_lumber_return
+      candidate: "Unused dry hardwood lumber returned"
+      rejection_reason: "Verify the corresponding actual lumber identity and mass basis, distinct from discarded trim or a purchased product."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the supply region, voltage and compatible energy property for the actual workshop grid connection."
+    - row_id: pva_wood_glue_in
+      candidate: "Polyvinyl acetate wood glue"
+      rejection_reason: "Verify the whole supplied adhesive formulation and mass property rather than a polymer ingredient or otherwise unmatched adhesive."
+    - row_id: waterborne_pu_finish_in
+      candidate: "Waterborne polyurethane furniture finish"
+      rejection_reason: "Verify the actual coating formulation and mass basis; a generic water-based building coating is insufficient."
+    - row_id: hardwood_offcut_owner_return
+      candidate: "Uncoated hardwood offcut returned to owner"
+      rejection_reason: "Verify native identity and mass support for the actual usable uncoated offcut and owner custody role."
+    - row_id: hardwood_offcut_reuse_out
+      candidate: "Uncoated hardwood offcut supplied for material reuse"
+      rejection_reason: "Verify the specific recovered product identity and mass basis for a confirmed recipient and use."
+    - row_id: hardwood_offcut_waste
+      candidate: "Uncoated hardwood offcut waste"
+      rejection_reason: "Verify the waste identity, contamination status and facility acceptance and actual route for the measured offcuts."
+    - row_id: uncoated_hardwood_dust_waste
+      candidate: "Collected uncoated hardwood dust waste"
+      rejection_reason: "Verify mass-compatible native waste identity for captured dust of the documented composition, distinct from an elementary airborne release."
+    - row_id: waterborne_pu_finish_waste
+      candidate: "Discarded uncured waterborne polyurethane finish"
+      rejection_reason: "Verify the actual uncured formulation, waste classification and verified treatment, distinct from dust or wastewater."
+    - row_id: paper_backed_sanding_abrasive_in
+      candidate: "Paper-backed furniture sanding abrasive"
+      rejection_reason: "Verify actual separate backing, mineral or article specification and quantity before native selection."
+    - row_id: spent_paper_backed_abrasive_waste
+      candidate: "Spent paper-backed furniture sanding abrasive waste"
+      rejection_reason: "Verify the separate measured waste including any retained material, compatible identity and destination."
+    - row_id: captured_coated_hardwood_sanding_dust_waste
+      candidate: "Captured coated hardwood sanding dust waste"
+      rejection_reason: "Verify coating and wood composition, measured distinct transfer and treatment. Do not proxy with uncoated dust."
+    - row_id: used_waterborne_finish_wash_liquid_waste
+      candidate: "Waste wash liquid from waterborne polyurethane finishing"
+      rejection_reason: "Verify actual wash formulation, composition, separate quantity and verified treatment."
+    - row_id: uncoated_hardwood_filterable_pm10_air
+      candidate: "Filterable PM10 from uncoated hardwood machining to air"
+      rejection_reason: "Verify final measured attributable source fraction, aerodynamic basis and native receiving compartment. No supported range."
+    - row_id: coated_hardwood_sanding_filterable_pm10_air
+      candidate: "Filterable PM10 from coated hardwood sanding to air"
+      rejection_reason: "Verify final measured attributable source fraction, actual distinct finish layer and native receiving compartment. No supported range."
+    - row_id: accepted_table_service
+      candidate: "Contract manufacture service for one accepted solid hardwood dining table"
+      rejection_reason: "Verify a dedicated paid manufacturing service flow compatible with the native Number of items property and item unit; the wood article cannot stand in for it."
+    - row_id: accepted_table_custody
+      candidate: "Complete solid hardwood dining table handed back"
+      rejection_reason: "Verify a complete freestanding solid hardwood dining table flow with a compatible measured mass basis; generic furniture, components and other product routes are insufficient."

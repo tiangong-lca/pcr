@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.site-remediation-and-clean-up-services-soil-and-groundwater
 title:
-  en-US: "Site remediation and clean-up services, soil and groundwater"
-  zh-CN: null
-status: scaffold
+  en-US: "Approved-plan soil remediation by excavation through site-cell clearance"
+  zh-CN: "按获批方案开挖并通过单元验收的污染土壤修复服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,100 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94413"
     title: "Site remediation and clean-up services, soil and groundwater"
-    mapping_type: exact
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  scientific_review: pending
+  classification_scope: 'CPC 3.0 94413 narrower subset. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and their decision references.'
+  unresolved_quantity_evidence:
+    - 'Collect actual approved-cell clearance, matched scale and receiving evidence, field fuel and control supplies, and significant residual and release records. The sources give no transferable quantitative ranges for this scoped service.'
+    - "purchased_clearance_soil_analysis needs actual fulfilled sample-by-method or panel contracts, performed repeat analysis and shared scope records, matched cell and accepted dispatch basis."
+    - "site_diesel_biogenic_co2 needs a measured blend and documented biogenic carbon fraction and burn, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel_ch4 needs matched engine species measurement or method with actual activity, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel_n2o needs matched engine species measurement or method with actual activity, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel_co needs matched engine species measurement or method with actual activity, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel_nox needs matched engine species measurement or method with actual activity, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel_so2 needs actual sulfur, source conversion, control and burn, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel_pm25 needs compatible particle fraction and measured or modeled attributable exhaust, and coverage through the same accepted excavation cell and Q."
+    - "site_diesel needs local grade-specific actual burn, attributable unburned loss, receipts, stocks and returns and matched Q."
+    - "fossil_carbon_dioxide needs source and carbon basis, actual relevant burn and reconciled provider coverage against accepted Q."
+    - "excavation_pm10 needs compatible measured or site-validated emitted non-exhaust size fraction, control and activity records, source separation and accepted Q."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A native service product and its compatibility with net as-dispatched soil kg are unverified. The retained mass and kg records support the measurement basis."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/0
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_pointer: /unitgroups/2
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: "Mass links to Units of mass, whose reference slot 0 is kg with factor 1.0."
+  unresolved_flow_identities:
+    - row_id: site_diesel
+      name: Diesel fuel delivered for on-site equipment
+      reason: "Native fuel grade, compatible property, and site supplier are unverified."
+    - row_id: control_water
+      name: Supplied process water for site controls
+      reason: "Native water grade, compatible quantity basis, and supply provider are unverified."
+    - row_id: polyethylene_sheet
+      name: Polyethylene sheet for temporary soil covering
+      reason: "Native sheet material and grade and supply provider are unverified."
+    - row_id: returned_soil
+      name: Rejected excavated impacted soil physically returned to site
+      reason: "Native identity depends on the returned soil's legal class, material profile, and mass basis."
+    - row_id: reference_product
+      name: Approved-plan soil remediation by excavation through site-cell clearance
+      reason: "Native reference product and service mass property compatibility are unverified."
+    - row_id: dispatched_soil
+      name: Excavated impacted soil handed over to an external carrier
+      reason: "Native waste identity and linked destination require the actual soil waste profile and outlet."
+    - row_id: equipment_washwater
+      name: Contaminated equipment washwater transferred for external treatment
+      reason: "Native waste-liquid identity and treatment provider are unverified."
+    - row_id: spent_polyethylene_sheet
+      name: Discarded contaminated polyethylene sheet
+      reason: "Native waste identity and provider depend on actual contamination and accepted classification."
+    - row_id: fossil_carbon_dioxide
+      name: Fossil carbon dioxide emitted to air by on-site diesel combustion
+      reason: "Native fossil carbon dioxide and air compartment reference have not been verified."
+    - row_id: excavation_pm10
+      name: Excavation-generated PM10 released to air
+      reason: "Native PM10 flow and applicable air compartment have not been verified."
+    - row_id: "purchased_clearance_soil_analysis"
+      name: "Purchased confirmatory soil laboratory analysis"
+      reason: "Native soil analysis service identity, quantity and compatible method- or panel-specific linkage are unverified."
+    - row_id: "site_diesel_biogenic_co2"
+      name: "Biogenic carbon dioxide from site excavation equipment"
+      reason: "Native elementary biogenic carbon dioxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "site_diesel_ch4"
+      name: "Methane from site excavation equipment"
+      reason: "Native elementary methane identity, compatible mass and actual air compartment are unverified."
+    - row_id: "site_diesel_n2o"
+      name: "Nitrous oxide from site excavation equipment"
+      reason: "Native elementary nitrous oxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "site_diesel_co"
+      name: "Carbon monoxide from site excavation equipment"
+      reason: "Native elementary carbon monoxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "site_diesel_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from site excavation equipment"
+      reason: "Native elementary nitrogen oxides expressed as nitrogen dioxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "site_diesel_so2"
+      name: "Sulfur dioxide from site excavation equipment"
+      reason: "Native elementary sulfur dioxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "site_diesel_pm25"
+      name: "Exhaust particulate matter no larger than 2.5 micrometres from site excavation equipment"
+      reason: "Native elementary exhaust particulate matter no larger than 2.5 micrometres identity, compatible mass and actual air compartment are unverified."
+updated_at_utc: "2026-12-04T18:56:56Z"

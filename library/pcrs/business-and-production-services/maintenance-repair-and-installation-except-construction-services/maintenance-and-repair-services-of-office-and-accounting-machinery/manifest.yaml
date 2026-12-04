@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-office-and-accounting-machinery
+version: "0.1.0"
 title:
-  en-US: "Maintenance and repair services of office and accounting machinery"
-  zh-CN: null
-status: scaffold
+  en-US: On-site paper-feed repair of a dedicated office photocopier
+  zh-CN: 专用办公复印机纸张进给故障现场维修服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,73 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87120"
-    title: "Maintenance and repair services of office and accounting machinery"
-    mapping_type: exact
+    title: Maintenance and repair services of office and accounting machinery
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: The UNSD notes explicitly include photocopying machine repair and list computer peripheral printers separately. This record covers only separately charged on-site replacement of verified worn paper-feed hardware in an identified customer-retained dedicated office photocopier, through the first accepted standalone copy check and same-asset handback. The associated acceptance decision is maintained in the canonical CPC 3.0 mapping.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending_independent_review
+  unresolved_quantity_evidence:
+    - "Actual van fuel, road source activity and copy-check emissions remain cohort-dependent. No accepted repair cohort establishes a transferable amount or range for the added rows."
+    - "Published office-device printing chamber data provide a method, but no measured emission mass or receiving compartment for the ordinary acceptance copy checks of this repair profile."
+    - "The cited Ricoh Hong Kong clauses could not be retrieved from the public source during this revision. Eligibility remains dependent on actual job and same-asset acceptance evidence."
+  unresolved_flow_identities:
+    - row_id: technician_van_travel
+      reason: Confirm the actual vehicle class, operation coverage and compatible vehicle-distance dataset.
+    - row_id: replacement_feed_roller
+      reason: Confirm the actual roller or separately inventoried compatible procurement kit, part condition and compatible native property.
+    - row_id: site_test_electricity
+      reason: Confirm the consumed supply market, voltage and compatible energy flow.
+    - row_id: test_copy_paper
+      reason: Confirm uncoated paper grade, market and compatible native mass property.
+    - row_id: test_black_toner
+      reason: Confirm the model-compatible black toner formulation and compatible native mass property.
+    - row_id: corrugated_kit_carton
+      reason: Confirm corrugated board packaging grade and whether it is already included in the component inventory.
+    - row_id: kit_polyethylene_bag
+      reason: Confirm the actual packaging polymer and whether it is already included in the component inventory.
+    - row_id: accepted_feed_repair
+      reason: Confirm the precise accepted service flow UUID and compatibility with the separately verified native count property and unit group.
+    - row_id: discarded_feed_roller
+      reason: Confirm removed part composition, discard classification, receiver and compatible native waste flow.
+    - row_id: discarded_test_copy_paper
+      reason: Confirm discarded copy paper condition, receiver and compatible native waste flow.
+    - row_id: discarded_kit_carton
+      reason: Confirm carton discard and recovery route and its native waste identity.
+    - row_id: discarded_polyethylene_bag
+      reason: Confirm polyethylene bag discard and receiving route and its native waste identity.
+    - row_id: van_diesel
+      reason: Verify the actual supply grade or power market and native product identity in the declared unit.
+    - row_id: van_petrol
+      reason: Verify the actual supply grade or power market and native product identity in the declared unit.
+    - row_id: van_charging_electricity
+      reason: Verify the actual supply grade or power market and native product identity in the declared unit.
+    - row_id: van_fossil_co2
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_methane
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_nitrous_oxide
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_biogenic_co2
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_carbon_monoxide
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_nox
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_exhaust_pm25
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: van_sulfur_dioxide
+      reason: Verify the actual road-emission species or size cut, Mass / kg convention and receiving air compartment.
+    - row_id: test_ozone_air
+      reason: Verify the native ozone Mass / kg elementary flow and the actual receiving air compartment for the separately identified check release.
+  blocking_findings:
+    - Exact service and inventory identities need native verification.
+    - Independent methodology review and primary job records joining eligible dedicated equipment, separate fee, worn-part replacement, successful copy result and accepted same-asset handback remain pending.
+  external_evidence_limits: Office machinery classification, a separate-fee offering, historical physical repair and signed service-report terms are evidenced independently. No public job record establishes the complete reference event and its measured resource, waste and workload data, or a transferable per-repair inventory range.

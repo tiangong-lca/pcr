@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.refined-petroleum-products-manufacturing-services
 title:
-  en-US: "Refined petroleum products manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll processing of customer-owned refinery residue by integrated vacuum distillation and delayed coking
+  zh-CN: 客户所有炼油渣油的减压蒸馏与延迟焦化一体化委托加工服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,86 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88412"
-    title: "Refined petroleum products manufacturing services"
-    mapping_type: exact
+    title: Refined petroleum products manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: customer_atmospheric_residue
+      reason: Confirm incoming atmospheric residue grade and receipt condition.
+    - row_id: imported_electricity
+      reason: Confirm grid, voltage and provider.
+    - row_id: imported_steam
+      reason: Confirm delivery state and return convention.
+    - row_id: imported_natural_gas
+      reason: Confirm delivered gas identity and energy property.
+    - row_id: imported_refinery_fuel_gas
+      reason: Confirm the gas mixture and incoming custody boundary.
+    - row_id: supplied_process_water
+      reason: Confirm the delivered water grade and identity.
+    - row_id: integrated_toll_service
+      reason: Confirm dedicated service product with mass of processed customer feed, distinct from goods.
+    - row_id: released_vacuum_gas_oil
+      reason: Confirm the separately accepted grade and custody identity.
+    - row_id: released_coker_naphtha
+      reason: Confirm named coker naphtha grade and unblended release state.
+    - row_id: released_light_coker_gas_oil
+      reason: Confirm the separately accepted light fraction.
+    - row_id: released_heavy_coker_gas_oil
+      reason: Confirm the separate heavy fraction and exclude duplication of a combined grade.
+    - row_id: released_fuel_grade_petroleum_coke
+      reason: Confirm fuel-grade petroleum coke identity and release moisture condition.
+    - row_id: released_refinery_fuel_gas
+      reason: Confirm composition, custody and useful recipient.
+    - row_id: exported_recovered_steam
+      reason: Confirm the net useful delivery and condensate return convention.
+    - row_id: returned_unprocessed_residue
+      reason: Confirm same-grade return before conversion.
+    - row_id: sour_water_to_treatment
+      reason: Confirm the treatment interface, stream identity and classification.
+    - row_id: oily_blowdown_sludge
+      reason: Confirm actual oily sludge identity and receiving treatment.
+    - row_id: captured_coke_fines_waste
+      reason: Confirm material, legal waste status and disposal receipt.
+    - row_id: emitted_fossil_co2_air
+      reason: Confirm fossil carbon origin and receiving air compartment.
+    - row_id: emitted_fossil_ch4_air
+      reason: Confirm fossil methane mass basis and receiving air compartment.
+    - row_id: emitted_sulfur_dioxide_air
+      reason: Confirm sulfur dioxide mass distinct from total sulfur or sulfur oxides.
+    - row_id: emitted_nitrogen_oxides_as_no2_air
+      reason: Confirm a native nitrogen oxides flow on the measured NO2-equivalent basis.
+    - row_id: emitted_hydrogen_sulfide_air
+      reason: Confirm species-specific actual release and native air identity.
+    - row_id: emitted_filterable_particulate_air
+      reason: Confirm the measured particulate fraction.
+    - row_id: emitted_benzene_air
+      reason: Confirm the specific benzene air release and receiving compartment.
+    - row_id: emitted_combustion_nitrous_oxide_air
+      reason: Confirm the native N₂O air compartment and chemical identity for the documented combustion source.
+    - row_id: emitted_combustion_carbon_monoxide_air
+      reason: Confirm the native CO air exchange for the matched process furnace or flare outlet.
+  evidence_limitations:
+    - The 2017 signed agreement, 2017 Form 8-K and 2019 annual filing substantiate the historical integrated toll service and custody arrangement. The 2002 evidence is a separate historical disclosure. Independent coker fees and operational status in a particular later period lack substantiation here.
+    - The commercial deeming clause supplies settlement evidence. Actual site records must establish the selected grade, joint cohort, physical transfers, fate, environmental inventory and allocation. No public site-specific LCI ranges are adopted.
+    - Obtain unit and flare evidence for actual gas supply and burn, nonburn destinations, source composition and controls, compatible measured release or factor and site quantities. No generic flare efficiency or release range is adopted.
+    - Retained native evidence verifies Mass and its kg reference unit. The dedicated service product and all inventory exchange identities require separate direct confirmation.

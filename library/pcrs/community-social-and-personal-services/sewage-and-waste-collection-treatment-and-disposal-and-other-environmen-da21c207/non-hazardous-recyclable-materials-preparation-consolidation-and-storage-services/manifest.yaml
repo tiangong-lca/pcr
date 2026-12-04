@@ -1,37 +1,103 @@
 schema_version: 1
-id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.non-hazardous-recyclable-materials-preparation-consolidation-and-storage-services
+id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.non-hazardous-recyclable-materials-preparation-consolidation-and-storage-services"
 title:
-  en-US: "Non-hazardous recyclable materials preparation, consolidation and storage services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Fixed-facility preparation and baling of source-separated corrugated packaging waste"
+  zh-CN: "源头分流的废瓦楞纸包装固定设施预处理与打包服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "community-social-and-personal-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "94313"
     title: "Non-hazardous recyclable materials preparation, consolidation and storage services"
-    mapping_type: exact
+    mapping_type: "narrower"
+version: "0.1.0"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "A native service product flow compatible with the accepted as-received kg basis has not been verified. Incoming waste and released waste bales have distinct physical identities. The retained mass property and kg unit group support the declared measurement basis."
+  measurement_support:
+    status: "verified_retained_native_records"
+    source: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+    source_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    flow_property_pointer: "/flowproperties/0"
+    flow_property_uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    unit_group_pointer: "/unitgroups/2"
+    unit_group_uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+    verified_chain: "Mass references Units of mass, with kg at reference slot 0 and a factor of 1.0."
+  unresolved_flow_identities:
+    - row_id: "grid_electricity"
+      name: "Purchased grid electricity delivered to the preparation facility"
+      reason: "Native delivered electricity flow, voltage, property, and site-appropriate provider are unverified."
+    - row_id: "steel_binding_wire"
+      name: "Steel bale-binding wire"
+      reason: "Native product flow for the actual steel wire specification and supply is unverified."
+    - row_id: "accepted_corrugated"
+      name: "Source-separated loose non-hazardous corrugated packaging waste at intake"
+      reason: "Native waste flow matching the loose, accepted intake stream and as-received basis is unverified."
+    - row_id: "reference_product"
+      name: "Fixed-facility preparation and baling service for source-separated corrugated packaging waste"
+      reason: "Native service product identity and compatibility with accepted net intake kg are unverified."
+    - row_id: "released_corrugated"
+      name: "Baled non-hazardous corrugated packaging waste at outbound gate"
+      reason: "Native outbound waste flow compatible with net baled corrugated material is unverified."
+    - row_id: "released_binding_wire"
+      name: "Used steel binding wire attached to released waste corrugated bales"
+      reason: "Native waste wire identity compatible with the attached component at this handoff is unverified."
+    - row_id: "rejected_corrugated"
+      name: "Rejected non-hazardous corrugated packaging waste at separate outlet"
+      reason: "Native waste identity and provider for the rejected corrugated fraction are unverified."
+    - row_id: "rejected_stretch_film"
+      name: "Discarded polyethylene stretch film from corrugated packaging sorting"
+      reason: "Native waste stretch-film identity and actual recipient are unverified."
+    - row_id: "binding_wire_scrap"
+      name: "Scrap steel bale-binding wire"
+      reason: "Native scrap steel flow and relevant outlet are unverified."
+    - row_id: "baler_mineral_hydraulic_oil"
+      name: "Mineral-oil-based hydraulic fluid for the electric baler"
+      reason: "Verify actual hydraulic fluid grade, supply and compatible mass basis."
+    - row_id: "spent_baler_mineral_hydraulic_oil"
+      name: "Spent mineral-oil-based hydraulic fluid from the electric baler"
+      reason: "Verify actual managed waste identity, net mass and receiver separately from any composite handoff."
+    - row_id: "captured_corrugated_fines_waste"
+      name: "Separately transferred captured corrugated fibre fines waste"
+      reason: "Verify actual managed waste identity, net mass and receiver separately from any composite handoff."
+    - row_id: "corrugated_process_pm10_air"
+      name: "PM10 from corrugated preparation to ambient air"
+      reason: "Verify native PM10 reporting basis and actual receiving air compartment and size cut."
+  unresolved_range_evidence:
+    - "baler_mineral_hydraulic_oil needs measured repeat equipment oil use, allocation and corresponding accepted stock cohorts."
+    - "spent_baler_mineral_hydraulic_oil needs measured net first-handoff quantities and actual matched cohorts."
+    - "captured_corrugated_fines_waste needs measured net first-handoff quantities and actual matched cohorts."
+    - "corrugated_process_pm10_air needs matched admitted cohort and verified post-control outlet or documented fugitive method with representative actual activity."
+updated_at_utc: "2026-12-04T18:31:07Z"

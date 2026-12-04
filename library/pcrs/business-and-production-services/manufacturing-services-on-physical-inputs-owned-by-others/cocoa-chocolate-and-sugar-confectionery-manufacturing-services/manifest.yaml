@@ -1,37 +1,120 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.cocoa-chocolate-and-sugar-confectionery-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.cocoa-chocolate-and-sugar-confectionery-manufacturing-services"
 title:
-  en-US: "Cocoa, chocolate and sugar confectionery manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll processing of customer-owned cocoa beans into unsweetened cocoa mass"
+  zh-CN: "客户自有可可豆的未加糖可可浆委托加工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88165"
     title: "Cocoa, chocolate and sugar confectionery manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  unresolved_inventory_flows:
+    - row_id: "dried_cocoa_beans"
+      candidate: "Customer-owned dried whole cocoa beans"
+      rejection_reason: "No direct read has verified the eligible dried whole-bean identity and mass basis."
+    - row_id: "conversion_electricity"
+      candidate: "Low-voltage electricity for conversion"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "roaster_natural_gas"
+      candidate: "Natural gas supplied to site"
+      rejection_reason: "Native gas supply UUID with compatible energy basis, attributable meter and loss records, and representative cohort quantities remain unverified."
+    - row_id: "supplied_steam"
+      candidate: "Purchased process steam"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "bulk_pe_liner"
+      candidate: "Polyethylene bulk container liner"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "cocoa_toll_service"
+      candidate: "Toll conversion service for customer-owned cocoa beans into unsweetened cocoa mass"
+      rejection_reason: "No native processing-service flow has been verified for this exact service and its mass property."
+    - row_id: "returned_cocoa_mass"
+      candidate: "Customer-owned unsweetened unpressed cocoa mass"
+      rejection_reason: "The goods PCR uses a broader cocoa-paste identity that may include defatted material. A native match for the qualified customer material return has not been verified."
+    - row_id: "useful_cocoa_shell"
+      candidate: "Separated cocoa bean shell accepted as a useful output"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "useful_cocoa_fines"
+      candidate: "Recovered cocoa nib fines accepted as a useful output"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "discarded_cocoa_shell"
+      candidate: "Discarded cocoa bean shell"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "discarded_cocoa_fines"
+      candidate: "Discarded cocoa nib fines"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "discarded_offspec_mass"
+      candidate: "Discarded off-specification cocoa mass"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "onsite_fossil_co2"
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Native fossil-origin mass-to-air UUID and comparable fuel or outlet-specific cohort amounts remain unverified."
+    - row_id: "onsite_biogenic_co2"
+      candidate: "Biogenic carbon dioxide to air"
+      rejection_reason: "Native biogenic-origin mass-to-air UUID, actual fuel carbon split or resolved process share, and comparable site amounts remain unverified."
+    - row_id: "onsite_combustion_methane"
+      candidate: "Methane to air"
+      rejection_reason: "Native mass-to-air methane UUID with the appropriate source origin and comparable burner or fugitive site data remain unverified."
+    - row_id: "onsite_combustion_nitrous_oxide"
+      candidate: "Nitrous oxide to air"
+      rejection_reason: "Native nitrous oxide mass-to-air UUID and comparable site data for the actual burner and controls remain unverified."
+    - row_id: "onsite_carbon_monoxide"
+      candidate: "Carbon monoxide to air"
+      rejection_reason: "Native carbon monoxide mass-to-air UUID and comparable outlet data for the material source remain unverified."
+    - row_id: "onsite_nitric_oxide"
+      candidate: "Nitric oxide to air"
+      rejection_reason: "Native nitric oxide mass-to-air UUID and compatible site-resolved NO mass remain unverified."
+    - row_id: "onsite_nitrogen_dioxide"
+      candidate: "Nitrogen dioxide to air"
+      rejection_reason: "Native nitrogen dioxide mass-to-air UUID and compatible site-resolved NO₂ mass remain unverified."
+    - row_id: "roast_acetic_acid"
+      candidate: "Acetic acid to air"
+      rejection_reason: "Native acetic acid mass-to-air UUID and comparable compound-specific post-control outlet quantities remain unverified."
+    - row_id: "process_pm10"
+      candidate: "Particulate matter with aerodynamic diameter at most 10 µm released to air"
+      rejection_reason: "Native PM10 mass-to-air UUID, matched size and fraction at the final outlet, and representative non-overlapping cohort quantities remain unverified."
+    - row_id: "cleaning_electricity"
+      candidate: "Low-voltage electricity for line cleaning"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "cleaning_water"
+      candidate: "Treated municipal supply water"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+    - row_id: "cleaning_wastewater"
+      candidate: "Cocoa-line cleaning wastewater transferred for treatment"
+      rejection_reason: "The native UUID and compatibility for this atomic exchange have not been verified."
+updated_at_utc: "2026-11-30T02:33:25.933Z"

@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.knitted-and-crocheted-apparel-manufacturing-services
 title:
-  en-US: "Knitted and crocheted apparel manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract fully fashioned knitting of merino V-neck pullovers"
+  zh-CN: "美利奴羊毛 V 领套衫全成形针织来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,74 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88223"
     title: "Knitted and crocheted apparel manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Paid knitting to panel shape, linking and onsite electric steam pressing for one declared nonprotective long-sleeve V-neck pullover style made from customer-owned 100% merino wool yarn and released for return to its continuing owner. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Confirm that the dedicated service product supports the native Number of items property and Item(s) unit group. The corresponding garment is separately recorded as a physical custody transfer."
+  unresolved_quantity_evidence:
+    - "Require matched factory and order records for fee, ownership, approved sample and size acceptance, wool issues and returns, first release, defects and rework, stage electricity, press water and disposition. No representative recipe, consumptions, yields, limits or quantity ranges apply across factories."
+    - "Actual flat-knitting oil grade, stock use and separate waste transfer, and any press water released to air require matched equipment, meter/outlet and receiver records. No external representative quantity is retained."
+  source_limitations:
+    - "The g.WILKIE and Woolmark sources document garment geometry, construction and composition. Site evidence must establish the actual contract, pressing configuration and order acceptance."
+    - "Supplier guidance and published equipment capabilities support the operating route and evidence requirements. Site records establish actual levels, source mix, consumption, pass criteria and losses."
+  unresolved_inventory_flows:
+    - row_id: customer_yarn
+      candidate: "Customer-owned 100% merino wool knitting yarn"
+      rejection_reason: "Verify the actual yarn specification and native mass chain at the site."
+    - row_id: grid_electricity
+      candidate: "Grid electricity delivered to the factory"
+      rejection_reason: "Verify the site-specific grid electricity geography, voltage and energy chain."
+    - row_id: press_makeup_water
+      candidate: "Mains water supplied as electric steam generator makeup"
+      rejection_reason: "Confirm the actual water source and volume property of its native exchange."
+    - row_id: pullover_service
+      candidate: "Contract fully fashioned knitting service for a long-sleeve merino V-neck pullover"
+      rejection_reason: "Verify a dedicated service identity and Item(s) compatibility independently from the physical garment."
+    - row_id: accepted_pullover_transfer
+      candidate: "Accepted fully fashioned merino wool V-neck pullover returned to its owner"
+      rejection_reason: "Confirm the actual garment product flow and compatible item unit for custody."
+    - row_id: unused_yarn_return
+      candidate: "Usable unused 100% merino wool knitting yarn returned to its owner"
+      rejection_reason: "Verify returned yarn identity using the actual lot and matching native material record."
+    - row_id: rejected_pullover_return
+      candidate: "Rejected fully fashioned merino wool V-neck pullover returned for owner evaluation"
+      rejection_reason: "Verify physical garment identity, custody disposition and native count support."
+    - row_id: yarn_tail_waste
+      candidate: "Discarded merino wool yarn ends from knitting or linking"
+      rejection_reason: "Confirm a matching discarded yarn identity and treatment route."
+    - row_id: defective_panel_waste
+      candidate: "Discarded defective shaped merino knit panel"
+      rejection_reason: "Confirm a waste identity matching actual rejected shaped panels and receiver."
+    - row_id: finished_reject_waste
+      candidate: "Discarded assembled merino wool V-neck pullover"
+      rejection_reason: "Confirm native waste identity for the assembled garment composition and treatment."
+    - row_id: captured_merino_lint
+      candidate: "Captured merino wool lint from panel knitting"
+      rejection_reason: "Verify a compatible captured-lint waste identity and the observed route."
+    - row_id: press_blowdown
+      candidate: "Electric steam generator blowdown wastewater"
+      rejection_reason: "Confirm the actual blowdown composition, receiver and compatible wastewater identity."
+    - row_id: "stolltex_t46_needle_bed_oil"
+      candidate: "Stolltex T46 needle-bed lubricating oil"
+      rejection_reason: "Verify the actual source or waste fate, compatible mass unit and native identity. No verified native UUID retained."
+    - row_id: "used_stolltex_t46_oil"
+      candidate: "Separately collected used Stolltex T46 needle-bed oil"
+      rejection_reason: "Verify the actual source or waste fate, compatible mass unit and native identity. No verified native UUID retained."
+    - row_id: "press_water_vapour_air"
+      candidate: "Electric pressing steam released as water vapour to air"
+      rejection_reason: "Verify the actual source or waste fate, compatible mass unit and native identity. No verified native UUID retained."

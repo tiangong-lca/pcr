@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.vegetable-and-animal-oil-and-fat-manufacturing-services
 title:
-  en-US: "Vegetable and animal oil and fat manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll mechanical pressing and coarse filtration of rapeseed oil"
+  zh-CN: "菜籽油机械压榨和粗滤代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,56 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88140"
     title: "Vegetable and animal oil and fat manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a distinct fee-based service flow with measured net accepted oil as its support basis. The retained native Mass property and kg unit group establish the measurement basis only."
+  unresolved_quantity_evidence:
+    - "Obtain matched contract and site measurements for net release and moisture, seed and cake balances, residue destination, meter loads and allocation drivers. Process references establish route context without transferable quantities or acceptance limits for this gate."
+  unresolved_inventory_flow_candidates:
+    - row_id: prepared_rapeseed_in
+      candidate: "Prepared food-grade rapeseed"
+      rejection_reason: "Verify the mass-based physical flow for the actual accepted prepared rapeseed grade."
+    - row_id: unchanged_rapeseed_return
+      candidate: "Returned unpressed rapeseed"
+      rejection_reason: "Verify unchanged return identity and compatibility with the prepared intake grade."
+    - row_id: useful_press_cake_out
+      candidate: "Rapeseed press cake for verified use"
+      rejection_reason: "Verify a mass-based product identity for the actual cake grade and supported use, distinct from solvent-extracted meal."
+    - row_id: discarded_press_cake_out
+      candidate: "Discarded rapeseed press cake"
+      rejection_reason: "Verify the actual cake waste identity and its receiving treatment interface."
+    - row_id: rapeseed_pressing_service_out
+      candidate: "Toll mechanical pressing and coarse filtration service for rapeseed oil"
+      rejection_reason: "Verify a distinct toll service flow with supported mass reference, separate from the oil goods."
+    - row_id: unrefined_rapeseed_oil_custody_out
+      candidate: "Bulk unrefined filtered rapeseed oil"
+      rejection_reason: "Verify a distinct bulk unrefined filtered oil product flow supporting measured release mass."
+    - row_id: discarded_rapeseed_oil_out
+      candidate: "Discarded rejected rapeseed oil"
+      rejection_reason: "Verify the waste flow for the segregated rejected oil at its actual treatment interface."
+    - row_id: rapeseed_filter_solids_out
+      candidate: "Oily rapeseed filtration solids"
+      rejection_reason: "Verify the waste identity for actual oily solids from coarse filtration, with observed collection and treatment scope."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify geography and supply voltage of the metered grid electricity and supported energy property."
+    - row_id: supplied_cleaning_water_in
+      candidate: "Supplied potable water for equipment cleaning"
+      rejection_reason: "Verify the actual supplied potable water and its native compatible measurement basis."
+    - row_id: external_cleaning_wastewater_out
+      candidate: "Rapeseed line cleaning wastewater sent to external treatment"
+      rejection_reason: "Verify the actual cleaning effluent waste flow and declared external treatment receiver."

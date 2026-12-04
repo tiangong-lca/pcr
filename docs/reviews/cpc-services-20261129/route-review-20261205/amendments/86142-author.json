@@ -1,0 +1,70 @@
+{
+  "code": "86142",
+  "scope": "86-02",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorTask": "/root/amend_87157",
+  "branch": "codex/pcr-222-route-86142",
+  "commit": "edbaed68921f201472d4dad1ec9613a4c345992a",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "pcrPath": "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/support-services-to-forestry-and-logging",
+  "filesSha256": {
+    "manifest.yaml": "1d95d1de1b1a97fee27d66a53ca57aeae8ea82bb4059a061fd6b736c08f5259a",
+    "pcr.en-US.md": "0cce572a9b21e17f7b8cf9bec078e428dd779a708d1358b036ac793ece23afa8",
+    "pcr.zh-CN.md": "56285afce1ac63bc2a8984bef3069b2a9755dc7dc0b08f57bcb60c71c71af790",
+    "structured.yaml": "28a247cc845f7920f7dd149e9e8ceb64e2e9149703ef9cbf5fdb793d7ce912cb"
+  },
+  "checks": {
+    "currentPcrCheck": "pass",
+    "measurement": "pass",
+    "problems": 0,
+    "warnings": 12,
+    "structuredSync": "two byte-identical official regenerations",
+    "inventoryAlignment": "17 matching English, Chinese and projected row IDs",
+    "diffCheck": "pass"
+  },
+  "artifactsSha256": {
+    "86142-author-sync.txt": "8d01a4f70da6a6df3df57cb01c4c076deb5dfada0bb5745ca250d27c281f0b02",
+    "86142-author-pcr-check.json": "8157dc07778975e2398abf34d42def54d1fd1981aad58d55a30ab11b7851ce8d",
+    "86142-author-pcr-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "addedRows": [
+    "field_biogenic_co2_air",
+    "field_ch4_air",
+    "field_n2o_air"
+  ],
+  "changes": [
+    "Preserved the authorized non-destructive fixed-area standing forest survey, client acceptance, unique plot or linked cluster N and route/retry closeout.",
+    "Made fuel supply vs actual burn, attributable unburned loss and fate, provider overlap, carbon origin and both road-class and actual non-road source applicability explicit. Added direct biogenic CO2, CH4 and N2O cards alongside matched fossil CO2. Source-fit by recorded vehicle class/model year, fuel/control/duty and measurement or independent factor. No non-road assumptions inferred from surface alone.",
+    "Verified the updated cp_field_travel and reconcile_field_fuel, calculate_field_exhaust and normalize_accepted_plot rule IDs across both authored languages and the projection."
+  ],
+  "sources": [
+    {
+      "id": "epa-field-mobile-ghg",
+      "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+      "locator": "Biofuels; §§2–4, Eqs. 1–5 and Activity Data",
+      "judgment": "Primary direct combustion, actual combusted fuel and distinct road distance/non-road fuel methods. Supports fossil/biogenic CO2 and class, vintage and fuel matched GHG methods."
+    },
+    {
+      "id": "ipcc-field-mobile-combustion",
+      "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+      "locator": "§§3.2.1.1–3.2.1.2 and 3.3.1.1–3.3.1.4, Tables 3.2.2 and 3.3.1",
+      "judgment": "Primary indexed text for road vehicle and equipment-dependent off-road CH4/N2O, explicit activity disjointness. No default factors imported. Non-EFDB host direct open failed in this browser run."
+    },
+    {
+      "id": "usfs-fia-national-field-guide-2025",
+      "url": "https://research.fs.usda.gov/sites/default/files/2026-04/v9-5_sep2025_fg_nfi_natl.pdf#page=41",
+      "locator": "v9.5 §0.0 and Fig. 0-1 at next page",
+      "judgment": "Primary page-indexed text verifies the four fixed subplots, footprint and population-domain separation of the existing route example. File link did not open directly in this browser run. Field design provides no defensible unit fuel or exhaust amount."
+    },
+    {
+      "id": "fao-forest-inventory-qa-qc",
+      "url": "https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/1661587/",
+      "locator": "Tool Details, 2023 course synopsis",
+      "judgment": "Supports field and data quality evidence with no rates or acceptance quantities imported."
+    }
+  ],
+  "unresolvedEvidence": [
+    "Native exchange UUIDs and actual design-cohort activity, applied fuel grade, burn, carbon origin, vehicle/engine vintage and controls, measured or matched factors and empirical ranges remain unresolved. Current check has 12 missing-range warnings."
+  ]
+}

@@ -1,10 +1,1265 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88412"
-  title: "Refined petroleum products manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.refined-petroleum-products-manufacturing-services"
+  classification_refs: "CPC 3.0 subclass 88412, narrower"
+  covered_products: "Paid integrated vacuum distillation and delayed coking of one customer-owned atmospheric residue feed grade from heavy sour crude."
+  excluded_products: "Petroleum goods made on own account, coal coke oven services, other separately bounded refining services and later logistics or use."
+  representative_product: "Completed toll service measured by the net incoming residue processed in the matched cohort with accepted custody transfers."
+  production_route: "Custody receipt, integrated vacuum distillation and delayed coking, attributable environmental controls and first customer acceptance."
+  market_state: "The processor invoices the conversion service. Physical co-outputs are recorded under the customer's title in its custody account."
+functional_unit:
+  what: "Complete the contracted integrated conversion of one declared grade of customer-owned atmospheric refinery residue, with customer-accepted physical output transfers."
+  how_much: "Service for 1 kg of measured net residue processed on the as-metered feed basis in a closed, accepted cohort."
+  how_well: "Confirm the contracted feed grade and each named hydrocarbon and petroleum coke acceptance specification using traceable lab and custody records."
+  how_long_or_cycle: "One matched reporting cohort from feed custody receipt to first accepted transfer of the cohort outputs, reconciled across reporting-period boundaries where needed."
+  reference_flow_link: "integrated_toll_service"
+system_boundary:
+  rules:
+    - rule_id: integrated_gate
+      applies_to: "Customer-owned feed through first accepted physical transfer"
+      rule: "Include custody receipt and in-gate storage, integrated conversion, in-gate handling and controls, and first accepted measured transfers. Include any attributable handling and pollution control even when a shared or customer-operated facility supplies it. Subdivide records for direct attribution only where meter and stream boundaries establish the split. Keep the service reference at the integrated gate."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - sweeny-signed-toll-2017
+        - jrc-ref-bref-2015
+    - rule_id: title_and_close
+      applies_to: "Matched custody and fee cohort"
+      rule: "Link the paid service, incoming customer account, measured processed mass and product-specific acceptance. Segregate processor-owned material and unrelated customers or grades. Reconcile opening and closing stock and carry unfinished material and its burden forward once. A commercial quantity deemed delivered under a contract may corroborate settlement. Physical measurements establish each released mass."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - sweeny-signed-toll-2017
+    - rule_id: water_and_control
+      applies_to: "Shared or delegated control, wastewater and waste"
+      rule: "Include in-gate control and storage burdens. Record sour water handed to a separate treatment operator and waste transport or treatment as attributable technosphere links. Record actual releases at the final included outlet and assign treatment releases through the linked treatment inventory where that provider owns the outlet. De-duplicate shared utility, flare, treatment and vendor inventories using meter and event coverage."
+      source_ids:
+        - jrc-ref-bref-2015
+    - rule_id: subsequent_chain
+      applies_to: "Beyond first accepted transfer"
+      rule: "Exclude prior crude production and atmospheric distillation, later hydrotreating and blending, product dispatch and use, and independent commercial activities. Preserve traceable physical output and feed interfaces for a downstream model without assigning those outside burdens to the stand-alone service."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - sweeny-signed-toll-2017
+        - jrc-ref-bref-2015
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned atmospheric residue of one declared grade received at the integrated vacuum and delayed coking service gate."
+  starting_condition_role: "Customer-owned material input measured in the physical ledger, with its upstream production carried separately in a linked goods study."
+  product_classification_scope: "Narrower than CPC 3.0 88412 and distinct from coal coke oven services and from refinery goods. CPC groups 333 and 335 describe goods, including applicable petroleum oils and petroleum coke."
+  recursive_input_rule: "Trace opening and closing stocks, in-gate vacuum residue, recycle, rework and recovered energy within the integrated gate. Link customer feed production once when constructing a downstream goods model, and identify exchanges already captured in utility or treatment providers."
+  upstream_dataset_requirement: "Link representative suppliers for delivered electricity, steam, fuel, water and attributable treatment. Keep customer feed production and prior transport traceable separately from the service."
+  disclosure: "Describe custody and meter positions, stock basis, included operations and control interfaces, shared facilities, allocation, treatment and receiving destinations, reporting period and unresolved gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Integrated refinery residue toll processing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "site and integrated gate"
+    - "matched cohort and reporting period"
+    - "toll order and settlement"
+    - "continuous customer title and custody points"
+    - "declared heavy sour crude-derived atmospheric residue grade"
+    - "net measured processed feed mass and as-metered basis"
+    - "measurement basis for feed water content and for density and sulphur"
+    - "named hydrocarbon and fuel-grade petroleum coke specifications and first accepted custody transfers"
+    - "opening and closing stocks and rework"
+    - "utility and treatment boundaries"
+    - "emission and residual destinations"
+    - "scope of any downstream burden allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: processed_feed_mass
+    applies_to: "integrated_toll_service, customer_atmospheric_residue"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Integrate a calibrated net feed meter at entry to the integrated gate's conversion operations. Reconcile receipts, pre-process stock movements and unprocessed returns, excluding internal recycle and duplicate meter events. Count only feed matched to the accepted cohort. Preserve actual water content on the as-metered basis without applying a dry-feed correction to the service denominator."
+  - id: product_mass_basis
+    applies_to: "Physical output, stock and transfer records"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use calibrated net custody measurements and traceable tare or paired density and volume at matching measurement conditions. Retain product moisture, temperature and density bases where applicable. Keep observed as-transferred and derived dry masses separately, and convert using matched measured water mass fractions."
+  - id: energy_water_basis
+    applies_to: "Site and shared utilities"
+    required_property_ref:
+      name: "Energy, mass or volume"
+      uuid: ""
+    required_unit: "kWh, MJ, kg or m3"
+    rule: "Keep delivered electrical energy, fuel lower heating value, net steam energy and water quantities separate. Convert kWh to MJ at 3.6 MJ/kWh if needed for reporting. Use measured steam and return conditions and mass to calculate net heat when the boundary includes condensate return."
+  - id: pollutant_mass_basis
+    applies_to: "Direct emissions and water transferred for treatment"
+    required_property_ref:
+      name: "Pollutant mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Integrate consistent flow and concentration over the same interval and declared wet or dry and reference conditions. Keep species, receiving compartment, sampling coverage and detection status explicit. Retain measured, calculated and substituted intervals separately."
+process_map:
+  - id: integrated_residue_tolling
+    name: "Integrated refinery residue toll service"
+    inclusion: "required"
+    inclusion_condition: "Verified fee, continuing title, physical feed meter and accepted outputs for one declared grade and cohort"
+    role: "foreground"
+    quantitative_reference: "integrated_toll_service"
+process_inventory:
+  - id: integrated_residue_tolling
+    label: "Integrated refinery residue toll service"
+    inputs:
+      product:
+        - row_id: customer_atmospheric_residue
+          role: "Customer-owned atmospheric petroleum residue"
+          name: "Customer-owned atmospheric petroleum residue"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Meter net incoming feed of the declared grade. Reconcile receipt, stock and conversion measurements."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sweeny-signed-toll-2017
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: imported_electricity
+          role: "Imported grid electricity"
+          name: "Imported grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute the measured grid import to the cohort. Keep electricity already covered by in-gate generation out of the imported amount."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: imported_steam
+          role: "Imported process steam"
+          name: "Imported process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record actual delivered steam energy on the metered return boundary. Reconcile any in-gate generation separately."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: imported_natural_gas
+          role: "Imported natural gas"
+          name: "Imported natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use measured net attributable natural gas supply on a matched lower heating value basis, including evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Reconcile actual combustion independently."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: imported_refinery_fuel_gas
+          role: "Imported refinery fuel gas"
+          name: "Imported refinery fuel gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use net attributable refinery fuel gas supplied across the gate on a matched lower heating value basis, including evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Trace gas generated, recovered and used onsite to the original stream."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: supplied_process_water
+          role: "Supplied industrial process water"
+          name: "Supplied industrial process water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Meter imported make-up water once. Record internally recirculated water in the utility ledger and identify direct environmental withdrawal separately if present."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: integrated_toll_service
+          role: "Integrated refinery residue toll processing service"
+          name: "Integrated refinery residue toll processing service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Represent the completed fee service by the metered net residue processed in the matched accepted cohort."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - sweeny-signed-toll-2017
+            ranges: []
+        - row_id: released_vacuum_gas_oil
+          role: "Accepted vacuum gas oil"
+          name: "Accepted vacuum gas oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use measured net mass of the named grade at separate acceptance before downstream treatment. Distinct accepted grades require separate rows."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: released_coker_naphtha
+          role: "Accepted coker naphtha"
+          name: "Accepted coker naphtha"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the separately metered net mass accepted into the customer account. Preserve the actual quality and destination."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: released_light_coker_gas_oil
+          role: "Accepted light coker gas oil"
+          name: "Accepted light coker gas oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net mass only where the light stream is accepted separately at the custody gate."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: released_heavy_coker_gas_oil
+          role: "Accepted heavy coker gas oil"
+          name: "Accepted heavy coker gas oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net mass where the heavy stream is accepted separately. A separately accepted combined grade uses its own measured exchange."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: released_fuel_grade_petroleum_coke
+          role: "Accepted fuel-grade petroleum coke"
+          name: "Accepted fuel-grade petroleum coke"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual net weighed mass at first acceptance and identify the recipient. Preserve the release-quality and moisture basis, with any dry conversion reported separately."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - sweeny-filing-2017
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: released_refinery_fuel_gas
+          role: "Accepted exported refinery fuel gas"
+          name: "Accepted exported refinery fuel gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record metered gas accepted by an identified recipient outside the gate for useful delivery, with composition and separate net energy in the ledger. Distinguish in-gate use, venting and flare."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: exported_recovered_steam
+          role: "Exported recovered steam"
+          name: "Exported recovered steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record independently metered net steam energy delivered to an evidenced useful recipient outside the gate. Account for any linked condensate return once."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: returned_unprocessed_residue
+          role: "Returned unprocessed atmospheric petroleum residue"
+          name: "Returned unprocessed atmospheric petroleum residue"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record weighed customer-owned residue returned before conversion. Attribute any cohort handling burdens and omit the returned mass from the processed denominator."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sweeny-signed-toll-2017
+                - jrc-ref-bref-2015
+            ranges: []
+      waste:
+        - row_id: sour_water_to_treatment
+          role: "Refinery sour water transferred to treatment"
+          name: "Refinery sour water transferred to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record metered flow at the separate treatment interface. Retain characterisation and treatment receipt, without duplicating direct water releases."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: oily_blowdown_sludge
+          role: "Oily blowdown sludge for treatment"
+          name: "Oily blowdown sludge for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the weighed treatment shipment and actual manifest. Trace evidenced in-gate reuse internally."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: captured_coke_fines_waste
+          role: "Captured petroleum coke fines for disposal"
+          name: "Captured petroleum coke fines for disposal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured captured fines sent to disposal. Distinguish this waste from accepted petroleum coke and airborne particles."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+      elementary:
+        - row_id: emitted_fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use monitored mass or independently verified site carbon accounting. Reconcile overlapping shared-source and gate reports."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: emitted_fossil_ch4_air
+          role: "Fossil methane to air"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use methane-specific monitoring or a matched site estimate. Separate actual combustion slip from unlit discharge or leakage and reconcile coverage. Track recovered and transferred gas and the flare inlet separately."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: emitted_combustion_nitrous_oxide_air
+          role: "Nitrous oxide from combustion to air"
+          name: "Nitrous oxide from combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible species measurement or an applicable factor only for evidenced in-gate furnace or flare combustion. Verify source type, actual gas and firing state."
+          amount:
+            expression: "Divide the measured or calculated attributable released mass by the matched cohort's net processed feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - epa-refinery-flare-ghg
+            ranges: []
+        - row_id: emitted_combustion_carbon_monoxide_air
+          role: "Carbon monoxide from combustion to air"
+          name: "Carbon monoxide from combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material CO from evidenced furnace or flare exhaust when the pollutant basis and actual outlet and duty are supported."
+          amount:
+            expression: "Divide the measured or calculated attributable released mass by the matched cohort's net processed feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - epa-ap42-industrial-flares
+            ranges: []
+        - row_id: emitted_sulfur_dioxide_air
+          role: "Sulfur dioxide to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use species-specific monitoring or an evidenced site calculation of the release after control."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: emitted_nitrogen_oxides_as_no2_air
+          role: "Nitrogen oxides as NO2 to air"
+          name: "Nitrogen oxides as NO2 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the separately measured NOx parameter on its actual NO2-equivalent basis. Reconcile any overlapping species reports."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: emitted_hydrogen_sulfide_air
+          role: "Hydrogen sulfide to air"
+          name: "Hydrogen sulfide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual released mass after attributable control. Keep captured sulfide and wastewater loads separate."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: emitted_filterable_particulate_air
+          role: "Filterable particulate matter to air"
+          name: "Filterable particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measurements at the included outlet or source-specific estimates with a documented size basis. Reconcile overlapping fractions."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+        - row_id: emitted_benzene_air
+          role: "Benzene to air"
+          name: "Benzene to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record site-evidenced benzene mass separately. Reconcile any total organic measurement to prevent overlapping constituent counts."
+          amount:
+            expression: "Measured or calculated attributable exchange quantity divided by the net processed feed mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ref-bref-2015
+            ranges: []
+allocation_rules:
+  - rule_id: assign_service_first
+    applies_to: "Whole cohort inventory"
+    rule: "Assign dedicated measured exchanges directly. Attribute shared refinery utility and control pools to the cohort using metered consumption or an evidenced causal physical driver with the pool, denominator, residual and reconciliation documented. Keep all attributable conversion burdens and physical transfers in the stand-alone service inventory."
+    source_ids:
+      - eu-pef-2021-2279
+      - jrc-ref-bref-2015
+  - rule_id: classify_each_output
+    applies_to: "Hydrocarbon streams, petroleum coke, recovered energy, rework and wastes"
+    rule: "Evidence acceptance, measured quantity, ownership, recipient and intended useful fate for each co-output. Verify customer title for the converted hydrocarbon streams and petroleum coke. Record any separately delivered and metered useful steam or gas only once. In-gate use is internal, and flaring, uncaptured releases, treatment transfers and disposal are distinct residual or emission paths. Keep all attributable attempts, including rework and rejected material, in the matched cohort ledger through acceptance, return or disposal. Record the distinct fate of rejected material and any transferred waste. Split out unrelated or untraceable cohorts and mark any residual gap. Count processed incoming mass and first accepted transfers once."
+    source_ids:
+      - sweeny-signed-toll-2017
+      - jrc-ref-bref-2015
+  - rule_id: partition_goods_view
+    applies_to: "Separate downstream goods inventory derived from the service"
+    rule: "Subdivide first and assign direct burdens to their evidenced recipient. For inseparable joint burdens, use a justified quantifiable physical relationship to the burden and functions, with factors summing to one across all evidenced co-functions. An energy basis requires an energy-use relationship and matched net heating values for the applicable fuels and net useful energy for any exported heat. A mass basis requires a comparable measured basis across the applicable material streams and a demonstrated causal relationship. A stream without the requisite functional basis may require a separate treatment of burdens or an unresolved allocation finding. Disclose and test materially influential choices. A fee, deeming clause or one named output alone supplies no physical allocation basis."
+    source_ids:
+      - eu-pef-2021-2279
+      - jrc-refinery-allocation-2017
+  - rule_id: no_duplicate_burden
+    applies_to: "Combined service and downstream goods inventories"
+    rule: "Carry the service inventory into refinery goods once. Use partitioned product results or the unpartitioned service model for the same burden pool. Document the chosen representation, provider cut and any separately assessed expansion with evidence of the displaced function. The base service inventory includes no avoided-product credit."
+    source_ids:
+      - eu-pef-2021-2279
+      - jrc-refinery-allocation-2017
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody_cohort
+      process_id: "integrated_residue_tolling"
+      flow_role: "fee, title and acceptance"
+      record_type: "order, settlement and custody ledger"
+      raw_fields: "order and customer account, fee period, receipt and transfer IDs, grades, acceptance and returns, dates and points"
+      collection_method: "reconcile signed order and settled service accounts against boundary records and measured product acceptance"
+      unit: "event and record IDs"
+      frequency: "each receipt and transfer, settlement per period"
+      temporal_coverage: "complete cohort through acceptance"
+      site_scope: "declared custody gates"
+      aggregation_rule: "deduplicate by event and link both custody and billing to the cohort"
+      quality_evidence: "signed paperwork and traceable join log"
+    - protocol_id: cp_feed_stocks
+      process_id: "integrated_residue_tolling"
+      flow_role: "measured feed mass and stock"
+      record_type: "calibrated meter and tank ledger"
+      raw_fields: "meter ID, totals, density, temperature, water and sulphur, opening and closing stock, unprocessed returns, recycle and carryover tags"
+      collection_method: "recover calibrated net feed measurements and reconcile to custody receipts and stock"
+      unit: "kg, m3, kg/m3, kg/kg"
+      frequency: "continuous meter and each stock boundary"
+      temporal_coverage: "matched reporting cohort"
+      site_scope: "feed, stock and integrated conversion interfaces"
+      aggregation_rule: "sum once by feed measurement interval and grade, excluding internal recirculation"
+      quality_evidence: "calibration, lab report and signed stock reconciliation"
+    - protocol_id: cp_output_fates
+      process_id: "integrated_residue_tolling"
+      flow_role: "accepted co-outputs, rework and residuals"
+      record_type: "release, weigh and destination records"
+      raw_fields: "unique outlet and stream, gross and tare or density and volume, quality, water basis, owner, disposition, receiver, stock and rework references"
+      collection_method: "match each transfer with net physical measurement and recipient acceptance or waste manifest"
+      unit: "kg, m3, MJ where evidenced"
+      frequency: "each transfer or integrated meter interval"
+      temporal_coverage: "matched cohort including carried stock"
+      site_scope: "first customer or treatment custody boundary"
+      aggregation_rule: "tally each stream and fate separately and reconcile in-period and carried quantities"
+      quality_evidence: "instrument check, lab certificate, acceptance and manifest"
+    - protocol_id: cp_utilities
+      process_id: "integrated_residue_tolling"
+      flow_role: "utilities and supplier boundaries"
+      record_type: "meter, source and invoice ledger"
+      raw_fields: "meter and supplier, delivered quantity and unit, period, lower heating value or steam and return state, pool and recipient, coverage"
+      collection_method: "tie dedicated and shared metering to supplier records and trace excluded uses"
+      unit: "kWh, MJ, kg, m3"
+      frequency: "meter interval and invoice period"
+      temporal_coverage: "all included activities for the cohort"
+      site_scope: "dedicated, shared and supplier interfaces"
+      aggregation_rule: "assign dedicated use and reconcile pool shares and losses"
+      quality_evidence: "meter calibration, dated invoices and attribution worksheet"
+    - protocol_id: cp_furnace_flare
+      process_id: "integrated_residue_tolling"
+      flow_role: "Furnace, flare and gas fate"
+      record_type: "Calibrated branch meters, line map, furnace and flare event logs"
+      raw_fields: "unit and outlet, load or start/stop, flame or firing state, event interval, gas grade and composition, reference conditions and heating value, supply and fate, recovery, vents, pilot and supplemental gas, purge and assist streams, controls and monitoring coverage"
+      collection_method: "Distinguish vacuum heating, delayed coking furnace, flare and other actual sources. Reconcile metering with active firing and downstream diversions. Separate pre-flare recovery, unlit discharge, active combustion and each auxiliary gas stream. Attribute shared events using evidenced source or causal activity."
+      unit: "kg, reference m3, MJ and kg per pollutant"
+      frequency: "Each matched meter interval, operating mode or event"
+      temporal_coverage: "Same cohort including attributable start, stop and upset events"
+      site_scope: "In-gate furnaces, flare and final gas outlets"
+      aggregation_rule: "Matched supply, actual burned activity and nonburn fate by stream, role and source"
+      quality_evidence: "Calibration, gas grade and calorific basis, flame and controls, source attribution and monitoring coverage"
+    - protocol_id: cp_environment
+      process_id: "integrated_residue_tolling"
+      flow_role: "releases, treatment and transfers"
+      record_type: "monitoring and event register"
+      raw_fields: "source or event ID, control, vent or outlet, species, flow, concentration, reference conditions, detection and coverage, provider match"
+      collection_method: "reconcile emission monitoring and attributable event estimates with gas, wastewater and treatment interfaces"
+      unit: "kg, m3 and concentration on declared basis"
+      frequency: "monitor interval, sample or event"
+      temporal_coverage: "matched cohort including attributable upsets"
+      site_scope: "point sources, fugitive source groups, shared controls and receiving outlets"
+      aggregation_rule: "aggregate each species and compartment without duplicate source intervals"
+      quality_evidence: "monitor QA, event basis and provider boundary audit"
+  calculation_rules:
+    - id: calc_reference_mass
+      applies_to: "integrated_toll_service"
+      rule: "Sum calibrated net incoming feed mass entering conversion exactly once for the accepted cohort. Reconcile against receipts plus opening pre-process stock less closing pre-process stock and unprocessed returns, with measured stock corrections and explicitly attributed losses. Use a positive processed total as the sole denominator."
+      inputs:
+        - cp_feed_stocks
+        - cp_custody_cohort
+      output: "verified processed feed mass in kg"
+      source_ids:
+        - sweeny-signed-toll-2017
+        - jrc-ref-bref-2015
+    - id: calc_service_intensity
+      applies_to: "all inventory rows"
+      rule: "Divide the attributable cohort exchange quantity in its native unit by the matched positive processed feed mass in kg. The service exchange per reference flow is one. Preserve measured cohort totals and factors before normalization."
+      inputs:
+        - cp_feed_stocks
+        - cp_output_fates
+        - cp_utilities
+        - cp_environment
+      output: "native exchange quantity per 1 kg reference flow"
+      source_ids:
+        - eu-pef-2021-2279
+    - id: calc_reconcile
+      applies_to: "Physical mass, carbon, sulphur and outlet paths"
+      rule: "Compare inputs plus opening stock with measured accepted outputs, accounted residuals, closing stock and attributable releases on consistent bases. Run feed-material, utility-water, carbon and sulphur ledgers as applicable. Include other material inputs and oxygen or air where a total boundary calculation requires them. Avoid using total stack mass or wet effluent as a proxy for feed-derived mass. Report separate unexplained differences and measurement uncertainty."
+      inputs:
+        - cp_feed_stocks
+        - cp_output_fates
+        - cp_utilities
+        - cp_environment
+      output: "cohort reconciliation and uncertainty by ledger"
+      source_ids:
+        - sweeny-signed-toll-2017
+        - jrc-ref-bref-2015
+    - id: calc_fuel_and_flare
+      applies_to: "Furnace and flare fuel and process gas"
+      rule: "Distinguish net imported fuel from actual combustion. Use burner or flare readings for evidenced active combustion with matched gas composition after reconciling downstream bypass, unburned purge, recovery and returns. Trace pilots, supplemental fuel, process gas and nonfuel assist separately. Verify process-gas combustion at the flare tip for the actual feed and interval as well as recording pilot state. Retain recovered gas and accepted export in their actual dispositions. Use measured species release or actual combustion activity times a factor matched to gas, equipment, mode, control and units. Natural gas furnace factors require compatible natural gas firing. Use separate flare evidence matched to design, actual gas and event, recording whether its factor applies to gas routed to active combustion or combusted gas. Apply incomplete-combustion corrections once if required by the factor basis. Account for unlit discharge, leakage and unburned residual by actual final fate."
+      inputs:
+        - cp_furnace_flare
+        - cp_utilities
+        - cp_environment
+        - calc_reconcile
+      output: "Verified actual combustion, nonburn fate and direct releases by unit and event"
+      source_ids:
+        - jrc-ref-bref-2015
+        - epa-ap42-natural-gas-combustion-supplement
+        - epa-ap42-industrial-flares
+        - epa-refinery-flare-ghg
+    - id: calc_release_mass
+      applies_to: "Direct releases and treatment characterisation"
+      rule: "Multiply matched volume and concentration using consistent conditions, or use verified mass-rate integration where available. Assign the observed species and receiving compartment. Keep transferred loads and measured releases distinct, and separate estimated intervals. Reconcile common stack or shared flare coverage by species, source, outlet and event, then add disjoint attributable mass only. For independently verified net gas discharged to air, use the matched species mass fraction to quantify unburned emissions. Preserve unresolved amounts and uncovered intervals."
+      inputs:
+        - cp_environment
+        - cp_furnace_flare
+      output: "kg of each emitted species or transferred pollutant"
+      source_ids:
+        - jrc-ref-bref-2015
+    - id: calc_joint_burdens
+      applies_to: "Shared facility pools and downstream goods view"
+      rule: "Directly assign dedicated amounts before multiplying the residual pool by supported physical shares. Test that attributed and other recipient shares close to the observed pool. For a downstream goods view, preserve the entire assigned service total and document the separate co-function partition."
+      inputs:
+        - cp_feed_stocks
+        - cp_output_fates
+        - cp_utilities
+        - cp_environment
+      output: "attributable service burdens, optional goods partitions and sensitivity"
+      source_ids:
+        - eu-pef-2021-2279
+        - jrc-refinery-allocation-2017
+  data_quality_requirements:
+    - id: dq_service_cohort
+      applies_to: "Population and reference"
+      requirement: "Retain observations for the complete grade-specific cohort, including attributable routine, start-up, shutdown and interruption burdens. Explain any coverage exclusions and bound their effect."
+      evidence: "custody join, instrument coverage, and event register"
+    - id: dq_physical_balance
+      applies_to: "Measurements and stocks"
+      requirement: "Establish tolerances from calibrated uncertainty and record resolution. Investigate unexplained differences and report measured, estimated, missing and below-detection data separately. Never force closure with a contractual deemed quantity."
+      evidence: "signed physical balance, calibration and lab reports"
+    - id: dq_boundary_overlap
+      applies_to: "Utilities, flaring and treatment"
+      requirement: "Audit each provider's exchange, coverage period and physical cutoff against direct inventory before aggregation. Reconcile shared pools to attributable and other customer loads."
+      evidence: "source register, vendor scope statements and overlap check"
+    - id: dq_native_identity
+      applies_to: "Native data release"
+      requirement: "Verify the dedicated service identity and every separately linked native flow's direction, property, unit and compartment as applicable. Preserve gaps pending direct confirmation."
+      evidence: "native identity read and conflict log"
+validation_rules:
+  - rule_id: val_service_scope
+    applies_to: "Eligibility and qualifying cohort"
+    rule: "Reject scope if the fee, customer title, declared grade, integrated conversion gate or actual first accepted transfers cannot be verified. Declared capacity, commercial deemed product mass, fee thresholds and stock balances alone are insufficient."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - sweeny-signed-toll-2017
+  - rule_id: val_reference
+    applies_to: "Quantitative inventory"
+    rule: "Verify the single product output reference and its unit and confirm that every exchange uses the same accepted cohort's measured net processed feed denominator. Flag duplicate custody events, internal recycle in the denominator and missing release or stock links."
+    source_ids:
+      - sweeny-signed-toll-2017
+      - eu-pef-2021-2279
+  - rule_id: val_reconciliation
+    applies_to: "Cohort accounting and environmental coverage"
+    rule: "Check stream-specific physical records, balance uncertainty, proper treatment of unprocessed returns and rejected streams, source monitoring, treatment fates and vendor boundaries. Block use as a complete transferable dataset when material unresolved differences, missing intervals or duplicate burdens remain."
+    source_ids:
+      - jrc-ref-bref-2015
+      - eu-pef-2021-2279
+  - rule_id: val_output_allocation
+    applies_to: "Co-output disposition and partitioned goods view"
+    rule: "Confirm recipient and accepted useful fate for every co-function. Check that direct assignment, shared-pool closure and any optional goods partition preserve the burden total. Require a documented sensitivity where the physical allocation choice materially affects results."
+    source_ids:
+      - jrc-ref-bref-2015
+      - eu-pef-2021-2279
+      - jrc-refinery-allocation-2017
+  - rule_id: val_data_gaps
+    applies_to: "Dataset claims and native release"
+    rule: "Record checked requirements, gaps, skipped checks, affected streams and intended use. Missing data or native identities remain explicit and limit use. A semantic or structural check does not qualify a site dataset or imply scientific approval."
+    source_ids:
+      - jrc-ref-bref-2015
+      - eu-pef-2021-2279
+published_dataset_profile:
+  dataset_role: "Foreground gate-to-gate service dataset with one quantitative reference. After separate dataset review, it may serve as a secondary dataset for the matched service."
+  downstream_use: "Link customer feed and later goods processes separately. Preserve goods transfer quantities, the site utility and treatment cutoff, and the interpretation of any product-specific partition."
+  allowed_use: "Retrospective environmental studies of the stated fee service for a comparable feed grade, gate, output acceptance and site context with verified cohort evidence."
+  excluded_use: "Merchant petroleum product footprints, standalone coking or distillation, coal coke services, other feed slates, refinery-wide averages, emissions compliance and operating guidance."
+  required_metadata: "All Section 3 qualifiers, actual site and time coverage, source and native identity status, control and supplier cutoffs, distinct product and residual destinations and the allocation view."
+  required_quality_disclosure: "Measurement coverage and uncertainty, balance residuals and dispositions, provider overlap, separate substituted or missing observations, native identity gaps and sensitivity of allocation."
+  update_trigger: "Change in customer title or gate, declared feed grade, accepted product or recipient, utility and treatment providers, monitoring coverage, inventory partition or reporting-period representativeness."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), printed pp. 473 and 478, groups 333–335"
+    used_for: "Scope of Division 88 and subclass 88412 and distinct goods treatment for petroleum oils and petroleum coke."
+  - id: "sweeny-signed-toll-2017"
+    type: "literature"
+    reference: "[Merey Sweeny and Phillips 66 Company, SEC Exhibit 10.3](https://www.sec.gov/Archives/edgar/data/1572910/000110465917061401/a17-23040_1ex10d3.htm), agreement effective 1 October 2017, recital and §§3.2, 3.4, 3.6, 6.1–6.3"
+    used_for: "Signed integrated service, physical custody and retention of title, distinction between deemed quantities and physical reconciliation, and fees."
+  - id: "sweeny-filing-2017"
+    type: "literature"
+    reference: "[Phillips 66 Partners, October 2017 Form 8-K](https://www.sec.gov/Archives/edgar/data/1572910/000110465917061401/a17-23040_18k.htm), Item 1.01"
+    used_for: "Reports the existing arrangement charging fees to process residue from heavy sour crude to liquid products and fuel-grade petroleum coke."
+  - id: "psxp-10k-2019"
+    type: "literature"
+    reference: "[Phillips 66 Partners 2019 Form 10-K](https://www.sec.gov/Archives/edgar/data/1572910/000157291020000007/mlp-2019123110xk.htm), 2018 vs. 2017 and Note 4"
+    used_for: "Historical processing revenue and connection to the tolling agreement."
+  - id: "conocophillips-10k-2002"
+    type: "literature"
+    reference: "[ConocoPhillips 2002 Form 10-K](https://www.sec.gov/Archives/edgar/data/1163165/000095012903001563/h03367e10vk.txt), Sweeny refinery, investments and Note 25"
+    used_for: "Earlier operations and affiliate processing fees."
+  - id: "jrc-ref-bref-2015"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Refining of Mineral Oil and Gas BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf#page=357), §§2.7, 3.7, 3.19, 3.23–3.24 and 4.7"
+    used_for: "Environmental inventory interfaces and fate of energy, air releases, wastewater and solids."
+  - id: "epa-ap42-natural-gas-combustion-supplement"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), Tables 1.4-1 and 1.4-2"
+    used_for: "Conditional CO and N₂O evidence only for matching equipment, modes and natural gas."
+  - id: "epa-ap42-industrial-flares"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §13.5 Industrial Flares](https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf), §§13.5.1–13.5.3"
+    used_for: "Flare configuration, actual combustion conditions and incomplete combustion products. Use only applicable flare evidence."
+  - id: "epa-refinery-flare-ghg"
+    type: "official_guidance"
+    reference: "[US 40 CFR §98.253(b), refinery flare greenhouse gas quantification](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/pdf/CFR-2025-title40-vol23-sec98-253.pdf#page=1)"
+    used_for: "Distinguishes flared gas volume, heating value or composition and species accounting. Verify actual event and factor applicability."
+  - id: "eu-pef-2021-2279"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng), Annex I §4.5"
+    used_for: "Multifunctionality hierarchy, physical allocation and model disclosures."
+  - id: "jrc-refinery-allocation-2017"
+    type: "literature"
+    reference: "[Moretti et al., refinery allocation analysis, JRC105041](https://publications.jrc.ec.europa.eu/repository/handle/JRC105041)"
+    used_for: "Evidence that refinery product allocation depends on the refined product, physical relationships and modelling choices."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b72f9016f8a55c1c70f34de5372b366f927616b0bd2313fcee93dede788b5601"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7149"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7149
+          line: 60
+          column: 1
+        end:
+          offset: 10641
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned atmospheric residue of one declared grade received at the integrated vacuum and delayed coking service gate. |\n| starting_condition_role | Customer-owned material input measured in the physical ledger, with its upstream production carried separately in a linked goods study. |\n| product_classification_scope | Narrower than CPC 3.0 88412 and distinct from coal coke oven services and from refinery goods. CPC groups 333 and 335 describe goods, including applicable petroleum oils and petroleum coke. |\n| recursive_input_rule | Trace opening and closing stocks, in-gate vacuum residue, recycle, rework and recovered energy within the integrated gate. Link customer feed production once when constructing a downstream goods model, and identify exchanges already captured in utility or treatment providers. |\n| upstream_dataset_requirement | Link representative suppliers for delivered electricity, steam, fuel, water and attributable treatment. Keep customer feed production and prior transport traceable separately from the service. |\n| disclosure | Describe custody and meter positions, stock basis, included operations and control interfaces, shared facilities, allocation, treatment and receiving destinations, reporting period and unresolved gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| integrated_gate | Customer-owned feed through first accepted physical transfer | Include custody receipt and in-gate storage, integrated conversion, in-gate handling and controls, and first accepted measured transfers. Include any attributable handling and pollution control even when a shared or customer-operated facility supplies it. Subdivide records for direct attribution only where meter and stream boundaries establish the split. Keep the service reference at the integrated gate. | unsd-cpc3-notes-2025, sweeny-signed-toll-2017, jrc-ref-bref-2015 |\n| title_and_close | Matched custody and fee cohort | Link the paid service, incoming customer account, measured processed mass and product-specific acceptance. Segregate processor-owned material and unrelated customers or grades. Reconcile opening and closing stock and carry unfinished material and its burden forward once. A commercial quantity deemed delivered under a contract may corroborate settlement. Physical measurements establish each released mass. | unsd-cpc3-notes-2025, sweeny-signed-toll-2017 |\n| water_and_control | Shared or delegated control, wastewater and waste | Include in-gate control and storage burdens. Record sour water handed to a separate treatment operator and waste transport or treatment as attributable technosphere links. Record actual releases at the final included outlet and assign treatment releases through the linked treatment inventory where that provider owns the outlet. De-duplicate shared utility, flare, treatment and vendor inventories using meter and event coverage. | jrc-ref-bref-2015 |\n| subsequent_chain | Beyond first accepted transfer | Exclude prior crude production and atmospheric distillation, later hydrotreating and blending, product dispatch and use, and independent commercial activities. Preserve traceable physical output and feed interfaces for a downstream model without assigning those outside burdens to the stand-alone service. | unsd-cpc3-notes-2025, sweeny-signed-toll-2017, jrc-ref-bref-2015 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 106
+          text: "# Toll processing of customer-owned refinery residue by integrated vacuum distillation and delayed coking"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7149
+              line: 60
+              column: 1
+            end:
+              offset: 7170
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30829"
+      family: "allocation"
+      span:
+        start:
+          offset: 30829
+          line: 482
+          column: 1
+        end:
+          offset: 33668
+          line: 491
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| assign_service_first | Whole cohort inventory | Assign dedicated measured exchanges directly. Attribute shared refinery utility and control pools to the cohort using metered consumption or an evidenced causal physical driver with the pool, denominator, residual and reconciliation documented. Keep all attributable conversion burdens and physical transfers in the stand-alone service inventory. | eu-pef-2021-2279, jrc-ref-bref-2015 |\n| classify_each_output | Hydrocarbon streams, petroleum coke, recovered energy, rework and wastes | Evidence acceptance, measured quantity, ownership, recipient and intended useful fate for each co-output. Verify customer title for the converted hydrocarbon streams and petroleum coke. Record any separately delivered and metered useful steam or gas only once. In-gate use is internal, and flaring, uncaptured releases, treatment transfers and disposal are distinct residual or emission paths. Keep all attributable attempts, including rework and rejected material, in the matched cohort ledger through acceptance, return or disposal. Record the distinct fate of rejected material and any transferred waste. Split out unrelated or untraceable cohorts and mark any residual gap. Count processed incoming mass and first accepted transfers once. | sweeny-signed-toll-2017, jrc-ref-bref-2015 |\n| partition_goods_view | Separate downstream goods inventory derived from the service | Subdivide first and assign direct burdens to their evidenced recipient. For inseparable joint burdens, use a justified quantifiable physical relationship to the burden and functions, with factors summing to one across all evidenced co-functions. An energy basis requires an energy-use relationship and matched net heating values for the applicable fuels and net useful energy for any exported heat. A mass basis requires a comparable measured basis across the applicable material streams and a demonstrated causal relationship. A stream without the requisite functional basis may require a separate treatment of burdens or an unresolved allocation finding. Disclose and test materially influential choices. A fee, deeming clause or one named output alone supplies no physical allocation basis. | eu-pef-2021-2279, jrc-refinery-allocation-2017 |\n| no_duplicate_burden | Combined service and downstream goods inventories | Carry the service inventory into refinery goods once. Use partitioned product results or the unpartitioned service model for the same burden pool. Document the chosen representation, provider cut and any separately assessed expansion with evidence of the displaced function. The base service inventory includes no avoided-product credit. | eu-pef-2021-2279, jrc-refinery-allocation-2017 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 106
+          text: "# Toll processing of customer-owned refinery residue by integrated vacuum distillation and delayed coking"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30829
+              line: 482
+              column: 1
+            end:
+              offset: 30869
+              line: 482
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44071"
+      family: "validation"
+      span:
+        start:
+          offset: 44071
+          line: 524
+          column: 1
+        end:
+          offset: 46056
+          line: 534
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| val_service_scope | Eligibility and qualifying cohort | Reject scope if the fee, customer title, declared grade, integrated conversion gate or actual first accepted transfers cannot be verified. Declared capacity, commercial deemed product mass, fee thresholds and stock balances alone are insufficient. | unsd-cpc3-notes-2025, sweeny-signed-toll-2017 |\n| val_reference | Quantitative inventory | Verify the single product output reference and its unit and confirm that every exchange uses the same accepted cohort's measured net processed feed denominator. Flag duplicate custody events, internal recycle in the denominator and missing release or stock links. | sweeny-signed-toll-2017, eu-pef-2021-2279 |\n| val_reconciliation | Cohort accounting and environmental coverage | Check stream-specific physical records, balance uncertainty, proper treatment of unprocessed returns and rejected streams, source monitoring, treatment fates and vendor boundaries. Block use as a complete transferable dataset when material unresolved differences, missing intervals or duplicate burdens remain. | jrc-ref-bref-2015, eu-pef-2021-2279 |\n| val_output_allocation | Co-output disposition and partitioned goods view | Confirm recipient and accepted useful fate for every co-function. Check that direct assignment, shared-pool closure and any optional goods partition preserve the burden total. Require a documented sensitivity where the physical allocation choice materially affects results. | jrc-ref-bref-2015, eu-pef-2021-2279, jrc-refinery-allocation-2017 |\n| val_data_gaps | Dataset claims and native release | Record checked requirements, gaps, skipped checks, affected streams and intended use. Missing data or native identities remain explicit and limit use. A semantic or structural check does not qualify a site dataset or imply scientific approval. | jrc-ref-bref-2015, eu-pef-2021-2279 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 325
+              line: 8
+              column: 106
+          text: "# Toll processing of customer-owned refinery residue by integrated vacuum distillation and delayed coking"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44071
+              line: 524
+              column: 1
+            end:
+              offset: 44093
+              line: 524
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "integrated_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7149"
+      source_span:
+        start:
+          offset: 8613
+          line: 75
+          column: 1
+        end:
+          offset: 9172
+          line: 75
+          column: 560
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "title_and_close"
+      identity_kind: "explicit"
+      unit_id: "normative_7149"
+      source_span:
+        start:
+          offset: 9173
+          line: 76
+          column: 1
+        end:
+          offset: 9683
+          line: 76
+          column: 511
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "water_and_control"
+      identity_kind: "explicit"
+      unit_id: "normative_7149"
+      source_span:
+        start:
+          offset: 9684
+          line: 77
+          column: 1
+        end:
+          offset: 10210
+          line: 77
+          column: 527
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "subsequent_chain"
+      identity_kind: "explicit"
+      unit_id: "normative_7149"
+      source_span:
+        start:
+          offset: 10211
+          line: 78
+          column: 1
+        end:
+          offset: 10639
+          line: 78
+          column: 429
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_service_first"
+      identity_kind: "explicit"
+      unit_id: "normative_30829"
+      source_span:
+        start:
+          offset: 30942
+          line: 486
+          column: 1
+        end:
+          offset: 31378
+          line: 486
+          column: 437
+    - pointer: "/allocation_rules/1"
+      rule_id: "classify_each_output"
+      identity_kind: "explicit"
+      unit_id: "normative_30829"
+      source_span:
+        start:
+          offset: 31379
+          line: 487
+          column: 1
+        end:
+          offset: 32268
+          line: 487
+          column: 890
+    - pointer: "/allocation_rules/2"
+      rule_id: "partition_goods_view"
+      identity_kind: "explicit"
+      unit_id: "normative_30829"
+      source_span:
+        start:
+          offset: 32269
+          line: 488
+          column: 1
+        end:
+          offset: 33201
+          line: 488
+          column: 933
+    - pointer: "/allocation_rules/3"
+      rule_id: "no_duplicate_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_30829"
+      source_span:
+        start:
+          offset: 33202
+          line: 489
+          column: 1
+        end:
+          offset: 33666
+          line: 489
+          column: 465
+    - pointer: "/validation_rules/0"
+      rule_id: "val_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_44071"
+      source_span:
+        start:
+          offset: 44166
+          line: 528
+          column: 1
+        end:
+          offset: 44521
+          line: 528
+          column: 356
+    - pointer: "/validation_rules/1"
+      rule_id: "val_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_44071"
+      source_span:
+        start:
+          offset: 44522
+          line: 529
+          column: 1
+        end:
+          offset: 44874
+          line: 529
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "val_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_44071"
+      source_span:
+        start:
+          offset: 44875
+          line: 530
+          column: 1
+        end:
+          offset: 45295
+          line: 530
+          column: 421
+    - pointer: "/validation_rules/3"
+      rule_id: "val_output_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_44071"
+      source_span:
+        start:
+          offset: 45296
+          line: 531
+          column: 1
+        end:
+          offset: 45716
+          line: 531
+          column: 421
+    - pointer: "/validation_rules/4"
+      rule_id: "val_data_gaps"
+      identity_kind: "explicit"
+      unit_id: "normative_44071"
+      source_span:
+        start:
+          offset: 45717
+          line: 532
+          column: 1
+        end:
+          offset: 46054
+          line: 532
+          column: 338
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7149"
+      source_span:
+        start:
+          offset: 7149
+          line: 60
+          column: 1
+        end:
+          offset: 7170
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7149"
+      source_span:
+        start:
+          offset: 7198
+          line: 64
+          column: 1
+        end:
+          offset: 8540
+          line: 71
+          column: 219
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30829"
+      source_span:
+        start:
+          offset: 30829
+          line: 482
+          column: 1
+        end:
+          offset: 30869
+          line: 482
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44071"
+      source_span:
+        start:
+          offset: 44071
+          line: 524
+          column: 1
+        end:
+          offset: 44093
+          line: 524
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b72f9016f8a55c1c70f34de5372b366f927616b0bd2313fcee93dede788b5601"
+  generated_content_sha256: "sha256:e9298893b0429301a591af8a4868907f55b5bd13a05fb6238e91dc18d9a80faa"

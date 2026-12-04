@@ -1,0 +1,75 @@
+{
+  "code": "88511",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "bba2773e3c008fc7ac9f1a09e5156c21d3a2866a",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services",
+  "sha256": {
+    "manifest.yaml": "48aae9b2b182f4e9a5699316e54560499c077f604233240d86a63e2a5cfc22b3",
+    "pcr.en-US.md": "12b6e96e6beb5eac637bef567f03fe4fd5e6f095f5c5b13cb78d33f18e267ee3",
+    "pcr.zh-CN.md": "9747a9ef02de9d5e17b32eebb80e953019c0bd5dd0706add57a9fee631417650",
+    "structured.yaml": "6ef4512e7708636971a829a1da30bb126498cffc4fb9863b757a11d456f23878"
+  },
+  "changes": [
+    "Matched and corrected fuel and fossil CO2 rules to use actual fired workshop equipment, verified fuel and carbon origin, reconciled operating states and exclusive fuel-supply or gas-use combustion coverage. Added conditional CH4, N2O, NOx as NO2, CO and SO2.",
+    "Added a distinct, actual external air outlet for filterable retread buffing particulate and retained bin and collector material on its separate custody/waste fate.",
+    "Added observed retired envelope waste where actual management and receiving evidence close the physical stream, allocated the recorded retirement mass over actual verified service cycles, and kept reusable stock separate."
+  ],
+  "sources": [
+    {
+      "id": "us-epa-ap42-1-4-gas",
+      "locator": "US EPA, AP-42 §1.4 Natural Gas Combustion, §1.4.2 and Tables 1.4-1 and 1.4-2",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "judgment": "Natural gas boiler and furnace emissions, species and mass reporting bases, and the importance of applicable equipment and controls."
+    },
+    {
+      "id": "us-epa-retread-buffing",
+      "locator": "US EPA, AP-42 §4.12 emission factor documentation, §3.4.3",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RGEV.TXT",
+      "judgment": "Primary retread buffing source test describes solid rubber particles and the collection device and outlet. Use actual site data for quantities."
+    },
+    {
+      "id": "us-epa-method-5",
+      "locator": "US EPA, Method 5, §§ 1 and 2",
+      "url": "https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf",
+      "judgment": "Example of a stationary-source filterable particulate method where demonstrated applicable to the actual outlet and level."
+    },
+    {
+      "id": "bandag-process",
+      "url": "https://www.bandag.eu/en/why-retread/the-bandag-retreading-process",
+      "locator": "Steps 3 to 7, especially Step 6: Curing.",
+      "judgment": "First-party cold retread operations, buffing, enveloped cure and acceptance. Site tagged cycle and disposition records establish whether any envelope actually becomes waste."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 44,
+      "performed": 87,
+      "skipped": 0
+    },
+    "warningCount": 13,
+    "warnings": [
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Grid electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Natural gas\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Customer-owned finished retreaded pneumatic tyre\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Rejected used pneumatic casing returned to its owner\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Discarded rejected pneumatic tyre casing\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Captured waste tyre buffing rubber\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Waste pre-cured rubber tread offcuts\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Retired rubber curing envelope waste\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Carbon dioxide, fossil, to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Methane, fossil, to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Nitrous oxide to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Sulfur dioxide to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/tyre-manufacturing-services/pcr.en-US.md: process cold_retread flow \"Filterable particulate matter from retread buffing to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "No source establishes an eligible shop's exact fuel and gas equipment, metered firing, burn state, particulate or capture amount, cement solvent species, or envelope retirement net mass. No factor or transferable range was assumed. Require actual site data and compatible primary factor or measurement.",
+    "Native mass identities and receiving air compartments require direct verification. Native lookup is blocked by SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

@@ -1,10 +1,868 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88217"
-  title: "Cordage, rope, twine and netting manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.cordage-rope-twine-and-netting-manufacturing-services"
+  classification_refs: "CPC 3.0 88217, restricted to the fee-based customer-owned twine route in section 1 (unsd-cpc3-twine-services-2025)"
+  covered_products: "Toll doubling and twisting of prepared untreated customer-owned jute yarn into one declared non-loadbearing packaging twine grade"
+  excluded_products: "Yarn spinning, separate finishing or packaging of goods, technical rope and netting, own-account twine and downstream transport, use and end of life"
+  representative_product: "Completed conversion service for which conforming untreated jute packaging twine is accepted and released on reels"
+  production_route: "Matched intake and issue, doubling, twisting, winding, acceptance, same-order correction where needed, and plant handoff"
+  market_state: "Fee-based conversion completed at the documented release and custody handoff of the customer's conforming twine"
+functional_unit:
+  what: "Completed toll twisting service for untreated non-loadbearing jute packaging twine of the declared grade"
+  how_much: "Service delivered for 1 kg of accepted net twine at the recorded release moisture condition, with reel and protective material removed from the measured mass"
+  how_well: "Meets the contract specification and recorded acceptance criteria for jute composition and untreated state, ply and twist direction, linear density at specified test conditioning, agreed reel presentation and visible defects"
+  how_long_or_cycle: "One matched cohort from customer yarn intake to final plant acceptance and custody handoff, including attributable setup, failures and same-order correction"
+  reference_flow_link: "completed_jute_twisting_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_fee_and_title
+      applies_to: "Contract, intake and release"
+      rule: "Require a fee-based conversion agreement and evidence that the yarn and converted twine remain customer property. Open at accepted prepared yarn receipt and close at documented release and physical handoff. Keep the service transaction, upstream yarn manufacture and any independently sold goods or packaging service separate."
+      source_ids:
+        - unsd-cpc3-twine-services-2025
+        - unsd-cpc3-twine-goods
+        - unsd-cpc3-packaging-services
+    - rule_id: boundary_fixed_line
+      applies_to: "Site operations"
+      rule: "Include attributable intake, staging and internal handling, creel setup and yarn feeding, doubling, twisting, winding, inspecting, same-order correction, residual segregation and release. Include attributable electric winding, twisting, handling, extraction and housekeeping duties where present. The route covers dry mechanical conversion and excludes dyeing, coating and other wet finishing."
+      source_ids:
+        - ustc-jute-cordage-1970
+        - eu-pef-method-2021
+    - rule_id: boundary_physical_custody
+      applies_to: "Material transfers"
+      rule: "Reconcile customer yarn and returned twine by lots while keeping material supply and downstream product burdens in the customer model. Retain separate custody records for unused yarn, customer-retained rejects and customer-owned inbound carriers. Specify actual operator-supplied reel material and recorded destinations for residuals."
+      source_ids:
+        - unsd-cpc3-twine-services-2025
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "Prepared untreated customer-owned jute yarn identified and weighed net on acceptance at the operator's plant"
+  starting_condition_role: "Physical customer material received into custody after yarn manufacture"
+  product_classification_scope: "Fee-based doubling and twisting into the declared twine grade through accepted plant handoff"
+  recursive_input_rule: "Track rewinding, internal returns and work in process by originating order. Cancel internal transfers within the closed cohort and retain their additional resource use."
+  upstream_dataset_requirement: "Attribute the operator's electricity and supplied paperboard cores and the treatment for operator-responsible residuals. In the customer model, connect yarn supply once and match the accepted service addition to the physical twine return."
+  disclosure: "Report order and title records, site and meter boundary, matched time and stock cuts, acceptance and custody, moisture and tare basis, residual destinations and material gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll twisting service for untreated jute packaging twine"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "fee and continuous customer ownership"
+    - "site and fixed line"
+    - "order and lot identifiers and dates of production and handoff"
+    - "yarn composition and specification"
+    - "untreated condition"
+    - "twine grade and ply and twist direction"
+    - "linear-density target with tolerance and conditioning and observed result"
+    - "net release mass with tare method and recorded release moisture basis and result"
+    - "release acceptance and handoff point"
+    - "residual ownership and responsibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: weigh_accepted_net_twine
+    applies_to: "Service quantity and accepted custody"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use a calibrated scale. Subtract actual or traceably verified lot tare for the reel core and any protective material included in gross weighing. Aggregate uniquely accepted and released reels. Record release moisture, basis, sample time and conditions. Retain the accepted net mass at that moisture as the service basis."
+  - id: record_linear_density
+    applies_to: "Grade and acceptance sample"
+    required_property_ref:
+      name: "Linear density"
+      uuid: ""
+    required_unit: "tex"
+    rule: "Under the documented conditioning and length-measurement method, calculate tex as 1000 times sample mass in grams divided by measured sample length in metres. Record specimen and lot, mass, length and method, including tension control where relevant, plus the contractual tolerance and observed result. Keep any declared reel length and its measurement evidence separate. Use neither nominal density nor length to infer accepted net mass (bis-jute-twine-is1912-2023)."
+  - id: align_moisture_for_balance
+    applies_to: "Reconciliation of jute streams"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Match representative moisture samples to material, lot and weighing time. For wet-basis water mass fraction w, dry mass is net as-weighed mass multiplied by (1 - w). For measured dry-basis moisture regain r as a fraction, use w = r / (1 + r). Preserve original readings and basis. Use dry mass for the jute reconciliation only (bis-jute-twine-is1912-2023)."
+  - id: read_line_electricity
+    applies_to: "Fixed line and attributable shared electric duties"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Keep original interval kWh and meter hierarchy. Convert only where required using 1 kWh = 3.6 MJ. Count the attributed electricity once, including modeled setup, production, equipment idle, inspection, rework, housekeeping and extraction when attributable (eu-pef-method-2021)."
+process_map:
+  - id: yarn_intake
+    name: "Prepared yarn intake and custody"
+    inclusion: "required"
+    inclusion_condition: "All covered orders"
+    role: "Verify title and grade, reconcile issues and unused returns"
+    quantitative_reference: "1 kg reference flow"
+  - id: twisting_line
+    name: "Fixed-line doubling, twisting and winding"
+    inclusion: "required"
+    inclusion_condition: "All covered orders"
+    role: "Attribute conversion electricity and reel core issue, trace internal rework"
+    quantitative_reference: "1 kg reference flow"
+  - id: reel_release
+    name: "Acceptance, handoff and residuals"
+    inclusion: "required"
+    inclusion_condition: "All covered orders"
+    role: "Weigh and release conforming reels, track custody and segregated residuals"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: yarn_intake
+    label: "Prepared yarn intake and custody"
+    inputs:
+      product:
+        - row_id: customer_jute_yarn_in
+          role: "Prepared untreated jute yarn"
+          name: "Prepared untreated jute yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Capture net as-weighed mass of customer-owned yarn entering custody, the lot and carrier tare, treatment status and receipt moisture. Record actual yarn issue and return separately from stock movements."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ustc-jute-cordage-1970
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_jute_yarn_return
+          role: "Unused untreated jute yarn"
+          name: "Unused untreated jute yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record unused input yarn physically returned to its owner. Match the return lot and weigh net of its carrier. Keep unused yarn still held on site in closing stock."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-twine-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: twisting_line
+    label: "Fixed-line doubling, twisting and winding"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use interval meter records and evidenced shares of residual common electric duties. Include the attributable load of covered motors, winders, handling and ancillary equipment."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: paperboard_reel_core_in
+          role: "Paperboard reel core"
+          name: "Paperboard reel core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure the mass issued for the covered runs, adjusted for unused returns and stock. Retain the supplier specification, individual or lot tare and the fate of issued cores, including cores embodied in released reels or discarded."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: reel_release
+    label: "Acceptance, handoff and residuals"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_jute_twisting_service
+          role: "Toll twisting service for untreated jute packaging twine"
+          name: "Toll twisting service for untreated jute packaging twine"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the completed service on distinct, conforming reels released into customer custody. Determine the service basis from accepted net twine mass."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-twine-services-2025
+            ranges: []
+        - row_id: accepted_twine_custody_transfer
+          role: "Accepted untreated jute packaging twine"
+          name: "Accepted untreated jute packaging twine"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical customer property on the same accepted reels by net twine mass and lot. Keep core mass in the separately reconciled core ledger. Use this transfer for custody reconciliation."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-twine-services-2025
+            ranges: []
+        - row_id: held_title_off_spec_twine_return
+          role: "Customer-retained off-specification untreated jute twine"
+          name: "Customer-retained off-specification untreated jute twine"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the customer takes back nonconforming twine as retained material. Record net mass, acceptance failure, title and signed disposition. Keep it outside the accepted service amount. Apply the waste route if the holder discards the material."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-twine-services-2025
+            ranges: []
+      waste:
+        - row_id: discarded_jute_twine_reject
+          role: "Discarded untreated jute twine reject"
+          name: "Discarded untreated jute twine reject"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected twine designated for waste transfer by net mass, reason and actual receiver or onsite treatment. Segregate from reusable material and from paperboard cores. A waste consignment returned to the customer remains a waste transfer."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: discarded_jute_end_trimmings
+          role: "Discarded untreated jute yarn end trimmings"
+          name: "Discarded untreated jute yarn end trimmings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded thread-up ends and trimming collected from the same cohort. Keep separate from rejected finished twine and captured dust, and document the destination."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: captured_jute_fibre_dust
+          role: "Captured jute fibre dust"
+          name: "Captured jute fibre dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where collection occurs, record separately weighed jute fibre dust recovered in the line's collection system and sent to the documented waste destination. Record any mixed dust separately according to measured composition and actual fate."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: discarded_paperboard_reel_core
+          role: "Discarded paperboard reel core"
+          name: "Discarded paperboard reel core"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record damaged or spent paperboard cores leaving as waste, excluding twine and separately segregated material. Match the issue, reuse and waste records."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_then_residual
+    applies_to: "Fixed line and shared utilities"
+    rule: "Assign direct line measurements to the observed order or distinct grade run. Subtract covered child-meter kWh from parent totals before assigning relevant common residual loads. Use validated time by duty weighted by measured load when only shared electricity remains, with drivers covering all served lines or orders. Reject overlapping meters and unsupported shares."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: rework_and_failed_output
+    applies_to: "Failed, held and reworked reels"
+    rule: "Assign attributable setup, failures, unwinding, rewinding, retesting and cleanup to the originating cohort. Cancel internal returns without erasing their resource use. Count a successfully reworked reel only at first accepted release; never use held or rejected output to dilute the denominator. Close unmatched work using reconciled opening and closing stocks or leave the cohort incomplete."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: residual_responsibility
+    applies_to: "Returned customer material and waste"
+    rule: "The service and accepted twine custody transfer are different records for one physical delivery. Assign no co-product share to the custody transfer. A returned reject, trim or dust has no automatic credit. Use the documented classification, title, actual receiving party and treatment. If a segregated stream is demonstrably sold as a distinct co-product, assess and document multifunctionality separately before applying this model."
+    source_ids:
+      - unsd-cpc3-twine-services-2025
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: ledger_intake_release
+      process_id: "reel_release"
+      flow_role: "Receipt, grade qualification and accepted physical handoff"
+      record_type: "Contract, work order, weighing, inspection and handoff records"
+      raw_fields: "Contract and order, yarn and reel IDs, line, gross scale reading and matched tare of core or carrier and any protective material, sampling and actual moisture basis, release status and recipient, ply and twist direction, sample mass and length, conditioning, tolerance and inspection result"
+      collection_method: "Tie the receipt to the work order and the release to its unique reel. Use calibrated weighing and traceable tare for each represented lot. Record the grade and moisture evidence and identify any sample removed before final weighing."
+      unit: "kg; g; m; tex; moisture fraction"
+      frequency: "Each receipt, sample, inspection and release"
+      temporal_coverage: "Matched order from accepted yarn receipt to accepted reel release and physical handoff"
+      site_scope: "Plant receiving area, fixed line, inspection station and handoff point"
+      aggregation_rule: "Correct duplicate or reversed releases and sum only conforming reels handed off, using net kg at the recorded release moisture."
+      quality_evidence: "Calibration, traceable tare, sampled grade and moisture results and documented acceptance and handoff"
+    - protocol_id: ledger_line_electricity
+      process_id: "twisting_line"
+      flow_role: "Metered and allocated electric duties"
+      record_type: "Interval meter and operating duty records"
+      raw_fields: "Meter IDs and hierarchy, interval timestamps and kWh, served lines, active and idle periods, setup and correction logs, measured operating-mode loads and extraction duty"
+      collection_method: "Reconcile meter intervals to the same work orders, using measured operating loads and duty times for shared residual electricity."
+      unit: "kWh"
+      frequency: "Each metered interval and recorded operating state change"
+      temporal_coverage: "All applicable intervals for the matched orders, including attributable setup, idle periods and correction"
+      site_scope: "Fixed line and the actual boundary of the shared meters and served duties"
+      aggregation_rule: "Sum directly assigned and supported shares of residual parent kWh after deducting the already counted submeter kWh."
+      quality_evidence: "Meter IDs and interval coverage, operating records, measured load evidence and reconciliation retaining parent and distinct submeter totals"
+    - protocol_id: ledger_jute_residuals
+      process_id: "reel_release"
+      flow_role: "Customer material, retained stock, rejected reels and residues"
+      record_type: "Lot-tagged weighing, stock, rework and disposition records"
+      raw_fields: "Yarn receipt and return scale tickets, opening and closing unused stock and work in process, rework and additional duties, released material, samples, each rejected or discarded stream, tare, moisture and signed return or treatment document"
+      collection_method: "Trace each movement to the originating lot, measure net mass on a documented moisture basis and distinguish customer returns from waste by actual disposition."
+      unit: "kg; moisture fraction or regain"
+      frequency: "Each material movement, sampling or disposition event and each stock cut"
+      temporal_coverage: "Matched cohort with its opening and closing stocks and associated return or treatment records"
+      site_scope: "Receiving, fixed line, on-site stock and residual segregation through documented handoff"
+      aggregation_rule: "Reconcile on the common dry basis, cancel internal movements and record unreconciled mass as a difference."
+      quality_evidence: "Lot-linked scale tickets and moisture records, stock and rework records, signed custody or treatment documents and identified waste receiver"
+    - protocol_id: ledger_reel_cores
+      process_id: "twisting_line"
+      flow_role: "Operator-supplied reel cores and customer inbound carriers"
+      record_type: "Supplier, stock, reel tare and carrier custody records"
+      raw_fields: "Supplier grade and net material mass, opening and closing stocks, issue, reuse, unused returns, tared released reels, recovered or discarded cores and signed custody for customer-owned carriers"
+      collection_method: "Match supplier, stock and tare records to the covered runs. Retain separate signed custody records for customer carriers."
+      unit: "kg; count"
+      frequency: "Each issue, reuse, return, reel release or core disposition and each stock cut"
+      temporal_coverage: "Matched runs with opening and closing stock and the recorded fate of their cores"
+      site_scope: "Core stock and fixed line through reel handoff or recorded core disposition, and receiving for inbound carriers"
+      aggregation_rule: "Reconcile core mass and counts, including cores leaving with accepted or rejected twine. Keep customer carrier custody separate from operator-supplied manufacturing materials."
+      quality_evidence: "Supplier specifications, stock and issue records, traceable reel tare, disposition and signed carrier custody"
+  calculation_rules:
+    - id: normalize_accepted_twine
+      applies_to: "Finished service and matched foreground inventory"
+      rule: "Sum the as-released net kilograms only for deduplicated conforming reels transferred at the handoff. Require a positive sum. Divide each matched attributable cohort exchange total by that sum, including attributable setup, failures and rework in the corresponding totals. Do not combine grades or use dry kilograms or metres in the denominator."
+      inputs:
+        - "Accepted net release mass and matched exchange totals"
+      output: "Site inventory per 1 kg reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: close_jute_mass
+      applies_to: "Yarn, twine and jute residues"
+      rule: "On the common dry basis, subtract closing unused yarn and WIP, unused returns, accepted twine, customer-retained rejects, discarded reject twine, trimmings, samples and evidenced dust or other jute exits from opening unused yarn and WIP plus receipts. Trace each portion to one fate. Aggregate internal rework movements out of the balance. Report the signed difference and compare it to documented weighing, sampling and moisture uncertainty."
+      inputs:
+        - "Opening and closing stock cuts"
+        - weights
+        - moisture
+        - "customer release and actual residual destinations"
+      output: "Signed dry-jute balance difference"
+      source_ids:
+        - bis-jute-twine-is1912-2023
+        - eu-pef-method-2021
+    - id: close_electricity
+      applies_to: "Direct and common loads"
+      rule: "For matched intervals sum directly assigned kWh and evidenced shares of the relevant residual parent kWh after subtracting counted child meters. Check that driver coverage and sibling reconciliation support the shares."
+      inputs:
+        - "Interval kWh"
+        - "meter topology"
+        - "order and duty records"
+      output: "Attributable cohort electricity and allocation coverage"
+      source_ids:
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: quality_traceable_cohort
+      applies_to: "Site and period representativeness"
+      requirement: "Keep a single qualified grade and recorded moisture condition per matched cohort. Verify stock cuts, unique releases, grade checks and matching meter time. State limits from seasonal moisture or changes to line configuration."
+      evidence: "Scale and meter calibration, tests, work orders, receipts and handoff"
+    - id: quality_measured_values
+      applies_to: "Site values, uncertainties and gaps"
+      requirement: "Publish observed electricity, material and reject amounts with scope and uncertainty. Document material omissions and proven absence separately. The cited industry summary and standard brief support the activity and grade controls without transferable values for line energy, yield, waste or release moisture."
+      evidence: "Primary site evidence, measurement methods, allocation records and coverage"
+    - id: quality_native_links
+      applies_to: "Supplier, custody and residual exchanges"
+      requirement: "Before linking a formal exchange, verify identity, unit conversion and property compatibility and document actual supply or treatment, geography, technology, period and responsibility. Retain material gaps as unresolved coverage."
+      evidence: "Native flow support, provider documentation, signed transfer and model crosswalk"
+validation_rules:
+  - rule_id: validate_eligible_release
+    applies_to: "Applicability and service basis"
+    rule: "Verify the fee-based conversion agreement, continuous customer title, the covered untreated grade and fixed-line route, plant release and custody point. Require positive unique accepted net mass, calibrated weighing and traceable tare, recorded release moisture, ply, twist and linear-density acceptance evidence for that grade. Check that rejects and open work are outside the denominator."
+    source_ids:
+      - unsd-cpc3-twine-services-2025
+      - bis-jute-twine-is1912-2023
+  - rule_id: validate_material_fates
+    applies_to: "Yarn, twine, reel cores and residues"
+    rule: "Reconcile dry jute and the separate core ledger against site uncertainty. Trace successful rework to one accepted handoff. Confirm destinations and responsibility for all material returns and waste. Mark material unexplained differences, unidentified moisture basis or unverified significant losses as incomplete."
+    source_ids:
+      - bis-jute-twine-is1912-2023
+      - eu-pef-method-2021
+  - rule_id: validate_energy_cohort
+    applies_to: "Electricity reference and coverage"
+    rule: "Reconcile order clocks and stock cuts to direct and shared electricity intervals. Verify supported duty shares, exclusion of unrelated operations, no overlapping meters, and the kWh-to-MJ conversion where used. Mark significant missing loads or allocation evidence as incomplete."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: validate_customer_model
+    applies_to: "Dataset links and scope"
+    rule: "Check the explicit service reference and separate accepted twine custody transfer. Attach the service once to a matching customer product model. Verify material upstream supply and treatment links once each, and leave unresolved flow identities explicit."
+    source_ids:
+      - unsd-cpc3-twine-services-2025
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate unit process for customer-owned untreated jute packaging twine toll twisting"
+  downstream_use: "Add this service once to the matching customer twine product model, linking upstream yarn manufacture and downstream transport or use separately where in scope"
+  allowed_use: "Fixed-line doubling, twisting, winding and accepted reel handoff for the declared untreated jute grade, custody and observation period"
+  excluded_use: "Complete twine product footprint, separately contracted finishing, technical rope or netting, packaging with finished twine, product performance rating or conformity claims"
+  required_metadata: "Section 3 qualifiers, matched order and release ledgers, electricity boundary and allocation driver, tare and moisture basis, and responsibilities and destinations"
+  required_quality_disclosure: "Site representativeness, ranges supported by site evidence, measurement and moisture uncertainty, balance and allocation coverage, and unresolved formal links"
+  update_trigger: "Change to fee or custody, line and power supply, grade or treatment state, reel configuration, acceptance basis, waste destination, or observation period affecting representativeness"
+data_sources:
+  - id: "unsd-cpc3-twine-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 476](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) and [subclass 88217](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88217)"
+    used_for: "Division 88 fee and ownership distinction, twine manufacturing service, and separation from textile finishing"
+  - id: "unsd-cpc3-twine-goods"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 class 2731 and subclass 27310](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/2731)"
+    used_for: "Twine goods distinct from the toll service"
+  - id: "unsd-cpc3-packaging-services"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 subclass 85400](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/85400)"
+    used_for: "Distinguishes packaging other goods from manufacture of the twine used for packaging"
+  - id: "unsd-isic4-twine-manufacture"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 1394](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1394)"
+    used_for: "Independent activity definition for twine, rope and netting manufacture"
+  - id: "ustc-jute-cordage-1970"
+    type: "literature"
+    reference: "[US Tariff Commission, Summaries of Trade and Tariff Information, Volume 3:1, December 1970, Jute Yarns, Roving, and Cordage, printed pp. 159–160, PDF pp. 167–168](https://www.usitc.gov/publications/other/pub366.pdf)"
+    used_for: "Historical process evidence distinguishes yarn manufacture from doubling and twisting prepared yarn into twine for wrapping and tying"
+  - id: "bis-jute-twine-is1912-2023"
+    type: "official_guidance"
+    reference: "[Bureau of Indian Standards product manual PM/1912/3, December 2023, Country Jute Twine under IS 1912:2023, Annexes B and C](https://bis.gov.in/wp-content/uploads/2023/12/PM-1912-CMD2-Dec-2023.pdf)"
+    used_for: "Supports recording linear density, twist and moisture regain as grade controls. Contract requirements and site evidence specify the tested grade and methods."
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§ 3.2.1, 4.4.2, 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Reference basis, electricity attribution, multifunctionality hierarchy and primary-data quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:68e359828a97aa1a59215a4925fea5603b360759dceaa0dd7fcd84b575b7d957"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6883"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6883
+          line: 58
+          column: 1
+        end:
+          offset: 9488
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared untreated customer-owned jute yarn identified and weighed net on acceptance at the operator's plant |\n| starting_condition_role | Physical customer material received into custody after yarn manufacture |\n| product_classification_scope | Fee-based doubling and twisting into the declared twine grade through accepted plant handoff |\n| recursive_input_rule | Track rewinding, internal returns and work in process by originating order. Cancel internal transfers within the closed cohort and retain their additional resource use. |\n| upstream_dataset_requirement | Attribute the operator's electricity and supplied paperboard cores and the treatment for operator-responsible residuals. In the customer model, connect yarn supply once and match the accepted service addition to the physical twine return. |\n| disclosure | Report order and title records, site and meter boundary, matched time and stock cuts, acceptance and custody, moisture and tare basis, residual destinations and material gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_fee_and_title` | Contract, intake and release | Require a fee-based conversion agreement and evidence that the yarn and converted twine remain customer property. Open at accepted prepared yarn receipt and close at documented release and physical handoff. Keep the service transaction, upstream yarn manufacture and any independently sold goods or packaging service separate. | `unsd-cpc3-twine-services-2025`, `unsd-cpc3-twine-goods`, `unsd-cpc3-packaging-services` |\n| `boundary_fixed_line` | Site operations | Include attributable intake, staging and internal handling, creel setup and yarn feeding, doubling, twisting, winding, inspecting, same-order correction, residual segregation and release. Include attributable electric winding, twisting, handling, extraction and housekeeping duties where present. The route covers dry mechanical conversion and excludes dyeing, coating and other wet finishing. | `ustc-jute-cordage-1970`, `eu-pef-method-2021` |\n| `boundary_physical_custody` | Material transfers | Reconcile customer yarn and returned twine by lots while keeping material supply and downstream product burdens in the customer model. Retain separate custody records for unused yarn, customer-retained rejects and customer-owned inbound carriers. Specify actual operator-supplied reel material and recorded destinations for residuals. | `unsd-cpc3-twine-services-2025`, `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 273
+              line: 8
+              column: 50
+          text: "# Toll twisting of untreated jute packaging twine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6883
+              line: 58
+              column: 1
+            end:
+              offset: 6904
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18622"
+      family: "allocation"
+      span:
+        start:
+          offset: 18622
+          line: 267
+          column: 1
+        end:
+          offset: 20244
+          line: 275
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_residual` | Fixed line and shared utilities | Assign direct line measurements to the observed order or distinct grade run. Subtract covered child-meter kWh from parent totals before assigning relevant common residual loads. Use validated time by duty weighted by measured load when only shared electricity remains, with drivers covering all served lines or orders. Reject overlapping meters and unsupported shares. | `eu-pef-method-2021` |\n| `rework_and_failed_output` | Failed, held and reworked reels | Assign attributable setup, failures, unwinding, rewinding, retesting and cleanup to the originating cohort. Cancel internal returns without erasing their resource use. Count a successfully reworked reel only at first accepted release; never use held or rejected output to dilute the denominator. Close unmatched work using reconciled opening and closing stocks or leave the cohort incomplete. | `eu-pef-method-2021` |\n| `residual_responsibility` | Returned customer material and waste | The service and accepted twine custody transfer are different records for one physical delivery. Assign no co-product share to the custody transfer. A returned reject, trim or dust has no automatic credit. Use the documented classification, title, actual receiving party and treatment. If a segregated stream is demonstrably sold as a distinct co-product, assess and document multifunctionality separately before applying this model. | `unsd-cpc3-twine-services-2025`, `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 273
+              line: 8
+              column: 50
+          text: "# Toll twisting of untreated jute packaging twine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18622
+              line: 267
+              column: 1
+            end:
+              offset: 18662
+              line: 267
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28208"
+      family: "validation"
+      span:
+        start:
+          offset: 28208
+          line: 304
+          column: 1
+        end:
+          offset: 30005
+          line: 313
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_release` | Applicability and service basis | Verify the fee-based conversion agreement, continuous customer title, the covered untreated grade and fixed-line route, plant release and custody point. Require positive unique accepted net mass, calibrated weighing and traceable tare, recorded release moisture, ply, twist and linear-density acceptance evidence for that grade. Check that rejects and open work are outside the denominator. | `unsd-cpc3-twine-services-2025`, `bis-jute-twine-is1912-2023` |\n| `validate_material_fates` | Yarn, twine, reel cores and residues | Reconcile dry jute and the separate core ledger against site uncertainty. Trace successful rework to one accepted handoff. Confirm destinations and responsibility for all material returns and waste. Mark material unexplained differences, unidentified moisture basis or unverified significant losses as incomplete. | `bis-jute-twine-is1912-2023`, `eu-pef-method-2021` |\n| `validate_energy_cohort` | Electricity reference and coverage | Reconcile order clocks and stock cuts to direct and shared electricity intervals. Verify supported duty shares, exclusion of unrelated operations, no overlapping meters, and the kWh-to-MJ conversion where used. Mark significant missing loads or allocation evidence as incomplete. | `eu-pef-method-2021` |\n| `validate_customer_model` | Dataset links and scope | Check the explicit service reference and separate accepted twine custody transfer. Attach the service once to a matching customer product model. Verify material upstream supply and treatment links once each, and leave unresolved flow identities explicit. | `unsd-cpc3-twine-services-2025`, `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 273
+              line: 8
+              column: 50
+          text: "# Toll twisting of untreated jute packaging twine"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28208
+              line: 304
+              column: 1
+            end:
+              offset: 28230
+              line: 304
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_fee_and_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6883"
+      source_span:
+        start:
+          offset: 8072
+          line: 73
+          column: 1
+        end:
+          offset: 8551
+          line: 73
+          column: 480
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_fixed_line"
+      identity_kind: "explicit"
+      unit_id: "normative_6883"
+      source_span:
+        start:
+          offset: 8552
+          line: 74
+          column: 1
+        end:
+          offset: 9040
+          line: 74
+          column: 489
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_physical_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6883"
+      source_span:
+        start:
+          offset: 9041
+          line: 75
+          column: 1
+        end:
+          offset: 9486
+          line: 75
+          column: 446
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_then_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_18622"
+      source_span:
+        start:
+          offset: 18735
+          line: 271
+          column: 1
+        end:
+          offset: 19198
+          line: 271
+          column: 464
+    - pointer: "/allocation_rules/1"
+      rule_id: "rework_and_failed_output"
+      identity_kind: "explicit"
+      unit_id: "normative_18622"
+      source_span:
+        start:
+          offset: 19199
+          line: 272
+          column: 1
+        end:
+          offset: 19681
+          line: 272
+          column: 483
+    - pointer: "/allocation_rules/2"
+      rule_id: "residual_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_18622"
+      source_span:
+        start:
+          offset: 19682
+          line: 273
+          column: 1
+        end:
+          offset: 20242
+          line: 273
+          column: 561
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_release"
+      identity_kind: "explicit"
+      unit_id: "normative_28208"
+      source_span:
+        start:
+          offset: 28303
+          line: 308
+          column: 1
+        end:
+          offset: 28825
+          line: 308
+          column: 523
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_material_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_28208"
+      source_span:
+        start:
+          offset: 28826
+          line: 309
+          column: 1
+        end:
+          offset: 29263
+          line: 309
+          column: 438
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_energy_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_28208"
+      source_span:
+        start:
+          offset: 29264
+          line: 310
+          column: 1
+        end:
+          offset: 29634
+          line: 310
+          column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_customer_model"
+      identity_kind: "explicit"
+      unit_id: "normative_28208"
+      source_span:
+        start:
+          offset: 29635
+          line: 311
+          column: 1
+        end:
+          offset: 30003
+          line: 311
+          column: 369
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6883"
+      source_span:
+        start:
+          offset: 6883
+          line: 58
+          column: 1
+        end:
+          offset: 6904
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6883"
+      source_span:
+        start:
+          offset: 6932
+          line: 62
+          column: 1
+        end:
+          offset: 7999
+          line: 69
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18622"
+      source_span:
+        start:
+          offset: 18622
+          line: 267
+          column: 1
+        end:
+          offset: 18662
+          line: 267
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28208"
+      source_span:
+        start:
+          offset: 28208
+          line: 304
+          column: 1
+        end:
+          offset: 28230
+          line: 304
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:68e359828a97aa1a59215a4925fea5603b360759dceaa0dd7fcd84b575b7d957"
+  generated_content_sha256: "sha256:0c0c6ede1e7ff2ed8a4f0538330a8e94b9067c5ab1eadfe9bf129205ed7e0b86"

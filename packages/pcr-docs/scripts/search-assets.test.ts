@@ -1,3 +1,4 @@
+import {normalizeSearchWire} from "../lib/search-sorted.ts";
 import {encodeBrotliSearchPack} from "./search-brotli.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,16 +14,25 @@ import {packSearchShards,type SearchManifest,type SearchPhysicalFile} from "../l
 import {verifySearchAssets} from "./search-assets.ts";
 import type {GenerationReport} from "./generation-report.ts";
 const sha256=(bytes:string|Uint8Array)=>"sha256:"+createHash("sha256").update(bytes).digest("hex");
-function fixture(innerFields:Record<string,unknown>={}){
+function fixture(innerFields:Record<string,unknown>={},version:6|14=6){
  const out=fs.mkdtempSync(path.join(tmpdir(),"pcr-search-verify-")),source="a".repeat(40),language="en-US",url="/generated/search/en-US/pack-000.json";
- const wire=JSON.stringify({entries:{"1.reg":[0],"1.map":[["wheat",[[0]]]]},sparseMaps:[],scoreMasks:true,postingDeltas:true,records:[{id:"0",type:"page",url:"/wheat",content:"Wheat",description:"",extra:"retained"}],...innerFields}),payload=packSearchShards([wire],source,language,0,6);
+ const originalWire=JSON.stringify({entries:{"1.reg":[0],"1.map":[["wheat",[[0]]]]},sparseMaps:[],scoreMasks:true,postingDeltas:true,records:[{id:"0",type:"page",url:"/wheat",content:"Wheat",description:"",extra:"retained"}],...innerFields});
+ const wire=version===14?normalizeSearchWire(originalWire):originalWire;
+ const inner=packSearchShards([wire],source,language,0,version===14?8:6,version===14);
+ const payload=version===14?encodeBrotliSearchPack(inner,8,true,true,true,true):inner;
  const file:SearchPhysicalFile={url,bytes:Buffer.byteLength(payload),gzipBytes:gzipSync(payload,{level:9}).length,sha256:sha256(payload),firstLogicalShard:0,logicalShardCount:1,records:1,logicalShards:[{wireBytes:Buffer.byteLength(wire),wireSha256:sha256(wire),records:1}]};
- const manifest:SearchManifest={schemaVersion:6,sourceCommit:source,language,logicalShardCount:1,files:[file]},text=JSON.stringify(manifest);
+ const manifest:SearchManifest={schemaVersion:version,sourceCommit:source,language,logicalShardCount:1,files:[file]},text=JSON.stringify(manifest);
  const asset={url:"/generated/search/en-US/manifest.json",bytes:Buffer.byteLength(text),gzipBytes:gzipSync(text,{level:9}).length,records:0,sha256:sha256(text)};
  const report:GenerationReport["search"][number]={language,records:1,rawBytes:file.bytes+asset.bytes,gzipBytes:file.gzipBytes+asset.gzipBytes,shards:[file],manifest:asset,logicalShardCount:1};
  fs.mkdirSync(path.join(out,"generated/search/en-US"),{recursive:true});fs.writeFileSync(path.join(out,url),payload);fs.writeFileSync(path.join(out,asset.url),text);return{out,source,file,report,payload};
 }
 test("export verification counts each physical asset and manifest once and imports the restored index",async()=>{const f=fixture();try{await verifySearchAssets(f.out,f.source,[f.report]);}finally{fs.rmSync(f.out,{recursive:true,force:true});}});
+test("v14 export verification authenticates normalized maps and complete physical accounting",async()=>{
+ const native={"1.reg":[0],"1.map":Array.from({length:200},(_,i)=>["wheat_"+String(199-i).padStart(3,"0"),[null,null,null,null,null,null,null,null,[0]]])};
+ const f=fixture({...encodeSearchEntries(native,4)},14);
+ try{await verifySearchAssets(f.out,f.source,[f.report]);fs.appendFileSync(path.join(f.out,f.file.url)," ");await assert.rejects(verifySearchAssets(f.out,f.source,[f.report]));}
+ finally{fs.rmSync(f.out,{recursive:true,force:true});}
+});
 for(const scenario of ["source","raw-total","gzip-total","physical-bytes","missing-asset","report-manifest"])test("export verification rejects "+scenario,async()=>{
  const f=fixture();try{
   if(scenario==="source")f.source="b".repeat(40);
@@ -35,21 +45,22 @@ for(const scenario of ["source","raw-total","gzip-total","physical-bytes","missi
  }finally{fs.rmSync(f.out,{recursive:true,force:true});}
 });
 
-for(const format of ["files-v5","files-v6","files-v7","files-v8","files-v9","files-v10","files-v11","files-v12","shards"] as const)test("corpus audit authenticates "+format+" exports and rejects corrupt bytes",()=>{
+for(const format of ["files-v5","files-v6","files-v7","files-v8","files-v9","files-v10","files-v11","files-v12","files-v13","files-v14","shards"] as const)test("corpus audit authenticates "+format+" exports and rejects corrupt bytes",()=>{
  const root=fs.mkdtempSync(path.join(tmpdir(),"pcr-search-audit-"));
  try{
   const output=path.join(root,"packages/pcr-docs/out"),sourceCommit="a".repeat(40);
-  const native={"1.reg":[0],"1.map":format==='files-v8'?['wheat',...Array.from({length:200},(_,i)=>'term'+i)].map(term=>[term,[null,null,null,null,null,null,null,null,[0]]]):[["wheat",[[0]]]]};
+  const native={"1.reg":[0],"1.map":(format==='files-v8'||format==='files-v14')?['wheat',...Array.from({length:200},(_,i)=>'term'+i)].map(term=>[term,[null,null,null,null,null,null,null,null,[0]]]):[["wheat",[[0]]]]};
   const records=[{id:"0",type:"page",url:"/wheat",content:"Wheat",description:"Complete context"}];
   for(const language of ["en-US","zh-CN"]){
    const directory=path.join(output,"generated/search",language),url=`/generated/search/${language}/pack-000.json`;
    fs.mkdirSync(directory,{recursive:true});
    let payload:string,manifest:unknown;
    if(format!=="shards"){
-    const version=format==="files-v12"?12:format==="files-v11"?11:format==="files-v10"?10:format==="files-v9"?9:format==="files-v8"?8:format==="files-v7"?7:format==="files-v6"?6:5;
-    const wire=JSON.stringify({...encodeSearchEntries(native,4),records});
-    payload=packSearchShards([wire],sourceCommit,language,0,version===11||version===12?8:version===10?9:version);
-    if(version>=11)payload=encodeBrotliSearchPack(payload,8,true,version===12);
+    const version=format==="files-v14"?14:format==="files-v13"?13:format==="files-v12"?12:format==="files-v11"?11:format==="files-v10"?10:format==="files-v9"?9:format==="files-v8"?8:format==="files-v7"?7:format==="files-v6"?6:5;
+    const originalWire=JSON.stringify({...encodeSearchEntries(native,4),records});
+    const wire=version===14?normalizeSearchWire(originalWire):originalWire;
+    payload=packSearchShards([wire],sourceCommit,language,0,version===11||version===12||version===13||version===14?8:version===10?9:version);
+    if(version>=11)payload=encodeBrotliSearchPack(payload,8,true,version>=12,version>=13,version===14);
     if(version===10)payload=encodeBrotliSearchPack(payload,9);
     if(version===8){const data=JSON.parse(payload) as {numericColumns:unknown[][]};assert.equal(data.numericColumns.length,5);assert.ok(data.numericColumns[0]!.length>0);}
     const file:SearchPhysicalFile={url,bytes:Buffer.byteLength(payload),gzipBytes:gzipSync(payload,{level:9}).length,sha256:sha256(payload),firstLogicalShard:0,logicalShardCount:1,records:1,logicalShards:[{wireBytes:Buffer.byteLength(wire),wireSha256:sha256(wire),records:1}]};

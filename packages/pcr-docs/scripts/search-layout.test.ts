@@ -1,10 +1,10 @@
-import {decodeBrotliSearchPack} from "./search-brotli.ts";
+import {decodeBrotliSearchPack,encodeBrotliSearchPack} from "./search-brotli.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifest,type SearchPhysicalFile} from '../lib/search-pack.ts';
-import {escapeSearchDictionary, planSearchPacksAsync} from './search-layout.ts';
+import {escapeSearchDictionary, planSearchPacksAsync, planVersion, transport} from './search-layout.ts';
 import {SearchLayoutPool} from './search-layout-pool.ts';
 import {buildSearchLogicalWires} from './search-layout-worker.ts';
 type Layout={manifest:SearchManifest;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number};
@@ -118,9 +118,52 @@ test('parallel search layout pool produces byte-for-byte identical wires and pac
     assert.deepEqual(parallelWires, serialWires);
     assert.equal(parallelLayout.manifestText, serialLayout.manifestText);
     assert.deepEqual(parallelLayout.files, serialLayout.files);
+    const inner = packSearchShards([wire(0, ['中文'])], commit, language, 0, 8, true);
+    const disjoint = await pool.encodeBrotli(inner, 8, true, true, true);
+    assert.equal(disjoint?.payload, encodeBrotliSearchPack(inner, 8, true, true, true));
     await assert.rejects(pool.planVersion(['{bad'], commit, language, 7));
   } finally {
     await pool.close();
   }
   await assert.rejects(pool.buildWires([], language), /closed/u);
+});
+
+test('async planning retains the v13 fallback when earlier transports exceed the language budget', async () => {
+  const wires = [wire(0, ['中文'])];
+  // Simulate over-budget earlier candidates without allocating a full production corpus.
+  const overBudget = 4_000_001;
+  const layout = await planSearchPacksAsync(wires, commit, language, {
+    async planVersion(input, source, locale, version) {
+      return {...planVersion(input, source, locale, version)!, gzipBytes: overBudget};
+    },
+    async encodeBrotli(payload, version, context, compact, disjoint) {
+      const encoded = transport(encodeBrotliSearchPack(payload, version, context, compact, disjoint));
+      return disjoint ? encoded : {...encoded, gzipBytes: overBudget};
+    },
+  });
+  assert.equal(layout.manifest.schemaVersion, 13);
+  const manifest = readSearchManifest(layout.manifest, language);
+  const restored = await unpackSearchFile(manifest, layout.files[0]!.descriptor,
+    Buffer.from(layout.files[0]!.payload), hash, decodeBrotliSearchPack);
+  assert.deepEqual(restored.map(value => JSON.stringify(value)), wires);
+});
+
+test('async planning selects v14 only after legacy budgets fail and binds normalized wires', async () => {
+  const {normalizeSearchWire} = await import('../lib/search-sorted.ts');
+  const {encodeSearchEntries} = await import('../lib/search-wire.ts');
+  const input = JSON.stringify({...encodeSearchEntries({'1.reg':[0,1], '1.map':[['water',[[0,1]]],['allocation',[[1,0]]]]},4),records:[{id:'0'},{id:'1'}]});
+  const overBudget = 4_000_001;
+  const layout = await planSearchPacksAsync([input], commit, language, {
+    async planVersion(wires, source, locale, version) {
+      return {...planVersion(wires, source, locale, version)!, gzipBytes:overBudget};
+    },
+    async encodeBrotli(payload, version, context, compact, disjoint, sorted) {
+      const result = transport(encodeBrotliSearchPack(payload, version, context, compact, disjoint, sorted));
+      return sorted ? result : {...result,gzipBytes:overBudget};
+    },
+  });
+  assert.equal(layout.manifest.schemaVersion,14);
+  const manifest=readSearchManifest(layout.manifest,language),file=layout.files[0]!;
+  const restored=await unpackSearchFile(manifest,file.descriptor,Buffer.from(file.payload),hash,decodeBrotliSearchPack);
+  assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);
 });

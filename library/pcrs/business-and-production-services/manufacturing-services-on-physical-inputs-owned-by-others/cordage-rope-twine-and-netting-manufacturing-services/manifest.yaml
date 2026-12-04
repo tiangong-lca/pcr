@@ -1,37 +1,85 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.cordage-rope-twine-and-netting-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.cordage-rope-twine-and-netting-manufacturing-services"
 title:
-  en-US: "Cordage, rope, twine and netting manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll twisting of untreated jute packaging twine"
+  zh-CN: "未处理黄麻包装细绳代捻服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88217"
     title: "Cordage, rope, twine and netting manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "CPC 3.0 88217 narrower subset covering fee-based fixed-line doubling and twisting of prepared untreated customer-owned jute yarn into the specified non-loadbearing packaging twine through documented accepted reel release and custody handoff. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Verify a dedicated toll twisting service flow compatible with the retained Mass property and kg unit group. Accepted physical twine is tracked in its own custody row."
+  unresolved_quantity_evidence:
+    - "Obtain matched site records for accepted net mass, release moisture, grade and linear density, material and core tare, electric duties and shares, rework, residual amounts, and observed destinations. The cited activity and quality evidence does not supply transferable consumption, yield or residual ranges for this service."
+  unresolved_inventory_flow_candidates:
+    - row_id: "customer_jute_yarn_in"
+      candidate: "Prepared untreated jute yarn"
+      rejection_reason: "Verify the native identity of prepared untreated jute yarn by specification and its supported mass property."
+    - row_id: "unused_jute_yarn_return"
+      candidate: "Unused untreated jute yarn"
+      rejection_reason: "Verify the original yarn identity and mass support for an unchanged unused custody return."
+    - row_id: "grid_electricity_in"
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the actual site voltage and grid mix, native energy property and unit conversion."
+    - row_id: "paperboard_reel_core_in"
+      candidate: "Paperboard reel core"
+      rejection_reason: "Verify the supplied core material, conversion state and supported quantity property."
+    - row_id: "completed_jute_twisting_service"
+      candidate: "Toll twisting service for untreated jute packaging twine"
+      rejection_reason: "Verify a dedicated toll service flow supporting mass of accepted conversion output rather than a merchant twine product."
+    - row_id: "accepted_twine_custody_transfer"
+      candidate: "Accepted untreated jute packaging twine"
+      rejection_reason: "Verify the physical untreated jute twine grade and mass property for the separate customer custody transfer."
+    - row_id: "held_title_off_spec_twine_return"
+      candidate: "Customer-retained off-specification untreated jute twine"
+      rejection_reason: "Verify the rejected material state, actual non-waste disposition and compatible mass property."
+    - row_id: "discarded_jute_twine_reject"
+      candidate: "Discarded untreated jute twine reject"
+      rejection_reason: "Verify the segregated off-specification jute twine waste identity, mass property and treatment destination."
+    - row_id: "discarded_jute_end_trimmings"
+      candidate: "Discarded untreated jute yarn end trimmings"
+      rejection_reason: "Verify clean jute yarn end waste, mass compatibility and actual destination."
+    - row_id: "captured_jute_fibre_dust"
+      candidate: "Captured jute fibre dust"
+      rejection_reason: "Verify a compatible segregated dust waste flow and actual destination for the captured material."
+    - row_id: "discarded_paperboard_reel_core"
+      candidate: "Discarded paperboard reel core"
+      rejection_reason: "Verify the physical paperboard core waste and its actual condition, mass property and treatment."
+updated_at_utc: "2026-11-29T09:15:04.725Z"

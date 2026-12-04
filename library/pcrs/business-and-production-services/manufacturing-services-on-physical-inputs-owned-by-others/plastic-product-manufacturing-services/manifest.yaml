@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.plastic-product-manufacturing-services
 title:
-  en-US: "Plastic product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll injection moulding of virgin polypropylene protective packaging caps
+  zh-CN: 原生聚丙烯防护包装盖来料注塑加工
+version: "0.1.0"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,80 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88520"
-    title: "Plastic product manufacturing services"
-    mapping_type: exact
+    title: Plastic product manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  scope_note: >-
+    A separately charged, single-site virgin PP injection moulding service for one
+    unlined protective shipping or storage cap specification, with continuous
+    customer ownership of physical input, work in progress and output. The UNSD
+    explanatory notes pp. 473 and 479 supply the fee and ownership test. The
+    canonical classification association and acceptance evidence are governed
+    by classifications/mappings/cpc-3.0-to-pcr.yaml.
+  evidence_limits: >-
+    First-party sources separately establish customer-supplied virgin resin,
+    custom moulded shipping-tube caps, and virgin PP packaging-cap production.
+    None documents a single qualifying order with continuous title, separate fee,
+    acceptance, handoff and measured inventory. Site records must establish
+    applicability and quantities. No public site result or default range is adopted.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  native_identity_limits: >-
+    Retained native product rows support generic polypropylene granulate and
+    municipal tap water on the specified material and supply boundaries. Grade,
+    merchant provider, site and current compatibility remain case-specific.
+    Retained native Mass and mass-unit-group records support kg measurements;
+    they do not themselves establish a native service product or its property link.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: A dedicated native service flow with a compatible accepted-cap mass reference remains unverified.
+  unresolved_flow_uuids:
+    - row_id: grid_electricity
+      flow_name: Grid electricity delivered to the moulding site
+      reason: Verify actual public supply region, time, voltage and compatible native technical identity; no generic or country-specific flow is assumed.
+    - row_id: hydraulic_oil
+      flow_name: Mineral hydraulic oil formulation
+      reason: Verify actual formulation, applicability, unit basis and compatible native input.
+    - row_id: carton_input
+      flow_name: Corrugated shipping carton
+      reason: Verify the actual corrugated article, scope and compatible native input.
+    - row_id: moulding_service
+      flow_name: Toll injection moulding service for virgin polypropylene protective packaging caps
+      reason: A compatible mass-based native service product identity is unverified; retain kg support separately and require a direct read before binding.
+    - row_id: caps_handoff
+      flow_name: Customer-owned virgin polypropylene protective packaging cap
+      reason: Physical-custody ledger row; verify an exact physical native class if separately exchanged, without treating the cap as a second supplied product.
+    - row_id: clean_sprues
+      flow_name: Segregated PP sprue-and-runner scrap
+      reason: Verify physical state, receiving route and compatible waste identity.
+    - row_id: mixed_purge
+      flow_name: Mixed-polymer moulding purge waste
+      reason: Verify actual mixed purge composition, segregation, destination and compatible waste identity.
+    - row_id: pp_purge
+      flow_name: Segregated PP moulding purge waste
+      reason: Verify segregated material, physical state, treatment and compatible waste identity.
+    - row_id: reject_caps
+      flow_name: Rejected virgin PP protective cap scrap
+      reason: Verify actual separated stream, classification, treatment and compatible waste identity.
+    - row_id: spent_oil
+      flow_name: Spent mineral hydraulic oil
+      reason: Verify actual chemistry and contaminant class, treatment and compatible waste identity.
+    - row_id: cooling_blowdown
+      flow_name: Cooling-loop blowdown wastewater
+      reason: Verify wastewater composition, route and a compatible waste volumetric identity; direct discharge requires individual elementary flows.

@@ -1,10 +1,832 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88905"
-  title: "Sports good manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.sports-good-manufacturing-services"
+  classification_refs: "CPC 3.0 Sports good manufacturing services, narrower first-stringing route under subclass 88905"
+  covered_products: "Fee-based first stringing of a new, never-strung conventional tennis frame using the new compatible string supplied by the owner"
+  excluded_products: "Complete goods and component sales, own-stock manufacture, all restrings, repair, adjustments and upgrades, other types of rackets and downstream activities"
+  representative_product: "One first-stringing service resulting in one complete customer-owned tennis racket accepted for first use"
+  production_route: "Receive and identify the unstrung frame and new string, check fit, install the first string bed, inspect and record physical handoff"
+  market_state: "First accepted physical handoff at the workshop to the owner or authorized receiver, with documented service fee and continuing owner title"
+functional_unit:
+  what: "First stringing and handoff of a conventional tennis racket made playable from the owner's new, never-strung frame and compatible new string"
+  how_much: "One completed service for one unique accepted racket"
+  how_well: "The declared frame and string match the work order. The shop records that the complete string bed, frame condition and assembly fit pass the order's documented release checks before physical handoff."
+  how_long_or_cycle: "From workshop custody receipt to first accepted physical handoff. Include attributable pre-release rework and close related stock and reject dispositions within the declared cohort, with carryovers reconciled."
+  reference_flow_link: "first_stringing_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_eligibility
+      applies_to: "actual order"
+      rule: "Confirm paid first stringing, continuing owner title, a new never-strung frame and compatible new owner string. A physically empty used or previously factory-strung frame is ineligible. Identify title and the paid service from the order and fee receipt or settlement evidence."
+      source_ids:
+        - unsd-cpc-3-2025
+        - california-boe-tennis-1954
+        - merchant-tennis-stringing-faq
+    - rule_id: boundary_workshop_gate
+      applies_to: "provider foreground"
+      rule: "Include custody intake, compatibility and condition checks, staging, first string-bed installation, trimming, inspection, attributable cleanup, correction and actual handoff. Count only the first accepted physical transfer after the order checks pass. If work is held or rejected, record the cause, custody and fate and keep the activity separate from an accepted transfer."
+      source_ids:
+        - california-boe-tennis-1954
+        - ipontennis-stringing-terms
+        - yonkers-tennis-pro-shop
+    - rule_id: boundary_physical_linkage
+      applies_to: "material ownership and outside stages"
+      rule: "Keep title and custody evidence for the frame, string, completed racket and unused returns. Document separate physical goods, repair and transport stages. Link each material supply and waste treatment once and keep any owner-retained residual in its actual state with custody recorded."
+      source_ids:
+        - unsd-cpc-3-2025
+        - california-boe-tennis-1954
+    - rule_id: boundary_claims
+      applies_to: "release and product performance"
+      rule: "Use work-order inspection and handoff to confirm completion. Product durability, playability beyond the defined handoff checks, improvement over another racket and standards compliance require independent evidence."
+      source_ids:
+        - ipontennis-stringing-terms
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned never-strung new tennis frame and matching customer-owned new string physically received at a declared workshop"
+  starting_condition_role: "Custody receipt of finished components ready for the first stringing operation"
+  product_classification_scope: "A fee-paid first stringing on owner inputs under subclass 88905, ending with an accepted complete racket under continuing owner title"
+  recursive_input_rule: "Keep physical frame, string and completed-racket custody records distinct from the service. Keep staging, pre-release rework and work in process internal to the service. Link the completed service once in a downstream racket goods model."
+  upstream_dataset_requirement: "Link provider supplies and attributable actual treatment in the service model. Pass receipts, returns and measured losses of owner components to the racket model so its upstream component burdens are recorded once, including extra material consumed by losses."
+  disclosure: "Declare receipt and handoff evidence, ownership and fee, included workshop loads, separate upstream linkage and the treatment or custody responsibility for residuals."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract first-stringing service for a new tennis racket"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "workshop and station"
+    - "fee and continuing customer title"
+    - "order and unique racket ID"
+    - "original never-strung intake evidence"
+    - "frame model and condition"
+    - "string type and construction with lot or packet ID"
+    - "order acceptance criteria and physical handoff time"
+    - "measured activity period and scope"
+    - "rework and routes for returns and waste"
+    - "utility coverage and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one item for each unique frame with verified eligibility, required release checks and first accepted physical handoff. A hold, rejected job, duplicate scan, extra pull, repeated attempt or replacement after handoff adds no reference item."
+  - id: matched_service_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Normalize each attributable exchange by the accepted service item count for the same workshop, defined cohort and reporting cutoffs. Keep the measured numerator in its own unit. A positive release count is required to report normalized results."
+  - id: string_quantity_basis
+    applies_to: "issued string, retained string, unused returns and trimmings"
+    required_property_ref:
+      name: "Length"
+      uuid: "838aaa23-0117-11db-92e3-0800200c9a66"
+    required_unit: "m"
+    rule: "Record actual net quantities for each string separately on a common measurement state including matched measurement conditions. If reporting mass on a separate row, weigh it directly or use an independently measured lot-specific kg per m for the same string and measurement state. Preserve original readings and uncertainty. Keep only one burden link for the same physical string portion."
+  - id: electricity_basis
+    applies_to: "metered electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Retain interval meter readings and convert kWh to MJ using the factor 3.6 if required. Resolve overlap between station and shared meters before normalization."
+process_map:
+  - id: string_and_release
+    name: "First stringing, inspection and handoff"
+    inclusion: "required"
+    inclusion_condition: "Every eligible paid first-stringing order at the declared workshop"
+    role: "Workshop foreground from custody intake through accepted handoff"
+    quantitative_reference: "1 Item(s) of first-stringing service"
+process_inventory:
+  - id: string_and_release
+    label: "First stringing, inspection and handoff"
+    inputs:
+      product:
+        - row_id: frame_received
+          role: "New unstrung tennis racket frame"
+          name: "New unstrung tennis racket frame"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count distinct eligible frames that enter the defined order cohort, including frames subsequently rejected or lost after intake. Record the opening stock separately and reconcile it with new receipts and returns."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - california-boe-tennis-1954
+            ranges: []
+        - row_id: polyester_string_received
+          role: "New polyester monofilament tennis string"
+          name: "New polyester monofilament tennis string"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "Record the net measured length of the customer-supplied lot crossing intake when this product is actually used. Preserve lots through opening stock, issues, incorporated length, returns and trimmings. Identify packaging separately."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - california-boe-tennis-1954
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: station_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the measured supply applicable to the workshop. Include attributable station draw and separately reconciled shared workshop loads. For a manual station, verify the absence of powered station draw separately from any shared load. Before linking a native exchange, verify the site supply identity and document how its actual flow property, unit and amount represent the metered electrical energy."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: paper_tag_input
+          role: "Paper handoff tag"
+          name: "Paper handoff tag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used, record the mass of the paper handoff tags actually consumed in scope. Keep externally added shipping labels and reusable job tags outside this consumable row."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - yonkers-tennis-pro-shop
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: first_stringing_service
+          role: "Contract first-stringing service for a new tennis racket"
+          name: "Contract first-stringing service for a new tennis racket"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "This row is the sole quantitative reference. Record one service item for each accepted first physical handoff with a unique frame and completed work order. Rework and custody transfers have separate records."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - california-boe-tennis-1954
+            ranges: []
+        - row_id: accepted_racket_return
+          role: "Accepted first-strung tennis racket"
+          name: "Accepted first-strung tennis racket"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the matched accepted physical return under unchanged customer title. The goods custody record supplies the frame reconciliation and has no second reference output or co-product credit."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - yonkers-tennis-pro-shop
+            ranges: []
+        - row_id: unused_polyester_string_return
+          role: "Unused polyester monofilament tennis string"
+          name: "Unused polyester monofilament tennis string"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "Measure usable returned material from this lot at its recorded state and match the return to the owner. Keep it separate from incorporated string and trimmings."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        - row_id: polyester_string_scrap
+          role: "Discarded polyester monofilament tennis string trimming"
+          name: "Discarded polyester monofilament tennis string trimming"
+          flow_type: "waste"
+          property_unit: "Length / m"
+          description: "Measure discarded offcuts and string removed during rejected pre-release attempts by actual lot and destination. Include customer-held offcuts in this treatment exchange only if the actual treatment boundary includes their management. Keep a separate custody record otherwise."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: paper_string_packet_waste
+          role: "Discarded paper tennis string packet"
+          name: "Discarded paper tennis string packet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual net mass and treatment route when a paper string packet is discarded onsite. If the pack differs, use one exchange per identified material and actual destination. Keep returned packs in custody records."
+          amount:
+            expression: "Attributable cohort quantity divided by accepted service items"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_electricity
+    applies_to: "dedicated and shared workshop electricity"
+    rule: "Match the service and material records to the declared cohort. Identify independent shop activities, such as regripping and retail sales, separately even where they share a meter or receipt. Subdivide measured station loads by order when possible. Subtract the directly attributed readings from a containing meter before allocating the residual. For shared workshop operation, use measured loads and the time of attributable activity across the complete served population. Use time alone only for a demonstrated comparable load and disclose sensitivity. Keep retail and unrelated repair demand out of this service. Report the gap if meter coverage or an evidenced allocation driver is missing."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: allocation_rework
+    applies_to: "failed attempts, holds and corrections before handoff"
+    rule: "Keep attributable repeat string and electricity consumption, setup and cleanup with the originating job or a justified, defined workshop cohort, including eligible jobs with no accepted handoff. Partition unrelated and ineligible work. Track replacement frames with separate IDs and documented custody, and count only qualifying first handoffs. Carry unresolved holds separately, reconcile late dispositions and prevent counting across both periods."
+    source_ids:
+      - california-boe-tennis-1954
+      - ghg-protocol-product-2011
+  - rule_id: allocation_title_and_residues
+    applies_to: "finished racket, returns and material treatment"
+    rule: "Attribute provider foreground burdens to the service. The completed racket, unused owner string and other custody returns earn no co-product allocation or credit. Document each actual waste destination and responsibility. Keep treatment counted once across the service and downstream goods models. Evaluate any genuine saleable output separately before use."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: order_custody_release
+      process_id: "string_and_release"
+      flow_role: "Eligibility, customer custody and accepted service"
+      record_type: "Work order, receipt, inspection and handoff ledger"
+      raw_fields: "Job, unique frame ID and model, never-strung evidence, string product and lot, title, fee, fit criteria and result, status, dated recipient and handoff"
+      collection_method: "Match the intake record and original unstrung evidence such as seller or maker documentation to the frame and physical intake observations. Retain continuing title, the work order, a settled fee record, workshop checks and dated physical acceptance acknowledgement. Reconcile substitutions, repeated attempts, holds, rejects and cancellations."
+      unit: "Item(s) for service and separate frame count"
+      frequency: "Each intake, change of status and handoff"
+      temporal_coverage: "Workshop cohort from intake to first handoff or other disposition, with explicit cutoffs"
+      site_scope: "One declared workshop and its intake, station and release points"
+      aggregation_rule: "Match one first accepted handoff for each eligible unique frame to its job and fee. Reconcile carry-in, receipts, returns, rejects and closing custody separately."
+      quality_evidence: "Title and fee evidence, never-strung provenance, work-order criteria, inspection result and signed or traceable electronic handoff"
+    - protocol_id: string_and_custody_ledger
+      process_id: "string_and_release"
+      flow_role: "Issued, retained, returned and discarded string"
+      record_type: "Lot custody and measured material ledger"
+      raw_fields: "Material and lot, owner, measurement state and uncertainty, opening and closing stock, net received and issued amounts, installed or supported retained amount, returns, trimmings, rework and fate"
+      collection_method: "Measure actual receipts, issues, usable returns and trimmings at a common documented state by lot. Reconcile retained string using an independent measurement or supported issuance balance with all other fates and uncertainty documented. If direct retained length is unavailable, keep unsupported differences unresolved. Use direct mass or measured lot-specific linear density when applicable."
+      unit: "m by lot, or separately justified kg by lot"
+      frequency: "Each issue, trim, rework and disposition"
+      temporal_coverage: "Matching job cohort and stock cutoffs"
+      site_scope: "Workshop stock, station and custody or waste interface"
+      aggregation_rule: "Reconcile each lot by common measurement state after including attributable failed attempts. Keep internal issues distinct from boundary receipts and actual returns."
+      quality_evidence: "Raw measurements, tape or scale checks, lot labels, rework trace and actual treatment or return record"
+    - protocol_id: station_and_shared_energy
+      process_id: "string_and_release"
+      flow_role: "Dedicated and shared electricity"
+      record_type: "Interval meter and equipment activity ledger"
+      raw_fields: "Meter ID, served circuits, time and readings, equipment mode, attributable duty, other served activities and allocation evidence"
+      collection_method: "Read the applicable station and shared boundary meters and log work, waiting, cleanup and corrections with aligned timestamps. Confirm meter coverage and distinguish included readings from separately attributable shared loads. For manual equipment, verify whether powered station energy is absent."
+      unit: "kWh for electricity, h for recorded duty"
+      frequency: "Each attributable work interval and shared meter period"
+      temporal_coverage: "Operating and ancillary intervals bound to the same cohort and declared period"
+      site_scope: "Declared station, shared workshop footprint and unrelated users of the same meter"
+      aggregation_rule: "Reconcile all directly assigned quantities against the parent meter. Attribute residual with an evidenced driver and reconcile the served population total."
+      quality_evidence: "Meter map, time-stamped readings and equipment logs, verification of measurement uncertainty and allocation record"
+    - protocol_id: consumables_and_residuals
+      process_id: "string_and_release"
+      flow_role: "Consumed materials, waste and other actual dispositions"
+      record_type: "Stock use, calibrated weighing and disposition ledger"
+      raw_fields: "Item and material identity, lot, net issue and return, mass and tare, destination, treatment responsibility and receipt"
+      collection_method: "Count or weigh each actually consumed auxiliary, and weigh separate packaging and other residues with tare removed. Record each component's material, whether returned or discarded and the actual destination. Preserve evidence for absent flows and classify untracked items as gaps."
+      unit: "kg net mass by actual material and independent stock counts as applicable"
+      frequency: "Each issue, collection and transfer"
+      temporal_coverage: "Matched workshop cohort and final disposition"
+      site_scope: "Declared workshop and actual residue handoff"
+      aggregation_rule: "Sum by identified material, destination and responsibility. Deduplicate all transfers and trace both measured and unsupported entries."
+      quality_evidence: "Issue and return records, calibrated scale readings and treatment or custody records"
+  calculation_rules:
+    - id: count_first_handoffs
+      applies_to: "reference service denominator"
+      rule: "N is the sum of unique eligible frames completing their first accepted physical handoff within the matched cohort. Count completed service once per frame and reconcile charge, release and custody. When N is zero, report absolute activity and missing eligible output and withhold normalized results."
+      inputs:
+        - "Work order"
+        - "title and fee"
+        - "never-strung evidence"
+        - "workshop inspection and first physical handoff"
+      output: "N accepted service items"
+      source_ids:
+        - unsd-cpc-3-2025
+        - california-boe-tennis-1954
+        - yonkers-tennis-pro-shop
+    - id: reconcile_frames_and_string
+      applies_to: "physical quantities and custody"
+      rule: "For frames, match opening custody and receipts against accepted physical returns, unworked returns, rejected-frame dispositions and closing custody. Each frame ID takes one disposition at the cutoff. For each string lot, compare opening stock plus net receipts with closing stock, returns, incorporated amount, trimmings and other evidenced losses in the same measurement state. Report differences and uncertainty and do not classify a difference as waste or incorporated string without evidence."
+      inputs:
+        - "Frame IDs and movement states"
+        - "lot-specific length or separately evidenced mass"
+        - "opening and closing stock"
+        - "rework and fate records"
+      output: "Unexplained count and string quantity differences by cohort, lot and measurement basis"
+      source_ids:
+        - california-boe-tennis-1954
+        - ghg-protocol-product-2011
+    - id: normalize_exchanges
+      applies_to: "each attributed exchange"
+      rule: "Divide the direct plus nonoverlapping allocated quantity by positive N. Keep the original numerator measurement unit for each exchange. Report one service output item per reference flow, independent of the physical racket return. Count extra material and energy from attributable rework."
+      inputs:
+        - "Direct and allocated quantities"
+        - "related stock and waste records"
+        - "positive N"
+      output: "Quantity per reference flow for each individual exchange"
+      source_ids:
+        - unsd-cpc-3-2025
+        - ghg-protocol-product-2011
+    - id: apportion_electricity
+      applies_to: "residual measured shared electricity"
+      rule: "For a common interval multiply the metered residual after directly assigned loads by the cohort's evidenced driver divided by the total evidenced driver of the served population. Sum allocated intervals and add the nonoverlapping direct part. Retain uncertainty and flag an undefined driver or uncovered load."
+      inputs:
+        - "Direct and parent readings"
+        - "same-period load and time driver"
+        - "complete served population"
+      output: "Attributable kWh before normalization"
+      source_ids:
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: quality_custody_and_scope
+      applies_to: "paid order, intake state and accepted service"
+      requirement: "Confirm customer title to the frame, string and completed racket and the service fee with order evidence. Match the new never-strung frame and compatible new customer string to dated inspection and physical handoff. Refuse unresolved substitutions or unidentified stock in the accepted cohort."
+      evidence: "Order, title and fee evidence, frame provenance, material ID and documented release and custody receipt"
+    - id: quality_measurement_and_coverage
+      applies_to: "measured quantities and fate"
+      requirement: "Use measured records matched to actual equipment, site, dates and work. Disclose coverage, uncertainty, measurement state, allocation driver and open discrepancies by lot or interval. An absent reading or trace cannot become a zero."
+      evidence: "Raw readings, calibration or verification, meter boundary, process record, balance and actual destination evidence"
+    - id: quality_no_quantitative_defaults
+      applies_to: "transferable amounts and interpretation"
+      requirement: "The public evidence supports the operation and accounting boundary. Site records determine string length or mass, electricity, waste fractions, rework frequency and release performance. Quantitative ranges and lifetime benefits lack transferable evidence for this route."
+      evidence: "Source applicability and matched site records with measurements, disposition and uncertainty"
+validation_rules:
+  - rule_id: validate_eligible_order
+    applies_to: "eligibility and release"
+    rule: "Verify the actual paid job, continuous customer title, never-strung intake state, owner-provided compatible new string, work-order checks and first physical handoff. Exclude stock sales, restrings, and nonmatching activities. Treat missing qualification evidence as unresolved."
+    source_ids:
+      - unsd-cpc-3-2025
+      - california-boe-tennis-1954
+      - ipontennis-stringing-terms
+  - rule_id: validate_service_denominator
+    applies_to: "count, cohorts and custody"
+    rule: "Require exactly one service reference and a strictly positive eligible handoff count for normalized data. Match first physical transfers to unique frame IDs and check failed work, duplicates, substitutions and hold carryovers. Reconcile frame outcomes and actual string lot quantities on recorded measurement bases."
+    source_ids:
+      - california-boe-tennis-1954
+      - yonkers-tennis-pro-shop
+      - ghg-protocol-product-2011
+  - rule_id: validate_activity_and_linkage
+    applies_to: "exchanges, meter support and dispositions"
+    rule: "Reconcile interval energy coverage and attribution, actual ancillary consumption, owner component linkage and each actual waste handling route. Check that quantities use the same eligible cohort and that upstream production, allocated energy and treatment are each linked once. Distinguish supported zeros, exclusions, and unknowns."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ghg-protocol-product-2011
+  - rule_id: validate_native_and_claims
+    applies_to: "native identities and downstream use"
+    rule: "Require a compatible native product flow for the service and separately confirm each linked exchange's specific identity, flow property and unit. Disclose unresolved identities and uncovered checks before reuse. Limit the result to the declared workshop service and disclose any evidence gap affecting use."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ipontennis-stringing-terms
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the documented first-stringing workshop service after applicable review and evidence requirements are fulfilled"
+  downstream_use: "Link one compatible service item at the stringing stage of the matching racket goods model. Model the customer's upstream material supply once and reconcile losses and treatment at the declared workshop gate."
+  allowed_use: "Paid original handoff on the stated never-strung tennis frame and compatible new owner string under equivalent workshop, ownership, measurement and release conditions"
+  excluded_use: "Complete racket footprint, retail sale, restringing, repair, adjustment, play, durability, avoided replacement, environmental or sport performance claims and other rackets"
+  required_metadata: "Workshop and station, reporting period, order and unique frame identification, never-strung evidence, string lot, fees and ownership, inspections, handoff count, activity footprint, rework and material disposition, upstream responsibility"
+  required_quality_disclosure: "Coverage, representativeness, measurements and allocation uncertainty, unresolved quantities and identities, positive acceptance basis and the boundary of any downstream treatment or owner-material linkage"
+  update_trigger: "Change in route or starting condition, customer ownership, accepted endpoint, string construction, equipment duty or energy coverage, calculation basis, waste route or study scope"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Page 191 identifies tennis rackets in goods subclass 38440. Page 471 identifies repair of articles for sport in subclass 87290. Pages 473 and 485 define owner-input manufacturing services and subclass 88905."
+  - id: "california-boe-tennis-1954"
+    type: "official_guidance"
+    reference: "[California State Board of Equalization letter for Annotation 435.1700, 25 February 1954](https://cdtfa.ca.gov/lawguides/annotations/435-1700.pdf)"
+    used_for: "Documents the separately charged first stringing of owner-furnished new frames and new string, distinguished from used-racket restringing. Historical evidence of the work and transaction only."
+  - id: "merchant-tennis-stringing-faq"
+    type: "extension_guidance"
+    reference: "[Merchant of Tennis customer service FAQ, Stringing](https://www.merchantoftennis.com/pages/customer-service)"
+    used_for: "Distinguishes unstrung and factory-strung retail goods, separate new-racket stringing charges and labour-only terms with owner strings."
+  - id: "ipontennis-stringing-terms"
+    type: "extension_guidance"
+    reference: "[Ipontennis Racket Stringing Terms and Conditions, sections 1–3 and 6–8](https://www.ipontennis.com/en/content/racket-stringing-terms-and-conditions)"
+    used_for: "Distinguishes store-purchased new rackets from client-owned work and documents configuration, inspection, refusal and custody practices for stringing services."
+  - id: "yonkers-tennis-pro-shop"
+    type: "extension_guidance"
+    reference: "[Yonkers Tennis Center Pro Shop, drop-off, pick-up and stringing terms](https://yonkerstennis.com/proshop/)"
+    used_for: "Corroborates separate labour-only charges with owner string and traceable drop-off and pick-up records."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 8 and 9](https://ghgprotocol.org/product-standard)"
+    used_for: "Supports primary data quality and subdivision and causal physical allocation principles, adapted to a workshop service inventory."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:58c14fa48df6dbed8887ddfe7de528d60f6f3d39491a0d42d1569d4b0073d416"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6776"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6776
+          line: 60
+          column: 1
+        end:
+          offset: 9777
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned never-strung new tennis frame and matching customer-owned new string physically received at a declared workshop |\n| starting_condition_role | Custody receipt of finished components ready for the first stringing operation |\n| product_classification_scope | A fee-paid first stringing on owner inputs under subclass 88905, ending with an accepted complete racket under continuing owner title |\n| recursive_input_rule | Keep physical frame, string and completed-racket custody records distinct from the service. Keep staging, pre-release rework and work in process internal to the service. Link the completed service once in a downstream racket goods model. |\n| upstream_dataset_requirement | Link provider supplies and attributable actual treatment in the service model. Pass receipts, returns and measured losses of owner components to the racket model so its upstream component burdens are recorded once, including extra material consumed by losses. |\n| disclosure | Declare receipt and handoff evidence, ownership and fee, included workshop loads, separate upstream linkage and the treatment or custody responsibility for residuals. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_eligibility` | actual order | Confirm paid first stringing, continuing owner title, a new never-strung frame and compatible new owner string. A physically empty used or previously factory-strung frame is ineligible. Identify title and the paid service from the order and fee receipt or settlement evidence. | `unsd-cpc-3-2025`, `california-boe-tennis-1954`, `merchant-tennis-stringing-faq` |\n| `boundary_workshop_gate` | provider foreground | Include custody intake, compatibility and condition checks, staging, first string-bed installation, trimming, inspection, attributable cleanup, correction and actual handoff. Count only the first accepted physical transfer after the order checks pass. If work is held or rejected, record the cause, custody and fate and keep the activity separate from an accepted transfer. | `california-boe-tennis-1954`, `ipontennis-stringing-terms`, `yonkers-tennis-pro-shop` |\n| `boundary_physical_linkage` | material ownership and outside stages | Keep title and custody evidence for the frame, string, completed racket and unused returns. Document separate physical goods, repair and transport stages. Link each material supply and waste treatment once and keep any owner-retained residual in its actual state with custody recorded. | `unsd-cpc-3-2025`, `california-boe-tennis-1954` |\n| `boundary_claims` | release and product performance | Use work-order inspection and handoff to confirm completion. Product durability, playability beyond the defined handoff checks, improvement over another racket and standards compliance require independent evidence. | `ipontennis-stringing-terms` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 49
+          text: "# Contract first stringing of new tennis rackets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6776
+              line: 60
+              column: 1
+            end:
+              offset: 6797
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17848"
+      family: "allocation"
+      span:
+        start:
+          offset: 17848
+          line: 230
+          column: 1
+        end:
+          offset: 19848
+          line: 238
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_electricity` | dedicated and shared workshop electricity | Match the service and material records to the declared cohort. Identify independent shop activities, such as regripping and retail sales, separately even where they share a meter or receipt. Subdivide measured station loads by order when possible. Subtract the directly attributed readings from a containing meter before allocating the residual. For shared workshop operation, use measured loads and the time of attributable activity across the complete served population. Use time alone only for a demonstrated comparable load and disclose sensitivity. Keep retail and unrelated repair demand out of this service. Report the gap if meter coverage or an evidenced allocation driver is missing. | `ghg-protocol-product-2011` |\n| `allocation_rework` | failed attempts, holds and corrections before handoff | Keep attributable repeat string and electricity consumption, setup and cleanup with the originating job or a justified, defined workshop cohort, including eligible jobs with no accepted handoff. Partition unrelated and ineligible work. Track replacement frames with separate IDs and documented custody, and count only qualifying first handoffs. Carry unresolved holds separately, reconcile late dispositions and prevent counting across both periods. | `california-boe-tennis-1954`, `ghg-protocol-product-2011` |\n| `allocation_title_and_residues` | finished racket, returns and material treatment | Attribute provider foreground burdens to the service. The completed racket, unused owner string and other custody returns earn no co-product allocation or credit. Document each actual waste destination and responsibility. Keep treatment counted once across the service and downstream goods models. Evaluate any genuine saleable output separately before use. | `unsd-cpc-3-2025`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 49
+          text: "# Contract first stringing of new tennis rackets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17848
+              line: 230
+              column: 1
+            end:
+              offset: 17888
+              line: 230
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28996"
+      family: "validation"
+      span:
+        start:
+          offset: 28996
+          line: 268
+          column: 1
+        end:
+          offset: 30901
+          line: 277
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_order` | eligibility and release | Verify the actual paid job, continuous customer title, never-strung intake state, owner-provided compatible new string, work-order checks and first physical handoff. Exclude stock sales, restrings, and nonmatching activities. Treat missing qualification evidence as unresolved. | `unsd-cpc-3-2025`, `california-boe-tennis-1954`, `ipontennis-stringing-terms` |\n| `validate_service_denominator` | count, cohorts and custody | Require exactly one service reference and a strictly positive eligible handoff count for normalized data. Match first physical transfers to unique frame IDs and check failed work, duplicates, substitutions and hold carryovers. Reconcile frame outcomes and actual string lot quantities on recorded measurement bases. | `california-boe-tennis-1954`, `yonkers-tennis-pro-shop`, `ghg-protocol-product-2011` |\n| `validate_activity_and_linkage` | exchanges, meter support and dispositions | Reconcile interval energy coverage and attribution, actual ancillary consumption, owner component linkage and each actual waste handling route. Check that quantities use the same eligible cohort and that upstream production, allocated energy and treatment are each linked once. Distinguish supported zeros, exclusions, and unknowns. | `unsd-cpc-3-2025`, `ghg-protocol-product-2011` |\n| `validate_native_and_claims` | native identities and downstream use | Require a compatible native product flow for the service and separately confirm each linked exchange's specific identity, flow property and unit. Disclose unresolved identities and uncovered checks before reuse. Limit the result to the declared workshop service and disclose any evidence gap affecting use. | `unsd-cpc-3-2025`, `ipontennis-stringing-terms`, `ghg-protocol-product-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 253
+              line: 8
+              column: 49
+          text: "# Contract first stringing of new tennis rackets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28996
+              line: 268
+              column: 1
+            end:
+              offset: 29018
+              line: 268
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6776"
+      source_span:
+        start:
+          offset: 8143
+          line: 77
+          column: 1
+        end:
+          offset: 8546
+          line: 77
+          column: 404
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6776"
+      source_span:
+        start:
+          offset: 8547
+          line: 78
+          column: 1
+        end:
+          offset: 9061
+          line: 78
+          column: 515
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_physical_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_6776"
+      source_span:
+        start:
+          offset: 9062
+          line: 79
+          column: 1
+        end:
+          offset: 9471
+          line: 79
+          column: 410
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_6776"
+      source_span:
+        start:
+          offset: 9472
+          line: 80
+          column: 1
+        end:
+          offset: 9775
+          line: 80
+          column: 304
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_electricity"
+      identity_kind: "explicit"
+      unit_id: "normative_17848"
+      source_span:
+        start:
+          offset: 17961
+          line: 234
+          column: 1
+        end:
+          offset: 18759
+          line: 234
+          column: 799
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_17848"
+      source_span:
+        start:
+          offset: 18760
+          line: 235
+          column: 1
+        end:
+          offset: 19351
+          line: 235
+          column: 592
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_title_and_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_17848"
+      source_span:
+        start:
+          offset: 19352
+          line: 236
+          column: 1
+        end:
+          offset: 19846
+          line: 236
+          column: 495
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_order"
+      identity_kind: "explicit"
+      unit_id: "normative_28996"
+      source_span:
+        start:
+          offset: 29091
+          line: 272
+          column: 1
+        end:
+          offset: 29506
+          line: 272
+          column: 416
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_service_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_28996"
+      source_span:
+        start:
+          offset: 29507
+          line: 273
+          column: 1
+        end:
+          offset: 29975
+          line: 273
+          column: 469
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_activity_and_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_28996"
+      source_span:
+        start:
+          offset: 29976
+          line: 274
+          column: 1
+        end:
+          offset: 30439
+          line: 274
+          column: 464
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_native_and_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_28996"
+      source_span:
+        start:
+          offset: 30440
+          line: 275
+          column: 1
+        end:
+          offset: 30899
+          line: 275
+          column: 460
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6776"
+      source_span:
+        start:
+          offset: 6776
+          line: 60
+          column: 1
+        end:
+          offset: 6797
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6776"
+      source_span:
+        start:
+          offset: 6825
+          line: 64
+          column: 1
+        end:
+          offset: 8050
+          line: 71
+          column: 184
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17848"
+      source_span:
+        start:
+          offset: 17848
+          line: 230
+          column: 1
+        end:
+          offset: 17888
+          line: 230
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28996"
+      source_span:
+        start:
+          offset: 28996
+          line: 268
+          column: 1
+        end:
+          offset: 29018
+          line: 268
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:58c14fa48df6dbed8887ddfe7de528d60f6f3d39491a0d42d1569d4b0073d416"
+  generated_content_sha256: "sha256:be281149c46beed48f39ab32810d0315b8ba8c934b68cb5714a1eb6cc695ba87"

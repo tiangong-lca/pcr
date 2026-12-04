@@ -1,10 +1,1054 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88748"
-  title: "Optical instrument and photographic equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.optical-instrument-and-photographic-equipment-manufacturing-services"
+  classification_refs: "CPC 3.0 Optical instrument and photographic equipment manufacturing services, narrower. See the canonical mapping for the acceptance decision."
+  covered_products: "Separate fee to optically finish a new, uncoated customer-owned BOROFLOAT 33 blank into a completed, unmounted and uncoated passive window for civilian benchtop visible-light inspection, through first acceptance and workshop handback."
+  excluded_products: "Unworked or ordinarily processed flat glass, generic machining, coating orders, repair of completed optics, other glass grades, optical equipment manufacture or use, high-power or energetic, military, security, specialized surveillance and optical matching work, and own-account goods supply."
+  representative_product: "First workshop completion of one ordinary passive inspection window from one verified customer-owned blank."
+  production_route: "Fixed-workshop custody intake, attributable optical finishing and cleaning, documented confirmation of conformity and first handback."
+  market_state: "Contract service completed and physical window released back to the customer's control at the workshop gate."
+functional_unit:
+  what: "Deliver one contracted finishing service yielding a new complete passive visible-light inspection window on the customer's own blank."
+  how_much: "One service for one distinct first-accepted window handed back under the same order."
+  how_well: "Verify the declared substrate, unfinished intake condition, completed uncoated window, eligible application, controlling order revision, affirmative conformity disposition and authorization for handback. A lot clearance qualifies only the traceable pieces it covers."
+  how_long_or_cycle: "From workshop custody intake through the first qualifying handback, including attributable preparations, failures and corrections before that event. Link any later receipt evidence to the actual gate event."
+  reference_flow_link: "finishing_service"
+system_boundary:
+  rules:
+    - rule_id: b_order
+      applies_to: "fee, title and custody"
+      rule: "Join the executed order, invoice or payment evidence, and material tracing for the same job. Verify customer physical title before intake and through window return, using customer stock issue or acquisition documentation and contractual title terms. A customer delivery receipt establishes transfer of custody. It cannot on its own establish ownership. Verify separately who controls any returns and residuals."
+      source_ids:
+        - unsd-cpc3-2025
+    - rule_id: b_gate
+      applies_to: "shop_finishing"
+      rule: "Include attributable receiving, staging, setup, fixed-workshop optical finishing, necessary in-shop cleaning and handling, acceptance inspection, corrections, gate preparation and shop utilities and controls used for the order. End at evidenced first authorized workshop handback of a complete conforming window. Exclude earlier glass making and blank preparation, independent engineering or coating orders, outbound freight beyond the gate and downstream device assembly or operation."
+      source_ids:
+        - unsd-cpc3-2025
+        - uqg-contract-polishing
+        - advanced-custom-windows
+        - jrc-ilcd-2010
+    - rule_id: b_failed
+      applies_to: "attempts and stock"
+      rule: "Trace the first successful handback to the blank and retain all job-attributable failed attempts and rework leading to it. Record open work, holds, terminal rejects and returns with their separate states. Carry outstanding work and its burdens to the actual disposition without counting it in Q."
+      source_ids:
+        - advanced-borofloat-windows
+        - jrc-ilcd-2010
+    - rule_id: b_outlets
+      applies_to: "water, residuals and emissions"
+      rule: "Record in-shop circulation and capture, storage, external transfers and direct releases as distinct pathways. Identify receiver, outlet and actual destination. Quantify each confirmed direct environmental release as a separate elementary exchange by substance and receiving compartment. A sewer or offsite waste transfer links to treatment. Internal recycled liquid enters the external inventory only as separately measured new input or an actual outlet."
+      source_ids:
+        - epa-flat-glass-1974
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Traceable new uncoated BOROFLOAT 33 blank owned by the customer and received unfinished at the declared workshop. The executed order specifies the separate job and fee."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Fee service for first completion of a classified optical element. The physical window is a customer property return."
+  recursive_input_rule: "Record actual material custody at intake. Keep internal staging, return loops, recirculated liquid and in-scope corrections inside the job. Carry opening work and its attributable prior burdens once via a linked work-in-progress ledger."
+  upstream_dataset_requirement: "In the owner's completed component model, link actual blank supply and inbound freight once, including attributable losses. Link shop utilities, consumed supplies and external waste treatment once at their respective boundaries."
+  disclosure: "Declare the workshop and period, fee and title evidence, blank lot and state, intended eligible application, order revision, custody keys, positive gate evidence, utility boundaries, stock carryover, recovery and actual outlets."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract optical finishing service for a first-accepted inspection window"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "fixed site and measured period"
+    - "executed order with distinct fee and control revision"
+    - "prior title and continuing customer ownership"
+    - "BOROFLOAT 33 intake lot and unfinished uncoated condition"
+    - "civilian passive visible-light benchtop inspection application"
+    - "piece or controlled lot trace"
+    - "first conformity and workshop handback evidence"
+    - "attributable attempt and carryover records"
+    - "resource measurements and residual fates"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "finishing_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct, positively accepted and handed-back completed window once in Q. A signed lot release must identify the accepted quantity and covered piece keys or segregated traceable sublot. Dispatch, invoice, rejected, open and still-held units are separate statuses."
+  - id: comparable_glass_mass
+    applies_to: "blank, returns, residuals and stock"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record comparable net glass mass. Preserve tare, calibration, state and uncertainty. For residues containing liquid or abrasive use only the supported glass mass in the glass balance."
+  - id: energy_basis
+    applies_to: "grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh or MJ"
+    rule: "Keep the original units and time boundaries for measured electricity. Convert measured kWh to MJ only when needed using 1 kWh = 3.6 MJ."
+  - id: water_basis
+    applies_to: "tap_water and wastewater_transfer"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Reconcile on the actual meter or transfer volume basis with source units retained. Convert litres to m3 by dividing by 1,000. Use a measured or supported density only where converting a confirmed liquid mass to volume."
+process_map:
+  - id: shop_finishing
+    name: "Fixed-workshop finishing and first accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Closed traceable order cohort at one workshop, for the declared blank, application, route and acceptance revision, with custody, activity and outlet evidence."
+    role: "foreground"
+    quantitative_reference: "finishing_service"
+process_inventory:
+  - id: shop_finishing
+    label: "Fixed-workshop finishing and first accepted handback"
+    inputs:
+      product:
+        - row_id: blank_in
+          role: "Customer-owned unfinished BOROFLOAT 33 window blank"
+          name: "Customer-owned unfinished BOROFLOAT 33 window blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use net glass intake mass from the same verified customer lot. Record opening work in progress and its inherited burdens separately from newly received blanks."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - schott-borofloat-33
+            ranges: []
+        - row_id: grid_power
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the measured or defensibly attributed electricity for the job and its shop auxiliaries. Reconcile overlapping meters and allocate shared support across all served jobs. Before binding a native exchange, confirm the site supply and verify that the native property and supported unit represent the attributed electrical amount. Preserve the native property identity."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: tap_water
+          role: "Tap water"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
+          property_unit: "Volume / m3"
+          description: "Record measured new tap-water supply crossing the gate for the job, including attributable preparation, cleaning and replenishment. Exclude in-shop circulation and water already included in a purchased formulation."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_water_supplies
+              source_ids:
+                - epa-flat-glass-1974
+            ranges: []
+        - row_id: ceria_slurry
+          role: "Cerium oxide optical polishing slurry concentrate"
+          name: "Cerium oxide optical polishing slurry concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This row applies only where purchasing and issue records identify an as-supplied cerium oxide polishing slurry concentrate. Record the net quantity of that formulation, including its supplied water. Track any other actual formulation on a separate concrete exchange."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - pureon-ceria-slurry
+            ranges: []
+        - row_id: polyurethane_polyester_pad
+          role: "Polyurethane-impregnated polyester felt polishing pad"
+          name: "Polyurethane-impregnated polyester felt polishing pad"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when supplier and job records identify an actual polyurethane-impregnated polyester felt pad installed for an eligible polishing step. Record the whole pad as supplied, with its model, lot and material specification. Trace each installed pad or cut portion from issue through repeated use, return or retirement. Allocate its new mass once across the actual service provided to all supported jobs, including any work before or after this cohort. Record another observed pad composition on its own exchange."
+          amount:
+            expression: "Divide the measured as-supplied pad mass attributable to the matched cohort by its positive count of first accepted windows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_polishing_pad
+              source_ids:
+                - pureon-suba-x
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: finishing_service
+          role: "Contract optical finishing service for a first-accepted inspection window"
+          name: "Contract optical finishing service for a first-accepted inspection window"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Report one fee service for one distinct new, accepted window handed back under the order. The finished customer-owned glass is a separate physical movement."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: window_return
+          role: "First-accepted uncoated BOROFLOAT 33 inspection window"
+          name: "First-accepted uncoated BOROFLOAT 33 inspection window"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match the net glass mass to the first-accepted piece and its physical handback under continuing customer title. Model this transfer once in the owner's linked product inventory."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - advanced-borofloat-windows
+            ranges: []
+        - row_id: unused_blank_return
+          role: "Unused BOROFLOAT 33 blank returned to its owner"
+          name: "Unused BOROFLOAT 33 blank returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass where an unused blank is returned as customer property. The custody return earns no accepted count."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: reject_return
+          role: "Nonconforming worked BOROFLOAT 33 piece returned to its owner"
+          name: "Nonconforming worked BOROFLOAT 33 piece returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net glass mass where the customer receives a rejected piece as property. Record separately any transfer made as waste."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: offcut_return
+          role: "Solid BOROFLOAT 33 offcut returned as customer stock"
+          name: "Solid BOROFLOAT 33 offcut returned as customer stock"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual non-waste stock returned under owner-authorized disposition when its continuing material use is documented. Keep the same offcut out of waste totals."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: glass_offcuts_waste
+          role: "Discarded solid BOROFLOAT 33 offcuts"
+          name: "Discarded solid BOROFLOAT 33 offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the net weight and verified destination of separately collected solid offcuts discarded as waste, including transfers to a recovery operator."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: glass_reject_waste
+          role: "Discarded nonconforming BOROFLOAT 33 workpiece"
+          name: "Discarded nonconforming BOROFLOAT 33 workpiece"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the net weight and verified destination of a worked piece discarded as waste. Retain its attempt history and disposition key."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: spent_polyurethane_polyester_pad
+          role: "Discarded polyurethane-impregnated polyester felt polishing pad"
+          name: "Discarded polyurethane-impregnated polyester felt polishing pad"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use where an identified pad of this composition is retired and actually transferred as waste. Record tared net mass in the condition received for treatment, transfer identifier, receiving operator and evidenced destination. Keep a reusable or held pad in stock. Reconcile any adherent slurry and pad fragments or coatings with the measured waste state. Material separated and recorded in slurry, sludge or wastewater remains at that outlet and is counted once."
+          amount:
+            expression: "Divide the matched cohort share of independently weighed pad waste transferred to treatment in kg by its positive count of first accepted windows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_polishing_pad
+              source_ids:
+                - pureon-suba-x
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: polishing_sludge
+          role: "Dewatered borosilicate polishing sludge"
+          name: "Dewatered borosilicate polishing sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the net as-transferred mass where dewatered sludge leaves for treatment. Determine its glass component separately for glass reconciliation using supported composition and moisture evidence."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-flat-glass-1974
+            ranges: []
+        - row_id: wastewater_transfer
+          role: "Borosilicate finishing wastewater sent to external treatment"
+          name: "Borosilicate finishing wastewater sent to external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record actual external treatment or sewer transfer from the measured discharged volume and documented destination. Physically distinct tankered and sewer streams receive separate rows when both occur."
+          amount:
+            expression: "Attributable cohort amount for the exchange divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-flat-glass-1974
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "shop_finishing"
+    rule: "Subdivide and use direct order records first. Trace directly identified setup, tool consumption, corrections, failed work, inspection and attributed standby to the causing jobs. Include a terminal reject's burdens in a positive cohort where the linked order history establishes causation. Segregate zero-delivery independent jobs and disclose their quantities and treatment. Assign them no per-item dataset."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "meters, auxiliary equipment and common supplies"
+    rule: "Identify all jobs served within each shared interval. Use contemporaneous measured job loads or a justified physical driver, such as matched logged operating time with observed representative demand for electricity. Reconcile the full interval across directly traced, allocated, idle and unresolved quantities. Use the same documented process for shared materials based on measured stock and withdrawals. The fee and billed count establish the commercial order only."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_custody
+    applies_to: "owner glass and fee service"
+    rule: "Retain physical transfers of glass independently from the service output, and keep them trace-linked. Separately account for workshop-purchased inputs, attributable loss and linked customer blank supply. The owner's combined model carries the blank's upstream burden and the service burden once."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+  - rule_id: a_outlets
+    applies_to: "solid and liquid residuals"
+    rule: "Follow the recorded owner, state, destination and actual intended use. Link external treatment for waste, including waste delivered to a potential recovery operator. A recovery shipment alone does not show useful output or substitution. Treat any documented multifunctionality under the applicable study allocation hierarchy, with use and displaced function evidenced before any credit."
+    source_ids:
+      - epa-flat-glass-1974
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_gate
+      process_id: "shop_finishing"
+      flow_role: "service, physical title and first qualifying handback"
+      record_type: "executed order, invoice and trace ledger"
+      raw_fields: "site and work order, service fee line and billing evidence, customer stock or prior purchase key, title terms, material issuer and receiver, grade and incoming state, qualified end use, blank and window identifiers, controlled inspection revision, measured-record reference, pass status, authorization, gate timestamp and receipt"
+      collection_method: "Join positive shop conformity and authorized handback to the exact piece or controlled sublot, prior stock title and executed fee order. Confirm what the release covers and trace attempts, holds and replacements"
+      unit: "item and commercial units as billed"
+      frequency: "each order, custody movement and disposition"
+      temporal_coverage: "from intake through handback and linked billing closure"
+      site_scope: "receiving, fixed workshop and returns to customer control"
+      aggregation_rule: "Q is first accepted and handed back unique pieces in the closed cohort"
+      quality_evidence: "contract, customer stock evidence, invoice or payment, inspection record, release and custody acknowledgement"
+    - protocol_id: cp_glass
+      process_id: "shop_finishing"
+      flow_role: "physical glass and work in progress"
+      record_type: "weigh, stock and disposition ledger"
+      raw_fields: "grade, lot, piece or sublot, measured gross and tare, state, scale, glass fraction where needed, input, accepted, unused, scrap, transferred and outstanding stock keys"
+      collection_method: "Use traceable net weighing in a comparable state. Match each event to order and status. Use substantiated glass fraction and moisture to determine glass in mixed residuals"
+      unit: "kg and kg/kg composition"
+      frequency: "each movement and inventory close"
+      temporal_coverage: "opening stock, in-period changes and closing disposition of matched work"
+      site_scope: "workshop and residual storage"
+      aggregation_rule: "reconcile on the same glass-only basis before reporting per reference flow"
+      quality_evidence: "scale checks, weigh records, composition basis and signed movement records"
+    - protocol_id: cp_power
+      process_id: "shop_finishing"
+      flow_role: "equipment and auxiliary electricity"
+      record_type: "meter intervals and job-event log"
+      raw_fields: "meter and circuit keys, reading or observed load, timestamps, work order, setup, attempts, inspection, auxiliary machines and overlapping branches, shared users, idle and evidence gaps"
+      collection_method: "Align equipment and observed operating interval records with submeter readings or measured load and time. Identify ventilation, pumps or other applicable supports and remove overlap. Allocate only the supported remainder over all actual users"
+      unit: "kWh or MJ as read, kW and h for measured load records"
+      frequency: "each equipment and meter interval"
+      temporal_coverage: "matched work intervals, including preparation and correction and shared support"
+      site_scope: "workshop meters, relevant common equipment and supplying circuit"
+      aggregation_rule: "reconcile traced, allocated, idle and unresolved intervals before per reference flow reporting"
+      quality_evidence: "synchronized job log, meter tree, meter checks, time and measured load support and shared driver record"
+    - protocol_id: cp_water_supplies
+      process_id: "shop_finishing"
+      flow_role: "external water and attributable consumables"
+      record_type: "water meter, issue and stock log"
+      raw_fields: "supply source, meter and timestamps, water volume, identified formulation and batch, stock opening and closing, gross issue and material returns, measured reuse, actual consumed tooling and packaging where used"
+      collection_method: "Match new tap-water meter readings and issue and return evidence to job and shared users. Record as-supplied quantity and actual returns for each external input. Track in-shop circulation and any water supplied in the purchased formulation separately"
+      unit: "m3 for water, kg or documented physical unit for the identified supply"
+      frequency: "each measured interval, issue, return and stock close"
+      temporal_coverage: "all matching job and shared-stock intervals"
+      site_scope: "shop supply connections and attributable stock points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter calibration, purchase and formulation records, stock reconciliation and measured allocation basis"
+    - protocol_id: cp_polishing_pad
+      process_id: "shop_finishing"
+      flow_role: "Actual polishing pad issue, use and separate waste transfer"
+      record_type: "Supplier specification, pad tracking and waste ledger"
+      raw_fields: "supplier, pad model and lot, material specification, pad or portion ID, as-supplied tared mass, issue/return and opening/closing condition, job and machine use intervals, measured wear or supported duty driver, reuse and retirement event, tared transferred weight and moisture or adherent residues, waste transfer ID, receiver and treatment evidence"
+      collection_method: "Match pad specification and weighed issue to pad or portion ID, activity of all served jobs, stock state and terminal transfer. Keep unissued and still usable stock visible. Link measured waste mass and its actual state to one outgoing transfer and reconcile any separately routed liquid or sludge."
+      unit: "kg and observed usage unit"
+      frequency: "each issue, use, reuse, return, retirement and transfer"
+      temporal_coverage: "actual pad service life and matching accepted window job cohort, including supported carryover and later transfer records"
+      site_scope: "workshop stores, polishing stations and first waste transfer point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier model specification, calibrated scales and tare, pad and machine/run crosswalk, allocation reconciliation and accountable actual receiving/treatment records"
+    - protocol_id: cp_outlet
+      process_id: "shop_finishing"
+      flow_role: "liquid, glass and environmental outlets"
+      record_type: "waste transfer, stock and monitoring ledger"
+      raw_fields: "stream and phase, measured weight or volume, moisture and composition when needed, owner, storage, receiver and fate, discharge point, direct receiving compartment, dated concentration, discharge quantity and detection information when measured"
+      collection_method: "Match scale or meter records to custody and treatment receipts. Distinguish retention, recirculation, offsite transfer, sewer and direct environmental release. Link supported direct loads to stream and interval"
+      unit: "kg, m3 and monitoring units as observed"
+      frequency: "each transfer, stock close or monitoring interval"
+      temporal_coverage: "matched workshop cohort with identified coverage gaps"
+      site_scope: "shop waste handling and actual discharge points"
+      aggregation_rule: "per reference flow with one fate assignment per quantity"
+      quality_evidence: "transfer tickets and recipient evidence, site outlet plan, measured composition and monitoring support"
+  calculation_rules:
+    - id: k_count
+      applies_to: "finishing_service"
+      rule: "Q is the number of unique positive first conformity and workshop handback pairs in the matched cohort. Exclude duplicate approvals and replacement history that does not add a distinct accepted deliverable. For Q = 0 retain absolute burdens and disposition without an intensity."
+      inputs:
+        - cp_order_gate
+      output: "Q and countable piece trace"
+      source_ids:
+        - unsd-cpc3-2025
+        - advanced-borofloat-windows
+    - id: k_per_service
+      applies_to: "all inventory rows"
+      rule: "For Q greater than zero, divide each attributed cohort exchange by Q on its own physical unit basis. The service output is 1 item. Reconcile shared and direct totals before dividing and retain unassigned quantities visibly."
+      inputs:
+        - Q
+        - cp_glass
+        - cp_power
+        - cp_water_supplies
+        - cp_polishing_pad
+        - cp_outlet
+      output: "site exchange amounts per reference flow"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: k_glass
+      applies_to: "glass and attributable glass in residues"
+      rule: "Glass receipt plus opening glass stock must reconcile with accepted, unused and nonconforming property returns, other stock returns, actual discarded glass, glass in documented releases and closing stock on a common net glass basis. Keep transfers between shop storage and treatment from duplicating discarded glass. Treat differences beyond supported measurement uncertainty as unresolved."
+      inputs:
+        - cp_glass
+        - cp_outlet
+      output: "traced glass balance and uncertainty"
+      source_ids:
+        - epa-flat-glass-1974
+        - jrc-ilcd-2010
+    - id: k_pad
+      applies_to: "polishing pad supply and retired pad waste"
+      rule: "Trace as-supplied mass to each new pad or cut portion issued into use. Exclude unused stock and returns. Assign exclusive use directly. For a shared pad, multiply its mass once by the cohort's verified physical use divided by comparable use over all served jobs during the pad's service life. Use observed wear or a justified physical duty driver. Carry pending shares and reconcile total mass and shares when life and ownership records close. Link each retired pad or portion to its separately weighed waste transfer once. Attribute that mass using the supported use shares or separately evidenced cause of early retirement. Record verified retained material and keep the pad waste mass distinct from the same mass in other residual routes. Apply k_per_service to each attributable total once."
+      inputs:
+        - cp_polishing_pad
+        - cp_water_supplies
+        - cp_outlet
+        - cp_order_gate
+      output: "Attributable pad supply mass and independently supported pad waste mass, with separately disclosed unresolved quantities"
+      source_ids:
+        - pureon-suba-x
+        - jrc-ilcd-2010
+    - id: k_liquid
+      applies_to: "new water, formulation and liquid outlets"
+      rule: "Reconcile new water and externally supplied liquid material with documented stock changes, retained liquid, transferred effluent, actual releases and supported losses using a single compatible volume or mass basis with matched measurement states. Use a documented density for any required mass-volume conversion. Count internal recirculation within the ledger. For a measured direct discharge, integrate constituent concentration over the corresponding measured discharge amounts and convert to compatible mass units."
+      inputs:
+        - cp_water_supplies
+        - cp_outlet
+      output: "liquid reconciliation, confirmed direct loads and coverage gaps"
+      source_ids:
+        - epa-flat-glass-1974
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_order
+      applies_to: "applicability and Q"
+      requirement: "Demonstrate actual prior title, executed separate charge, scope, controlled revision, unfinished intake condition, completed uncoated optical identity and positive handback for each counted piece or controlled sublot."
+      evidence: "executed agreement, fee evidence, customer stock and workshop receipt, inspection disposition and linked release"
+    - id: dq_period
+      applies_to: "matched cohort and burden allocation"
+      requirement: "Match source intervals and covered users to the closed order cohort. Carry opening and closing work transparently and document measured and shared amounts separately."
+      evidence: "job and meter logs, stock and equipment records, attribution driver and coverage record"
+    - id: dq_material
+      applies_to: "glass, water and consumables"
+      requirement: "Record net glass with tare and supported glass fraction. Separate new water, as-supplied slurry, internal circulation and measured actual withdrawals or returns. Investigate consequential material balance gaps."
+      evidence: "measured net weights, meter and stock evidence, calibration, composition and reconciliation records"
+    - id: dq_outlet
+      applies_to: "waste, transfer and emissions"
+      requirement: "Confirm each consequential route and amount using measured or supported data. Distinguish verified absence, below detection, justified estimate and unresolved coverage."
+      evidence: "site map, measurement and reporting limits, treatment receipts and documented final destination"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "order and article"
+    rule: "Require an executed distinct-fee job, prior and retained customer title, clear civilian inspection use and first completion into the specified uncoated optical element. Reject evidence that only describes supplier-owned goods, ordinary glass finishing, an excluded job or an already complete or coated article."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-48311
+      - advanced-custom-windows
+  - rule_id: v_denom
+    applies_to: "finishing_service"
+    rule: "Verify the linked output is 1 item per delivered service. Require positive Q before normalization, match count to affirmative inspection and first authorized workshop handback, and reconcile other piece dispositions without duplicates."
+    source_ids:
+      - advanced-borofloat-windows
+      - jrc-ilcd-2010
+  - rule_id: v_evidence
+    applies_to: "foreground quantities"
+    rule: "Reconcile interval, cohort, units and measurement coverage for electricity, inputs and outputs, including auxiliary loads, carryover, rejects and corrections. Require supported drivers and glass basis. Flag unresolved material quantities or unmatched causal burdens."
+    source_ids:
+      - epa-flat-glass-1974
+      - jrc-ilcd-2010
+  - rule_id: v_outlet
+    applies_to: "actual destinations"
+    rule: "Require a documented pathway, quantities and compatible units. Verify transfer treatment links and receiving compartments for direct environmental releases. An unsupported outlet or consequential closure difference makes the inventory incomplete."
+    source_ids:
+      - epa-flat-glass-1974
+      - jrc-ilcd-2010
+  - rule_id: v_pad
+    applies_to: "Pad supply and separately transferred waste"
+    rule: "Verify actual pad material, traceable model and measured quantity. Reconcile allocations across all uses and distinguish reuse or stored condition from actual waste transfer. Count each new mass and terminal waste transfer once and avoid overlap with slurry, sludge and wastewater. Missing use or fate evidence remains open."
+    source_ids:
+      - pureon-suba-x
+      - jrc-ilcd-2010
+  - rule_id: v_reuse
+    applies_to: "native identity and comparisons"
+    rule: "Before native package reuse verify the actual flow types, identities and compatible properties and units, including the distinct service and physical window. Compare datasets only with equivalent article state, gate, service scope, cohort and allocation and fate coverage."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Model the contract finishing stage in the owner's product model with separate custody linkage for the actual glass and appropriately bounded utility and treatment links."
+  allowed_use: "Retrospective service inventory for the evidenced workshop, route, substrate, application, accepted-item cohort and handback boundary."
+  excluded_use: "Whole product or inspection system inventory, upstream blank production, downstream operation, optical or process specification, and comparisons across materially different sites, routes or acceptance gates without demonstrated equivalence."
+  required_metadata: "The reference qualifiers, traceable source keys, date and cohort, site perimeter, attribution and carryover, net amounts and uncertainties, and separately linked customer and treatment records."
+  required_quality_disclosure: "Disclose missing native flow identities, site quantities, evidence coverage and unresolved pathways. Public evidence supplies no representative accepted-item electricity, water, material loss, emissions or yield values for this exact order and gate. Use actual site data."
+  update_trigger: "Change to eligible article or material, fee or title, order process or workshop, acceptance gate, evidence coverage, outlet, allocation or supply."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 481](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee conditions and subclass 88748."
+  - id: "unsd-cpc3-48311"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0, subclass 48311](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/48311)"
+    used_for: "Context for optically worked finished elements distinct from unworked glass and excluded photographic equipment."
+  - id: "unsd-isic4-2670"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, class 2670](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2670)"
+    used_for: "Optical manufacturing activity context."
+  - id: "schott-borofloat-33"
+    type: "handbook"
+    reference: "[SCHOTT BOROFLOAT 33 General Information](https://www.schott.com/-/media/project/onex/products/b/borofloat/downloads/borofloat33_gen_en_row_web_2020_02.pdf?rev=5b98f0ff5bcf4f6290ab6198d34b41a6)"
+    used_for: "Material identity and starting sheet distinction."
+  - id: "uqg-contract-polishing"
+    type: "extension_guidance"
+    reference: "[UQG Optics, Glass Polishing and Lapping](https://www.uqgoptics.com/glass-polishing-lapping/)"
+    used_for: "Reported contract polishing using customer-supplied material and borosilicate capability."
+  - id: "uqg-optical-borosilicate"
+    type: "extension_guidance"
+    reference: "[UQG Optics, Optical Borosilicate Windows and Plates](https://www.uqgoptics.com/catalogue/optical-windows/optical-glasses/borosilicate-windows-plates-optical/)"
+    used_for: "Finished optically polished borosilicate window class."
+  - id: "advanced-borofloat-windows"
+    type: "extension_guidance"
+    reference: "[Advanced Optics, BOROFLOAT 33 Optical Windows](https://advancedoptics.com/borofloat-33-optical-windows.html)"
+    used_for: "Named finished article, customer-supplied material capability and outgoing inspection."
+  - id: "advanced-custom-windows"
+    type: "extension_guidance"
+    reference: "[Advanced Optics, Custom Optical Windows](https://www.advancedoptics.com/custom-optical-window.html)"
+    used_for: "Distinct completed uncoated window and bespoke optical scope."
+  - id: "pureon-ceria-slurry"
+    type: "extension_guidance"
+    reference: "[Pureon AG, ULTRA-SOL OPTIQ PRO exhibitor notice, 14 April 2026](https://www.optatec-messe.de/en/Product-Innovations/13985-ultra-sol%25C2%25AE-optiq-pro--cerium-oxide-slurry/)"
+    used_for: "Example of a commercial borosilicate optical polishing input. Actual formulation and use require independent job evidence."
+  - id: "pureon-suba-x"
+    type: "extension_guidance"
+    reference: "[Pureon, SUBA X technical datasheet, 25 September 2024, p. 1](https://pureon.com/wp-content/uploads/2024/09/SUBA_X_datasheet_en_2024-09-25.pdf#page=1)"
+    used_for: "Example of a polyurethane-impregnated polyester felt pad for precision glass polishing. The actual job establishes model and suitability, usage, retirement and receiving fate."
+  - id: "epa-flat-glass-1974"
+    type: "official_guidance"
+    reference: "[US EPA, Flat Glass Segment Development Document, January 1974](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004QJ7.TXT)"
+    used_for: "Qualitative evidence for liquid and solids pathways from glass working and washing. Site-specific pathway, amount and treatment remain to be verified."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
+    used_for: "Unit-process boundaries, subdivision, allocation and quality of inventory evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:097131e0374d8592b1b85b5ea0163869676b398b5e552b637639e66e3baf180c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7803"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7803
+          line: 63
+          column: 1
+        end:
+          offset: 11117
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable new uncoated BOROFLOAT 33 blank owned by the customer and received unfinished at the declared workshop. The executed order specifies the separate job and fee. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee service for first completion of a classified optical element. The physical window is a customer property return. |\n| recursive_input_rule | Record actual material custody at intake. Keep internal staging, return loops, recirculated liquid and in-scope corrections inside the job. Carry opening work and its attributable prior burdens once via a linked work-in-progress ledger. |\n| upstream_dataset_requirement | In the owner's completed component model, link actual blank supply and inbound freight once, including attributable losses. Link shop utilities, consumed supplies and external waste treatment once at their respective boundaries. |\n| disclosure | Declare the workshop and period, fee and title evidence, blank lot and state, intended eligible application, order revision, custody keys, positive gate evidence, utility boundaries, stock carryover, recovery and actual outlets. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order | fee, title and custody | Join the executed order, invoice or payment evidence, and material tracing for the same job. Verify customer physical title before intake and through window return, using customer stock issue or acquisition documentation and contractual title terms. A customer delivery receipt establishes transfer of custody. It cannot on its own establish ownership. Verify separately who controls any returns and residuals. | unsd-cpc3-2025 |\n| b_gate | shop_finishing | Include attributable receiving, staging, setup, fixed-workshop optical finishing, necessary in-shop cleaning and handling, acceptance inspection, corrections, gate preparation and shop utilities and controls used for the order. End at evidenced first authorized workshop handback of a complete conforming window. Exclude earlier glass making and blank preparation, independent engineering or coating orders, outbound freight beyond the gate and downstream device assembly or operation. | unsd-cpc3-2025; uqg-contract-polishing; advanced-custom-windows; jrc-ilcd-2010 |\n| b_failed | attempts and stock | Trace the first successful handback to the blank and retain all job-attributable failed attempts and rework leading to it. Record open work, holds, terminal rejects and returns with their separate states. Carry outstanding work and its burdens to the actual disposition without counting it in Q. | advanced-borofloat-windows; jrc-ilcd-2010 |\n| b_outlets | water, residuals and emissions | Record in-shop circulation and capture, storage, external transfers and direct releases as distinct pathways. Identify receiver, outlet and actual destination. Quantify each confirmed direct environmental release as a separate elementary exchange by substance and receiving compartment. A sewer or offsite waste transfer links to treatment. Internal recycled liquid enters the external inventory only as separately measured new input or an actual outlet. | epa-flat-glass-1974; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 278
+              line: 9
+              column: 1
+            end:
+              offset: 348
+              line: 9
+              column: 71
+          text: "# Contract finishing of customer-owned borosilicate inspection windows"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7803
+              line: 63
+              column: 1
+            end:
+              offset: 7824
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23890"
+      family: "allocation"
+      span:
+        start:
+          offset: 23890
+          line: 318
+          column: 1
+        end:
+          offset: 25851
+          line: 327
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_finishing | Subdivide and use direct order records first. Trace directly identified setup, tool consumption, corrections, failed work, inspection and attributed standby to the causing jobs. Include a terminal reject's burdens in a positive cohort where the linked order history establishes causation. Segregate zero-delivery independent jobs and disclose their quantities and treatment. Assign them no per-item dataset. | jrc-ilcd-2010 |\n| a_shared | meters, auxiliary equipment and common supplies | Identify all jobs served within each shared interval. Use contemporaneous measured job loads or a justified physical driver, such as matched logged operating time with observed representative demand for electricity. Reconcile the full interval across directly traced, allocated, idle and unresolved quantities. Use the same documented process for shared materials based on measured stock and withdrawals. The fee and billed count establish the commercial order only. | jrc-ilcd-2010 |\n| a_custody | owner glass and fee service | Retain physical transfers of glass independently from the service output, and keep them trace-linked. Separately account for workshop-purchased inputs, attributable loss and linked customer blank supply. The owner's combined model carries the blank's upstream burden and the service burden once. | unsd-cpc3-2025; jrc-ilcd-2010 |\n| a_outlets | solid and liquid residuals | Follow the recorded owner, state, destination and actual intended use. Link external treatment for waste, including waste delivered to a potential recovery operator. A recovery shipment alone does not show useful output or substitution. Treat any documented multifunctionality under the applicable study allocation hierarchy, with use and displaced function evidenced before any credit. | epa-flat-glass-1974; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 278
+              line: 9
+              column: 1
+            end:
+              offset: 348
+              line: 9
+              column: 71
+          text: "# Contract finishing of customer-owned borosilicate inspection windows"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23890
+              line: 318
+              column: 1
+            end:
+              offset: 23930
+              line: 318
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36924"
+      family: "validation"
+      span:
+        start:
+          offset: 36924
+          line: 359
+          column: 1
+        end:
+          offset: 39171
+          line: 370
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | order and article | Require an executed distinct-fee job, prior and retained customer title, clear civilian inspection use and first completion into the specified uncoated optical element. Reject evidence that only describes supplier-owned goods, ordinary glass finishing, an excluded job or an already complete or coated article. | unsd-cpc3-2025; unsd-cpc3-48311; advanced-custom-windows |\n| v_denom | finishing_service | Verify the linked output is 1 item per delivered service. Require positive Q before normalization, match count to affirmative inspection and first authorized workshop handback, and reconcile other piece dispositions without duplicates. | advanced-borofloat-windows; jrc-ilcd-2010 |\n| v_evidence | foreground quantities | Reconcile interval, cohort, units and measurement coverage for electricity, inputs and outputs, including auxiliary loads, carryover, rejects and corrections. Require supported drivers and glass basis. Flag unresolved material quantities or unmatched causal burdens. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_outlet | actual destinations | Require a documented pathway, quantities and compatible units. Verify transfer treatment links and receiving compartments for direct environmental releases. An unsupported outlet or consequential closure difference makes the inventory incomplete. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_pad | Pad supply and separately transferred waste | Verify actual pad material, traceable model and measured quantity. Reconcile allocations across all uses and distinguish reuse or stored condition from actual waste transfer. Count each new mass and terminal waste transfer once and avoid overlap with slurry, sludge and wastewater. Missing use or fate evidence remains open. | pureon-suba-x; jrc-ilcd-2010 |\n| v_reuse | native identity and comparisons | Before native package reuse verify the actual flow types, identities and compatible properties and units, including the distinct service and physical window. Compare datasets only with equivalent article state, gate, service scope, cohort and allocation and fate coverage. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 278
+              line: 9
+              column: 1
+            end:
+              offset: 348
+              line: 9
+              column: 71
+          text: "# Contract finishing of customer-owned borosilicate inspection windows"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36924
+              line: 359
+              column: 1
+            end:
+              offset: 36946
+              line: 359
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7803"
+      source_span:
+        start:
+          offset: 9135
+          line: 78
+          column: 1
+        end:
+          offset: 9601
+          line: 78
+          column: 467
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7803"
+      source_span:
+        start:
+          offset: 9602
+          line: 79
+          column: 1
+        end:
+          offset: 10198
+          line: 79
+          column: 597
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_failed"
+      identity_kind: "explicit"
+      unit_id: "normative_7803"
+      source_span:
+        start:
+          offset: 10199
+          line: 80
+          column: 1
+        end:
+          offset: 10574
+          line: 80
+          column: 376
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_7803"
+      source_span:
+        start:
+          offset: 10575
+          line: 81
+          column: 1
+        end:
+          offset: 11115
+          line: 81
+          column: 541
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_23890"
+      source_span:
+        start:
+          offset: 24003
+          line: 322
+          column: 1
+        end:
+          offset: 24458
+          line: 322
+          column: 456
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_23890"
+      source_span:
+        start:
+          offset: 24459
+          line: 323
+          column: 1
+        end:
+          offset: 25006
+          line: 323
+          column: 548
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_23890"
+      source_span:
+        start:
+          offset: 25007
+          line: 324
+          column: 1
+        end:
+          offset: 25380
+          line: 324
+          column: 374
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_23890"
+      source_span:
+        start:
+          offset: 25381
+          line: 325
+          column: 1
+        end:
+          offset: 25849
+          line: 325
+          column: 469
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 37019
+          line: 363
+          column: 1
+        end:
+          offset: 37422
+          line: 363
+          column: 404
+    - pointer: "/validation_rules/1"
+      rule_id: "v_denom"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 37423
+          line: 364
+          column: 1
+        end:
+          offset: 37736
+          line: 364
+          column: 314
+    - pointer: "/validation_rules/2"
+      rule_id: "v_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 37737
+          line: 365
+          column: 1
+        end:
+          offset: 38081
+          line: 365
+          column: 345
+    - pointer: "/validation_rules/3"
+      rule_id: "v_outlet"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 38082
+          line: 366
+          column: 1
+        end:
+          offset: 38402
+          line: 366
+          column: 321
+    - pointer: "/validation_rules/4"
+      rule_id: "v_pad"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 38403
+          line: 367
+          column: 1
+        end:
+          offset: 38816
+          line: 367
+          column: 414
+    - pointer: "/validation_rules/5"
+      rule_id: "v_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 38817
+          line: 368
+          column: 1
+        end:
+          offset: 39169
+          line: 368
+          column: 353
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7803"
+      source_span:
+        start:
+          offset: 7803
+          line: 63
+          column: 1
+        end:
+          offset: 7824
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7803"
+      source_span:
+        start:
+          offset: 7852
+          line: 67
+          column: 1
+        end:
+          offset: 9062
+          line: 74
+          column: 246
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23890"
+      source_span:
+        start:
+          offset: 23890
+          line: 318
+          column: 1
+        end:
+          offset: 23930
+          line: 318
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 36924
+          line: 359
+          column: 1
+        end:
+          offset: 36946
+          line: 359
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:097131e0374d8592b1b85b5ea0163869676b398b5e552b637639e66e3baf180c"
+  generated_content_sha256: "sha256:cd055b23ca8cff6f4303590b350cd18f82e55dba57686f8affbb6ca00360f97a"

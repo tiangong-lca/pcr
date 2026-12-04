@@ -1,37 +1,89 @@
 schema_version: 1
-id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.repair-services-of-watches-clocks-and-jewellery
+id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.repair-services-of-watches-clocks-and-jewellery"
 title:
-  en-US: "Repair services of watches, clocks and jewellery"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Workshop battery replacement to restore a stopped analog quartz wristwatch"
+  zh-CN: "停走指针式石英腕表更换电池恢复走时的车间维修服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "87220"
     title: "Repair services of watches, clocks and jewellery"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "Paid workshop repair of a stopped customer-owned analog quartz wristwatch by replacing its confirmed depleted primary zinc–silver oxide button cell, through documented restored timekeeping and accepted handback of the same watch. Consult classifications/mappings/cpc-3.0-to-pcr.yaml for the authoritative classification decision."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  identity_evidence:
+    evidence_kind: "historical_authenticated_direct_read"
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/flowproperties/3"
+    unit_group_evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/unitgroups/3"
+    fresh_remote_verification: false
+    semantic_basis: "A completed accepted repair episode is a counted item. The retained native Number of items points to Units of items and its Item(s) reference slot. The declared item token represents that count. The service product flow and compatibility with this property remain unresolved."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "replacement_silver_oxide_cell"
+        reason_code: "manual_review_required"
+        explanation: "Verify a compatible primary zinc–silver oxide watch button-cell flow and its supported count property."
+      - row_id: "workshop_grid_electricity"
+        reason_code: "manual_review_required"
+        explanation: "Verify the actual low-voltage electricity flow, energy property and applicable site provider."
+      - row_id: "replacement_nbr_gasket"
+        reason_code: "manual_review_required"
+        explanation: "Where used, verify the specific compatible nitrile rubber case-back gasket flow and its mass property."
+      - row_id: "pet_blister"
+        reason_code: "manual_review_required"
+        explanation: "Where separately modelled, verify PET blister shell product identity and the measured mass basis."
+      - row_id: "paperboard_backer"
+        reason_code: "manual_review_required"
+        explanation: "Where separately modelled, verify paperboard backer product identity and the measured mass basis."
+      - row_id: "completed_watch_repair"
+        reason_code: "manual_review_required"
+        explanation: "Verify a completed corrective primary button-cell replacement service flow with native item-count support."
+      - row_id: "waste_silver_oxide_cell"
+        reason_code: "manual_review_required"
+        explanation: "Verify the whole waste zinc–silver oxide button-cell flow for the observed condition and actual receiving route."
+      - row_id: "waste_nbr_gasket"
+        reason_code: "manual_review_required"
+        explanation: "Where present, verify the waste nitrile rubber gasket flow and destination."
+      - row_id: "waste_pet_blister"
+        reason_code: "manual_review_required"
+        explanation: "Where present, verify the waste PET blister shell flow and destination."
+      - row_id: "waste_paperboard_backer"
+        reason_code: "manual_review_required"
+        explanation: "Where present, verify the waste paperboard backer flow and destination."
+    evidence:
+      - "Supply executed authorized repair work orders, stopped intake and depletion findings, actual fitted parts, check and electricity records, matched same-watch acceptance/payment and residual custody and receiving records for the selected workshop cohort."
+      - "Site-specific quantities and ranges, compatible exchange and provider identities, and actual treatments remain unverified."
+updated_at_utc: "2026-11-30T06:18:04.790Z"

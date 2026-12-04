@@ -1,10 +1,1227 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88532"
-  title: "Refractory product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.refractory-product-manufacturing-services"
+  classification_refs: "See manifest and canonical classification mapping."
+  covered_products: "Fee-based plant conversion of prepared customer-owned clay-based refractory mineral feed into one documented fired insulating firebrick grade for civil industrial kilns or furnaces."
+  excluded_products: "Merchant refractory goods; dense bricks, castables, fibres and fused shapes; non-refractory construction bricks; refractory metals; formulation development; downstream lining and installation."
+  representative_product: "Customer-owned bare fired insulating firebrick lot accepted at the plant under the contracted grade specification."
+  production_route: "Segregated prepared-feed receipt and forming, factory drying and firing, cooling, any contracted finishing, inspection and first accepted net lot release."
+  market_state: "Separately priced service delivered at release for customer collection under continuous customer title."
+functional_unit:
+  what: "Fee-based conversion of prepared customer-owned refractory feed to accepted fired insulating firebrick, grade declared."
+  how_much: "Service attributable to 1 kg net mass of bare fired and cooled brick at first accepted plant release."
+  how_well: "Meets the agreed grade, geometry and condition, with authorization against the applicable insulating and mechanical acceptance evidence."
+  how_long_or_cycle: "From documented custody receipt through the first authorized release of the corresponding fired and cooled lot. Record actual lot events and times."
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: custody_and_cut
+      applies_to: "fee order and lot"
+      rule: "Start at documented receipt of identified prepared feed. Include custody handling, any in-scope conditioning, forming, drying, firing, cooling, contracted finishing, first quality release and attributable cleanup and residue handling. End production at first authorized accepted net release before downstream packing or dispatch. Retain the linked custody return or collection receipt without extending the gate."
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - intoceramics-toll
+        - epa-refractory-ap42
+    - rule_id: qualified_release
+      applies_to: "fired bricks"
+      rule: "Trace feed issue, formed lot and kiln lot to the authorized release and match grade, finish, visual and dimensional checks. Use contracted insulating and mechanical criteria such as density, thermal performance and strength where required. A traceable lot result or factory-control record valid for the grade and lot may support a check. Segregate holds, failures, downgraded units and destructive samples."
+      source_ids:
+        - rms-sworn-statement-2024
+        - morgan-jm-ifb-2025
+    - rule_id: external_and_internal
+      applies_to: "foreground exchanges"
+      rule: "Tag each feed, addition, utility, release and residual with its site, lot and basis. Keep eligible same-grade rework and interstage moves in the physical ledger and cancel them once on consolidation. Account for captured material sent to treatment and for each actual release after controls separately. Keep supplier production, direct plant releases and external treatment distinct."
+      source_ids:
+        - epa-refractory-ap42
+    - rule_id: upstream_custody
+      applies_to: "feed and brick return"
+      rule: "Quantify receipts and physical returns independently of the service flow. Assign customer feed and inbound transport upstream once when composing the customer brick product model. If the native service graph cannot preserve the ownership and burden distinction, retain custody legs in a linked ledger instead of adding a service inventory supplier or a market product output."
+      source_ids:
+        - unsd-cpc-3-0-2025
+boundary_abstraction:
+  declared_starting_condition: "Identified, already-prepared clay-based refractory mineral feed received in segregated customer-owned lots under a paid work order."
+  starting_condition_role: "Customer material entering the foreground in the provider's custody, with upstream burdens assigned to the customer product model."
+  product_classification_scope: "Refractory insulating firebrick manufactured under continuous customer title and a distinct production fee."
+  recursive_input_rule: "Record the actual feed and any independently verified upstream treatment in customer-side composition. Keep permitted within-order WIP and rework as internal transfers. Never use the current service to supply itself."
+  upstream_dataset_requirement: "Link compatible suppliers of provider energy, consumables, water and external treatment. Link customer feed production and inbound transport once in the customer brick product system."
+  disclosure: "Record order and title, material state, lot and release gate, site and dates, provider load boundary, residual endpoints and owner responsibilities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacturing service for fired insulating firebrick"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "plant and reporting period"
+    - "paid order and continuous customer title to principal feed and work in process and finished bricks"
+    - "prepared feed specification and lot identity"
+    - "insulating grade and intended civil industrial application and geometry and acceptance specification"
+    - "actual forming and kiln energy and any finishing route"
+    - "first authorized release and calibrated net as-released mass"
+    - "matched cohort and stock history"
+    - "waste and residual destinations"
+    - "custody movement and upstream responsibility"
+    - "verification of compatible native service flow before exchange binding"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_mass
+    applies_to: "reference_product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use calibrated scales or traceable net weighing records for the same accepted and cooled release lot. Subtract carriers and packaging using measured tare. Record as-released condition and use brick counts only to reconcile the lot. Exclude held, rejected or destructively tested bricks and do not replace mass with nominal dimensions, density or billed quantity."
+  - id: electric_energy
+    applies_to: "forming_electricity, kiln_electricity, release_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve raw interval kWh readings. Apply 1 kWh = 3.6 MJ once and reconcile overlapping meters. Before binding a native exchange, verify the supply geography, voltage and supported native property. If the native flow exposes only Net calorific value, require a documented and verified mapping that preserves that native property and reconciles its amount to metered electrical energy. Shared MJ units alone do not establish compatibility."
+  - id: gas_energy
+    applies_to: "kiln_natural_gas"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Report total delivered fuel energy on a declared net or gross basis. Retain delivered volume, metering conditions, correction and contemporaneous supplier calorific value with its basis. Multiply corrected volume by that value in consistent units. Where directly billed energy is available, reconcile on the same basis and use one total. Keep net and gross energy separate unless a documented conversion puts them on a common basis. Verify the native gas flow property and its energy basis before binding a native exchange."
+  - id: condition_basis
+    applies_to: "prepared_feed, unused_feed_return, green_reject, fired_reject, fired_grindings, captured_mineral_dust"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Declare the condition of each weighed stream. Retain wet masses and measured moisture for like-basis stock comparisons. For stock closure, convert metered added water volume to mass using documented density on the measured basis. Reconcile added and evaporated water separately from feed transformation losses. Investigate unexplained residuals and do not treat a brick mass difference as an air emission."
+process_map:
+  - id: receipt_form
+    name: "Segregated receipt and forming"
+    inclusion: "required"
+    inclusion_condition: "From verified receipt of prepared feed through forming and handoff of traceable green lots."
+    role: "Custody, forming and attributable cleanup"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: fire_cool
+    name: "Drying, firing and cooling"
+    inclusion: "required"
+    inclusion_condition: "From green lot entry to correctly identified cooled fired lot."
+    role: "Thermal conversion and actual releases"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: finish_release
+    name: "Finishing, inspection and accepted release"
+    inclusion: "required"
+    inclusion_condition: "Inspect every lot and include any finishing required for the contracted grade before release."
+    role: "Quality disposition, measured service and custody return"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: receipt_form
+    label: "Segregated receipt and forming"
+    inputs:
+      product:
+        - row_id: prepared_feed
+          role: "Prepared clay-based refractory batch"
+          name: "Prepared clay-based refractory batch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Separate the physical customer receipt from materials purchased and consumed by the processor."
+          amount:
+            expression: "Measure received net mass for the segregated customer lot and record incoming condition. Maintain custody and upstream burden separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - intoceramics-toll
+            ranges: []
+        - row_id: forming_electricity
+          role: "Grid electricity for forming"
+          name: "Grid electricity for forming"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "The forming load can share a meter with stock handling and dust extraction."
+          amount:
+            expression: "Use recorded, nonoverlapping grid loads for receiving, forming, handling and their cleanup."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: conditioning_water
+          role: "Mains water for forming"
+          name: "Mains water for forming"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "This input represents water retained in or added to the batch during conditioning."
+          amount:
+            expression: "Measure actual mains water added during in-scope conditioning where used. Count cleaning water separately when it has separate records and purpose."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_feed_return
+          role: "Unused prepared clay-based refractory batch"
+          name: "Unused prepared clay-based refractory batch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A documented return can close an unused portion of a received lot."
+          amount:
+            expression: "Weigh net unused stock physically returned under customer title. Unreturned stock stays in the period closing inventory."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+            ranges: []
+      waste:
+        - row_id: green_reject
+          role: "Discarded unfired insulating firebrick"
+          name: "Discarded unfired insulating firebrick"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This waste leaves before firing and may have a different water content from fired waste."
+          amount:
+            expression: "Weigh externally discarded green material at recorded condition after deducting amounts that remain in stock or rework."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+      elementary:
+        - row_id: forming_pm10
+          role: "Particulate matter PM10 to air from forming"
+          name: "Particulate matter PM10 to air from forming"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "The source boundary is actual forming air discharge after controls where fitted."
+          amount:
+            expression: "Use monitored or site-validated emitted PM10 after applicable capture, by source. Do not add the same fraction to an overlapping total particulate amount."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+  - id: fire_cool
+    label: "Drying, firing and cooling"
+    inputs:
+      product:
+        - row_id: kiln_natural_gas
+          role: "Natural gas supplied for thermal operations"
+          name: "Natural gas supplied for thermal operations"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Apply the supply and firing rules in Section 8. Retain the matched kiln gas supply separately from actual fired activity and documented noncombustion losses."
+          amount:
+            expression: "Include gas supplied to the matched drying or firing equipment if used, from metered energy or corrected volume and supplier calorific evidence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_electricity
+          role: "Grid electricity for thermal operations"
+          name: "Grid electricity for thermal operations"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use the actual circuit boundaries serving the thermal equipment and auxiliaries."
+          amount:
+            expression: "Use matched electrical loads for drying, firing, cooling and emission control where grid electricity is used."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: captured_mineral_dust
+          role: "Captured dry mineral filter dust from ordered production"
+          name: "Captured dry mineral filter dust from ordered production"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "The physical capture is a managed material stream routed outside the plant."
+          amount:
+            expression: "Weigh mechanically captured dry mineral filter dust attributable to the order and sent to external treatment. Include each contributing stage in the collection ledger without repeating the same capture."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+      elementary:
+        - row_id: kiln_pm10
+          role: "Particulate matter PM10 to air from thermal operations"
+          name: "Particulate matter PM10 to air from thermal operations"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match any dryer and kiln source reports to the monitored thermal stages."
+          amount:
+            expression: "Use measured or site-validated post-control emissions for the measured size fraction. Identify the part of the thermal equipment each record covers."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_nox
+          role: "Nitrogen oxides to air as NO2 equivalent"
+          name: "Nitrogen oxides to air as NO2 equivalent"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the measured category with its original analyte and convention."
+          amount:
+            expression: "Use documented measured or site-calculated emitted nitrogen oxides on the reported NO2-equivalent basis; verify native compatibility with the reported basis."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_co
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Combustion monitoring may identify carbon monoxide separately from other gases."
+          amount:
+            expression: "Use matched emitted carbon monoxide mass where evidenced, on its own reporting basis."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Keep fossil fuel carbon and independently evidenced fossil organic feed carbon traceable. Report verified mineral carbonate and biogenic feed emissions separately where present. A combined stack reading does not identify carbon origin. Retain its unassigned portion in the monitoring ledger as an unresolved amount."
+          amount:
+            expression: "Use validated fossil carbon dioxide mass derived from the applicable site monitoring or site-specific measured fuel and carbon evidence. Avoid duplicating fuel and stack totals."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_biogenic_co2
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "The origin of carbon from any organic component requires independent production evidence."
+          amount:
+            expression: "Report only where site records establish directly released carbon dioxide attributable to biogenic feed carbon. Keep provenance of feed transformation and fossil sources distinct."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_so2
+          role: "Sulfur dioxide from refractory kiln operations to air"
+          name: "Sulfur dioxide from refractory kiln operations to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include measured post-control sulfur dioxide where the actual fuel or refractory charge contributes sulfur. Where separately justified, use a site sulfur balance accounting for retention in product or captured material and other sulfur pathways. Keep fuel and feed contributions distinct without counting a covered stack total again. Do not treat all sulfur in the incoming charge as emitted sulfur dioxide."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+        - row_id: kiln_ch4
+          role: "Methane from natural gas firing to air"
+          name: "Methane from natural gas firing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for substantiated methane from actual gas firing. Include burner exhaust methane during matched start-up or shutdown firing when covered by evidence. Do not include separate upstream supply losses or site purges in combustion emissions. Match measurement or factor to the fuel, device and operating state."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-natural-gas-ap42
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: kiln_n2o
+          role: "Nitrous oxide from natural gas firing to air"
+          name: "Nitrous oxide from natural gas firing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for substantiated nitrous oxide from actual gas firing. Match the test or applicable factor to installed equipment, duty and controls. A total nitrogen oxides result, including one expressed as NO2 equivalent, provides no N2O quantity."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-natural-gas-ap42
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: kiln_hf
+          role: "Hydrogen fluoride to air"
+          name: "Hydrogen fluoride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Check feed-related fluoride findings and the measured chemical species before reporting."
+          amount:
+            expression: "Apply only where source records identify emitted hydrogen fluoride. Preserve the reported species basis; a total fluoride result alone does not verify this identity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+  - id: finish_release
+    label: "Finishing, inspection and accepted release"
+    inputs:
+      product:
+        - row_id: release_electricity
+          role: "Grid electricity for finishing and inspection"
+          name: "Grid electricity for finishing and inspection"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Where finishing is required, measure it through the accepted gate together with other attributable inspection and handling loads."
+          amount:
+            expression: "Record attributable grid electricity for contracted finishing, inspection, handling and cleanup not already metered in another stage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Toll manufacturing service for fired insulating firebrick"
+          name: "Toll manufacturing service for fired insulating firebrick"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The quantitative reference is the accepted service measured by the mass it delivers."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+            ranges: []
+        - row_id: accepted_brick_return
+          role: "Accepted bare fired clay-based insulating firebrick"
+          name: "Accepted bare fired clay-based insulating firebrick"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The processed bricks remain customer property at the gate and in the documented return."
+          amount:
+            expression: "Record the physical custody return separately and link it to the matching accepted lot. No merchant output or product credit arises from this movement."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+            ranges: []
+      waste:
+        - row_id: fired_reject
+          role: "Discarded fired insulating firebrick"
+          name: "Discarded fired insulating firebrick"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Quality failure and destructive testing create separate dispositions before authority to release."
+          amount:
+            expression: "Weigh irrecoverable fired rejects and fired test pieces actually discarded. Use documented destinations and keep held stock or customer returns separate."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - rms-sworn-statement-2024
+            ranges: []
+        - row_id: fired_grindings
+          role: "Discarded solid fired firebrick grindings"
+          name: "Discarded solid fired firebrick grindings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only solid grindings of fired ceramic leave in this waste stream."
+          amount:
+            expression: "Weigh actual dry solid grindings separated in finishing and sent to treatment. Filter capture and post-control air releases are separately accounted."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+      elementary:
+        - row_id: finish_pm10
+          role: "Particulate matter PM10 to air from finishing"
+          name: "Particulate matter PM10 to air from finishing"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the declared discharge medium and the measured particle-size fraction."
+          amount:
+            expression: "Use measured or site-validated emission mass for the declared particulate fraction from finishing after controls, where present."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-refractory-ap42
+            ranges: []
+allocation_rules:
+  - rule_id: assign_direct
+    applies_to: "site, order and lot"
+    rule: "Use exclusive order meters and issue records where available. Reconcile totals over the same windows as production, including start-up, standby and cleanup attributable to the order. Failed passes and repeat firing remain in the causal order or demonstrably matched cohort."
+    source_ids:
+      - epa-refractory-ap42
+      - rms-sworn-statement-2024
+  - rule_id: allocate_shared
+    applies_to: "shared dryer, kiln and support loads"
+    rule: "Separate equipment and intervals before allocation. For each inseparable pool use a documented physical driver tied to the load, such as metered branch use or occupied kiln carrier area-time validated against equipment logs for comparable cycles. Include all co-loaded cohorts in that pool, including attempts subsequently rejected. Reconcile shares to the meter and test sensitivity where material. Unsupported or incompatible pooled production leaves inventory incomplete."
+    source_ids:
+      - epa-refractory-ap42
+  - rule_id: resolve_residuals
+    applies_to: "rework, reject and custody return"
+    rule: "Trace each disposition. Internal recovery within the qualified order has no external exchange. Record a customer return as a custody leg. Record documented treatment of discarded material with its actual destination and without avoided-product credits. A separate sale or recovery product requires a study-specific review of multifunctionality and falls outside this single-output profile."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - rms-sworn-statement-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "receipt_form"
+      flow_role: "Customer feed and returned stock"
+      record_type: "order_and_stock_ledger"
+      raw_fields: "order and fee line; title terms; feed grade and lot; moisture and condition; scale ID and net mass; receipt, issue, return and WIP IDs and times"
+      collection_method: "Compare the executed order and processing invoice with custody receipts, segregated issue and return weights and opening and closing counts and weights."
+      unit: "kg"
+      frequency: "each movement and period cut"
+      temporal_coverage: "before intake through matching acceptance, stock carryover and custody disposition"
+      site_scope: "segregated stock, forming lines and order ledger"
+      aggregation_rule: "Match movement IDs to the cohort; net out internal transfers only on consolidation."
+      quality_evidence: "signed ownership and fee records, scale checks and reconciled stock history"
+    - protocol_id: cp_form
+      process_id: "receipt_form"
+      flow_role: "Forming materials, utility and residues"
+      record_type: "production_meter_and_material_log"
+      raw_fields: "input batch and green lot IDs; potable water increments and measured mass basis; electric interval readings; green lot and reject weights; captured and released dust records; equipment and cleanup"
+      collection_method: "Join work-order issue records to scales and submeters for the forming and cleanup window; preserve actual moisture and destinations of removed material."
+      unit: "kg, m3, kWh, MJ"
+      frequency: "each lot and meter interval"
+      temporal_coverage: "receipt and forming through green lot handoff, with cleanup attributed to the same order"
+      site_scope: "forming equipment, relevant utility meters and capture points"
+      aggregation_rule: "Sum nonoverlapping resource increments by cohort; retain returns, green rejects and internal moves as distinct dispositions."
+      quality_evidence: "calibration, work-order joins, material ledger and discharge evidence"
+    - protocol_id: cp_kiln
+      process_id: "fire_cool"
+      flow_role: "Drying and firing energy"
+      record_type: "thermal_campaign_and_meter_log"
+      raw_fields: "dryer and kiln IDs; timestamps; carrier and loading links; green and fired lot IDs; electricity; gas raw and corrected volume, metering conditions, correction, supplier heating value and its net or gross basis, and directly billed energy and its basis where available; control device state; shared-load driver"
+      collection_method: "Join metered values, supplier energy statements and historic equipment records to each actual lot window, including relevant start-up, standby and repeat passes."
+      unit: "kWh, m3, MJ, h"
+      frequency: "each run and meter interval, energy quality per supplier period"
+      temporal_coverage: "all recorded load, heating and cooling intervals and any causally attributable idle intervals"
+      site_scope: "dryers, kilns and associated cooling and control loads"
+      aggregation_rule: "Resolve overlapping meters and allocate shared loads in the measured window."
+      quality_evidence: "meter calibration and dated supplier energy values, lot and loading records"
+    - protocol_id: cp_release
+      process_id: "finish_release"
+      flow_role: "Accepted service output, finishing resources and residuals"
+      record_type: "scale_quality_and_disposition_register"
+      raw_fields: "work order; cohort and grade; kiln and released lot IDs; release timestamp and authorization; inspection basis and results; gross and tare; test and reject mass; finish electricity; stock and return document"
+      collection_method: "Use calibrated net lot weights following cooling and required finishing. Link signed acceptance, reject disposition and any custody return. Reconcile finish energy and distinguish destructively tested pieces."
+      unit: "kg, kWh, MJ"
+      frequency: "each lot, meter interval and disposition"
+      temporal_coverage: "cooled lot through first accepted release, finishing cleanup and documented residual or custody closure"
+      site_scope: "finishing and inspection operation, scales and hold/release area"
+      aggregation_rule: "Use each eligible first-release net mass once; keep all failed inputs within the matched cohort."
+      quality_evidence: "scale and QC records, release authorization and reject/return receipts"
+    - protocol_id: cp_kiln_species
+      process_id: "fire_cool"
+      flow_role: "Kiln fuel activity and emission coverage"
+      record_type: "Burner, fuel and outlet coverage register"
+      raw_fields: "Asset; meter and interval; fuel state and corrected quantity; ignition, firing, low fire and shutdown logs; unused gas fates; fuel specification and origin; heating-value basis; feed lot and composition where relevant; stack source and controls; sampled species, original gas basis, concentration and volume or validated mass; factor applicability and background process boundary"
+      collection_method: "Link metering to actual fuel-fired intervals and retain test, instrument and coverage records. Document fuel and feed at the same operations and assign shared quantities only with causal evidence."
+      unit: "kg of emitted substance, original fuel units, MJ and hours where used"
+      frequency: "By operating interval and representative monitoring window"
+      temporal_coverage: "Matched thermal campaign through startup, operation, shutdown and attributable rework"
+      site_scope: "Actual dryer/kiln, defined burner, treatment and discharge points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter and operating records, laboratory or verified source evidence, coverage and factor source readback"
+    - protocol_id: cp_emissions
+      process_id: "fire_cool"
+      flow_role: "Actual plant emissions and captured material"
+      record_type: "monitoring_and_discharge_register"
+      raw_fields: "source and control state; species or fraction; reporting basis; sample windows; concentration and exhaust flow or recorded emitted mass; detection limits; captured dust weight and disposition"
+      collection_method: "Use plant monitoring, source tests or traceable site-specific mass calculations with documented composition and representativeness. Link the actual point, measured interval and applicable process."
+      unit: "kg; original instrument units retained"
+      frequency: "each monitored interval or documented source test and capture removal"
+      temporal_coverage: "matched operations, with coverage gaps and extrapolation intervals identified"
+      site_scope: "relevant forming, drying, firing, cooling or finishing outlets and controls"
+      aggregation_rule: "Calculate each source separately; allocate only the matched time and load. Keep captures separate from releases and non-detects distinct from zero."
+      quality_evidence: "source and laboratory reports, coverage and basis checks, capture and disposal records"
+  calculation_rules:
+    - id: calc_release_mass
+      applies_to: "reference_product"
+      rule: "Let A be the sum of gross mass less measured tare for unique, authorized first releases of eligible bare bricks. Use only matched events and require A > 0."
+      inputs:
+        - cp_release
+        - cp_custody
+      output: "A in kg as released"
+      source_ids:
+        - morgan-jm-ifb-2025
+        - rms-sworn-statement-2024
+    - id: calc_cohort_balance
+      applies_to: "customer material and WIP"
+      rule: "Reconcile opening stock plus receipts and documented additions with closing stock, material released, stock returned and actual removed residues. Match state by stage and retain wet and dry diagnostics. Record evidenced evaporation and feed transformation losses separately, with uncertainty. For crossing periods, retain lot burdens in WIP and release them only with their completed cohort. A partial shipment or partial acceptance qualifies as a separate cohort only if its stock movements and causal loads can be matched independently. A closed failed order without accepted output cannot produce a normalized dataset; retain its failed-service records and causally related retry burdens."
+      inputs:
+        - cp_custody
+        - cp_form
+        - cp_kiln
+        - cp_release
+        - cp_emissions
+      output: "reconciled stage balances and unresolved discrepancy"
+      source_ids:
+        - epa-refractory-ap42
+    - id: calc_shared_pool
+      applies_to: "separately metered utility or discharge pool"
+      rule: "Multiply the recorded pool total by the order's physical driver divided by the sum for all included orders during that interval. Direct quantities bypass pool allocation. Check shares reconcile and never count a submeter value twice."
+      inputs:
+        - cp_form
+        - cp_kiln
+        - cp_release
+        - cp_emissions
+      output: "service-attributed raw amount by flow"
+      source_ids:
+        - epa-refractory-ap42
+    - id: calc_air_mass
+      applies_to: "each emitted species or fraction"
+      rule: "Preserve validated reported mass where available. Otherwise sum measured concentration times matched exhaust volume using compatible reporting conditions and units. Use only a documented representative interval and disclose missing or estimated coverage. Track fossil fuel and feed carbon separately when reported on comparable bases."
+      inputs:
+        - cp_kiln
+        - cp_emissions
+      output: "emitted mass by species, source and origin"
+      source_ids:
+        - epa-refractory-ap42
+    - id: calc_active_kiln_fuel
+      applies_to: "Fired activity and supply coverage"
+      rule: "Reconcile fuel supplied to each dryer or kiln by metered interval and burner state. Use the actual fuel fired as activity for combustion factors, including attributable ignition, low fire, hot holding and shutdown only while fuel is fired. Keep unburned purges, vents and supply leaks outside the combustion activity and account for their verified fate separately. Retain original fuel volume or mass, reference conditions, measured gas composition and carbon origin, and the matching net or gross heating value if converted to energy. When separately reporting foreground burner emissions, link fuel supply to the site inlet using a dataset that excludes the same combustion. If a compatible fuel-use dataset includes the operation, document exactly which device, intervals and exchanges it covers and omit duplicate foreground amounts for those emissions. Recovered heat is internal."
+      inputs:
+        - cp_kiln
+        - cp_kiln_species
+      output: "Matched fuel activity and supply or use coverage by asset and interval"
+      source_ids:
+        - epa-refractory-ap42
+        - epa-natural-gas-ap42
+        - ipcc-stationary-combustion-2006
+    - id: calc_kiln_species_coverage
+      applies_to: "Additional kiln species and outlet coverage"
+      rule: "Prefer validated post-control emitted mass for each species at the actual outlet. Otherwise multiply representative, compatible stack concentration by exhaust volume for the same interval after aligning units, gas reference conditions and wet/dry, oxygen or dilution basis. If measurement does not cover a combustion contribution, use actual fired activity multiplied by a documented applicable species-specific factor. Match fuel and burner or kiln design, duty, control and factor basis. Use kg per matching fuel unit or kg per energy unit with consistent net or gross basis. Apply source-specific uncertainty to extrapolated operation. Treat combined-stack mass as the total for its covered species and interval. Add separately estimated burner or feed contributions only for demonstrably uncovered sources or periods. Do not infer a release from material use, an unmatched factor, an unexplained balance, or a non-detect. Disclose applicable flows with missing coverage as unresolved."
+      inputs:
+        - cp_emissions
+        - cp_kiln_species
+      output: "Source- and interval-matched emitted mass in kg and uncovered amounts"
+      source_ids:
+        - epa-refractory-ap42
+        - epa-natural-gas-ap42
+        - ipcc-stationary-combustion-2006
+    - id: calc_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each cohort-attributed external exchange by A to express it per 1 kg reference flow. The reference service is 1 kg. Custody masses can use the same denominator for disclosure while remaining separate from service-attributed exchanges."
+      inputs:
+        - calc_release_mass
+        - calc_shared_pool
+        - calc_cohort_balance
+        - calc_air_mass
+      output: "resource, emission and residual coefficients per 1 kg reference flow"
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - epa-refractory-ap42
+  data_quality_requirements:
+    - id: qa_title_cut
+      applies_to: "applicable order"
+      requirement: "Demonstrate fee and uninterrupted customer title through the physical release state. Show the agreed grade, actual receiving site and authorized release."
+      evidence: "Executed contract, processing invoice, receipt and disposition records."
+    - id: qa_cohort
+      applies_to: "matching and balances"
+      requirement: "Reconstruct opening and closing stock, each lot link, all passes, terminal dispositions and both elapsed and reported meter periods. Compare closure against a documented uncertainty or reconciliation tolerance and resolve material discrepancies."
+      evidence: "Signed stock and quality ledgers, calibration and matched cohort report."
+    - id: qa_utilities
+      applies_to: "energy and water"
+      requirement: "Preserve original meter readings and all conversions, including gas supplier basis, actual meter intervals, load drivers and inventory provider geography."
+      evidence: "Interval exports, supplier evidence, driver records and boundary reconciliation."
+    - id: qa_releases
+      applies_to: "emissions and treatment"
+      requirement: "Report detection limits, media, source conditions, coverage, residual classification and actual destination. Distinguish missing, non-detect and verified zero. Explain any applicable inventory gap."
+      evidence: "Monitoring reports, layout or source log, waste transfer and treatment confirmations."
+validation_rules:
+  - rule_id: verify_service
+    applies_to: "scope and reference"
+    rule: "Reject this PCR's application if the order lacks evidence of a distinct processing fee, prepared-feed segregation, continuous customer ownership, eligible fired insulating grade or the declared factory gate. Require the exact reference amount, unit and basis, and one qualified service output."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - unsd-isic-2391
+      - intoceramics-toll
+      - morgan-jm-ifb-2025
+  - rule_id: verify_gate_mass
+    applies_to: "accepted cohort"
+    rule: "Check that every included release is unique and has positive, finite net mass at the declared condition. Match grade, kiln and inspection records. Require positive cohort mass A, measured tare and evidence that holds, repeats, rejects and samples are not added to the output."
+    source_ids:
+      - rms-sworn-statement-2024
+      - morgan-jm-ifb-2025
+  - rule_id: verify_kiln_source_coverage
+    applies_to: "Kiln emissions and source boundary"
+    rule: "Check device and interval coverage, fuel fired versus separately evidenced noncombustion fates, test or factor applicability and unit conversion. Verify combined exhaust and fuel supply/use linkage without duplication. Keep unresolved origin or release coverage visible."
+    source_ids:
+      - epa-refractory-ap42
+      - epa-natural-gas-ap42
+      - ipcc-stationary-combustion-2006
+  - rule_id: verify_matching
+    applies_to: "inventory and normalization"
+    rule: "Verify the receipt-to-release and WIP joins, offsite fates, interval reconciliation, fuel basis, nonoverlapping energy, causal allocations and common denominator. Require finite nonnegative quantities in each stated direction or evidence of absence. Unresolved balance, monitoring or allocation gaps make the result incomplete. No universal yield, energy or release limits are supplied."
+    source_ids:
+      - epa-refractory-ap42
+  - rule_id: verify_identity
+    applies_to: "exchange binding"
+    rule: "Separately verify the qualified service flow, its property and kg compatibility and each applied exchange identity, native property and provider or receiving compartment. Disclose unresolved exchange identities and keep the affected native bindings open. Preserve separate physical custody and consumed provider resources."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - epa-refractory-ap42
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for a documented, comparable toll conversion service after data quality and identity checks."
+  downstream_use: "Compose a compatible customer product model by linking the processing service once and adding the customer feed production and inbound transport once."
+  allowed_use: "Same kind of prepared feed, civil industrial insulating brick grade, route, factory release basis and continuous customer title."
+  excluded_use: "Bricks sold by a merchant manufacturer, other refractory or construction products, lining installation, operational performance and any release mass taken from holds or failed lots."
+  required_metadata: "Plant, study period, feed and grade, executed contract and custody, release basis, normalization and link to customer material ledger; declare equipment and carriers at the level needed to interpret measured inventory."
+  required_quality_disclosure: "Actual representativeness, utility and emission coverage, shared load choices, calibration and uncertainty, WIP and loss closure, residual destinations, source limits and outstanding identity or provider gaps."
+  update_trigger: "Changes to title, order, customer feed and grade, process or energy mix, gate, metering coverage, treatment or native identity/provider."
+data_sources:
+  - id: "unsd-cpc-3-0-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 479, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division 88 fee, input and output ownership conditions and refractory service subclass."
+  - id: "unsd-isic-2391"
+    type: "official_guidance"
+    reference: "UN Statistics Division, ISIC Rev. 4, manufacture of refractory products, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2391"
+    used_for: "Industrial classification includes refractory ceramic bricks and shows why the method is narrower than the entire activity."
+  - id: "rms-sworn-statement-2024"
+    type: "literature"
+    reference: "Refractory and Metallurgical Solution, sworn statement in business rescue annexures, §§ 7.1–7.4, https://rmsolution.co.za/wp-content/uploads/2024/02/Annexures.pdf"
+    used_for: "Historic actual shaped and unshaped refractory tolling and a separate account of rejected brick. Lacks a verified insulating brick grade, stock title terms and quantitative inventory."
+  - id: "coastal-toll-projects"
+    type: "literature"
+    reference: "Coastal Consulting & Products, Projects Completed, https://coastalrefractories.com/projects/"
+    used_for: "Three completed refractory industry toll cases. No disclosed matching brick grade or title terms."
+  - id: "intoceramics-toll"
+    type: "literature"
+    reference: "IntoCeramics, Toll Manufacturing Services, https://www.intoceramics.com/innovation-center/toll-manufacturing/"
+    used_for: "Provider explicitly offers to process customer-supplied materials; verify the actual order's price and title."
+  - id: "intoceramics-refractory"
+    type: "literature"
+    reference: "IntoCeramics, Industrial Ceramics & High-Temperature Materials, https://www.intoceramics.com/industries-served/industrial-ceramics-high-temperature-materials/"
+    used_for: "Current refractory applications and ceramic toll capability, with forming, drying and firing context."
+  - id: "morgan-jm-ifb-2025"
+    type: "literature"
+    reference: "Morgan Advanced Materials, JM Insulating Firebrick Series, 1 January 2025, pp. 1–2, https://www.morgantechnicalceramics.com/media/5beap13n/jm-ifb-series_eng.pdf"
+    used_for: "Grade, industrial use, dimensions and performance evidence examples. No toll contract or transferable inventory values."
+  - id: "epa-natural-gas-ap42"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4 Natural Gas Combustion, corrected October 2026, §§1.4.1–1.4.2 and Tables 1.4-1–2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf#page=7)"
+    used_for: "Combustion species and factor basis by source and control. Document source applicability before use. Boiler factors alone do not establish kiln values."
+  - id: "ipcc-stationary-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.3.1–2.3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11)"
+    used_for: "Supports fuel activity and applicable species-specific factors on compatible bases. No national default is adopted as a kiln-specific value."
+  - id: "epa-refractory-ap42"
+    type: "official_guidance"
+    reference: "US EPA, AP-42 § 11.5 Refractory Manufacturing, §§ 11.5.1–11.5.2 and Figure 11.5-1, https://www.epa.gov/sites/default/files/2020-10/documents/c11s05.pdf"
+    used_for: "Route and sources of process and combustion releases. Use to identify what to collect from current site records. No generic factors are adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:25e6367fe09009a43a40079c8a0689282afaf90b0c4b99b9cedf048ac75ed02d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7868"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7868
+          line: 60
+          column: 1
+        end:
+          offset: 11063
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified, already-prepared clay-based refractory mineral feed received in segregated customer-owned lots under a paid work order. |\n| starting_condition_role | Customer material entering the foreground in the provider's custody, with upstream burdens assigned to the customer product model. |\n| product_classification_scope | Refractory insulating firebrick manufactured under continuous customer title and a distinct production fee. |\n| recursive_input_rule | Record the actual feed and any independently verified upstream treatment in customer-side composition. Keep permitted within-order WIP and rework as internal transfers. Never use the current service to supply itself. |\n| upstream_dataset_requirement | Link compatible suppliers of provider energy, consumables, water and external treatment. Link customer feed production and inbound transport once in the customer brick product system. |\n| disclosure | Record order and title, material state, lot and release gate, site and dates, provider load boundary, residual endpoints and owner responsibilities. |\n\n### Boundary rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| custody_and_cut | fee order and lot | Start at documented receipt of identified prepared feed. Include custody handling, any in-scope conditioning, forming, drying, firing, cooling, contracted finishing, first quality release and attributable cleanup and residue handling. End production at first authorized accepted net release before downstream packing or dispatch. Retain the linked custody return or collection receipt without extending the gate. | `unsd-cpc-3-0-2025`, `intoceramics-toll`, `epa-refractory-ap42` |\n| qualified_release | fired bricks | Trace feed issue, formed lot and kiln lot to the authorized release and match grade, finish, visual and dimensional checks. Use contracted insulating and mechanical criteria such as density, thermal performance and strength where required. A traceable lot result or factory-control record valid for the grade and lot may support a check. Segregate holds, failures, downgraded units and destructive samples. | `rms-sworn-statement-2024`, `morgan-jm-ifb-2025` |\n| external_and_internal | foreground exchanges | Tag each feed, addition, utility, release and residual with its site, lot and basis. Keep eligible same-grade rework and interstage moves in the physical ledger and cancel them once on consolidation. Account for captured material sent to treatment and for each actual release after controls separately. Keep supplier production, direct plant releases and external treatment distinct. | `epa-refractory-ap42` |\n| upstream_custody | feed and brick return | Quantify receipts and physical returns independently of the service flow. Assign customer feed and inbound transport upstream once when composing the customer brick product model. If the native service graph cannot preserve the ownership and burden distinction, retain custody legs in a linked ledger instead of adding a service inventory supplier or a market product output. | `unsd-cpc-3-0-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 49
+          text: "# Toll manufacture of fired insulating firebrick"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7868
+              line: 60
+              column: 1
+            end:
+              offset: 7889
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30181"
+      family: "allocation"
+      span:
+        start:
+          offset: 30181
+          line: 473
+          column: 1
+        end:
+          offset: 31723
+          line: 481
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_direct | site, order and lot | Use exclusive order meters and issue records where available. Reconcile totals over the same windows as production, including start-up, standby and cleanup attributable to the order. Failed passes and repeat firing remain in the causal order or demonstrably matched cohort. | `epa-refractory-ap42`, `rms-sworn-statement-2024` |\n| allocate_shared | shared dryer, kiln and support loads | Separate equipment and intervals before allocation. For each inseparable pool use a documented physical driver tied to the load, such as metered branch use or occupied kiln carrier area-time validated against equipment logs for comparable cycles. Include all co-loaded cohorts in that pool, including attempts subsequently rejected. Reconcile shares to the meter and test sensitivity where material. Unsupported or incompatible pooled production leaves inventory incomplete. | `epa-refractory-ap42` |\n| resolve_residuals | rework, reject and custody return | Trace each disposition. Internal recovery within the qualified order has no external exchange. Record a customer return as a custody leg. Record documented treatment of discarded material with its actual destination and without avoided-product credits. A separate sale or recovery product requires a study-specific review of multifunctionality and falls outside this single-output profile. | `unsd-cpc-3-0-2025`, `rms-sworn-statement-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 49
+          text: "# Toll manufacture of fired insulating firebrick"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30181
+              line: 473
+              column: 1
+            end:
+              offset: 30221
+              line: 473
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44132"
+      family: "validation"
+      span:
+        start:
+          offset: 44132
+          line: 515
+          column: 1
+        end:
+          offset: 46313
+          line: 525
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_service | scope and reference | Reject this PCR's application if the order lacks evidence of a distinct processing fee, prepared-feed segregation, continuous customer ownership, eligible fired insulating grade or the declared factory gate. Require the exact reference amount, unit and basis, and one qualified service output. | `unsd-cpc-3-0-2025`, `unsd-isic-2391`, `intoceramics-toll`, `morgan-jm-ifb-2025` |\n| verify_gate_mass | accepted cohort | Check that every included release is unique and has positive, finite net mass at the declared condition. Match grade, kiln and inspection records. Require positive cohort mass A, measured tare and evidence that holds, repeats, rejects and samples are not added to the output. | `rms-sworn-statement-2024`, `morgan-jm-ifb-2025` |\n| verify_kiln_source_coverage | Kiln emissions and source boundary | Check device and interval coverage, fuel fired versus separately evidenced noncombustion fates, test or factor applicability and unit conversion. Verify combined exhaust and fuel supply/use linkage without duplication. Keep unresolved origin or release coverage visible. | `epa-refractory-ap42`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |\n| verify_matching | inventory and normalization | Verify the receipt-to-release and WIP joins, offsite fates, interval reconciliation, fuel basis, nonoverlapping energy, causal allocations and common denominator. Require finite nonnegative quantities in each stated direction or evidence of absence. Unresolved balance, monitoring or allocation gaps make the result incomplete. No universal yield, energy or release limits are supplied. | `epa-refractory-ap42` |\n| verify_identity | exchange binding | Separately verify the qualified service flow, its property and kg compatibility and each applied exchange identity, native property and provider or receiving compartment. Disclose unresolved exchange identities and keep the affected native bindings open. Preserve separate physical custody and consumed provider resources. | `unsd-cpc-3-0-2025`, `epa-refractory-ap42` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 49
+          text: "# Toll manufacture of fired insulating firebrick"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44132
+              line: 515
+              column: 1
+            end:
+              offset: 44154
+              line: 515
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_and_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7868"
+      source_span:
+        start:
+          offset: 9140
+          line: 77
+          column: 1
+        end:
+          offset: 9660
+          line: 77
+          column: 521
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "qualified_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7868"
+      source_span:
+        start:
+          offset: 9661
+          line: 78
+          column: 1
+        end:
+          offset: 10157
+          line: 78
+          column: 497
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "external_and_internal"
+      identity_kind: "explicit"
+      unit_id: "normative_7868"
+      source_span:
+        start:
+          offset: 10158
+          line: 79
+          column: 1
+        end:
+          offset: 10616
+          line: 79
+          column: 459
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "upstream_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7868"
+      source_span:
+        start:
+          offset: 10617
+          line: 80
+          column: 1
+        end:
+          offset: 11061
+          line: 80
+          column: 445
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_30181"
+      source_span:
+        start:
+          offset: 30294
+          line: 477
+          column: 1
+        end:
+          offset: 30661
+          line: 477
+          column: 368
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_30181"
+      source_span:
+        start:
+          offset: 30662
+          line: 478
+          column: 1
+        end:
+          offset: 31221
+          line: 478
+          column: 560
+    - pointer: "/allocation_rules/2"
+      rule_id: "resolve_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_30181"
+      source_span:
+        start:
+          offset: 31222
+          line: 479
+          column: 1
+        end:
+          offset: 31721
+          line: 479
+          column: 500
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_service"
+      identity_kind: "explicit"
+      unit_id: "normative_44132"
+      source_span:
+        start:
+          offset: 44227
+          line: 519
+          column: 1
+        end:
+          offset: 44646
+          line: 519
+          column: 420
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_gate_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_44132"
+      source_span:
+        start:
+          offset: 44647
+          line: 520
+          column: 1
+        end:
+          offset: 45014
+          line: 520
+          column: 368
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_kiln_source_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_44132"
+      source_span:
+        start:
+          offset: 45015
+          line: 521
+          column: 1
+        end:
+          offset: 45439
+          line: 521
+          column: 425
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_matching"
+      identity_kind: "explicit"
+      unit_id: "normative_44132"
+      source_span:
+        start:
+          offset: 45440
+          line: 522
+          column: 1
+        end:
+          offset: 45902
+          line: 522
+          column: 463
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_44132"
+      source_span:
+        start:
+          offset: 45903
+          line: 523
+          column: 1
+        end:
+          offset: 46311
+          line: 523
+          column: 409
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7868"
+      source_span:
+        start:
+          offset: 7868
+          line: 60
+          column: 1
+        end:
+          offset: 7889
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7868"
+      source_span:
+        start:
+          offset: 7917
+          line: 64
+          column: 1
+        end:
+          offset: 9047
+          line: 71
+          column: 166
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30181"
+      source_span:
+        start:
+          offset: 30181
+          line: 473
+          column: 1
+        end:
+          offset: 30221
+          line: 473
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44132"
+      source_span:
+        start:
+          offset: 44132
+          line: 515
+          column: 1
+        end:
+          offset: 44154
+          line: 515
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:25e6367fe09009a43a40079c8a0689282afaf90b0c4b99b9cedf048ac75ed02d"
+  generated_content_sha256: "sha256:813adab14f514155956926ccb36e54cd8032ee2e38af38456b58ba3eded38c31"

@@ -1,10 +1,1207 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88826"
-  title: "Motorcycle manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.motorcycle-manufacturing-services"
+  classification_refs: "See the manifest for the service classification and the Data Sources for the activity and physical-article references."
+  covered_products: "First paid workshop assembly of a new complete wire-spoked road wheel from separate new customer-owned motorcycle hub, rim, spokes and nipples, accepted without a tire."
+  excluded_products: "Tire, rim, hub or spoke manufacture alone, bicycle wheels, complete vehicles, repair, rebuild, stand-alone finishing and supply under assembler ownership."
+  representative_product: "First assembly service for one identified tireless motorcycle road wheel."
+  production_route: "Receipt of separately identified owner parts through first workshop assembly and accepted handback, including attributable aborts, internal corrections and residual disposition."
+  market_state: "Paid service delivered at the identified workshop gate with the separately recorded customer-owned physical wheel."
+functional_unit:
+  what: "Completed first assembly service for one new complete wheel of the declared motorcycle configuration."
+  how_much: "1 item of first accepted assembly service."
+  how_well: "Contractually accepted, identified and complete in the declared tireless configuration, with documented physical handback."
+  how_long_or_cycle: "One workshop cycle from documented custody receipt through first accepted workshop-gate handback within the closed order cohort."
+  reference_flow_link: "wheel_assembly_service_out"
+system_boundary:
+  rules:
+    - rule_id: system_boundary_rule_1
+      applies_to: "foreground_system_boundary"
+      rule: "The foreground is one identified provider workshop and the order cohort matched to both inventory and handback. Require identifiable owner-held parts before the first assembly and actual accepted handback of the completed wheel."
+      source_ids: []
+    - rule_id: boundary_order
+      applies_to: "Applicability and incoming gate"
+      rule: "Join the order, owner inventory issues and receiving records. Require new separate principal parts, continuing customer title through completion, and a fee for first assembly distinct from their value. Missing or conflicting title or service evidence leaves applicability inconclusive."
+      source_ids:
+        - unsd-cpc3-motorcycle-services
+        - arrow-new-wheel-service
+        - goods-owner-wheel-service
+    - rule_id: boundary_workshop
+      applies_to: "Foreground production"
+      rule: "Include attributable receipt, staging, initial assembly, inspection, pre-release corrections and repeat checks, in-gate handling, packing, power, spent materials and waste management caused by the closed cohort. Include only documented exchanges. Separate unrelated work, building expansion and off-site delivery from the workshop service."
+      source_ids:
+        - arrow-new-wheel-service
+        - cognito-wheel-lacing
+        - eu-pef-method
+    - rule_id: boundary_release
+      applies_to: "Accepted service and custody output"
+      rule: "End with first documented acceptance and physical workshop-gate handback of the complete tireless wheel to its owner or authorized recipient. Match acceptance and transfer to one wheel or non-overlapping lot and exclude work awaiting release. Link evidenced downstream treatment of workshop-generated waste as appropriate to the study."
+      source_ids:
+        - unsd-cpc3-motorcycle-services
+        - arrow-new-wheel-service
+        - eu-pef-method
+    - rule_id: boundary_exclusions
+      applies_to: "Physical and service alternatives"
+      rule: "Keep used or previously assembled articles, rebuilds, separately supplied components, mounting, standalone finishing and tire-related work outside. Exclude upstream owner-part production and external freight from the workshop foreground while retaining their physical and temporal interface to linked product modelling."
+      source_ids:
+        - unsd-isic4-motorcycle
+        - unsd-cpc3-motorcycle-parts
+        - uk-motorcycle-road-wheel
+        - arrow-new-wheel-service
+        - unsd-cpc3-bicycle-parts
+        - uk-motorcycle-tire
+boundary_abstraction:
+  declared_starting_condition: "Identified new motorcycle rim, hub, spokes and nipples are received in separate physical custody under an order for initial assembly. The customer already holds title."
+  starting_condition_role: "Customer-owned component transfers and lot traceability define the incoming gate."
+  product_classification_scope: "Dedicated tireless wire-spoked road wheel for a documented ordinary civilian motorcycle."
+  recursive_input_rule: "Keep component intake as separately identified physical transfers. A spare part or a previously assembled wheel does not link recursively to the service output."
+  upstream_dataset_requirement: "In a linked customer product system, account for production and inbound transport of the owner parts and material losses once, separately from the paid assembly service. Link applicable upstream supply for workshop-owned consumed materials, power and packaging to this service."
+  disclosure: "Report cohort period, workshop and gate, component state, accepted wheel definition, external title duration, separate fee evidence, corrections and internal handling, actual fates and unmeasured exchanges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First assembly service for a new wire-spoked motorcycle wheel"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Workshop and observation dates"
+    - "civilian motorcycle family and front or rear position"
+    - "completed tireless wheel configuration and component revisions"
+    - "prior owner stock and continuing title"
+    - "separately settled service fee"
+    - "first acceptance and custody handback"
+    - "order cohort and attributable rework"
+    - "measured and shared site burden boundaries."
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_handover
+    applies_to: "Service reference and completed wheel transfers"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one accepted service for each uniquely identified new wheel first accepted and physically handed back. Resolve lot records to signed non-overlapping wheel counts. Leave out reinspection events, billed failures and post-acceptance replacements."
+  - id: reconcile_components
+    applies_to: "Parts issued, installed, returned, retained or discarded"
+    required_property_ref:
+      name: "Number of items or mass"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Keep count by part specification and material lot. Use net measured mass for fates and physical closure, with calibrated weighing, tare and the matching cohort. Fees, component counts and kg do not convert to service items."
+  - id: measure_workshop_power
+    applies_to: "Attributable workshop electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Record metered energy in kWh per reference flow. Use 3.6 MJ for the same 1 kWh when reporting in MJ and retain one physical energy exchange."
+process_map:
+  - id: receipt
+    name: "Receipt and custody"
+    inclusion: "required"
+    inclusion_condition: "New unassembled customer parts admitted under the qualifying order"
+    role: "Physical intake and return ledger"
+    quantitative_reference: "wheel_assembly_service_out"
+  - id: assembly
+    name: "First workshop assembly"
+    inclusion: "required"
+    inclusion_condition: "Work within the qualifying cohort"
+    role: "Attributable workshop conversion and correction burdens"
+    quantitative_reference: "wheel_assembly_service_out"
+  - id: handback
+    name: "Acceptance and handback"
+    inclusion: "required"
+    inclusion_condition: "Same orders closed to accepted release and dispositions"
+    role: "First release, physical handoff and residual routing"
+    quantitative_reference: "wheel_assembly_service_out"
+process_inventory:
+  - id: receipt
+    label: "Receipt and custody"
+    inputs:
+      product:
+        - row_id: owner_rim_in
+          role: "New motorcycle wheel rim"
+          name: "New motorcycle wheel rim"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one type of separately identified new rim as received. Tie part number and condition to the owner's issue record."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - arrow-new-wheel-service
+            ranges: []
+        - row_id: owner_hub_in
+          role: "New motorcycle wheel hub"
+          name: "New motorcycle wheel hub"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count new hubs by specification and owner lot. The hub must belong to the declared non-powered motorcycle wheel configuration."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - goods-owner-wheel-service
+            ranges: []
+        - row_id: owner_spoke_in
+          role: "New motorcycle wheel spoke"
+          name: "New motorcycle wheel spoke"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the count of individual new spokes and reconcile each actual specification and source lot separately."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - goods-owner-wheel-service
+            ranges: []
+        - row_id: owner_nipple_in
+          role: "New motorcycle wheel spoke nipple"
+          name: "New motorcycle wheel spoke nipple"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count new nipples separately even when purchased together with spokes. Reconcile only the quantity physically received."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - goods-owner-wheel-service
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_rim_return
+          role: "Unused motorcycle wheel rim"
+          name: "Unused motorcycle wheel rim"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record only identifiable unused rims actually returned to the owner."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services
+            ranges: []
+        - row_id: unused_hub_return
+          role: "Unused motorcycle wheel hub"
+          name: "Unused motorcycle wheel hub"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual unused hub returns and reference the receiving record for the original lot."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services
+            ranges: []
+        - row_id: unused_spoke_return
+          role: "Unused motorcycle wheel spoke"
+          name: "Unused motorcycle wheel spoke"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record returned individual unused spokes by lot. Exclude spokes still held by the workshop."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services
+            ranges: []
+        - row_id: unused_nipple_return
+          role: "Unused motorcycle wheel spoke nipple"
+          name: "Unused motorcycle wheel spoke nipple"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record returned unused nipples separately from spokes and from waste transfers."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: assembly
+    label: "First workshop assembly"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include documented attributable purchased electricity for intake, assembly, correction, checks, packing and shop support, using one meter boundary for each load."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handback
+    label: "Acceptance and handback"
+    inputs:
+      product:
+        - row_id: new_box_in
+          role: "Corrugated fibreboard shipping box"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include a new box only when issued for the order within the workshop gate. Track customer and reused packaging separately when observed."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: wheel_assembly_service_out
+          role: "First assembly service for a new wire-spoked motorcycle wheel"
+          name: "First assembly service for a new wire-spoked motorcycle wheel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This is the reference output for the linked first accepted handback. Match the individual wheel and assembly invoice to the original order."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services
+            ranges: []
+        - row_id: accepted_wheel_transfer
+          role: "Accepted tireless wire-spoked motorcycle wheel"
+          name: "Accepted tireless wire-spoked motorcycle wheel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the completed customer-owned wheel as a physical custody transfer associated one to one with the service. Maintain its measured net mass separately."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - arrow-new-wheel-service
+            ranges: []
+        - row_id: rejected_wheel_return
+          role: "Rejected tireless wire-spoked motorcycle wheel"
+          name: "Rejected tireless wire-spoked motorcycle wheel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only when a distinct assembled but rejected wheel is actually handed back as customer property. Keep the reason, condition, component attribution and proof of receipt."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method
+            ranges: []
+      waste:
+        - row_id: discarded_intact_wheel
+          role: "Discarded intact tireless wire-spoked motorcycle wheel"
+          name: "Discarded intact tireless wire-spoked motorcycle wheel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure net mass only if the rejected assembly is transferred intact for documented treatment. Separate removed components and do not also count constituents of the discarded assembly as individual waste."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method
+            ranges: []
+        - row_id: discarded_steel_spoke
+          role: "Discarded steel motorcycle wheel spoke"
+          name: "Discarded steel motorcycle wheel spoke"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately collected steel spokes actually discarded, with material identification and actual receiving route."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method
+            ranges: []
+        - row_id: discarded_corrugated_box
+          role: "Discarded corrugated fibreboard box"
+          name: "Discarded corrugated fibreboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only corrugated boxes actually discarded at the workshop with a recorded fate. Keep customer returns and reusable boxes outside this waste row."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate only documented conversion burdens from the defined workshop gate. Use the same closed order cohort for volume, material fates and workshop resource use."
+    source_ids: []
+  - rule_id: allocate_workshop_load
+    applies_to: "Dedicated and shared workshop burdens"
+    rule: "Subdivide by matched order or meter before allocating. Attribute shared measured load by a documented physical driver, such as coincident active use with supported load evidence. Reconcile all users, standby and unassigned loads to the parent meter and disclose the unassigned fraction. A service-fee or component-price share is insufficient."
+    source_ids:
+      - eu-pef-method
+  - rule_id: allocate_corrections
+    applies_to: "Failed attempts, corrections and repeats"
+    rule: "Keep all attributable pre-acceptance attempts, inspection, material use and residuals in the cohort numerator. Count the corrected accepted wheel once. Count zero service items for jobs failing acceptance while retaining their attributable burdens. A wholly failed cohort cannot be normalized by itself."
+    source_ids:
+      - arrow-new-wheel-service
+      - goods-owner-wheel-service
+      - eu-pef-method
+  - rule_id: keep_custody_separate
+    applies_to: "Owner-held wheel and materials"
+    rule: "Keep one service output and its linked physical handback with unchanged title. Trace owner-supplied material and separately managed residuals through the custody account. Use the physical handback once in the customer product model without allocating extra service burden solely because the physical transfer is recorded."
+    source_ids:
+      - unsd-cpc3-motorcycle-services
+      - eu-pef-method
+  - rule_id: document_actual_fates
+    applies_to: "Reuse, return and waste"
+    rule: "Separate unused property returned to the owner, rejected assemblies returned as property, retained stock and documented disposal or recycling. Book each actual transfer once under its actual material, controller and destination. Require evidence of treatment before claiming a recovery outcome and prevent duplicate credits between the service and customer product systems."
+    source_ids:
+      - eu-pef-method
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_title_and_fee
+      process_id: "receipt"
+      flow_role: "Scope, customer title and assembly fee"
+      record_type: "Order, ownership and settlement record"
+      raw_fields: "order, customer and assembler, owner at issue and during processing, output title, vehicle family, intended position, configuration and revisions, component purchase and issue records, service fee line and settlement"
+      collection_method: "Review contractual records and matching issue and invoice links for the same job. Verify who owns the physical inputs, work in progress and finished wheel."
+      unit: "record"
+      frequency: "Each order and title event"
+      temporal_coverage: "Before receipt through handback and settlement confirmation"
+      site_scope: "Identified provider and customer"
+      aggregation_rule: "Group only individually eligible orders"
+      quality_evidence: "Signed terms or equivalent controlled records, verified ownership dates and fee line"
+    - protocol_id: cp_physical_custody
+      process_id: "receipt"
+      flow_role: "Component counts and net material"
+      record_type: "Custody and weight ledger"
+      raw_fields: "part and lot, model and revision, opening stock, receipt, internal issue, installed, recovered for reuse, returned, discarded and closing quantities, net weight, tare and scale"
+      collection_method: "Count by actual part and batch. Weigh net materials using calibrated equipment and match the installed and outgoing articles, rejects and closing state."
+      unit: "item, kg"
+      frequency: "Each movement and each stock cutoff"
+      temporal_coverage: "Matched closed cohort from opening through closure"
+      site_scope: "Receipt and assembly at the identified workshop"
+      aggregation_rule: "Balance by part, cohort and evidenced material. Retain net weights separately from counts."
+      quality_evidence: "Lot tags, transaction records, scale calibration, tare and reconciliation"
+    - protocol_id: cp_site_resources
+      process_id: "assembly"
+      flow_role: "Workshop power and consumed material"
+      record_type: "Meter, activity and material issue record"
+      raw_fields: "timestamps, meter and branch, order, active and idle intervals, attributable shares, carrier or material identity, quantity, unit, consumed stock and packaging"
+      collection_method: "Capture direct increments and actual consumption. Assign shared amounts by a documented physical relationship and verify against meter or stock totals."
+      unit: "kWh, MJ, item, kg"
+      frequency: "Attributable meter intervals and each material issue"
+      temporal_coverage: "Same cohort dates and support periods"
+      site_scope: "Workshop, relevant equipment and shared utility branches"
+      aggregation_rule: "Add direct and valid allocated totals for each discrete exchange"
+      quality_evidence: "Supplier and meter records, calibrated readings, activity records, issue and packaging records, unassigned share"
+    - protocol_id: cp_actual_fates
+      process_id: "handback"
+      flow_role: "Rework and physical fates"
+      record_type: "Event, stock and destination record"
+      raw_fields: "order and wheel ID, correction, applied resources, status, residual material, net mass, controller, destination, return or waste receipt"
+      collection_method: "Join successive events to unique work, preserve actual lots and verify mutually exclusive final fates."
+      unit: "record, item, kg"
+      frequency: "Each attempt and each external handoff"
+      temporal_coverage: "Same cohort through custody and documented downstream fate"
+      site_scope: "Named workshop plus recorded recipient"
+      aggregation_rule: "Add attributable numerator events once by material and fate, with unresolved destination identified"
+      quality_evidence: "Work and correction logs, calibrated weights, signed returns and treatment records"
+    - protocol_id: cp_first_accepted
+      process_id: "handback"
+      flow_role: "Accepted service and physical transfer"
+      record_type: "Release and handback register"
+      raw_fields: "order and wheel ID or signed lot and count, exact tireless configuration, acceptance decision and time, release, recipient, custody transfer and fee references, measured net wheel mass"
+      collection_method: "Cross-check first acceptance and actual physical handoff with the ownership and fee evidence. Count deduplicated records and measure matched net mass separately."
+      unit: "item, kg"
+      frequency: "Each unique wheel or signed non-overlapping lot"
+      temporal_coverage: "Closed period with both acceptance and physical handback verified"
+      site_scope: "Identified workshop gate"
+      aggregation_rule: "Count once per accepted wheel and retain measured net mass as separate evidence"
+      quality_evidence: "Controlled release, owner or authorized recipient custody receipt, calibrated scale and order crosswalk"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "wheel_assembly_service_out"
+      rule: "N is the number of deduplicated wheels with complete new configurations, first acceptance and actual handback in eligible orders. Require N > 0. A wheel corrected and first accepted before release contributes one item."
+      inputs:
+        - cp_title_and_fee
+        - cp_first_accepted
+        - cp_actual_fates
+      output: "Accepted service count N"
+      source_ids:
+        - unsd-cpc3-motorcycle-services
+        - arrow-new-wheel-service
+    - id: calc_component_closure
+      applies_to: "Owner physical material"
+      rule: "For each component type and lot, opening custody plus external receipts equals components in accepted transfers plus components in rejected wheel returns, loose property returns, documented discarded material and closing custody. Classify any other substantiated transfers separately and explain differences. Cancel internal moves and count components in an outgoing assembly once in the component ledger. Reconcile measured net mass by identified material with tare and documented uncertainty."
+      inputs:
+        - cp_physical_custody
+        - cp_first_accepted
+        - cp_actual_fates
+      output: "Closed or explained component and net mass accounts"
+      source_ids:
+        - goods-owner-wheel-service
+        - eu-pef-method
+    - id: calc_exchange_per_service
+      applies_to: "Observed workshop exchanges"
+      rule: "For each atomic exchange divide its attributable cohort total by the same positive N. Combine direct and evidenced allocated quantities once. Keep attributable pre-acceptance failures and rework in the cohort. Expose material unmeasured activity as an inventory gap."
+      inputs:
+        - cp_site_resources
+        - cp_physical_custody
+        - cp_actual_fates
+        - cp_first_accepted
+      output: "Recorded amount for each exchange per reference flow"
+      source_ids:
+        - eu-pef-method
+    - id: calc_energy_units
+      applies_to: "grid_electricity_in"
+      rule: "Report attributed kWh divided by the same N. If expressed in MJ, multiply the kWh result by 3.6 and retain the original reading and conversion."
+      inputs:
+        - cp_site_resources
+        - cp_first_accepted
+      output: "kWh per reference flow or equivalent MJ per reference flow"
+      source_ids:
+        - eu-pef-method
+  data_quality_requirements:
+    - id: dq_same_order
+      applies_to: "Applicability and first completion"
+      requirement: "Demonstrate new principal components, same-order continued customer title of inputs and output, separate paid fee and first accepted complete handback. Do not promote a public illustration to evidence of a modeled order."
+      evidence: "Signed or controlled order terms, owner stock issues, first acceptance and handback, linked settled invoice"
+    - id: dq_matched_numerator
+      applies_to: "Count, site resources and stock"
+      requirement: "Match study site, cohort dates, wheel configuration, stock cutoff and burden intervals. Disclose instrument uncertainty and reconcile material discrepancies and allocation gaps with a documented tolerance."
+      evidence: "Release crosswalk, physical counts and net weights, calibration, time and meter records"
+    - id: dq_observed_fates
+      applies_to: "Returns, consumables, waste and emissions"
+      requirement: "Keep actual destination and treatment separate from verified non-occurrence and unmeasured or unknown flow. Verify independent flow identities before claiming native exchange linkage. Preserve source quality and uncertainties for any background data."
+      evidence: "Return and treatment evidence, observed exchange ledger, absence or gap evidence, flow verification and background documentation"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Apply these checks to the evidence for the modeled cohort. Record checks performed, missing or conflicting evidence and the resulting completeness of the environmental inventory."
+    source_ids: []
+  - rule_id: validate_scope
+    applies_to: "Contract and complete article"
+    rule: "Verify motorcycle-specific tireless wheel identity, new unassembled customer-held principal parts, continuing title through accepted handback and separate paid assembly fee on the same order. Treat absent proof as inconclusive and reject an established repair, prior assembly or goods sale."
+    source_ids:
+      - unsd-cpc3-motorcycle-services
+      - unsd-isic4-motorcycle
+      - unsd-cpc3-motorcycle-parts
+      - uk-motorcycle-road-wheel
+      - arrow-new-wheel-service
+      - unsd-cpc3-bicycle-parts
+      - uk-motorcycle-tire
+  - rule_id: validate_denominator
+    applies_to: "Reference item and cohort"
+    rule: "Confirm the 1 item reference resolves to the unique service output, distinct from the physical transfer. Reproduce the positive first accepted count from distinct releases with handback. Reconcile the period and configuration of every measured numerator and check that partial, failed or post-release work adds no accepted count."
+    source_ids:
+      - unsd-cpc3-motorcycle-services
+      - arrow-new-wheel-service
+      - goods-owner-wheel-service
+  - rule_id: validate_reconciliation
+    applies_to: "Material, energy and fate"
+    rule: "Reproduce custody reconciliations by component lot with separate net mass. Check that attributed electricity and shared fractions sum to metered totals within stated tolerances. Reconcile returns, rejected assemblies, discarded streams and closing stock with no duplicate credit or exchange. Require supporting evidence for zero and disclose unknown destinations or materially unresolved balances."
+    source_ids:
+      - goods-owner-wheel-service
+      - eu-pef-method
+  - rule_id: validate_linkage
+    applies_to: "Completeness and dataset use"
+    rule: "Record unresolved native identities and document compatible verified linkage before native use. Keep omitted or unmeasured material exchanges visible and assess their materiality. Prevent interpretation as a complete wheel or motorcycle footprint, compliance result, or performance claim."
+    source_ids:
+      - unsd-cpc3-motorcycle-services
+      - eu-pef-method
+published_dataset_profile:
+  dataset_role: "Site-specific retrospective gate-to-gate assembly service inventory per first accepted tireless motorcycle wheel."
+  downstream_use: "Join the delivered service to the matching customer-owned wheel product system once. Maintain separate upstream component manufacture, external logistics, vehicle installation, use and end-of-life stages as applicable."
+  allowed_use: "Environmental inventory for qualified orders and comparisons limited to equivalent wheel configuration, site boundary, accepted state and evidence quality."
+  excluded_use: "Sold article or full motorcycle footprint, wheel rebuilding, installation or repair, generic product or site proxy, technical guidance, performance, safety, compliance or certification claims."
+  required_metadata: "Owner and conversion fee evidence, component and finished wheel state, fitted vehicle family and position, configuration and component revisions, site and dates, first release and physical custody record, numerator and denominator reconciliation."
+  required_quality_disclosure: "Source limitations, completeness, measured energy, shared load drivers and unassigned share, corrections and actual fates, inventory and native identity gaps, background proxy choice and uncertainty."
+  update_trigger: "Changed order title, fee model, component state, wheel configuration, acceptance gate, workshop, inventory magnitude, allocation driver or fate route."
+data_sources:
+  - id: "unsd-cpc3-motorcycle-services"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 484](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=484)"
+    used_for: "External ownership and service-fee basis of the manufacturing service."
+  - id: "unsd-isic4-motorcycle"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev.4 class 3091](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3091)"
+    used_for: "Manufacture of dedicated motorcycle parts and activity distinction from bicycles."
+  - id: "unsd-cpc3-motorcycle-parts"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 subclass 49941](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/49941)"
+    used_for: "Physical motorcycle-parts class distinct from the service."
+  - id: "uk-motorcycle-road-wheel"
+    type: "official_guidance"
+    reference: "[HM Revenue & Customs road-wheel commodity description, 87141030](https://www.uktradeinfo.com/commodities/87141030)"
+    used_for: "Independent goods distinction for motorcycle road wheels and their parts."
+  - id: "unsd-cpc3-bicycle-parts"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 subclass 49942](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/49942)"
+    used_for: "Separate physical goods subclass for bicycle and other non-motorized cycle parts."
+  - id: "uk-motorcycle-tire"
+    type: "official_guidance"
+    reference: "[HM Revenue & Customs pneumatic motorcycle tire commodity description, 401140](https://www.uktradeinfo.com/commodities/401140)"
+    used_for: "Separate goods description for motorcycle tires."
+  - id: "arrow-new-wheel-service"
+    type: "extension_guidance"
+    reference: "[Arrow Wheels, new customer parts and motorcycle wheel building](https://www.arrow-wheels.com/)"
+    used_for: "Express new-build, customer component supply, return and separate motorcycle wheel labour offering, distinct from repair."
+  - id: "goods-owner-wheel-service"
+    type: "extension_guidance"
+    reference: "[GOODS wheel service Q&A](https://www.goods-co.net/en/pages/faq)"
+    used_for: "Customer-supplied motorcycle hub, rim and spokes, separate charge and owner-stock service case."
+  - id: "cognito-wheel-lacing"
+    type: "extension_guidance"
+    reference: "[Cognito Moto wheel service and customer completion account](https://cognitomoto.com/collections/all/products/wheel-lacing)"
+    used_for: "Separate commercial assembly offer, customer parts and reported completed service. The report does not verify all parts as new or continuity of title."
+  - id: "eu-pef-method"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Subdivision, physical relationships for allocation, evidence quality and waste accounting."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:151120205c69c4a73451081c3a24f23079c6cbf4a15fb40b20a76d6c63ef1789"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6628"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6628
+          line: 61
+          column: 1
+        end:
+          offset: 10088
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\nThe foreground is one identified provider workshop and the order cohort matched to both inventory and handback. Require identifiable owner-held parts before the first assembly and actual accepted handback of the completed wheel.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified new motorcycle rim, hub, spokes and nipples are received in separate physical custody under an order for initial assembly. The customer already holds title. |\n| starting_condition_role | Customer-owned component transfers and lot traceability define the incoming gate. |\n| product_classification_scope | Dedicated tireless wire-spoked road wheel for a documented ordinary civilian motorcycle. |\n| recursive_input_rule | Keep component intake as separately identified physical transfers. A spare part or a previously assembled wheel does not link recursively to the service output. |\n| upstream_dataset_requirement | In a linked customer product system, account for production and inbound transport of the owner parts and material losses once, separately from the paid assembly service. Link applicable upstream supply for workshop-owned consumed materials, power and packaging to this service. |\n| disclosure | Report cohort period, workshop and gate, component state, accepted wheel definition, external title duration, separate fee evidence, corrections and internal handling, actual fates and unmeasured exchanges. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_order` | Applicability and incoming gate | Join the order, owner inventory issues and receiving records. Require new separate principal parts, continuing customer title through completion, and a fee for first assembly distinct from their value. Missing or conflicting title or service evidence leaves applicability inconclusive. | `unsd-cpc3-motorcycle-services`; `arrow-new-wheel-service`; `goods-owner-wheel-service` |\n| `boundary_workshop` | Foreground production | Include attributable receipt, staging, initial assembly, inspection, pre-release corrections and repeat checks, in-gate handling, packing, power, spent materials and waste management caused by the closed cohort. Include only documented exchanges. Separate unrelated work, building expansion and off-site delivery from the workshop service. | `arrow-new-wheel-service`; `cognito-wheel-lacing`; `eu-pef-method` |\n| `boundary_release` | Accepted service and custody output | End with first documented acceptance and physical workshop-gate handback of the complete tireless wheel to its owner or authorized recipient. Match acceptance and transfer to one wheel or non-overlapping lot and exclude work awaiting release. Link evidenced downstream treatment of workshop-generated waste as appropriate to the study. | `unsd-cpc3-motorcycle-services`; `arrow-new-wheel-service`; `eu-pef-method` |\n| `boundary_exclusions` | Physical and service alternatives | Keep used or previously assembled articles, rebuilds, separately supplied components, mounting, standalone finishing and tire-related work outside. Exclude upstream owner-part production and external freight from the workshop foreground while retaining their physical and temporal interface to linked product modelling. | `unsd-isic4-motorcycle`; `unsd-cpc3-motorcycle-parts`; `uk-motorcycle-road-wheel`; `arrow-new-wheel-service`; `unsd-cpc3-bicycle-parts`; `uk-motorcycle-tire` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 80
+          text: "# First assembly of new wire-spoked motorcycle wheels from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6628
+              line: 61
+              column: 1
+            end:
+              offset: 6649
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21577"
+      family: "allocation"
+      span:
+        start:
+          offset: 21577
+          line: 347
+          column: 1
+        end:
+          offset: 23621
+          line: 358
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nAllocate only documented conversion burdens from the defined workshop gate. Use the same closed order cohort for volume, material fates and workshop resource use.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_workshop_load` | Dedicated and shared workshop burdens | Subdivide by matched order or meter before allocating. Attribute shared measured load by a documented physical driver, such as coincident active use with supported load evidence. Reconcile all users, standby and unassigned loads to the parent meter and disclose the unassigned fraction. A service-fee or component-price share is insufficient. | `eu-pef-method` |\n| `allocate_corrections` | Failed attempts, corrections and repeats | Keep all attributable pre-acceptance attempts, inspection, material use and residuals in the cohort numerator. Count the corrected accepted wheel once. Count zero service items for jobs failing acceptance while retaining their attributable burdens. A wholly failed cohort cannot be normalized by itself. | `arrow-new-wheel-service`; `goods-owner-wheel-service`; `eu-pef-method` |\n| `keep_custody_separate` | Owner-held wheel and materials | Keep one service output and its linked physical handback with unchanged title. Trace owner-supplied material and separately managed residuals through the custody account. Use the physical handback once in the customer product model without allocating extra service burden solely because the physical transfer is recorded. | `unsd-cpc3-motorcycle-services`; `eu-pef-method` |\n| `document_actual_fates` | Reuse, return and waste | Separate unused property returned to the owner, rejected assemblies returned as property, retained stock and documented disposal or recycling. Book each actual transfer once under its actual material, controller and destination. Require evidence of treatment before claiming a recovery outcome and prevent duplicate credits between the service and customer product systems. | `eu-pef-method` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 80
+          text: "# First assembly of new wire-spoked motorcycle wheels from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21577
+              line: 347
+              column: 1
+            end:
+              offset: 21617
+              line: 347
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31450"
+      family: "validation"
+      span:
+        start:
+          offset: 31450
+          line: 389
+          column: 1
+        end:
+          offset: 33643
+          line: 400
+          column: 1
+      markdown: "## 9. Validation Rules\n\nApply these checks to the evidence for the modeled cohort. Record checks performed, missing or conflicting evidence and the resulting completeness of the environmental inventory.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Contract and complete article | Verify motorcycle-specific tireless wheel identity, new unassembled customer-held principal parts, continuing title through accepted handback and separate paid assembly fee on the same order. Treat absent proof as inconclusive and reject an established repair, prior assembly or goods sale. | `unsd-cpc3-motorcycle-services`; `unsd-isic4-motorcycle`; `unsd-cpc3-motorcycle-parts`; `uk-motorcycle-road-wheel`; `arrow-new-wheel-service`; `unsd-cpc3-bicycle-parts`; `uk-motorcycle-tire` |\n| `validate_denominator` | Reference item and cohort | Confirm the 1 item reference resolves to the unique service output, distinct from the physical transfer. Reproduce the positive first accepted count from distinct releases with handback. Reconcile the period and configuration of every measured numerator and check that partial, failed or post-release work adds no accepted count. | `unsd-cpc3-motorcycle-services`; `arrow-new-wheel-service`; `goods-owner-wheel-service` |\n| `validate_reconciliation` | Material, energy and fate | Reproduce custody reconciliations by component lot with separate net mass. Check that attributed electricity and shared fractions sum to metered totals within stated tolerances. Reconcile returns, rejected assemblies, discarded streams and closing stock with no duplicate credit or exchange. Require supporting evidence for zero and disclose unknown destinations or materially unresolved balances. | `goods-owner-wheel-service`; `eu-pef-method` |\n| `validate_linkage` | Completeness and dataset use | Record unresolved native identities and document compatible verified linkage before native use. Keep omitted or unmeasured material exchanges visible and assess their materiality. Prevent interpretation as a complete wheel or motorcycle footprint, compliance result, or performance claim. | `unsd-cpc3-motorcycle-services`; `eu-pef-method` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 80
+          text: "# First assembly of new wire-spoked motorcycle wheels from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31450
+              line: 389
+              column: 1
+            end:
+              offset: 31472
+              line: 389
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "system_boundary_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 6651
+          line: 63
+          column: 1
+        end:
+          offset: 6879
+          line: 63
+          column: 229
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_order"
+      identity_kind: "explicit"
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 8174
+          line: 78
+          column: 1
+        end:
+          offset: 8606
+          line: 78
+          column: 433
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_workshop"
+      identity_kind: "explicit"
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 8607
+          line: 79
+          column: 1
+        end:
+          offset: 9065
+          line: 79
+          column: 459
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_release"
+      identity_kind: "explicit"
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 9066
+          line: 80
+          column: 1
+        end:
+          offset: 9542
+          line: 80
+          column: 477
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 9543
+          line: 81
+          column: 1
+        end:
+          offset: 10086
+          line: 81
+          column: 544
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 21619
+          line: 349
+          column: 1
+        end:
+          offset: 21781
+          line: 349
+          column: 163
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_workshop_load"
+      identity_kind: "explicit"
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 21854
+          line: 353
+          column: 1
+        end:
+          offset: 22285
+          line: 353
+          column: 432
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_corrections"
+      identity_kind: "explicit"
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 22286
+          line: 354
+          column: 1
+        end:
+          offset: 22735
+          line: 354
+          column: 450
+    - pointer: "/allocation_rules/3"
+      rule_id: "keep_custody_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 22736
+          line: 355
+          column: 1
+        end:
+          offset: 23171
+          line: 355
+          column: 436
+    - pointer: "/allocation_rules/4"
+      rule_id: "document_actual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 23172
+          line: 356
+          column: 1
+        end:
+          offset: 23619
+          line: 356
+          column: 448
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31474
+          line: 391
+          column: 1
+        end:
+          offset: 31652
+          line: 391
+          column: 179
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31725
+          line: 395
+          column: 1
+        end:
+          offset: 32263
+          line: 395
+          column: 539
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 32264
+          line: 396
+          column: 1
+        end:
+          offset: 32740
+          line: 396
+          column: 477
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 32741
+          line: 397
+          column: 1
+        end:
+          offset: 33245
+          line: 397
+          column: 505
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 33246
+          line: 398
+          column: 1
+        end:
+          offset: 33641
+          line: 398
+          column: 396
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 6628
+          line: 61
+          column: 1
+        end:
+          offset: 6649
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6628"
+      source_span:
+        start:
+          offset: 6907
+          line: 67
+          column: 1
+        end:
+          offset: 8101
+          line: 74
+          column: 224
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 21577
+          line: 347
+          column: 1
+        end:
+          offset: 21617
+          line: 347
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 21619
+          line: 349
+          column: 1
+        end:
+          offset: 21781
+          line: 349
+          column: 163
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 21854
+          line: 353
+          column: 1
+        end:
+          offset: 22285
+          line: 353
+          column: 432
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 22286
+          line: 354
+          column: 1
+        end:
+          offset: 22735
+          line: 354
+          column: 450
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 22736
+          line: 355
+          column: 1
+        end:
+          offset: 23171
+          line: 355
+          column: 436
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_21577"
+      source_span:
+        start:
+          offset: 23172
+          line: 356
+          column: 1
+        end:
+          offset: 23619
+          line: 356
+          column: 448
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31450
+          line: 389
+          column: 1
+        end:
+          offset: 31472
+          line: 389
+          column: 23
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31474
+          line: 391
+          column: 1
+        end:
+          offset: 31652
+          line: 391
+          column: 179
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 31725
+          line: 395
+          column: 1
+        end:
+          offset: 32263
+          line: 395
+          column: 539
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 32264
+          line: 396
+          column: 1
+        end:
+          offset: 32740
+          line: 396
+          column: 477
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 32741
+          line: 397
+          column: 1
+        end:
+          offset: 33245
+          line: 397
+          column: 505
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_31450"
+      source_span:
+        start:
+          offset: 33246
+          line: 398
+          column: 1
+        end:
+          offset: 33641
+          line: 398
+          column: 396
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:151120205c69c4a73451081c3a24f23079c6cbf4a15fb40b20a76d6c63ef1789"
+  generated_content_sha256: "sha256:3826480db7a9514ad0295a60f411b8be5fe1718da93ab8831a48caa306c7cad5"

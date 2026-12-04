@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.metal-waste-and-scrap-recovery-recycling-services-on-a-fee-or-contract-basis
 title:
-  en-US: "Metal waste and scrap recovery (recycling) services, on a fee or contract basis"
-  zh-CN: null
-status: scaffold
+  en-US: Contract dry shredding and magnetic recovery of ferrous industrial scrap
+  zh-CN: 工业废钢铁的合同干式破碎与磁选回收服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,53 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "89410"
-    title: "Metal waste and scrap recovery (recycling) services, on a fee or contract basis"
-    mapping_type: exact
+    title: Metal waste and scrap recovery (recycling) services, on a fee or contract basis
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: line_electricity
+      reason: Grid region, voltage and matching purchased electricity flow require site and dataset identity evidence.
+    - row_id: hammer_steel
+      reason: Exact low-alloy steel shredder hammer identity and part specification remain to be verified for the site.
+    - row_id: dedusting_bag
+      reason: Exact polyester dust filter bag identity and installed filter medium remain to be verified for the site.
+    - row_id: bearing_grease
+      reason: Exact lithium-soap grease identity and lubricant formulation remain to be verified for the site.
+    - row_id: intake_scrap
+      reason: No verified waste-flow identity represents the oversized nonhazardous ferrous industrial scrap intake boundary.
+    - row_id: recovery_service
+      reason: No verified reference product UUID represents the fee-based dry recovery service quantified by accepted incoming mass.
+    - row_id: accepted_ferrous
+      reason: The identity of the returned receiver-accepted shredded ferrous grade needs grade-specific evidence and a matching product flow.
+    - row_id: nonmagnetic_residue
+      reason: The collected nonmagnetic residue stream needs actual waste classification and dataset identity evidence.
+    - row_id: captured_dust
+      reason: The captured dry shredder dust needs actual composition, waste classification and dataset identity evidence.
+    - row_id: offspec_ferrous
+      reason: The off-spec shredded ferrous stream needs confirmed waste status and a matching waste-flow identity.
+    - row_id: released_dust
+      reason: The applicable airborne particulate identity depends on the site's size convention and receiving air compartment.
+    - row_id: spent_polyester_filter_bag
+      reason: Verify the installed polyester substrate, net discarded mass basis, observed treatment and compatible native flow. Retain an inseparable loaded bag's documented actual mixed fate.
+  evidence_limitations:
+    - CPC explanatory notes establish the transformation and exclusion boundaries. The dry ferrous contract route is only part of the subclass.
+    - The JRC BREF and BAT conclusions support the process sequence and monitoring points. Mixed-feed values are not transferable to this route.
+    - Receiving grade, title and custody, meter attribution, dry-solids closure, observed yield and destination of residues require actual contract and site evidence.
+    - No net spent substrate mass, dispatch classification or supported quantity range is available for an eligible cohort. Obtain observed filter service and treatment records, including attached-dust allocation evidence.
+    - EU regulatory evidence informs the acceptance record pattern without establishing legal waste status or globally applicable thresholds.

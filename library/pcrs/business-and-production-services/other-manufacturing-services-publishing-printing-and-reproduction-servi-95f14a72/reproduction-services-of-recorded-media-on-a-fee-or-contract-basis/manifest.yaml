@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.reproduction-services-of-recorded-media-on-a-fee-or-contract-basis
 title:
-  en-US: "Reproduction services of recorded media, on a fee or contract basis"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract duplication of non-executable data onto CD-R"
+  zh-CN: "非可执行数据的 CD-R 受托复制服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,44 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "89123"
     title: "Reproduction services of recorded media, on a fee or contract basis"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Limited to authorized fee-based duplication of a customer-supplied non-executable data master onto one documented premanufactured multi-speed CD-R type per cohort, with verified readable content and accepted physical handover. The rights holder retains the intangible rights. See classifications/mappings/cpc-3.0-to-pcr.yaml for the linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify a dedicated service product flow with native Number of items property and Item(s) unit."
+  unresolved_inventory_flows:
+    - row_id: cdr_blank_input
+      candidate: "Blank write-once multi-speed CD-R disc"
+      rejection_reason: "Verify the specific product input and compatible item-count property for the actual medium."
+    - row_id: cdr_site_electricity
+      candidate: "Low-voltage electricity"
+      rejection_reason: "Verify the exchange for actual site supply and Energy/kWh compatibility."
+    - row_id: cdr_paper_sleeve
+      candidate: "Paper CD sleeve"
+      rejection_reason: "Verify the actual packaging article and Mass/kg compatibility if it is used."
+    - row_id: completed_cdr_duplication_service
+      candidate: "Contract duplication service for an accepted non-executable data CD-R"
+      rejection_reason: "Verify a dedicated service exchange on Number of items/Item(s) distinct from CD-R goods."
+    - row_id: cdr_unrecorded_waste
+      candidate: "Discarded unrecorded CD-R disc"
+      rejection_reason: "Verify the physically specific waste flow with item count or obtain a measured conversion for the matched disc type."
+    - row_id: cdr_recorded_waste
+      candidate: "Discarded recorded CD-R disc"
+      rejection_reason: "Verify the physically specific waste flow with item count or obtain a measured conversion for the matched disc type."
+  unresolved_foreground_evidence:
+    - "Site authorization and contract records, master and reader acceptance evidence, attributable meter and stock data, physical handover and residual fates remain to be collected."
+    - "The cited classification and technical sources do not supply transferable cohort-specific energy, yield, reject or packaging ranges."

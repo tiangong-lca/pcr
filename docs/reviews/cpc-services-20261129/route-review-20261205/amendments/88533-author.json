@@ -1,0 +1,79 @@
+{
+  "code": "88533",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "30a73ede7b5bbf75819e2ba8a8a6b8e19cef4980",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services",
+  "sha256": {
+    "manifest.yaml": "7c4254f11d048a1ea39facef2033e4ecd430686b8adc59a59d603032c32c6532",
+    "pcr.en-US.md": "c8c022deaa58a1a771499fe26974b456c8a46536dffa6bf1cf175efe2d0d76f8",
+    "pcr.zh-CN.md": "301b61b7e9e13f94ab5025b502ebffb4d88bb2f50e6553f944b718bbf5170bf3",
+    "structured.yaml": "42727ebe634300f6ac4afbc6e482497f8c1197a494cde5d97c2a21e7e3da7f35"
+  },
+  "changes": [
+    "Added actual kiln NOx as NO2 equivalent, actual gas firing methane and nitrous oxide, and conditional independently evidenced HCl (no inference from halides or chlorine content).",
+    "Made the existing kiln_co2 row specifically verified fossil emissions and added separate evidenced mineral carbonate and biogenic CO2. Calculations reconcile only disjoint supported components against combined emitted stack totals. Unassigned amounts remain incomplete in monitoring.",
+    "Matched actual active-firing meters and site measurement or reviewed factor coverage, separated purge or leakage and recovered heat, and avoided duplicate use-phase/background and combined-exhaust reporting. Preserved first accepted net fired mass."
+  ],
+  "sources": [
+    {
+      "id": "epa-brick-ap42-1997",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c11s03.pdf#page=3",
+      "locator": "§11.3.2 and Tables 11.3-1–11.3-4, including HCl test basis in factor footnotes",
+      "finding": "Identifies verified kiln process species and their actual source, controls and analytical basis. HCl examples do not apply unconditionally."
+    },
+    {
+      "id": "epa-natural-gas-ap42",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf#page=7",
+      "locator": "§1.4.2 and Tables 1.4-1–2, October 2026 revision",
+      "finding": "Supports source-matched methane/nitrous oxide activity accounting and NOx reporting with appropriate fuel and device/control evidence, never boiler default to all kilns."
+    },
+    {
+      "id": "ipcc-stationary-combustion-2006",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11",
+      "locator": "§§2.3.1–2.3.3",
+      "finding": "Supports activity-by-source fuel accounting and compatible energy basis."
+    },
+    {
+      "id": "ipcc-carbonate-process-2006",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf#page=33",
+      "locator": "§§2.5.1–2.5.1.3",
+      "finding": "Explicitly distinguishes ceramic calcination emissions and documents carbonate composition and activity methods. No default clay composition or reacted fraction selected."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 48,
+      "performed": 93,
+      "skipped": 0
+    },
+    "warningCount": 17,
+    "warnings": [
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process receipt_form flow \"Mains water for clay conditioning\" is an important flow (water or liquid waste) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process receipt_form flow \"Grid electricity for forming\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process receipt_form flow \"Discarded unfired clay brick bodies\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process receipt_form flow \"Particulate matter PM10 released to air from forming\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Pipeline natural gas for drying and firing\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Grid electricity for drying, firing and cooling\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Discarded dry mineral filter dust\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Fossil carbon dioxide from thermal operations to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Carbon dioxide from clay-body carbonate decomposition to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Biogenic carbon dioxide from brick thermal operations to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Sulfur dioxide released to air from thermal operations\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Kiln nitrogen oxides to air as NO2 equivalent\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Methane from natural gas firing to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Nitrous oxide from natural gas firing to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process dry_fire_cool flow \"Particulate matter PM10 released to air from thermal operations\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process inspect_release flow \"Grid electricity for inspection and release\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/clay-building-material-manufacturing-services/pcr.en-US.md: process inspect_release flow \"Discarded fired clay building bricks\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "Actual site fuel and feed origin, representative source tests, fuel firing and controls data are required for quantitative ranges.",
+    "Native identities for six new rows and the clarified fossil row remain unresolved in the manifest. TianGong native search required authentication."
+  ]
+}

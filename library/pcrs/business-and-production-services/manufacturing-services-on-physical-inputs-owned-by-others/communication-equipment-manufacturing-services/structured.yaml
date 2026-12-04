@@ -1,10 +1,1073 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88743"
-  title: "Communication equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.communication-equipment-manufacturing-services"
+  classification_refs: "CPC 3.0 Communication equipment manufacturing services, narrower scope recorded in the manifest."
+  covered_products: "Separately paid first complete workshop assembly of a new enclosed standalone nonbroadcast civilian two-way amateur radio from the same owner's already acquired and unstarted physical kit."
+  excluded_products: "Kit or finished goods sales, assembly that includes provider title to the principal material or complete radio, separately manufactured boards and accessories, partial-build salvage, repair, detector or covert gear, broadcasting equipment, installation and ancillary configuration."
+  representative_product: "Completed workshop assembly service for one newly assembled enclosed amateur radio, first found conforming and actually returned with acceptance to the same owner."
+  production_route: "Authorized intake, physical first assembly at the declared workshop, documented complete-article conformance and closure of holds, packing, workshop release and verification of accepted owner receipt."
+  market_state: "First accepted return of the complete new article under continuous customer title with the distinct assembly fee paid."
+functional_unit:
+  what: "Complete first workshop assembly service for one new enclosed civilian two-way amateur radio from its owner's already acquired unstarted kit."
+  how_much: "One service delivery for one uniquely identified complete radio first accepted and actually received by that owner or authorized recipient."
+  how_well: "The workshop records first complete-article conformance to its agreed physical remit and closes holds. The same owner's signed or authenticated acceptance and receipt match the complete article and work order."
+  how_long_or_cycle: "From documented custody intake through first accepted return. Include attributable repeats before that return, and verify the distinct paid fee before retrospectively counting delivery."
+  reference_flow_link: "radio_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake
+      applies_to: "radio_assembly"
+      rule: "Verify same-order prior customer acquisition and continuing title to the principal kit parts and resulting article, the separate quoted assembly scope and charge, and workshop custody at intake. Include attributable unpacking, physical assembly, complete-article conformance evidence, pre-return rework and workshop handback preparation."
+      source_ids:
+        - unsd-cpc3-notes
+        - dx-kit-service
+        - qrp-qmx-product
+    - rule_id: b_conformance
+      applies_to: "radio_assembly"
+      rule: "Retain the agreed physical remit, the dated conformance disposition, any holds, correction links and the measured resources for separately identifiable physical activity. Where mixed or excluded activities overlap, require recorded segregation and flag material unresolved intervals as incomplete."
+      source_ids:
+        - dx-kit-service
+        - ghg-product-standard
+    - rule_id: b_handoff
+      applies_to: "radio_assembly_service"
+      rule: "Match documented first complete conformance, unconditional acceptance and actual return to the same owner or authorized recipient. For shipped units, verify receipt and acceptance separately as needed. Include workshop packing and release handling. Exclude carriage outside the workshop in both directions. Payment corroborates eligibility and does not establish the handoff date."
+      source_ids:
+        - unsd-cpc3-notes
+        - dx-kit-service
+    - rule_id: b_material_fate
+      applies_to: "radio_assembly"
+      rule: "Follow each recorded item to installed, retained, returned or authorized discarded status, or report the balance as unresolved. Use the matched actual recipient and corroborate treatment separately. If treatment remains unknown, record its coverage gap. Exclude later use, service and end of life of the accepted radio."
+      source_ids:
+        - unsd-cpc3-notes
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The identified, unstarted and already acquired physical kit and customer-owned enclosure enter the declared workshop under a reconciled intake record and agreed separate assembly fee."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "First separately paid complete assembly of a new enclosed civilian nonbroadcast two-way amateur radio under continuous owner title, ending with verified accepted actual return."
+  recursive_input_rule: "Link repeats, replaced owner parts and carryover to the original job and final disposition. Attribute each physical exchange once. Post-return services use their own boundary."
+  upstream_dataset_requirement: "Keep actual customer kit materials and associated losses on the custody schedule. A linked radio study accounts for their upstream manufacture and external logistics once. Include upstream burdens of consumed provider inputs and attributable residual treatment once in the service account."
+  disclosure: "Report site, route, intake condition, title, paid fee, accepted receipt, physical remit, allocation and measurement coverage, uncertainty, open balances and actual residual fate."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based first workshop assembly service for a new amateur radio"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Work order and kit-to-radio identifier"
+    - "kit family and as-received condition"
+    - "physical article and enclosure boundary"
+    - "already acquired kit and continuous customer title"
+    - "separately stated paid assembly fee"
+    - "conformance and closure evidence"
+    - "accepted owner receipt and date"
+    - "site and period of the closing cohort"
+    - "overlap and measurement coverage"
+    - "residual destinations."
+reference_flows:
+  []
+measurement_rules:
+  - id: delivered_count
+    applies_to: "radio_assembly_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique complete article and job once when conformance, accepted actual return and payment of the separate fee are verified. An invoice, a ready notice, a shipment label and a carrier scan on their own are insufficient."
+  - id: physical_mass
+    applies_to: "Physical kit parts, returned radio, packaging and material dispositions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record net quantities from a calibrated scale or verified item-specific mass records when weighing is impracticable. Retain tare, state and uncertainty. Exclude the transport packaging from radio mass and reconcile the actual included parts."
+  - id: bench_energy
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Preserve actual meter increments and attribution intervals. Apply 1 kWh = 3.6 MJ once if MJ is required."
+  - id: cohort_normalization
+    applies_to: "Attributable exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Normalize each measured exchange total by the positive accepted service count for the same site, route and closed cohort. The reference is an item of service. Retain the original measurement unit and basis for each numerator."
+process_map:
+  - id: radio_assembly
+    name: "First workshop assembly of a customer-owned amateur radio kit"
+    inclusion: "required"
+    inclusion_condition: "An unstarted owner kit, independent paid physical scope, documented first complete conformance and verified accepted actual return are traceable to the same job."
+    role: "foreground"
+    quantitative_reference: "radio_assembly_service"
+process_inventory:
+  - id: radio_assembly
+    label: "First workshop assembly of a customer-owned amateur radio kit"
+    inputs:
+      product:
+        - row_id: kit_board_in
+          role: "Customer-owned amateur radio main board assembly"
+          name: "Customer-owned amateur radio main board assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the main board assembly in its as-received condition. Keep any integral manufacturer-fitted pieces in this card's mass."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - qrp-qmx-product
+            ranges: []
+        - row_id: kit_enclosure_in
+          role: "Customer-owned aluminium radio enclosure"
+          name: "Customer-owned aluminium radio enclosure"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual enclosure identity, net mass and supplied boundary. Use a different row for a physically different enclosure."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - qrp-qmx-product
+            ranges: []
+        - row_id: kit_steel_screw_in
+          role: "Customer-owned steel machine screw"
+          name: "Customer-owned steel machine screw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this item when supplied separately and verified as steel. Exclude pieces already covered in another intake mass."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dx-kit-service
+                - qrp-qmx-product
+            ranges: []
+        - row_id: owner_box_in
+          role: "Customer-owned corrugated fibreboard box"
+          name: "Customer-owned corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this packaging at intake when present. Track reuse, return, retention or actual discard by the same box identifier."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the supplied site grid electricity associated with physical work, attributable conformance work and documented shop release preparation. Preserve the source market, meter intervals and any verified share of shared loads."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: shop_solder_in
+          role: "Tin-silver-copper solder alloy"
+          name: "Tin-silver-copper solder alloy"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net consumption when this alloy is supplied separately and verified. Track unused returns and wastes separately. Model actual flux-cored wire or other combined solder once under its verified as-supplied identity. Factory-installed solder and retained flux stay with the incoming board assembly."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dx-kit-service
+                - ghg-product-standard
+            ranges: []
+        - row_id: bench_flux_in
+          role: "Separately issued hand-soldering flux"
+          name: "Separately issued hand-soldering flux"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual separately issued flux, with verified lot, form and amount, only when applied during this workshop build or eligible correction. Account for flux already incorporated in the used wire or other documented combined solder supply at the single as-supplied product level."
+          amount:
+            expression: "Divide measured attributable net mass for the matched closed cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - rosin-solder-primary-aldehyde-experiment
+                - ghg-product-standard
+            ranges: []
+        - row_id: shop_box_in
+          role: "New provider-supplied corrugated fibreboard box"
+          name: "New provider-supplied corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record once when a new box is issued for the qualifying work. Reconcile with packing transfer, stock or documented losses."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: radio_assembly_service
+          role: "Fee-based first workshop assembly service for a new amateur radio"
+          name: "Fee-based first workshop assembly service for a new amateur radio"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the service once for a qualified job and complete article with verified paid fee, conformance and accepted actual return."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes
+                - dx-kit-service
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - unsd-cpc3-notes
+                  - dx-kit-service
+        - row_id: accepted_radio_out
+          role: "First accepted enclosed amateur radio"
+          name: "First accepted enclosed amateur radio"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the assembled radio as a customer custody transfer. Confirm its identity and net mass without detachable transport packing."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes
+                - dx-kit-service
+                - qrp-qmx-product
+            ranges: []
+        - row_id: rejected_board_return
+          role: "Rejected amateur radio main board assembly returned to its owner"
+          name: "Rejected amateur radio main board assembly returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record an actually returned, identifiable rejected board with its net mass and confirmed recipient. Retain the job disposition and customer title."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: owner_box_out
+          role: "Reused customer-owned corrugated fibreboard box"
+          name: "Reused customer-owned corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record reuse with documented handback and the original box identifier. Keep reuse visible in the custody account."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: shop_box_out
+          role: "Provider-supplied corrugated fibreboard box handed over with the radio"
+          name: "Provider-supplied corrugated fibreboard box handed over with the radio"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the identified box in the packaging balance. Account for its production burden once within the consumed provider inputs."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        - row_id: rejected_board_waste
+          role: "Discarded amateur radio main board assembly"
+          name: "Discarded amateur radio main board assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only a separately identified discarded board with authorization, mass, documented handoff and actual destination. Assign the treatment once to the responsible study account."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: corrugated_box_waste
+          role: "Discarded corrugated fibreboard box"
+          name: "Discarded corrugated fibreboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include the actual discarded box when its waste destination is documented. Reconcile the packaging balance and its origin."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: spent_solder_waste
+          role: "Discarded tin-silver-copper solder residue"
+          name: "Discarded tin-silver-copper solder residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for characterized alloy residue collected separately with actual mass and disposition. Material remaining on the discarded or returned board follows that assembly's actual disposition."
+          amount:
+            expression: "Measured attributable cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: captured_hand_solder_residue_waste
+          role: "Separately removed hand-solder fume residue sent to treatment"
+          name: "Separately removed hand-solder fume residue sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where actual separately removed extractor deposits or condensate are weighed and transferred for treatment. Track each documented material state and fate separately from tip solder residue and terminal board assemblies."
+          amount:
+            expression: "Divide measured attributable net mass for the matched closed cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dguv-solder-fume-capture
+            ranges: []
+        - row_id: spent_hand_solder_filter_waste
+          role: "Spent hand-solder capture filter sent to treatment"
+          name: "Spent hand-solder capture filter sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the measured mass of actual removed and separately transferred filter media or similar capture material. Retained capture on that medium remains in the same measured waste quantity."
+          amount:
+            expression: "Divide measured attributable net mass for the matched closed cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dguv-solder-fume-capture
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "radio_assembly"
+    rule: "Subdivide by job and meter interval before allocating. Assign measured job-specific physical work, attributable conformance, consumables and residual handling directly. For a remaining shared metered physical load, use documented station time only when comparable observed load states support it. Otherwise use another measured causal basis or flag the share as unresolved. Reconcile the attributed, out-of-scope and unresolved shares to the measured total."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_custody
+    applies_to: "radio_assembly"
+    rule: "The fee-based service is the sole reference product. Track the owner's article, uninstalled items and reusable packing as custody transfers. Use no revenue share, co-product burden share or avoided-production credit for these transfers. Assign residual treatment once by actual responsibility and destination."
+    source_ids:
+      - unsd-cpc3-notes
+      - ghg-product-standard
+  - rule_id: a_repeats
+    applies_to: "radio_assembly"
+    rule: "Charge attributable pre-return repetition and correction to the original job. Include the resources and residuals of attempts finally closed without delivery when they match the intake scope, title and separately ordered work. Record their zero delivered items even if the fee was waived or refunded. Carry open work with its accumulated inventory to a later cohort. Report unrelated routes separately."
+    source_ids:
+      - dx-kit-service
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gate
+      process_id: "radio_assembly"
+      flow_role: "Job eligibility and delivered service count"
+      record_type: "Work order, ownership, payment and accepted receipt ledger"
+      raw_fields: "Work order and unit ID, kit identity and prior purchase, owner and title evidence for kit and article, intake condition and date, conformance and holds, separate assembly line and payment evidence, workshop release, actual receipt, acceptance and recipient"
+      collection_method: "Match prior acquisition and title evidence to the same identified intake and output article. Reconcile the agreed scope and paid fee with the dated and authenticated handback and acceptance records."
+      unit: "item"
+      frequency: "Every intake, condition change and final disposition"
+      temporal_coverage: "Reporting window and all related prior events or reliable later corroboration"
+      site_scope: "One declared workshop, declared comparable kit scope and documented recipient"
+      aggregation_rule: "Assign completed jobs to the later of actual receipt and acceptance, after first complete conformance. Record and reconcile final non-delivery dates, open orders and diverted orders. Keep a received and accepted unit with payment still unverified pending, and retain its receipt and acceptance dates for later reconciliation."
+      quality_evidence: "Same-order purchase and title documents, paid invoice or settlement, dated conformance release, pickup receipt or delivery proof, owner acceptance and authorization where relevant"
+    - protocol_id: cp_scope
+      process_id: "radio_assembly"
+      flow_role: "Physical work coverage and repeats"
+      record_type: "Work order and station event ledger"
+      raw_fields: "Station, kit or article ID, physical scope, event time and status, conformance result, hold and correction IDs, overlap and meter intervals"
+      collection_method: "Match each retrospective event to job and measured time coverage. Record conformance outcome only and link corrections to the original job. Check for overlaps with excluded work."
+      unit: "h, item"
+      frequency: "Every recorded work interval, hold and closure"
+      temporal_coverage: "All events associated with the closed cohort, including carryover"
+      site_scope: "Declared workshop stations"
+      aggregation_rule: "Attribute each evidenced physical interval once. Keep any materially unresolved shared or excluded scope explicit."
+      quality_evidence: "Authorized event logs, timestamps, matched closure, overlap and coverage review"
+    - protocol_id: cp_hand_solder
+      process_id: "radio_assembly"
+      flow_role: "Hand-solder material, extraction and final release"
+      record_type: "Station, job, actual supply and monitoring records"
+      raw_fields: "kit and order, active joining and correction interval, solder chemistry and supplied form, separate flux and lot, weighing, issues, returns and stock, preassembled board and retained solder, terminal board rejection or return, separate residues, extraction and filter status, recirculation and net exhaust path, actual outdoor outlet or fugitive coverage, chemical basis, concentration, matched discharge volume and detection limit"
+      collection_method: "Match attributable physical hand soldering and correction to use, actual control and final fates. Verify whether extracted air returns indoors, is captured or actually passes outdoors."
+      unit: "kg, h, mg/m3, m3"
+      frequency: "Each actual station interval, capture transfer and representative monitoring period"
+      temporal_coverage: "Matched closed jobs and evidenced failed attempts or rework"
+      site_scope: "In-gate hand-soldering station, traced extraction and actual external outlets"
+      aggregation_rule: "Separate actual usage and treatment records and verified final emitted species masses"
+      quality_evidence: "Job and lot use records, source map and coverage, control status, waste receipts and sampling evidence"
+    - protocol_id: cp_material
+      process_id: "radio_assembly"
+      flow_role: "Kit inputs, parts, complete article, rejects and material disposition"
+      record_type: "Owner custody, workshop stock, weighing and fate ledgers"
+      raw_fields: "Job and part IDs, titled owner, integral items, starting and ending holdings, received and issued amounts, net mass and tare, used and unused stock, installed parts, transfer, loss, actual waste receiver and treatment"
+      collection_method: "Trace identified materials through intake, work in progress and fate. Use calibrated net scales or traceable item-specific mass evidence. Verify the recipient and responsibility for material sent for treatment."
+      unit: "kg, item"
+      frequency: "Each intake, stock change, placement or outward transfer"
+      temporal_coverage: "Beginning holdings through closure for the cohort, plus treatment corroboration"
+      site_scope: "Workshop stores and the evidenced first recipient or treatment facility"
+      aggregation_rule: "Balance customer custody and provider material separately. Cross-check accepted net radio mass against incorporated parts and provider material retained in the article."
+      quality_evidence: "Matched tally, scale checks, ownership and custody evidence, treatment and authorized disposition records"
+    - protocol_id: cp_packaging
+      process_id: "radio_assembly"
+      flow_role: "Packaging receipts, issue, reuse and discard"
+      record_type: "Packaging stock, weighing and handback ledger"
+      raw_fields: "Container and material ID, owner or supplier, inbound condition, net mass, issue, returned stock, handover, reuse, discard and actual receiver"
+      collection_method: "Match actual packing use, source and net quantities to the job, then record its handover or disposal. Separate each packaging material and avoid repeating nested weights."
+      unit: "kg"
+      frequency: "Each packaging receipt, issue and fate"
+      temporal_coverage: "Same closed cohort, with retained package stock reconciled across periods"
+      site_scope: "Workshop receipt, store and release areas"
+      aggregation_rule: "Reconcile receipts and opening stock to transfers, actual loss or disposal and closing stock by identified material and owner."
+      quality_evidence: "Recorded tare, stock balance, return or receiver evidence"
+    - protocol_id: cp_meter
+      process_id: "radio_assembly"
+      flow_role: "Attributable workshop electricity"
+      record_type: "Meter and station interval records"
+      raw_fields: "Supply geography and voltage, meter boundary and ID, calibration, clock, start/end readings, job and load state, separately measured circuits, shared load and overlap"
+      collection_method: "Read net attributable increments from reconciled job or branch meters and join to the work event log. Subtract verified submeter overlap from the shared pool before any causal allocation."
+      unit: "kWh, h"
+      frequency: "Each attributable interval and supply reconciliation period"
+      temporal_coverage: "Full physical work history for the closed cohort, including earlier-period effort"
+      site_scope: "Declared workshop and documented meter coverage"
+      aggregation_rule: "Sum attributable direct increments and supported shares from the residual metered pool. Reconcile against the measured boundary, including out-of-scope and unresolved increments."
+      quality_evidence: "Original readings, device or calibration check, matched interval timestamps, supply reconciliation and uncertainty record"
+  calculation_rules:
+    - id: count_closed_services
+      applies_to: "radio_assembly_service"
+      rule: "N is the count of unique eligible work order and completed unit pairs with verified payment, first complete conformance and actual accepted return assigned to the declared site, route and closure period. Use final closure in that period for eligible attempts with no delivered item. Preserve all prior attributable work for those closed jobs. Keep open jobs and their loads in a carryover ledger."
+      inputs:
+        - cp_gate
+        - cp_scope
+      output: "N in item and reconciled matched job cohort"
+      source_ids:
+        - unsd-cpc3-notes
+        - dx-kit-service
+    - id: normalize_exchange
+      applies_to: "all inventory rows"
+      rule: "Divide each applicable numerator measured for the matched closed cohort by N. Use the closed eligible jobs and their matched history for both the exchange totals and service count. If N equals zero or a material boundary remains unresolved, preserve absolute observations and withhold the normalized dataset."
+      inputs:
+        - cp_gate
+        - cp_scope
+        - cp_material
+        - cp_packaging
+        - cp_meter
+        - cp_hand_solder
+        - reconcile_hand_solder_fates
+        - N
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ghg-product-standard
+    - id: reconcile_material
+      applies_to: "radio_assembly"
+      rule: "Reconcile opening holdings plus receipts against installed or transferred amounts, actual waste or losses and closing holdings for each material and owner. For mass of the accepted radio, compare the measured net amount with the sum of installed customer parts and retained provider inputs. Reconcile integrated or nested items only at their documented accounting level. Investigate differences beyond stated combined uncertainty."
+      inputs:
+        - cp_material
+        - cp_packaging
+      output: "Separate custody, shop material, radio and packaging balances with explained differences"
+      source_ids:
+        - ghg-product-standard
+    - id: reconcile_hand_solder_fates
+      applies_to: "Actual hand soldering and final release"
+      rule: "Reconcile opening stock and issues less unused returns and closing stock by actual supplied form. Track retained joint material, complete returned or discarded boards, separate solder residues, loaded media, removed deposits and verified final emissions on compatible bases. Recirculation stays internal. Captured material still held by discarded media follows the same transferred waste. Check whether indoor return air later leaves through a documented external ventilation path. Use only actual eligible soldering events, formulation and controls. Obtain representative final outdoor species mass or multiply matching concentration by net discharged volume for the same conditions and interval, converted to kg. An estimate must match the hand process, solder and flux system, activity and actual control coverage. Room readings, totals expressed as formaldehyde, laboratory identification, alloy or formulation composition do not establish individual outdoor species mass. Add an individual elementary flow only with verified compound or particle basis and actual environmental discharge evidence. Preserve detection limits, uncovered periods and unresolved differences."
+      inputs:
+        - cp_hand_solder
+        - cp_scope
+        - cp_material
+      output: "Physical station intervals, raw material use, disjoint fates and verified final species masses"
+      source_ids:
+        - rosin-solder-primary-aldehyde-experiment
+        - niosh-rosin-solder
+        - dguv-solder-fume-capture
+    - id: attribute_electricity
+      applies_to: "grid_electricity_in"
+      rule: "Sum direct measured job increments and causal shares from independently measured remaining physical load. Use mutually exclusive meter intervals or branches and account for all in-scope, excluded and unresolved shares. Divide by N, preserving kWh or converting once to MJ with the stated factor."
+      inputs:
+        - cp_meter
+        - cp_scope
+        - N
+      output: "Attributable electricity and reconciliation, per delivered service"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_joint_gate
+      applies_to: "Same job and article"
+      requirement: "Link the previously acquired unstarted kit to the new complete radio, customer title throughout, paid assembly fee, documented conformance, accepted return and the same owner's receipt."
+      evidence: "cp_gate, work order and purchase or ownership record, paid line item, conformance closure and authenticated handback"
+    - id: dq_interval
+      applies_to: "Energy and physical work"
+      requirement: "Document meter boundaries, calibration, timestamps, matching work history, coverage and causal shares. Keep inseparable physical and excluded work explicit."
+      evidence: "cp_scope, cp_meter, raw readings, overlap and meter reconciliation"
+    - id: dq_mass_fate
+      applies_to: "Parts, packing, finished article and residuals"
+      requirement: "Record tare and mass source, check balances at the same physical state and scope, and retain actual recipient and treatment evidence. Flag unknown amounts, unresolved paths and justified verified absences separately."
+      evidence: "cp_material, cp_packaging, inventory, weight and disposition records"
+    - id: dq_representative
+      applies_to: "Dataset interpretation"
+      requirement: "State site, period, comparable kit population and eligible closures, including failure and carryover counts. Disclose exclusions and data gaps, uncertainty in meter, mass and shared attribution, and sensitivity where those gaps can change conclusions."
+      evidence: "Closed-cohort ledger, meter and weighing checks, attribution and uncertainty review"
+validation_rules:
+  - rule_id: v_category
+    applies_to: "radio_assembly"
+    rule: "Check that the incoming kit had been previously acquired and was unstarted, that the completed article is an enclosed standalone nonbroadcast civilian two-way amateur radio, and that the same customer retained title to the principal inputs and complete output. Flag combined goods transactions and work on previously started kits or existing radios."
+    source_ids:
+      - unsd-cpc3-notes
+      - unsd-isic4-2630
+      - dx-kit-service
+  - rule_id: v_delivery
+    applies_to: "radio_assembly_service"
+    rule: "Reconcile and deduplicate unit and job IDs across the paid fee, dated complete-article conformance, unconditional acceptance and actual receipt evidence. Check authorization and hold closure. Count unresolved, failed, conditional, duplicate and open events as no delivery. Require N greater than zero for a normalized dataset."
+    source_ids:
+      - unsd-cpc3-notes
+      - dx-kit-service
+  - rule_id: v_cohort
+    applies_to: "radio_assembly"
+    rule: "Confirm the numerator and denominator use the same site, declared route and closure period. Verify inclusion of eligible failed work and associated records, and carryover without duplication. Flag meter overlaps, unsupported causal shares and consequential unseparated scope."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: v_material
+    applies_to: "radio_assembly"
+    rule: "Check for nested mass duplication, unaccounted material or packaging, unverified waste destination, and double attribution of upstream inputs or actual treatment. Compare the material balances with stated uncertainty and identify any consequential unexplained differences."
+    source_ids:
+      - unsd-cpc3-notes
+      - ghg-product-standard
+  - rule_id: v_exchange
+    applies_to: "radio_assembly"
+    rule: "Require positively identified exchanges and compatible native property and unit for a linked dataset. Keep unresolved links visible in coverage and mark material binding or measurement gaps incomplete. A physical radio or generic hardware flow cannot identify the fee-based service."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Workshop service unit process per first accepted returned radio, with a separate physical custody schedule."
+  downstream_use: "Link once to a separately specified radio model on the same kit and gate basis, accounting for actual kit manufacture and logistics outside the workshop in that physical model."
+  allowed_use: "Physical production accounting for a comparable kit scope, workshop route, same-owner title and confirmed acceptance and actual return, using supported attribution and coverage."
+  excluded_use: "Own-account goods, unspecified assemblies, combined excluded activities, product life-cycle or performance comparisons, technical operating guidance, later repair, use or disposal."
+  required_metadata: "Site and period, kit and article identification, title, separate paid fee, conformance, actual receipt and acceptance, matched cohort, measurements, residual and packaging status, external logistics exclusions, and all unresolved links."
+  required_quality_disclosure: "Show starting and closing cohort, eligible failures, open and excluded work, meter and custody coverage, uncertainty, allocation sensitivity and remaining material or destination gaps."
+  update_trigger: "Change in the kit or principal parts boundary, ownership or fee terms, acceptance gate, work or meter segregation, retained inputs, or measured material fate that changes applicability or representativeness."
+data_sources:
+  - id: "unsd-cpc3-notes"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC 3.0 Explanatory Notes, printed pages 473 and 481. Division 88 ownership and paid fee basis and the communication equipment manufacturing service referral."
+  - id: "unsd-isic4-2630"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2630"
+    used_for: "ISIC Rev. 4 class 2630 complete communications equipment context and exclusion of standalone electronic components and subassemblies."
+  - id: "unsd-cpc3-radio-goods"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/47223"
+    used_for: "Contextual goods subclass for eligible two-way radiotelephonic or radiotelegraphic apparatus."
+  - id: "dx-kit-service"
+    type: "extension_guidance"
+    reference: "https://dxrepair.com/kit-assembly/"
+    used_for: "Independent provider terms and actual offering for customer-supplied kit assembly, condition screening, quoted work, complete-article inspection and arranged return."
+  - id: "qrp-qmx-product"
+    type: "extension_guidance"
+    reference: "https://qrp-labs.com/qmx/"
+    used_for: "Manufacturer evidence of the physical kit and complete enclosed article distinction, including separately available case and the presence of factory-fitted hardware in an unstarted kit."
+  - id: "qrp-assembled-orders"
+    type: "extension_guidance"
+    reference: "https://www.qrp-labs.com/qcxmini/assembled.html"
+    used_for: "Manufacturer assembled-goods order evidence, as commercial context separate from the continuous-owner service."
+  - id: "rosin-solder-primary-aldehyde-experiment"
+    type: "literature"
+    reference: "https://pubmed.ncbi.nlm.nih.gov/10772621/"
+    used_for: "Smith et al. (2000) heated rosin-core wire and liquid rosin flux and identified conditional gas-phase compounds. Actual formulation, analytical blanks and site discharge require independent evidence."
+  - id: "niosh-rosin-solder"
+    type: "official_guidance"
+    reference: "https://www.cdc.gov/niosh/npg/npgd0547.html"
+    used_for: "Formulation-dependent rosin products. The occupational “as formaldehyde” convention is not an emitted formaldehyde mass."
+  - id: "dguv-solder-fume-capture"
+    type: "literature"
+    reference: "https://www.dguv.de/ifa/forschung/projektverzeichnis/bia_3060-2.jsp"
+    used_for: "BIA 3060 standardized manual soldering study distinguishes capture, gas and particle filters and the influence of actual equipment. Assigns no workshop configuration or release rate."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "https://ghgprotocol.org/product-standard"
+    used_for: "Product Life Cycle Accounting and Reporting Standard as general support for boundary, metered inventory, physical attribution, allocation and uncertainty principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:67dbe7726551adf57e17fa3ca098819cc53d90e93984b12e5e0e8231387126e5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7674"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7674
+          line: 63
+          column: 1
+        end:
+          offset: 10682
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The identified, unstarted and already acquired physical kit and customer-owned enclosure enter the declared workshop under a reconciled intake record and agreed separate assembly fee. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | First separately paid complete assembly of a new enclosed civilian nonbroadcast two-way amateur radio under continuous owner title, ending with verified accepted actual return. |\n| recursive_input_rule | Link repeats, replaced owner parts and carryover to the original job and final disposition. Attribute each physical exchange once. Post-return services use their own boundary. |\n| upstream_dataset_requirement | Keep actual customer kit materials and associated losses on the custody schedule. A linked radio study accounts for their upstream manufacture and external logistics once. Include upstream burdens of consumed provider inputs and attributable residual treatment once in the service account. |\n| disclosure | Report site, route, intake condition, title, paid fee, accepted receipt, physical remit, allocation and measurement coverage, uncertainty, open balances and actual residual fate. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake | radio_assembly | Verify same-order prior customer acquisition and continuing title to the principal kit parts and resulting article, the separate quoted assembly scope and charge, and workshop custody at intake. Include attributable unpacking, physical assembly, complete-article conformance evidence, pre-return rework and workshop handback preparation. | unsd-cpc3-notes, dx-kit-service, qrp-qmx-product |\n| b_conformance | radio_assembly | Retain the agreed physical remit, the dated conformance disposition, any holds, correction links and the measured resources for separately identifiable physical activity. Where mixed or excluded activities overlap, require recorded segregation and flag material unresolved intervals as incomplete. | dx-kit-service, ghg-product-standard |\n| b_handoff | radio_assembly_service | Match documented first complete conformance, unconditional acceptance and actual return to the same owner or authorized recipient. For shipped units, verify receipt and acceptance separately as needed. Include workshop packing and release handling. Exclude carriage outside the workshop in both directions. Payment corroborates eligibility and does not establish the handoff date. | unsd-cpc3-notes, dx-kit-service |\n| b_material_fate | radio_assembly | Follow each recorded item to installed, retained, returned or authorized discarded status, or report the balance as unresolved. Use the matched actual recipient and corroborate treatment separately. If treatment remains unknown, record its coverage gap. Exclude later use, service and end of life of the accepted radio. | unsd-cpc3-notes, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 338
+              line: 9
+              column: 83
+          text: "# Fee-based first workshop assembly of new amateur radios from customer-owned kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7674
+              line: 63
+              column: 1
+            end:
+              offset: 7695
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24717"
+      family: "allocation"
+      span:
+        start:
+          offset: 24717
+          line: 366
+          column: 1
+        end:
+          offset: 26202
+          line: 374
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | radio_assembly | Subdivide by job and meter interval before allocating. Assign measured job-specific physical work, attributable conformance, consumables and residual handling directly. For a remaining shared metered physical load, use documented station time only when comparable observed load states support it. Otherwise use another measured causal basis or flag the share as unresolved. Reconcile the attributed, out-of-scope and unresolved shares to the measured total. | ghg-product-standard |\n| a_custody | radio_assembly | The fee-based service is the sole reference product. Track the owner's article, uninstalled items and reusable packing as custody transfers. Use no revenue share, co-product burden share or avoided-production credit for these transfers. Assign residual treatment once by actual responsibility and destination. | unsd-cpc3-notes, ghg-product-standard |\n| a_repeats | radio_assembly | Charge attributable pre-return repetition and correction to the original job. Include the resources and residuals of attempts finally closed without delivery when they match the intake scope, title and separately ordered work. Record their zero delivered items even if the fee was waived or refunded. Carry open work with its accumulated inventory to a later cohort. Report unrelated routes separately. | dx-kit-service, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 338
+              line: 9
+              column: 83
+          text: "# Fee-based first workshop assembly of new amateur radios from customer-owned kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24717
+              line: 366
+              column: 1
+            end:
+              offset: 24757
+              line: 366
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37981"
+      family: "validation"
+      span:
+        start:
+          offset: 37981
+          line: 406
+          column: 1
+        end:
+          offset: 39933
+          line: 416
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_category | radio_assembly | Check that the incoming kit had been previously acquired and was unstarted, that the completed article is an enclosed standalone nonbroadcast civilian two-way amateur radio, and that the same customer retained title to the principal inputs and complete output. Flag combined goods transactions and work on previously started kits or existing radios. | unsd-cpc3-notes, unsd-isic4-2630, dx-kit-service |\n| v_delivery | radio_assembly_service | Reconcile and deduplicate unit and job IDs across the paid fee, dated complete-article conformance, unconditional acceptance and actual receipt evidence. Check authorization and hold closure. Count unresolved, failed, conditional, duplicate and open events as no delivery. Require N greater than zero for a normalized dataset. | unsd-cpc3-notes, dx-kit-service |\n| v_cohort | radio_assembly | Confirm the numerator and denominator use the same site, declared route and closure period. Verify inclusion of eligible failed work and associated records, and carryover without duplication. Flag meter overlaps, unsupported causal shares and consequential unseparated scope. | ghg-product-standard |\n| v_material | radio_assembly | Check for nested mass duplication, unaccounted material or packaging, unverified waste destination, and double attribution of upstream inputs or actual treatment. Compare the material balances with stated uncertainty and identify any consequential unexplained differences. | unsd-cpc3-notes, ghg-product-standard |\n| v_exchange | radio_assembly | Require positively identified exchanges and compatible native property and unit for a linked dataset. Keep unresolved links visible in coverage and mark material binding or measurement gaps incomplete. A physical radio or generic hardware flow cannot identify the fee-based service. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 256
+              line: 9
+              column: 1
+            end:
+              offset: 338
+              line: 9
+              column: 83
+          text: "# Fee-based first workshop assembly of new amateur radios from customer-owned kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37981
+              line: 406
+              column: 1
+            end:
+              offset: 38003
+              line: 406
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7674"
+      source_span:
+        start:
+          offset: 9031
+          line: 78
+          column: 1
+        end:
+          offset: 9451
+          line: 78
+          column: 421
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_conformance"
+      identity_kind: "explicit"
+      unit_id: "normative_7674"
+      source_span:
+        start:
+          offset: 9452
+          line: 79
+          column: 1
+        end:
+          offset: 9825
+          line: 79
+          column: 374
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7674"
+      source_span:
+        start:
+          offset: 9826
+          line: 80
+          column: 1
+        end:
+          offset: 10281
+          line: 80
+          column: 456
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_material_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7674"
+      source_span:
+        start:
+          offset: 10282
+          line: 81
+          column: 1
+        end:
+          offset: 10680
+          line: 81
+          column: 399
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_24717"
+      source_span:
+        start:
+          offset: 24830
+          line: 370
+          column: 1
+        end:
+          offset: 25342
+          line: 370
+          column: 513
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_24717"
+      source_span:
+        start:
+          offset: 25343
+          line: 371
+          column: 1
+        end:
+          offset: 25725
+          line: 371
+          column: 383
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_repeats"
+      identity_kind: "explicit"
+      unit_id: "normative_24717"
+      source_span:
+        start:
+          offset: 25726
+          line: 372
+          column: 1
+        end:
+          offset: 26200
+          line: 372
+          column: 475
+    - pointer: "/validation_rules/0"
+      rule_id: "v_category"
+      identity_kind: "explicit"
+      unit_id: "normative_37981"
+      source_span:
+        start:
+          offset: 38076
+          line: 410
+          column: 1
+        end:
+          offset: 38510
+          line: 410
+          column: 435
+    - pointer: "/validation_rules/1"
+      rule_id: "v_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_37981"
+      source_span:
+        start:
+          offset: 38511
+          line: 411
+          column: 1
+        end:
+          offset: 38913
+          line: 411
+          column: 403
+    - pointer: "/validation_rules/2"
+      rule_id: "v_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_37981"
+      source_span:
+        start:
+          offset: 38914
+          line: 412
+          column: 1
+        end:
+          offset: 39244
+          line: 412
+          column: 331
+    - pointer: "/validation_rules/3"
+      rule_id: "v_material"
+      identity_kind: "explicit"
+      unit_id: "normative_37981"
+      source_span:
+        start:
+          offset: 39245
+          line: 413
+          column: 1
+        end:
+          offset: 39591
+          line: 413
+          column: 347
+    - pointer: "/validation_rules/4"
+      rule_id: "v_exchange"
+      identity_kind: "explicit"
+      unit_id: "normative_37981"
+      source_span:
+        start:
+          offset: 39592
+          line: 414
+          column: 1
+        end:
+          offset: 39931
+          line: 414
+          column: 340
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7674"
+      source_span:
+        start:
+          offset: 7674
+          line: 63
+          column: 1
+        end:
+          offset: 7695
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7674"
+      source_span:
+        start:
+          offset: 7723
+          line: 67
+          column: 1
+        end:
+          offset: 8958
+          line: 74
+          column: 196
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24717"
+      source_span:
+        start:
+          offset: 24717
+          line: 366
+          column: 1
+        end:
+          offset: 24757
+          line: 366
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37981"
+      source_span:
+        start:
+          offset: 37981
+          line: 406
+          column: 1
+        end:
+          offset: 38003
+          line: 406
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:67dbe7726551adf57e17fa3ca098819cc53d90e93984b12e5e0e8231387126e5"
+  generated_content_sha256: "sha256:32351bd6f94e8d9044180718eab3eab0d8efa89d0d95c666b718ae83f6671af9"

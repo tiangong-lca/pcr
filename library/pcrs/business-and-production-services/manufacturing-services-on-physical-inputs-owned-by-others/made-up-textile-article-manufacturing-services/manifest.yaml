@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.made-up-textile-article-manufacturing-services
 title:
-  en-US: "Made-up textile article manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract fabrication of lined stationary two-finger Euro-pleat curtain panels"
+  zh-CN: "带里衬固定式双指欧式褶窗帘来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,73 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88215"
     title: "Made-up textile article manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Paid workroom fabrication of new lined stationary two-finger Euro-pleat interior curtain panels from customer-owned finished woven face fabric, with customer title retained through the first conforming workshop release. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify a service output supporting the retained native Number of items property and Units of items group. Keep the physical curtain in customer custody as a distinct flow."
+  unresolved_quantity_evidence:
+    - "Representative workroom data are needed for the matched approved specifications, order and stock records, fabric and trim consumption, utility loads, inspection, rework, and actual return and waste fates. No transferable quantitative ranges were established."
+  unresolved_inventory_flows:
+    - row_id: woven_face_fabric
+      candidate: "Finished woven drapery face fabric"
+      rejection_reason: "Select the actual finished woven textile with lot specification and compatible net mass basis."
+    - row_id: woven_lining
+      candidate: "Woven curtain lining fabric"
+      rejection_reason: "Select the actual lining textile and confirm the compatible mass basis independently of the face fabric."
+    - row_id: polyester_thread
+      candidate: "Polyester sewing thread"
+      rejection_reason: "Verify a native polyester sewing-thread flow and net mass basis."
+    - row_id: cotton_buckram
+      candidate: "Woven cotton buckram heading stiffener"
+      rejection_reason: "Confirm a specific woven cotton buckram flow and mass basis for the actual supplied material."
+    - row_id: stainless_pin
+      candidate: "Stainless steel drapery pin"
+      rejection_reason: "Confirm the pin's material and native quantity basis using the actual bill of materials and lot data."
+    - row_id: steel_hem_weight
+      candidate: "Steel curtain hem weight"
+      rejection_reason: "Verify steel as the actual weighting material and a compatible finished weight flow and net mass basis."
+    - row_id: low_voltage_electricity
+      candidate: "Low-voltage electricity"
+      rejection_reason: "Verify actual utility voltage, supplier or grid, geographical applicability and energy basis."
+    - row_id: pressing_tap_water
+      candidate: "Potable tap water"
+      rejection_reason: "Verify site water source, a compatible supply exchange and its volume basis."
+    - row_id: curtain_fabrication_service
+      candidate: "Contract fabrication service for a lined stationary two-finger Euro-pleat curtain panel"
+      rejection_reason: "Verify a dedicated service output compatible with the retained Number of items property and reference unit. The owner-held curtain is a separate physical article."
+    - row_id: accepted_panel_custody
+      candidate: "Accepted lined stationary two-finger Euro-pleat curtain panel"
+      rejection_reason: "Verify the compatible count-based flow for the physical panel and preserve custody separately from the service."
+    - row_id: usable_face_fabric_return
+      candidate: "Reusable woven drapery face fabric returned to owner"
+      rejection_reason: "Verify the actual face textile and compatible mass basis for the documented owner return."
+    - row_id: usable_lining_return
+      candidate: "Reusable woven curtain lining returned to supplying owner"
+      rejection_reason: "Verify the actual lining textile and compatible mass basis for the documented owner return."
+    - row_id: rejected_panel_custody
+      candidate: "Unaccepted lined stationary two-finger Euro-pleat curtain panel"
+      rejection_reason: "Verify the physical article flow and count basis while maintaining its distinct returned and unaccepted status."
+    - row_id: face_cutting_waste
+      candidate: "Discarded woven face-fabric offcut"
+      rejection_reason: "Verify a waste exchange matching the measured face fabric and evidenced destination."
+    - row_id: lining_cutting_waste
+      candidate: "Discarded woven lining-fabric offcut"
+      rejection_reason: "Verify a waste exchange matching the measured lining and evidenced destination."
+    - row_id: discarded_panel
+      candidate: "Discarded sewn lined Euro-pleat curtain panel"
+      rejection_reason: "Verify an appropriate composite textile waste flow with actual composition and treatment route."

@@ -1,10 +1,950 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86132"
-  title: "Support services to hunting"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-hunting"
+  classification_refs: "CPC 3.0 86132 (narrower)"
+  covered_products: "Paid, authorized forest wildlife population-management support accepted by the commissioning authority for one specified managed forest block and completed reporting period"
+  excluded_products: "Whole-unit hunting operation, guiding, own-account goods production and sale, standalone observation, agricultural pest control, forest cultivation and harvesting, separately supplied retail goods, secondary processing and unqualified activity"
+  representative_product: "One accepted block-period of forest wildlife population-management support commissioned by a forest authority"
+  production_route: "Match the authorized paid order, completed service and aggregate resource records, then verify dated closure acceptance by the commissioning authority"
+  market_state: "Closed paid service at documented authority acceptance"
+functional_unit:
+  what: "Deliver the population-management support specified in a paid authority order for an existing managed forest block."
+  how_much: "One accepted service item for one declared block and one completed reporting period. Area is a scope qualifier."
+  how_well: "The authority's dated closure acceptance, directly signed or recorded in an equivalent auditable status, matches the order, block, reporting period, required deliverables and disposition of exceptions."
+  how_long_or_cycle: "One completed contract reporting period, with attributable corrections up to first qualified closure acceptance and resource entries reconciled to the same service item."
+  reference_flow_link: "accepted_block_period"
+system_boundary:
+  rules:
+    - rule_id: ordered_service_gate
+      applies_to: "block_period_support"
+      rule: "Include the contractor's attributable order administration, aggregate field-service resources, paid subcontracted support, required closure records and necessary pre-acceptance corrections. End at authority acceptance of the closure report. Include attributable inputs and dispositions from unsuccessful orders enrolled in the same closed comparable cohort."
+      source_ids:
+        - pcs-fls-773077
+        - ghgp-product-standard
+    - rule_id: account_transport_once
+      applies_to: "block_period_support"
+      rule: "Include attributable provider-operated travel and service-related transfers up to the declared custody gate. Use actual travel records and fuel or purchased transport with explicit modelling boundaries. Record any separately included downstream transport or treatment as a linked process with its actual provider and boundary."
+      source_ids:
+        - ghgp-product-standard
+        - fls-procurement-2023-24
+    - rule_id: existing_assets
+      applies_to: "block_period_support"
+      rule: "Account for attributable use of shared vehicles and durable administrative equipment with observed usage and a documented lifetime basis when modelling their production burden. Disclose exclusions and significance. The existing forest estate, standing stocks and unrelated forest infrastructure are outside this service inventory."
+      source_ids:
+        - ghgp-product-standard
+    - rule_id: custody_and_fate
+      applies_to: "block_period_support"
+      rule: "Record responsibility and aggregate observed quantities by actual custody pathway. Keep retained holdings, eligible material receipt, rejected receipt and confirmed waste destination distinguishable. Record any unresolved transfer or fate as an evidence gap. Link any receipt or treatment beyond the foreground gate to its applicable provider."
+      source_ids:
+        - fls-procurement-2023-24
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "An existing managed forest block and the reporting period are specified in a paid support order with documented authorization from the commissioning authority."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Authority-commissioned population-management support for one declared managed forest block-period through qualified acceptance of its closure report."
+  recursive_input_rule: "Keep the pre-existing forest estate and its management history as context. Separately identify any purchased support by the provider's actual boundary and attribute the matched share once using a verified provider or transparent foreground data."
+  upstream_dataset_requirement: "Link attributable fuel and utility supplies, externally provided transport or ancillary services, relevant durable asset shares and applicable waste service providers to verified regional datasets or transparent documented proxies."
+  disclosure: "Declare anonymized block-period, authority and provider roles, cohort closure, actual aggregate resource use, custody transfer and fates, proxy scope, omissions and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted forest wildlife population-management support for one block-period"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "anonymized order and block-period keys"
+    - "authorized scope and basis of fee"
+    - "verified managed area and its unit"
+    - "completed reporting window"
+    - "authority acceptance reference and status"
+    - "comparable cohort and its closing rule"
+    - "rework and unsuccessful dispositions"
+    - "aggregate effort and shared resource bases"
+    - "transfer responsibilities and actual custody fates"
+    - "data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each eligible service and matched block-period once, at first qualified acceptance. Reconcile amendments and split invoices across order references to the same service. Require a positive accepted count in a closed cohort. A reissue or correction for the same service contributes no extra count."
+  - id: area_period_match
+    applies_to: "declared service scope"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "ha"
+    rule: "Reconcile managed area and reporting interval to the scope accepted by the authority. Document the source unit and convert supported m2 records to ha by dividing by 10,000. Record these as scope qualifiers."
+  - id: travel_fuel_basis
+    applies_to: "travel and direct fuel"
+    required_property_ref:
+      name: "Length and volume"
+      uuid: ""
+    required_unit: "km and L"
+    rule: "Use aggregate observed vehicle distance and actual fuel quantities from the corresponding asset and accounting interval. Subtract validated returns and reconcile fuel stocks where dispensing and consumption periods differ. Keep separate quantities by fuel and disclose any measured-distance allocation."
+  - id: utility_basis
+    applies_to: "attributable electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered kWh or a reconciled submeter share. Multiply matched kWh by 3.6 only when converting to MJ. Count each underlying supply record once."
+  - id: custody_basis
+    applies_to: "physical custody ledger"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use the receiving record's measured net mass when available, with the same material scope on dispatch and receipt. Preserve independently documented non-mass counts as counts and disclose missing mass. Keep measured and unavailable quantities distinguishable."
+process_map:
+  - id: block_period_support
+    name: "Forest wildlife population-management support and closure"
+    inclusion: "required"
+    inclusion_condition: "Closed comparable cohort with matching paid orders, verified aggregate activity and a positive number of authority-accepted block-periods"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: block_period_support
+    label: "Forest wildlife population-management support and closure"
+    inputs:
+      product:
+        - row_id: road_diesel
+          role: "Road diesel used by the service provider"
+          name: "Road diesel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use this row when provider-operated travel consumes verified road diesel. Allocate shared fuel from measured use or a documented attributable share of matched vehicle consumption."
+          amount:
+            expression: "Attributable litres of actual diesel burned plus independently reconciled in-boundary diesel loss divided by accepted block-periods. Link to fuel supply only for supplier stages not already included."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: road_petrol
+          role: "Road petrol used by the service provider"
+          name: "Road petrol"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use this row when provider-operated travel consumes verified road petrol. Reconcile purchases, balances and returns before attributing the amount."
+          amount:
+            expression: "Attributable litres of actual petrol burned plus independently reconciled in-boundary petrol loss divided by accepted block-periods. Link to fuel supply only for supplier stages not already included."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use this row for purchased grid electricity consumed by the enrolled service. Keep other supplies in their own rows and reconcile shared energy to the meter period."
+          amount:
+            expression: "Attributable metered kWh, reconciled to the bill where shared, divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_block_period
+          role: "Accepted forest wildlife population-management support"
+          name: "Accepted forest wildlife population-management support for one block-period"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count one item at the first documented authority acceptance for the same paid order, managed block and completed reporting period. Record physical transfers in the custody ledger."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-86132
+                - pcs-fls-773077
+            ranges:
+              - role: allowed_range
+                lower: "1"
+                upper: "1"
+                unit: "Item(s)"
+                basis: "per reference flow"
+                basis_kind: "process_output"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - ghgp-product-standard
+      waste:
+        []
+      elementary:
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide emitted to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only to documented foreground combustion with a verified, matching direct emission factor or measurement. Keep provider-modelled combustion and fuel production burdens within their respective provider boundaries."
+          amount:
+            expression: "Attributable direct fossil carbon dioxide mass, measured or derived with a verified fuel-specific factor, divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: biogenic_co2_air
+          role: "Biogenic carbon dioxide emitted to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Requires evidence of the biogenic carbon in the actual blend and of the road fuel burned. Report separately from fossil carbon dioxide."
+          amount:
+            expression: "Attributable kg of biogenic carbon dioxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_methane_air
+          role: "Methane emitted to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured engine exhaust or vehicle-class, model-year and fuel matched distance factors. Preserve the carbon-origin basis for selecting a native flow."
+          amount:
+            expression: "Attributable kg of methane discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_n2o_air
+          role: "Nitrous oxide emitted to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured engine exhaust or matched on-road distance factors for the recorded vehicle, fuel and emissions-control system."
+          amount:
+            expression: "Attributable kg of nitrous oxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_co_air
+          role: "Carbon monoxide emitted to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply the actual road engine exhaust coverage and account for start, running and idle modes only where the source or measurement distinguishes them."
+          amount:
+            expression: "Attributable kg of carbon monoxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_nox_air
+          role: "Nitrogen oxides expressed as nitrogen dioxide emitted to air"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Align the kg-as-NO2 basis of factors or measurements. Avoid including a component already in the reported sum."
+          amount:
+            expression: "Attributable kg of nitrogen oxides expressed as nitrogen dioxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_pm25_air
+          role: "Primary particulate matter, PM2.5 emitted to air"
+          name: "Primary particulate matter, PM2.5 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the measured or modelled primary exhaust PM2.5 size fraction. Exclude tire, brake and resuspended road dust from this exchange."
+          amount:
+            expression: "Attributable kg of primary particulate matter, pm2.5 discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_so2_air
+          role: "Sulfur dioxide emitted to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured exhaust or a basis matched to the documented fuel sulfur content and road duty."
+          amount:
+            expression: "Attributable kg of sulfur dioxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_nh3_air
+          role: "Ammonia emitted to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured exhaust or an applicable vehicle and aftertreatment specific factor for the documented control and duty."
+          amount:
+            expression: "Attributable kg of ammonia discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+allocation_rules:
+  - rule_id: subdivide_first
+    applies_to: "shared travel, energy and durable use"
+    rule: "Assign directly recorded use first. For inseparable common use, select a causal driver on the complete resource boundary, such as observed vehicle distance for comparable consumption, submetered electricity or recorded asset hours. Explain how the driver tracks consumption and keep all denominator users, including excluded work, in the reconciliation."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: cohort_burden
+    applies_to: "rework and unsuccessful cases"
+    rule: "Include all attributable resources from enrolled initial work, corrections and unsuccessful dispositions in the cohort numerator. Count only distinct eligible accepted block-periods in the denominator. Explain materially different incomplete work and report intake and outcomes so acceptance filtering remains visible."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: custody_and_coproduct
+    applies_to: "documented physical outputs"
+    rule: "Classify the observed transfer according to authority rights, receiving evidence and actual use or waste fate. Keep custody-only transfers distinct from studied service output. Where a physical output is separately delivered as a useful co-product, measure it independently and subdivide resources where possible. For remaining joint burdens, justify an actual causal physical relationship and test sensitivity. If a material joint share remains unresolved, mark the dataset incomplete for comparative reuse. Apply no assumed market split or avoided-product, biodiversity, carbon or forest-growth credit."
+    source_ids:
+      - fls-procurement-2023-24
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_closure
+      process_id: "block_period_support"
+      flow_role: "order qualification and service count"
+      record_type: "order, payment-scope record and signed or authorized closure register"
+      raw_fields: "anonymized order and block-period keys, scope and authorization, verified area and unit, reporting interval, acceptance status, acceptance reference, amendment disposition"
+      collection_method: "Match authority's order and paid scope to the authorized closure record. Reconcile service items and remove duplicate closure versions."
+      unit: "Item(s), ha"
+      frequency: "every enrolled service item"
+      temporal_coverage: "closed cohort including final dispositions and attributable corrections"
+      site_scope: "anonymized managed block and commissioning authority"
+      aggregation_rule: "one accepted service per unique qualifying block-period under its order"
+      quality_evidence: "independent authority record, order linkage and duplicate audit"
+    - protocol_id: cp_travel_fuel
+      process_id: "block_period_support"
+      flow_role: "aggregate provider road travel, fuel and third-party mobility"
+      record_type: "odometer, vehicle and tank ledgers, blend documentation, supplier boundaries and exhaust report or factor"
+      raw_fields: "anonymous service/asset/interval join, road duty and kilometres, vehicle class, model year, emissions technology, fuel grade and blend, purchases, beginning/end quantities, returns/transfers/losses, actual burn, measured species and method or factor units, inclusive supplier stages"
+      collection_method: "Reconcile fuel volumes and fuel fates independently of activity. Record representative measured trip-level exhaust or separately match factor basis by species and duty. Retain only anonymized cohort summaries."
+      unit: "km, L, kg and declared factor units"
+      frequency: "each matched vehicle, tank or provider period"
+      temporal_coverage: "includes attributable initial, repeat and unsuccessful work"
+      site_scope: "eligible provider road operation and evidenced supplier portions"
+      aggregation_rule: "subdivide and attribute using matched whole-resource totals; preserve nonoverlap by leg, fuel, pollutant and supplier stage"
+      quality_evidence: "tank or invoice records, mode and vehicle evidence, factor scope and dimensional check, complete coverage or documented gaps"
+    - protocol_id: cp_utilities_assets
+      process_id: "block_period_support"
+      flow_role: "utility and durable resource accounting"
+      record_type: "meter and bill, usage register and asset life record"
+      raw_fields: "service key, resource key, supply and meter period, kWh, eligible and total usage hours, observed or evidenced lifetime, provider coverage"
+      collection_method: "Match submeter or justified usage shares to the same bill period. Link documented durable asset use and evidenced lifetime to provider boundary."
+      unit: "kWh and h"
+      frequency: "each relevant meter and usage interval"
+      temporal_coverage: "enrolled work and attributable closure and correction"
+      site_scope: "provider-controlled facilities, durable assets and identifiable third-party services"
+      aggregation_rule: "attribute consumption per resource and reconcile allocated and excluded users to the total"
+      quality_evidence: "meter or bill match, usage book, lifetime evidence, uncertainty and exclusions"
+    - protocol_id: cp_custody
+      process_id: "block_period_support"
+      flow_role: "actual aggregate physical custody and fate"
+      record_type: "dispatch and acceptance ledger, stock reconciliation and receiving evidence"
+      raw_fields: "anonymized order and custody keys, material identity, source and receiver responsibility, measured net mass or recorded count, accepted receipt, rejection, retained holdings and verified fate"
+      collection_method: "Match aggregate dispatch and recipient records by anonymized key. Reconcile late or rejected transfers into retained stock or confirmed onward fate using documented evidence."
+      unit: "kg or recorded count, each kept separate"
+      frequency: "each attributable custody transfer or stock reconciliation"
+      temporal_coverage: "eligible cohort through inventory cutoff with verified later confirmation identified separately"
+      site_scope: "authority, contractor and first recorded recipient"
+      aggregation_rule: "reconcile quantities by identity, unit and reporting period, carry unresolved items as open"
+      quality_evidence: "verified receiver record, ownership term, quantity basis and unresolved discrepancy log"
+    - protocol_id: cp_cohort_use
+      process_id: "block_period_support"
+      flow_role: "aggregate effort, failed work and completeness"
+      record_type: "independent completion register, contractor summary and ledger reconciliation"
+      raw_fields: "anonymized service key, status, record period, aggregate work hours, exceptional or rework attribution, final disposition, missing evidence, source revision"
+      collection_method: "Cross-check contractor aggregate effort and final dispositions with the authority's closure register and resource ledgers."
+      unit: "h and count of cases by status"
+      frequency: "each enrolled service and cohort closure"
+      temporal_coverage: "full enrolled cohort including failed and corrected work"
+      site_scope: "specified anonymized block-period cohort and attributable provider scope"
+      aggregation_rule: "keep final dispositions mutually exclusive, include rework once as resource use"
+      quality_evidence: "authority register, matched resource ledger and discrepancy log"
+  calculation_rules:
+    - id: count_accepted
+      applies_to: "accepted_block_period"
+      rule: "N is the count of distinct eligible closed and accepted block-periods reconciled to authorized orders. Require N > 0. A correction or duplicate acceptance for the same service leaves N unchanged."
+      inputs:
+        - cp_order_closure
+        - cp_cohort_use
+      output: "N accepted service items in the cohort"
+      source_ids:
+        - unsd-cpc3-86132
+        - pcs-fls-773077
+    - id: allocate_measured_use
+      applies_to: "shared travel, electricity and durable assets"
+      rule: "Assign direct amounts first. For shared use multiply the matched shared quantity by eligible driver divided by total driver for the same record boundary. For durable production, multiply the documented asset-production inventory by attributable usage divided by verified lifetime usage on the same basis. Require positive denominators and reconcile shares before summing."
+      inputs:
+        - cp_travel_fuel
+        - cp_utilities_assets
+        - cp_cohort_use
+      output: "attributable quantities by resource and supported durable inventory share"
+      source_ids:
+        - ghgp-product-standard
+    - id: average_cohort_inventory
+      applies_to: "non-reference inventory exchanges"
+      rule: "Divide each attributable resource, release or eligible output total by N. Use separate numerators for distinct identities, units and fates. Include attributable unsuccessful work and rework without increasing N. Preserve unresolved quantity or route status."
+      inputs:
+        - count_accepted
+        - allocate_measured_use
+        - cp_cohort_use
+        - cp_custody
+      output: "per-reference quantities for the matched cohort"
+      source_ids:
+        - ghgp-product-standard
+    - id: reconcile_custody
+      applies_to: "physical custody ledger"
+      rule: "For each identity and unit, reconcile opening holdings plus documented additions to closing holdings plus nonoverlapping confirmed exits. Match rejected entries to retained holdings or confirmed alternate destinations. Record any unreconciled difference, unit mismatch or pending fate."
+      inputs:
+        - cp_custody
+        - cp_order_closure
+      output: "balanced custody ledger or explicit discrepancies"
+      source_ids:
+        - fls-procurement-2023-24
+        - ghgp-product-standard
+    - id: derive_fossil_co2
+      applies_to: "fossil_co2_air"
+      rule: "Use measured fossil CO2 or multiply actual attributable road fuel burned by a matching fossil-carbon emission factor in compatible units. Separate fossil and biogenic carbon before dividing by N; report unresolved blend share."
+      inputs:
+        - cp_travel_fuel
+        - reconcile_road_fuel
+        - count_accepted
+      output: "kg fossil CO2 per accepted block-period"
+      source_ids:
+        - epa-mobile-ghg
+    - id: reconcile_road_fuel
+      applies_to: "road_diesel; road_petrol"
+      rule: "Reconcile beginning stock plus receipts and transfers in less ending stock, returns and transfers out to actual burn plus independently documented in-boundary losses. Allocate against the complete matched period and keep each loss in its verified environmental or treatment fate. Unexplained stock differences do not establish burn or loss. No duplicate resource stages for the same leg when a purchased transport dataset covers them."
+      inputs:
+        - cp_travel_fuel
+        - allocate_measured_use
+      output: "attributed supply and actual burned L by fuel; resolved or unresolved fates"
+      source_ids:
+        - epa-mobile-ghg
+        - ghgp-product-standard
+    - id: calculate_road_exhaust
+      applies_to: "biogenic_co2_air; tailpipe_methane_air; tailpipe_n2o_air; tailpipe_co_air; tailpipe_nox_air; tailpipe_pm25_air; tailpipe_so2_air; tailpipe_nh3_air"
+      rule: "For each species, multiply matched activity by the factor in its specified basis or use verified emitted mass. For example, a valid road exhaust g/km factor times attributed road km divided by 1,000 gives kg. Sum disjoint sources and divide by N. Exclude duplicate start/running/idle results, measures already represented by a linked transport process and aggregate or constituent overlap. Record an evidence gap for mismatched or uncovered material emissions."
+      inputs:
+        - cp_travel_fuel
+        - reconcile_road_fuel
+        - count_accepted
+      output: "kg per species and accepted block-period, by declared mass basis"
+      source_ids:
+        - epa-mobile-ghg
+        - eea-road-exhaust
+  data_quality_requirements:
+    - id: dq_authority_acceptance
+      applies_to: "service eligibility and denominator"
+      requirement: "Require matching anonymized order, block and period, valid commissioning, dated acceptance and unambiguous closure status."
+      evidence: "authority's authorized order and closure register, fee scope and duplicate check"
+    - id: dq_cohort_reconciliation
+      applies_to: "collection, shared resources and rework"
+      requirement: "Reconcile closed cohort and all final dispositions to attributed inputs. Test temporal alignment, representativeness, shared shares, completeness, missing values, potential double-counting and changed record versions."
+      evidence: "independent register, matched bills and asset logs, calculation worksheets and quality log"
+    - id: dq_custody
+      applies_to: "physical transfers and co-products"
+      requirement: "Reconcile quantities and establish actual responsibility and fate. Identify missing or stale receiver records, period differences and unresolved joint burdens."
+      evidence: "dispatch and recipient records, stock reconciliation and explicit discrepancy list"
+    - id: dq_inventory_fitness
+      applies_to: "provider data, direct releases and downstream use"
+      requirement: "Check technology, geography, time, units and boundary for each dataset or factor. Disclose proxy choices, uncertainty, omissions and unverified exchange identities."
+      evidence: "provider or factor references, unit checks, source versions and data quality assessment"
+validation_rules:
+  - rule_id: validate_gate
+    applies_to: "eligible reference service"
+    rule: "Verify paid authorization and first closure acceptance match one anonymous block-period. Reject duplicate, open, unaccepted, unauthorized or scope-inconsistent service claims. Treat incomplete records as unresolved and preserve their attributable burdens when they belong to the enrolled cohort."
+    source_ids:
+      - unsd-cpc3-86132
+      - pcs-fls-773077
+  - rule_id: validate_quantity_basis
+    applies_to: "reference and foreground inventory"
+    rule: "Confirm one count reference item and a positive matched cohort denominator. Verify original units, quantity aggregation, direct and shared use, unsuccessful allocations, and meter or fuel reconciliations. Resolve any unit mismatch or double count before use."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: validate_actual_fates
+    applies_to: "custody and transfers"
+    rule: "Require distinct physical identity and compatible units for each matched transfer. Review responsibility, confirmed receipt, rejection, retained holdings and actual destination, including unresolved gaps. Escalate a material unknown fate or joint burden before comparative reuse."
+    source_ids:
+      - fls-procurement-2023-24
+      - ghgp-product-standard
+  - rule_id: validate_reuse
+    applies_to: "dataset fitness"
+    rule: "Check applicability against the proposed type of support, area and reporting-period scope, acceptance basis, coverage and material resource boundaries. Identify proxy or omitted contributions and check that published descriptors disclose aggregate evidence only."
+    source_ids:
+      - pcs-fls-773077
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "Site-specific foreground service process for one accepted forest wildlife population-management support block-period"
+  downstream_use: "Secondary dataset only for an explicitly matched service, scope and evidence quality, with verification of unresolved identity and provider links"
+  allowed_use: "Retrospective attributional inventory of completed commissioned support with a matched acceptance cohort and disclosed boundary"
+  excluded_use: "Planning field activity, estimating performance or ecological outcomes, comparative claims across unlike services, operating a hunting unit, producing game goods and representing downstream processing"
+  required_metadata: "Anonymous block-period and order class, accepted scope, area and completed interval, cohort counts, provider and authority roles, gate, record provenance, methods and provider boundary"
+  required_quality_disclosure: "Temporal, geographical and service representativeness, incomplete records, rework, net resource and allocation bases, actual custody and pending fates, excluded resources, proxies and unresolved exchange identities"
+  update_trigger: "Material change to service or acceptance scope, record join basis, resource or provider coverage, custody arrangements, co-product classification, or measured data quality"
+data_sources:
+  - id: "unsd-cpc3-86132"
+    type: "official_guidance"
+    reference: "UN Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 464, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Class distinction between authority-commissioned population-management support and fee-based operation of a hunting unit"
+  - id: "pcs-fls-773077"
+    type: "official_guidance"
+    reference: "Public Contracts Scotland, Forestry and Land Scotland contract award 773077, https://www.publiccontractsscotland.gov.uk/Contracts/Contracts_View.aspx?id=773077"
+    used_for: "Documented procurement of separately awarded forest wildlife-management services"
+  - id: "fls-procurement-2023-24"
+    type: "official_guidance"
+    reference: "Forestry and Land Scotland, Annual Procurement Report 2023–24, Annex 2, procurement governance and receiving evidence, https://forestryandland.gov.scot/media/xdwcaiuc/fls-annual-procurement-report-2023-24.pdf"
+    used_for: "Separate contracted service oversight and documented acceptance and rejection of material receipts"
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 6–10, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Accounting basis for units of analysis, matched process boundary, evidence quality and causal allocation"
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "U.S. EPA, Direct Emissions from Mobile Combustion Sources, December 2023, Sections 2–4, https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf"
+    used_for: "Fuel combustion versus purchase reconciliation, carbon origin and compatible on-road methane and nitrous oxide methods. The guidance does not establish a local vehicle or factor."
+  - id: "eea-road-exhaust"
+    type: "official_guidance"
+    reference: "EMEP/EEA air pollutant emission inventory guidebook, chapter 1.A.3.b.i–iv, https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/"
+    used_for: "Road exhaust species and fuel, control and duty matching. Select only a geography and year appropriate measured or modelled basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0aebf0e1eb5cf009de22dffed17b874163e1fde6bb90fb519343d49adc10a5fb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7080"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7080
+          line: 61
+          column: 1
+        end:
+          offset: 10118
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing managed forest block and the reporting period are specified in a paid support order with documented authorization from the commissioning authority. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Authority-commissioned population-management support for one declared managed forest block-period through qualified acceptance of its closure report. |\n| recursive_input_rule | Keep the pre-existing forest estate and its management history as context. Separately identify any purchased support by the provider's actual boundary and attribute the matched share once using a verified provider or transparent foreground data. |\n| upstream_dataset_requirement | Link attributable fuel and utility supplies, externally provided transport or ancillary services, relevant durable asset shares and applicable waste service providers to verified regional datasets or transparent documented proxies. |\n| disclosure | Declare anonymized block-period, authority and provider roles, cohort closure, actual aggregate resource use, custody transfer and fates, proxy scope, omissions and uncertainty. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `ordered_service_gate` | block_period_support | Include the contractor's attributable order administration, aggregate field-service resources, paid subcontracted support, required closure records and necessary pre-acceptance corrections. End at authority acceptance of the closure report. Include attributable inputs and dispositions from unsuccessful orders enrolled in the same closed comparable cohort. | pcs-fls-773077; ghgp-product-standard |\n| `account_transport_once` | block_period_support | Include attributable provider-operated travel and service-related transfers up to the declared custody gate. Use actual travel records and fuel or purchased transport with explicit modelling boundaries. Record any separately included downstream transport or treatment as a linked process with its actual provider and boundary. | ghgp-product-standard; fls-procurement-2023-24 |\n| `existing_assets` | block_period_support | Account for attributable use of shared vehicles and durable administrative equipment with observed usage and a documented lifetime basis when modelling their production burden. Disclose exclusions and significance. The existing forest estate, standing stocks and unrelated forest infrastructure are outside this service inventory. | ghgp-product-standard |\n| `custody_and_fate` | block_period_support | Record responsibility and aggregate observed quantities by actual custody pathway. Keep retained holdings, eligible material receipt, rejected receipt and confirmed waste destination distinguishable. Record any unresolved transfer or fate as an evidence gap. Link any receipt or treatment beyond the foreground gate to its applicable provider. | fls-procurement-2023-24; ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 71
+          text: "# Authority-commissioned forest wildlife population-management support"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7080
+              line: 61
+              column: 1
+            end:
+              offset: 7101
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21193"
+      family: "allocation"
+      span:
+        start:
+          offset: 21193
+          line: 302
+          column: 1
+        end:
+          offset: 22860
+          line: 310
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_first` | shared travel, energy and durable use | Assign directly recorded use first. For inseparable common use, select a causal driver on the complete resource boundary, such as observed vehicle distance for comparable consumption, submetered electricity or recorded asset hours. Explain how the driver tracks consumption and keep all denominator users, including excluded work, in the reconciliation. | ghgp-product-standard |\n| `cohort_burden` | rework and unsuccessful cases | Include all attributable resources from enrolled initial work, corrections and unsuccessful dispositions in the cohort numerator. Count only distinct eligible accepted block-periods in the denominator. Explain materially different incomplete work and report intake and outcomes so acceptance filtering remains visible. | ghgp-product-standard |\n| `custody_and_coproduct` | documented physical outputs | Classify the observed transfer according to authority rights, receiving evidence and actual use or waste fate. Keep custody-only transfers distinct from studied service output. Where a physical output is separately delivered as a useful co-product, measure it independently and subdivide resources where possible. For remaining joint burdens, justify an actual causal physical relationship and test sensitivity. If a material joint share remains unresolved, mark the dataset incomplete for comparative reuse. Apply no assumed market split or avoided-product, biodiversity, carbon or forest-growth credit. | fls-procurement-2023-24; ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 71
+          text: "# Authority-commissioned forest wildlife population-management support"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21193
+              line: 302
+              column: 1
+            end:
+              offset: 21233
+              line: 302
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33336"
+      family: "validation"
+      span:
+        start:
+          offset: 33336
+          line: 345
+          column: 1
+        end:
+          offset: 34892
+          line: 354
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_gate` | eligible reference service | Verify paid authorization and first closure acceptance match one anonymous block-period. Reject duplicate, open, unaccepted, unauthorized or scope-inconsistent service claims. Treat incomplete records as unresolved and preserve their attributable burdens when they belong to the enrolled cohort. | unsd-cpc3-86132; pcs-fls-773077 |\n| `validate_quantity_basis` | reference and foreground inventory | Confirm one count reference item and a positive matched cohort denominator. Verify original units, quantity aggregation, direct and shared use, unsuccessful allocations, and meter or fuel reconciliations. Resolve any unit mismatch or double count before use. | ghgp-product-standard |\n| `validate_actual_fates` | custody and transfers | Require distinct physical identity and compatible units for each matched transfer. Review responsibility, confirmed receipt, rejection, retained holdings and actual destination, including unresolved gaps. Escalate a material unknown fate or joint burden before comparative reuse. | fls-procurement-2023-24; ghgp-product-standard |\n| `validate_reuse` | dataset fitness | Check applicability against the proposed type of support, area and reporting-period scope, acceptance basis, coverage and material resource boundaries. Identify proxy or omitted contributions and check that published descriptors disclose aggregate evidence only. | pcs-fls-773077; ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 71
+          text: "# Authority-commissioned forest wildlife population-management support"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33336
+              line: 345
+              column: 1
+            end:
+              offset: 33358
+              line: 345
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "ordered_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 8394
+          line: 76
+          column: 1
+        end:
+          offset: 8843
+          line: 76
+          column: 450
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "account_transport_once"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 8844
+          line: 77
+          column: 1
+        end:
+          offset: 9273
+          line: 77
+          column: 430
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "existing_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 9274
+          line: 78
+          column: 1
+        end:
+          offset: 9675
+          line: 78
+          column: 402
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "custody_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 9676
+          line: 79
+          column: 1
+        end:
+          offset: 10116
+          line: 79
+          column: 441
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_first"
+      identity_kind: "explicit"
+      unit_id: "normative_21193"
+      source_span:
+        start:
+          offset: 21306
+          line: 306
+          column: 1
+        end:
+          offset: 21747
+          line: 306
+          column: 442
+    - pointer: "/allocation_rules/1"
+      rule_id: "cohort_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_21193"
+      source_span:
+        start:
+          offset: 21748
+          line: 307
+          column: 1
+        end:
+          offset: 22144
+          line: 307
+          column: 397
+    - pointer: "/allocation_rules/2"
+      rule_id: "custody_and_coproduct"
+      identity_kind: "explicit"
+      unit_id: "normative_21193"
+      source_span:
+        start:
+          offset: 22145
+          line: 308
+          column: 1
+        end:
+          offset: 22858
+          line: 308
+          column: 714
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_33336"
+      source_span:
+        start:
+          offset: 33431
+          line: 349
+          column: 1
+        end:
+          offset: 33811
+          line: 349
+          column: 381
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_quantity_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_33336"
+      source_span:
+        start:
+          offset: 33812
+          line: 350
+          column: 1
+        end:
+          offset: 34163
+          line: 350
+          column: 352
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_actual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_33336"
+      source_span:
+        start:
+          offset: 34164
+          line: 351
+          column: 1
+        end:
+          offset: 34546
+          line: 351
+          column: 383
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_33336"
+      source_span:
+        start:
+          offset: 34547
+          line: 352
+          column: 1
+        end:
+          offset: 34890
+          line: 352
+          column: 344
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 7080
+          line: 61
+          column: 1
+        end:
+          offset: 7101
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7080"
+      source_span:
+        start:
+          offset: 7129
+          line: 65
+          column: 1
+        end:
+          offset: 8321
+          line: 72
+          column: 195
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21193"
+      source_span:
+        start:
+          offset: 21193
+          line: 302
+          column: 1
+        end:
+          offset: 21233
+          line: 302
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33336"
+      source_span:
+        start:
+          offset: 33336
+          line: 345
+          column: 1
+        end:
+          offset: 33358
+          line: 345
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0aebf0e1eb5cf009de22dffed17b874163e1fde6bb90fb519343d49adc10a5fb"
+  generated_content_sha256: "sha256:7e130a5ee21e0f86ab7a79f662d3e96fe4aa9df6fe89e52634c7f42894fef92e"

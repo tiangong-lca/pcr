@@ -1,10 +1,922 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88427"
-  title: "Other chemical products manufacturing services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-chemical-products-manufacturing-services-n-e-c"
+  classification_refs: "CPC 3.0 other chemical products manufacturing services n.e.c., narrower. See the canonical classification mapping for any accepted relation and decision evidence."
+  covered_products: "Separately paid final blending into a specified bulk waterborne PVAc adhesive grade for ordinary paper or paperboard packaging, using previously manufactured customer-owned dispersion and other customer-owned principal physical inputs."
+  excluded_products: "Polymer or dispersion manufacture, reactive or solvent-borne adhesive manufacture, other binder chemistries, paints and coatings, adhesive application and substrate surface treatment, paper or carton manufacture, own-account goods production, finished adhesive sales, packing-only services and post-acceptance logistics."
+  representative_product: "Contracted final blending service for one accepted bulk grade of waterborne PVAc paper packaging adhesive."
+  production_route: "Documented site custody through paid final blending of existing dispersion and input lots and first accepted bulk release of the specified grade."
+  market_state: "Accepted wet adhesive made available to the same owner at the facility gate on a measured bulk net mass basis."
+functional_unit:
+  what: "Deliver the paid final blending service for the customer-owned, accepted waterborne PVAc paper packaging adhesive."
+  how_much: "Service corresponding to 1 kg of first accepted net wet bulk adhesive, measured at release, excluding vessel or conveyance tare."
+  how_well: "One agreed ordinary packaging grade that passes documented acceptance. Record grade and specification revision, the declared solids basis and actual solids result, any other agreed quality criteria and their recorded results, and release authorization. [intercol-waterborne; intercol-toll; paramelt-waterborne]"
+  how_long_or_cycle: "One closed or reconciled cohort of documented intake lots through first conforming, owner-authorized release, including attributable supporting activity and eligible same-order rework."
+  reference_flow_link: "pvac_blending_service"
+system_boundary:
+  rules:
+    - rule_id: b_gate
+      applies_to: "contract_blending"
+      rule: "Include site intake and internal custody, final blending, attributable line setup and wash, quality assessment, same-order rework and first documented conforming bulk release to the owner. Include attributable waste management as linked treatment. Exclude upstream manufacture of the dispersion, integrated substrate use, external freight after release and independently purchased services."
+      source_ids:
+        - intercol-waterborne
+        - intercol-toll
+        - paramelt-waterborne
+        - ec-pef-2021
+    - rule_id: b_fee_title
+      applies_to: "contract and custody"
+      rule: "Link the executed order, principal input ownership, finished output ownership and actual processing fee to the same lot genealogy. Identify genuine processing settlements separately from sale value, ancillary purchased materials, facility support charges and waste treatment charges. A transfer in custody and a change in ownership are distinct events."
+      source_ids:
+        - unsd-cpc3-notes
+        - bangte-review-2024
+        - haoming-listing-2022
+        - ts-resins-toll
+    - rule_id: b_activity_control
+      applies_to: "facility and owner operations"
+      rule: "Assign provider activities and explicitly contracted site utilities to the service. Where the owner performs its own work or brings separately accounted resources, make a measured split and preserve companion owner records. Shared meters and shared residual streams require documented attribution. If independent owner work includes the entire blending and the fee only provides facility support, classify that order outside this service."
+      source_ids:
+        - bangte-review-2024
+        - ec-pef-2021
+    - rule_id: b_rework
+      applies_to: "lot and release state"
+      rule: "Keep pending, rejected, reworked and released mass distinct. Trace each stock movement and preserve burdens from earlier periods. An inspection, re-test, repack, return or second shipment does not by itself generate first accepted mass. A batch or sublot with no qualifying first release contributes zero to Q."
+      source_ids:
+        - intercol-toll
+        - ec-pef-2021
+    - rule_id: b_residuals
+      applies_to: "water and residual boundary"
+      rule: "Record actual water supply, wash liquid, contained adhesive wastes and any verified discharges separately by fate and boundary. Record sewered wash liquid for its actual treatment route. Record only releases that physically cross into the environment as elementary flows, using identifiable substance, compartment and observed or supported site quantities."
+      source_ids:
+        - bangte-review-2024
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Verified site custody of identifiable customer-owned, previously manufactured aqueous PVAc dispersion and other documented principal input lots for one final-blending order. Join physical quantities, title and specification to that order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Fee-based final blending of a prepared adhesive on principal physical inputs owned by the commissioning unit, with the owner retaining the bulk product."
+  recursive_input_rule: "Keep eligible same-order rework and prior work-in-progress in the lot ledger with original amounts and accrued burdens. Treat off-site reprocessing, a newly received finished adhesive or a new order as a separate boundary decision."
+  upstream_dataset_requirement: "Account for upstream supply of the actual service's attributable purchased utilities and consumables and actual external waste treatment. Preserve the customer's dispersion, other physical inputs and accepted adhesive transfers for linkage to the owner's goods model once."
+  disclosure: "Declare fee and title basis, custody checkpoints, facility and provider versus owner activities, declared grade and solids basis, release and tare records, cohort dates and carried stock, meters and residual destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll blending service for first accepted waterborne PVAc paper packaging adhesive"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "customer title to the actual incoming principal materials and released adhesive"
+    - "paid processing charge linked to the order"
+    - "facility and line"
+    - "provider and owner activity split"
+    - "order and input and output lot identifiers"
+    - "period and carryover"
+    - "incoming aqueous PVAc dispersion and one finished grade specification revision"
+    - "measured solids basis and actual acceptance results"
+    - "first release event and measured wet net mass and tare basis"
+    - "utility coverage and verified residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use a calibrated mass record for each uniquely identified first accepted batch or disjoint sublot. Deduct actual matched tare from measured gross mass, or use an independently validated net mass reading. Retain the method, lot-level readings, tare basis and recorded wet release condition."
+  - id: solids_mass
+    applies_to: "physical reconciliation"
+    required_property_ref:
+      name: "Mass and wet-basis solids mass fraction"
+      uuid: ""
+    required_unit: "kg, kg/kg"
+    rule: "Record net wet mass m and measured wet-basis solids fraction s, including sample and method basis. Compute solids S = m × s for a solids subtotal where supported. Do not treat the complement as water if other liquid or volatile mass may be present. Use independently evidenced water fractions for a water mass subtotal."
+  - id: water_basis
+    applies_to: "water exchanges"
+    required_property_ref:
+      name: "Volume or mass"
+      uuid: ""
+    required_unit: "m3, kg"
+    rule: "Retain actual original units and distinguish purchased supply from self-withdrawal when applicable. When a volume is converted to mass for reconciliation, retain the site-supported density and basis. Keep in-product water, services supplied, physical discharges and contained waste distinct."
+  - id: electricity_units
+    applies_to: "electricity supply"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Retain meter readings in kWh. Convert the same attributable electricity once if needed using 1 kWh = 3.6 MJ. Preserve meter interval and hierarchy when joining readings."
+  - id: cohort_basis
+    applies_to: "inventory numerator and denominator"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Determine the positive total Q of eligible first accepted wet net kg and divide each matched attributable total A_i by Q once. Use measured product mass for the denominator even where the fee uses a different billing basis."
+process_map:
+  - id: contract_blending
+    name: "Toll blending and first bulk release"
+    inclusion: "required"
+    inclusion_condition: "One site and documented line, one waterborne PVAc packaging adhesive grade and one matched order cohort."
+    role: "foreground"
+    quantitative_reference: "pvac_blending_service"
+process_inventory:
+  - id: contract_blending
+    label: "Toll blending and first bulk release"
+    inputs:
+      product:
+        - row_id: pvac_dispersion_receipt
+          role: "Principal dispersion received"
+          name: "Previously manufactured aqueous polyvinyl acetate dispersion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record measured net wet receipts, composition basis and title by lot. Trace unconsumed stock and in-process material across periods."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - intercol-waterborne
+                - paramelt-waterborne
+                - ts-resins-toll
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased electricity"
+          name: "Grid electricity at the blending facility supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include unique metered quantities for attributable blending, internal transfers, inspection, cleaning and rework. Reconcile shared supply and segregate independently performed owner activities."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - bangte-review-2024
+            ranges: []
+        - row_id: piped_supply_water
+          role: "Piped water supplied to the facility"
+          name: "Purchased piped water at the facility inlet"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record actual purchased supply where present. Disaggregate measured use in adhesive, washes and auxiliaries, and keep internal reuse separate. Different supply or abstraction is a separate exchange."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pvac_blending_service
+          role: "Quantitative reference service"
+          name: "Toll blending service for first accepted waterborne PVAc paper packaging adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the paid service for the first accepted net wet mass. This is the sole quantitative reference."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes
+                - intercol-toll
+                - paramelt-waterborne
+            ranges: []
+        - row_id: accepted_pvac_adhesive
+          role: "Accepted bulk material made available to the owner"
+          name: "First accepted bulk waterborne polyvinyl acetate paper packaging adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net wet material custody transfer at the first release used for Q. Link that physical event to the owner's goods model."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-structure
+                - intercol-waterborne
+                - paramelt-waterborne
+            ranges: []
+        - row_id: unused_pvac_dispersion_return
+          role: "Unused material returned to the owner"
+          name: "Unused aqueous polyvinyl acetate dispersion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the measured net mass actually returned as non-waste stock. Quantities held on site remain in closing stock until disposition is evidenced."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes
+                - ec-pef-2021
+            ranges: []
+        - row_id: offgrade_pvac_adhesive_return
+          role: "Off-specification material returned to the owner"
+          name: "Off-specification waterborne polyvinyl acetate paper packaging adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this return where no first acceptance occurred and a non-waste destination is evidenced. Exclude this mass from Q. Track material returned after prior release in the status ledger."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes
+                - ec-pef-2021
+            ranges: []
+      waste:
+        - row_id: discarded_pvac_adhesive
+          role: "Contained rejected adhesive waste"
+          name: "Discarded bulk waterborne polyvinyl acetate adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record verified net waste mass and actual treatment destination. Track internal rework or hold as stock, and account for separate waste or sample streams without duplicate counting."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bangte-review-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: contained_pvac_wash_liquid
+          role: "Contained aqueous wash residue sent for treatment"
+          name: "Contained aqueous wash residue bearing polyvinyl acetate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual mass and destination when this waste is collected and sent for treatment. Distinguish it from bulk rejects and sewered wash liquid."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bangte-review-2024
+                - ec-pef-2021
+            ranges: []
+        - row_id: sewered_pvac_wash_water
+          role: "Wash wastewater conveyed to treatment"
+          name: "Wash wastewater bearing polyvinyl acetate and conveyed to sewer treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use actual volume and destination only where sewer treatment is documented. Separate this treatment exchange from contained waste and measured direct environmental releases."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "contract_blending"
+    rule: "Subdivide by provider, line, order and batch using direct records first. Attribute setup, quality testing, cleaning, attributable failed runs and same-order rework to the cohort that incurred them. Carry open-order burdens separately until release or documented closure. A separately closed order with no output needs a disclosed loss treatment, with no division by zero or unsubstantiated transfer to a successful order."
+    source_ids:
+      - ec-pef-2021
+      - bangte-review-2024
+  - rule_id: a_shared
+    applies_to: "shared facility resources"
+    rule: "Reconcile meters and treatment records for a common interval. Subtract overlapping submeter quantities from the corresponding parent totals before attributing shared residual burdens. Use a measured physical or causal driver for served loads such as evidenced equipment draw and matched runtime, or measured waste quantity and treatment demand where appropriate. Account for other users and test material allocation uncertainty. A financial fee split cannot establish physical attribution."
+    source_ids:
+      - ec-pef-2021
+      - bangte-review-2024
+  - rule_id: a_custody
+    applies_to: "material custody and fee service"
+    rule: "Attribute the measured conversion to the service and report customer material receipts and handovers for physical reconciliation and downstream linkage. Accepted adhesive and documented non-waste stock or off-grade returns are custody transfers. Do not allocate a second burden or substitution credit to a custody transfer or a waste flow. A distinct recovered co-product with evidenced function and market requires separate scope and allocation review."
+    source_ids:
+      - unsd-cpc3-notes
+      - bangte-review-2024
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_custody
+      process_id: "contract_blending"
+      flow_role: "Eligibility, fees and activity control"
+      record_type: "Order and settlement ledger"
+      raw_fields: "Parties, processor, facility and line, activity owner, principal input lot and title at intake, adhesive output lot and title before and at release, fee line and evidence of settlement, facility and waste charges, acceptance authority"
+      collection_method: "Join executed contract, custody evidence, order charges and actual fee settlement to the lot genealogy. Review ownership clauses, invoice line-item records and who performed the work."
+      unit: "order, lot, local currency"
+      frequency: "Every order and fee settlement"
+      temporal_coverage: "Intake through release, plus later linked fee settlement if applicable"
+      site_scope: "Site and contracted activities and separately performed owner activities"
+      aggregation_rule: "Match the evidenced fees and accepted output to the same order. Keep separate charges and ownership records current and deduplicate amendments."
+      quality_evidence: "Traceable contract, contract charge breakdown, checked payment or settlement, meter attribution and recorded custody."
+    - protocol_id: cp_release_mass
+      process_id: "contract_blending"
+      flow_role: "Accepted mass and grade"
+      record_type: "Release and scale ledger"
+      raw_fields: "Order, unique batch or sublot and parent, gate timestamp, gross, tare or validated net reading, instrument, grade and revision, actual solids value and basis, measured acceptance results and status, release authority"
+      collection_method: "Join calibrated scale records and grade-specific test and release records. Trace and deduplicate re-test, hold, return, reweigh and dispatch records."
+      unit: "kg, kg/kg"
+      frequency: "Every lot and release or status change"
+      temporal_coverage: "Entire cohort from intake through first conforming bulk release"
+      site_scope: "Declared facility line and point of first acceptable transfer"
+      aggregation_rule: "Sum unique first accepted positive net kilograms. Split partially accepted lots and carry each portion by its actual status."
+      quality_evidence: "Calibration, underlying mass observations, grade and method records and signed release."
+    - protocol_id: cp_materials_stock
+      process_id: "contract_blending"
+      flow_role: "Physical inputs, auxiliaries, stock and material returns"
+      record_type: "Lot mass and custody ledger"
+      raw_fields: "Actual physical item or restricted ID, title, source and destination, period, mass and unit, solids or water data where relevant, stock status, rework lineage and prior burdens"
+      collection_method: "Read goods receipts, batch reconciliation, stock and traceability records and customer acknowledgements. Obtain actual measurements or explicitly justified stock estimates for closure."
+      unit: "kg, kg/kg or verified original unit"
+      frequency: "Every lot and movement, plus period stock checkpoints"
+      temporal_coverage: "Opening through closing with prior burden and rework continuity"
+      site_scope: "In-scope line, facility stocks and documented return handoff"
+      aggregation_rule: "Sum each external movement once by material and keep rework as internal movement. Carry quantities and burdens with work in progress."
+      quality_evidence: "Paired stock and custody records, measurements, uncertainty and evidence of use or verified returns."
+    - protocol_id: cp_water_power
+      process_id: "contract_blending"
+      flow_role: "Electricity, water and ancillary supply"
+      record_type: "Interval supply and site attribution ledger"
+      raw_fields: "Meter, supplier and unit, timestamps, parent and child meters, draw or consumption by user, assigned activity and driver, reused water and supply route, owner versus provider shares"
+      collection_method: "Read meters, invoices and usage records over matched intervals. Subdivide purpose and operator. Reconcile shared usage and intensity from actual site records."
+      unit: "kWh, MJ, m3, kg or verified original unit"
+      frequency: "Each measured interval or supply event"
+      temporal_coverage: "Intake, setup, blending, release, cleaning and matched carryover"
+      site_scope: "Contracted line and attributable part of shared facility supply"
+      aggregation_rule: "Aggregate non-overlapping records by actual source and purpose, assign measured shares and retain period totals and unassigned quantities."
+      quality_evidence: "Calibration, interval joins, unit basis, checked site totals and evidence supporting the allocation driver."
+    - protocol_id: cp_residue_fate
+      process_id: "contract_blending"
+      flow_role: "Residues, water destination and site releases"
+      record_type: "Waste, wastewater and release ledger"
+      raw_fields: "Stream identity, physical state, origin lot or interval, net mass or volume, composition evidence if needed, sewer or treatment destination, release compartment and magnitude, record ID, inventory carryover"
+      collection_method: "Match actual weighings, site discharge records, sampled data where available and waste transfer or treatment documents. Identify distinct physical destinations."
+      unit: "kg, m3 and measured substance unit"
+      frequency: "Every transfer or monitoring interval"
+      temporal_coverage: "Matched order or attributable site window, including temporary waste stock"
+      site_scope: "Site, authorized receiving treatment and any evidenced environmental boundary crossings"
+      aggregation_rule: "Aggregate by actual fate and stream. Close wash, reject and connected treatment records without double-counting the same material or treating unexplained losses as releases."
+      quality_evidence: "Verified waste receipt and route, scale or monitoring records, measured uncertainty and disposal or treatment evidence."
+  calculation_rules:
+    - id: c_q
+      applies_to: "First accepted service basis"
+      rule: "At the documented gate calculate q as measured gross minus actual tare, or take the independently validated net reading. Sum q once for each conforming, first released lot or disjoint sublot. Require Q > 0."
+      inputs:
+        - cp_order_custody
+        - cp_release_mass
+      output: "Positive Q in kg of first accepted wet bulk adhesive"
+      source_ids:
+        - intercol-toll
+        - paramelt-waterborne
+    - id: c_material
+      applies_to: "Physical wet mass and solids closure"
+      rule: "Measure opening stock plus receipts for the matched cohort and reconcile to accepted adhesive, material returns, residuals, measured losses and closing stock. Keep internal transfers and rework out of crossing totals. Check separate solids and water subtotals where composition and measurement coverage support them and record uncovered terms and error."
+      inputs:
+        - cp_materials_stock
+        - cp_release_mass
+        - cp_water_power
+        - cp_residue_fate
+      output: "Closed or explicitly incomplete site mass balance with basis, scope and residual by ledger"
+      source_ids:
+        - ec-pef-2021
+    - id: c_supply
+      applies_to: "Electricity, water and auxiliary attribution"
+      rule: "Combine direct quantities with the supported shares of the matched shared pool and attributable prior burdens. Reconcile supply, assigned use, reuse, discharges and recorded water in material stocks or transfers on common bases where applicable. Preserve resource-specific units, allocation and unclosed quantities."
+      inputs:
+        - cp_water_power
+        - cp_materials_stock
+        - cp_residue_fate
+      output: "Non-overlapping attributable quantity by atomic supply stream and unresolved coverage"
+      source_ids:
+        - ec-pef-2021
+        - bangte-review-2024
+    - id: c_normalize
+      applies_to: "Inventory and service output"
+      rule: "Divide each matched A_i by Q once. Express the service reference as 1 kg of accepted adhesive equivalent and its measured custody transfer separately, with the goods-side upstream material counted once in any linked model."
+      inputs:
+        - c_q
+        - c_material
+        - c_supply
+        - cp_residue_fate
+      output: "Inventory per 1 kg of first accepted wet bulk adhesive represented by the fee service"
+      source_ids:
+        - unsd-cpc3-notes
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_order
+      applies_to: "Commercial identity"
+      requirement: "Verify executed processing, charges and their settlement for the same order and independent evidence of principal-input and finished-product title. Establish which party actually performed blending and supplied each attributable resource."
+      evidence: "Executed order, settlement, lot custody and activity responsibility records."
+    - id: dq_release
+      applies_to: "Wet reference and grade"
+      requirement: "Verify every counted lot or sublot by unique first conforming release, documented grade revision and actual acceptance results including the stated solids basis. Assess scale, tare and sampling provenance."
+      evidence: "Calibration and traceable gross and tare or validated net records, release decision and recorded acceptance tests."
+    - id: dq_balance
+      applies_to: "Stocks, supply and waste completeness"
+      requirement: "Match times and lots across the balance, keep rework and prior-period mass and burdens, compare closure residuals to justified site measurement uncertainty, and verify every material fate. Missing observations or unjustified allocations stay incomplete."
+      evidence: "Reconciled ledgers, meter hierarchy and allocation uncertainty, actual waste receipt and release coverage."
+    - id: dq_identity
+      applies_to: "Native model use"
+      requirement: "Confirm identities, directions, properties, units and compartment where relevant against actual exchange evidence before formally linking protocols or substituting a native flow. Preserve unknowns separately from documented absence."
+      evidence: "Direct native-flow compatibility evidence and matched records for each exchange."
+validation_rules:
+  - rule_id: v_contract
+    applies_to: "contract applicability"
+    rule: "Require documented customer title to principal materials and finished adhesive, actually paid processing independent of goods sale, and evidence of provider blending. Verify the one grade, prior manufacture of aqueous PVAc dispersion and bulk first release. With incomplete fee, title, route or provider operation evidence, applicability remains unconfirmed."
+    source_ids:
+      - unsd-cpc3-notes
+      - bangte-review-2024
+      - haoming-listing-2022
+      - intercol-waterborne
+      - paramelt-waterborne
+      - tailored-toll
+  - rule_id: v_reference
+    applies_to: "first accepted batch denominator"
+    rule: "Require finite positive first accepted wet net mass Q from unique releases, matched tare, declared solids basis and actual accepted quality results. Reject billing, shipment, gross or dry mass substituted for the reference denominator, and repeated release of the same material."
+    source_ids:
+      - intercol-toll
+      - paramelt-waterborne
+  - rule_id: v_balance
+    applies_to: "cohort and environmental coverage"
+    rule: "Require matched physical and utility ledgers, source-specific units, evidence-based allocations, traceable stock and residue outcomes and closure against stated measurement uncertainty. Where the provider and owner share activity, verify the physical split and completeness of records used for the service. Flag missing flow identity, unexplained loss, unsupported zeros or release coverage as unresolved."
+    source_ids:
+      - ec-pef-2021
+      - bangte-review-2024
+  - rule_id: v_roles
+    applies_to: "exchange and modelling roles"
+    rule: "Verify the service is the sole quantitative reference. Keep returned accepted bulk material and any other qualifying custody transfer identifiable without treating it as a second reference. Check that physical product production, downstream use, separately modelled owner activity and external treatment each enter their respective model boundaries once."
+    source_ids:
+      - unsd-cpc3-notes
+      - unsd-cpc3-structure
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "background_dataset"
+  allowed_use: "Represent matching outsourced final blending as one distinct service in the commissioning customer's work or adhesive goods model, with comparability assessed using the same route, gate, grade and mass basis."
+  excluded_use: "Market-average adhesive, polymer manufacture, commercial goods sale, in-use adhesive performance, downstream packaging manufacture, coating application, full-life-cycle product comparisons and coverage without an evidenced fee, title and acceptance boundary."
+  required_metadata: "Grade and specification revision, site, time, ownership and fee evidence references, measured wet reference basis, solids and acceptance, lot genealogy, provider and owner attribution, utility and residual routes and link to the owner's physical adhesive."
+  required_quality_disclosure: "Record applicability and evidence coverage, native flow compatibility, measurement and balance uncertainty, unavailable quantities or terms, any loss treatment and actual handling of shared utilities and wastes."
+  update_trigger: "Re-evaluate if principal input identity, binder chemistry, product grade, title or fee arrangements, site, activity ownership split, acceptance gate or residual routes change, or better metering or flow identity evidence becomes available."
+data_sources:
+  - id: "unsd-cpc3-notes"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, June 2025, pp. 172, 473 and 478](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 title and service fee rule, subclass 88427 and the separate class for glues."
+  - id: "unsd-cpc3-structure"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Structure, June 2025, class 3542 and subclass 35420](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Structure_30Jun2025.csv)"
+    used_for: "Separate prepared adhesive goods classification and adjacent service exclusions."
+  - id: "unsd-isic4-2029"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, class 2029 explanatory note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2029)"
+    used_for: "Explicit inclusion of glues and prepared adhesive manufacture in the associated activity class."
+  - id: "bangte-review-2024"
+    type: "literature"
+    reference: "[Jiangyin Bangte public listing-review response, October 2024, pp. 193–194](https://pdf.dfcfw.com/pdf/H2_AN202411041640698213_1.pdf?1730735150000.pdf=)"
+    used_for: "Actual delegated adhesive manufacture with principal supplied materials and separately charged services, mixed inputs and owner activity, distinct from downstream adhesive purchase."
+  - id: "haoming-listing-2022"
+    type: "literature"
+    reference: "[Huizhou Haoming public share transfer statement, July 2022, pp. 66 and 276](https://pdf.dfcfw.com/pdf/H2_AN202207291576682088_1.pdf?1659130722000.pdf=)"
+    used_for: "Actual separately charged waterborne adhesive processing, customer-purchased principal inputs, ancillary supplies and finished return on a different manufacturing route."
+  - id: "intercol-waterborne"
+    type: "extension_guidance"
+    reference: "[Intercol, Formulation support water-based coatings and adhesives, Toll manufacturing section](https://adhesives.intercol.eu/formulation-support-water-based-coatings-and-adhesives/)"
+    used_for: "Toll manufacture of waterborne PVAc formulations and distinct paper and packaging applications."
+  - id: "intercol-toll"
+    type: "extension_guidance"
+    reference: "[Intercol, Toll manufacturing](https://www.intercol.info/tollmanufacturing/)"
+    used_for: "Distinction between its own blends and customer-specific commercial aqueous blending, quality assurance and optional filling."
+  - id: "paramelt-waterborne"
+    type: "extension_guidance"
+    reference: "[Paramelt, Water-based adhesives](https://www.paramelt.com/adhesives/water-based-adhesives/)"
+    used_for: "Waterborne PVAc packaging adhesive class, paper and board conversion market and waterborne toll manufacturing."
+  - id: "tailored-toll"
+    type: "extension_guidance"
+    reference: "[Tailored Adhesives, Tolling and Private Label Adhesive Manufacturing, Water-based PVA section](https://www.tailoredadhesives.com/tolling/)"
+    used_for: "Waterborne polyvinyl acetate paper-converting glues and commercial toll compounding capability."
+  - id: "ts-resins-toll"
+    type: "extension_guidance"
+    reference: "[TS Resins, Chemical Toll Manufacturing Services](https://www.tsresins.co.uk/products-markets/toll-manufacturing/)"
+    used_for: "Adhesive toll service and distinction between customer supply and manufacturer procurement."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I sections 4.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Inventory coverage, process subdivision and evidenced physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:868efbd008818d6fe24055f584a1194ae334b7f75b4028d914e0d8ff53d4aeb0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_9139"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 9139
+          line: 62
+          column: 1
+        end:
+          offset: 12923
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Verified site custody of identifiable customer-owned, previously manufactured aqueous PVAc dispersion and other documented principal input lots for one final-blending order. Join physical quantities, title and specification to that order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee-based final blending of a prepared adhesive on principal physical inputs owned by the commissioning unit, with the owner retaining the bulk product. |\n| recursive_input_rule | Keep eligible same-order rework and prior work-in-progress in the lot ledger with original amounts and accrued burdens. Treat off-site reprocessing, a newly received finished adhesive or a new order as a separate boundary decision. |\n| upstream_dataset_requirement | Account for upstream supply of the actual service's attributable purchased utilities and consumables and actual external waste treatment. Preserve the customer's dispersion, other physical inputs and accepted adhesive transfers for linkage to the owner's goods model once. |\n| disclosure | Declare fee and title basis, custody checkpoints, facility and provider versus owner activities, declared grade and solids basis, release and tare records, cohort dates and carried stock, meters and residual destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_gate | contract_blending | Include site intake and internal custody, final blending, attributable line setup and wash, quality assessment, same-order rework and first documented conforming bulk release to the owner. Include attributable waste management as linked treatment. Exclude upstream manufacture of the dispersion, integrated substrate use, external freight after release and independently purchased services. | intercol-waterborne; intercol-toll; paramelt-waterborne; ec-pef-2021 |\n| b_fee_title | contract and custody | Link the executed order, principal input ownership, finished output ownership and actual processing fee to the same lot genealogy. Identify genuine processing settlements separately from sale value, ancillary purchased materials, facility support charges and waste treatment charges. A transfer in custody and a change in ownership are distinct events. | unsd-cpc3-notes; bangte-review-2024; haoming-listing-2022; ts-resins-toll |\n| b_activity_control | facility and owner operations | Assign provider activities and explicitly contracted site utilities to the service. Where the owner performs its own work or brings separately accounted resources, make a measured split and preserve companion owner records. Shared meters and shared residual streams require documented attribution. If independent owner work includes the entire blending and the fee only provides facility support, classify that order outside this service. | bangte-review-2024; ec-pef-2021 |\n| b_rework | lot and release state | Keep pending, rejected, reworked and released mass distinct. Trace each stock movement and preserve burdens from earlier periods. An inspection, re-test, repack, return or second shipment does not by itself generate first accepted mass. A batch or sublot with no qualifying first release contributes zero to Q. | intercol-toll; ec-pef-2021 |\n| b_residuals | water and residual boundary | Record actual water supply, wash liquid, contained adhesive wastes and any verified discharges separately by fate and boundary. Record sewered wash liquid for its actual treatment route. Record only releases that physically cross into the environment as elementary flows, using identifiable substance, compartment and observed or supported site quantities. | bangte-review-2024; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 60
+          text: "# Toll blending of waterborne PVAc paper packaging adhesive"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 9139
+              line: 62
+              column: 1
+            end:
+              offset: 9160
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20935"
+      family: "allocation"
+      span:
+        start:
+          offset: 20935
+          line: 245
+          column: 1
+        end:
+          offset: 22663
+          line: 253
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | contract_blending | Subdivide by provider, line, order and batch using direct records first. Attribute setup, quality testing, cleaning, attributable failed runs and same-order rework to the cohort that incurred them. Carry open-order burdens separately until release or documented closure. A separately closed order with no output needs a disclosed loss treatment, with no division by zero or unsubstantiated transfer to a successful order. | ec-pef-2021; bangte-review-2024 |\n| a_shared | shared facility resources | Reconcile meters and treatment records for a common interval. Subtract overlapping submeter quantities from the corresponding parent totals before attributing shared residual burdens. Use a measured physical or causal driver for served loads such as evidenced equipment draw and matched runtime, or measured waste quantity and treatment demand where appropriate. Account for other users and test material allocation uncertainty. A financial fee split cannot establish physical attribution. | ec-pef-2021; bangte-review-2024 |\n| a_custody | material custody and fee service | Attribute the measured conversion to the service and report customer material receipts and handovers for physical reconciliation and downstream linkage. Accepted adhesive and documented non-waste stock or off-grade returns are custody transfers. Do not allocate a second burden or substitution credit to a custody transfer or a waste flow. A distinct recovered co-product with evidenced function and market requires separate scope and allocation review. | unsd-cpc3-notes; bangte-review-2024; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 60
+          text: "# Toll blending of waterborne PVAc paper packaging adhesive"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20935
+              line: 245
+              column: 1
+            end:
+              offset: 20975
+              line: 245
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31732"
+      family: "validation"
+      span:
+        start:
+          offset: 31732
+          line: 285
+          column: 1
+        end:
+          offset: 33659
+          line: 294
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_contract | contract applicability | Require documented customer title to principal materials and finished adhesive, actually paid processing independent of goods sale, and evidence of provider blending. Verify the one grade, prior manufacture of aqueous PVAc dispersion and bulk first release. With incomplete fee, title, route or provider operation evidence, applicability remains unconfirmed. | unsd-cpc3-notes; bangte-review-2024; haoming-listing-2022; intercol-waterborne; paramelt-waterborne; tailored-toll |\n| v_reference | first accepted batch denominator | Require finite positive first accepted wet net mass Q from unique releases, matched tare, declared solids basis and actual accepted quality results. Reject billing, shipment, gross or dry mass substituted for the reference denominator, and repeated release of the same material. | intercol-toll; paramelt-waterborne |\n| v_balance | cohort and environmental coverage | Require matched physical and utility ledgers, source-specific units, evidence-based allocations, traceable stock and residue outcomes and closure against stated measurement uncertainty. Where the provider and owner share activity, verify the physical split and completeness of records used for the service. Flag missing flow identity, unexplained loss, unsupported zeros or release coverage as unresolved. | ec-pef-2021; bangte-review-2024 |\n| v_roles | exchange and modelling roles | Verify the service is the sole quantitative reference. Keep returned accepted bulk material and any other qualifying custody transfer identifiable without treating it as a second reference. Check that physical product production, downstream use, separately modelled owner activity and external treatment each enter their respective model boundaries once. | unsd-cpc3-notes; unsd-cpc3-structure; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 60
+          text: "# Toll blending of waterborne PVAc paper packaging adhesive"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31732
+              line: 285
+              column: 1
+            end:
+              offset: 31754
+              line: 285
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 10609
+          line: 77
+          column: 1
+        end:
+          offset: 11103
+          line: 77
+          column: 495
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_fee_title"
+      identity_kind: "explicit"
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 11104
+          line: 78
+          column: 1
+        end:
+          offset: 11573
+          line: 78
+          column: 470
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_activity_control"
+      identity_kind: "explicit"
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 11574
+          line: 79
+          column: 1
+        end:
+          offset: 12103
+          line: 79
+          column: 530
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 12104
+          line: 80
+          column: 1
+        end:
+          offset: 12482
+          line: 80
+          column: 379
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 12483
+          line: 81
+          column: 1
+        end:
+          offset: 12921
+          line: 81
+          column: 439
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_20935"
+      source_span:
+        start:
+          offset: 21048
+          line: 249
+          column: 1
+        end:
+          offset: 21538
+          line: 249
+          column: 491
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_20935"
+      source_span:
+        start:
+          offset: 21539
+          line: 250
+          column: 1
+        end:
+          offset: 22105
+          line: 250
+          column: 567
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_20935"
+      source_span:
+        start:
+          offset: 22106
+          line: 251
+          column: 1
+        end:
+          offset: 22661
+          line: 251
+          column: 556
+    - pointer: "/validation_rules/0"
+      rule_id: "v_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_31732"
+      source_span:
+        start:
+          offset: 31827
+          line: 289
+          column: 1
+        end:
+          offset: 32344
+          line: 289
+          column: 518
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_31732"
+      source_span:
+        start:
+          offset: 32345
+          line: 290
+          column: 1
+        end:
+          offset: 32713
+          line: 290
+          column: 369
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_31732"
+      source_span:
+        start:
+          offset: 32714
+          line: 291
+          column: 1
+        end:
+          offset: 33205
+          line: 291
+          column: 492
+    - pointer: "/validation_rules/3"
+      rule_id: "v_roles"
+      identity_kind: "explicit"
+      unit_id: "normative_31732"
+      source_span:
+        start:
+          offset: 33206
+          line: 292
+          column: 1
+        end:
+          offset: 33657
+          line: 292
+          column: 452
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 9139
+          line: 62
+          column: 1
+        end:
+          offset: 9160
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_9139"
+      source_span:
+        start:
+          offset: 9188
+          line: 66
+          column: 1
+        end:
+          offset: 10536
+          line: 73
+          column: 239
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20935"
+      source_span:
+        start:
+          offset: 20935
+          line: 245
+          column: 1
+        end:
+          offset: 20975
+          line: 245
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31732"
+      source_span:
+        start:
+          offset: 31732
+          line: 285
+          column: 1
+        end:
+          offset: 31754
+          line: 285
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:868efbd008818d6fe24055f584a1194ae334b7f75b4028d914e0d8ff53d4aeb0"
+  generated_content_sha256: "sha256:e443b2a9f8a2259c244044b814a5f2766ee99f4ffeef5299ae8c523b86a3ecd9"

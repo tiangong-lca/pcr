@@ -1,10 +1,798 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "89110"
-  title: "Publishing, on a fee or contract basis"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.publishing-on-a-fee-or-contract-basis"
+  classification_refs: "CPC 3.0 89110, narrower scope, see canonical mapping for the acceptance decision"
+  covered_products: "Fee-based first public release of a single-language reflowable EPUB 3.3 book edition on behalf of the commissioning author or rightsholder"
+  excluded_products: "Standalone authoring, editing, conversion or proof; print work, reproduction, own-account publishing, resale, later hosting, delivery and reading"
+  representative_product: "One customer-accepted contract publishing job for a first publicly available EPUB book edition"
+  production_route: "Approved material and authority check, EPUB build and quality checks, channel submission and revisions, first public availability, customer acceptance"
+  market_state: "Completed publication service delivered back to the customer with a validated EPUB package and evidence of first availability"
+functional_unit:
+  what: "Complete the first public release of the declared EPUB edition on the rightsholder's behalf and provide the validated package and release evidence for customer acceptance"
+  how_much: "1 item, one accepted first-release service for one EPUB edition"
+  how_well: "The delivered edition matches the approved manuscript and cover, passes the documented EPUB 3.3 conformance and preview checks, matches the channel listing and is available on the declared channel in the specified territory"
+  how_long_or_cycle: "One job from accepted materials to first verified availability and customer sign-off, including release corrections and retries"
+  reference_flow_link: "accepted_epub_release"
+system_boundary:
+  rules:
+    - rule_id: boundary_rights
+      applies_to: "edition_release"
+      rule: "Verify commissioning, retained input rights and project-specific permission to publish. Record who authorizes channel distribution and who performs each operation. The customer's files and rights are separate from the provider's service output."
+      source_ids:
+        - unsd-cpc30-notes
+    - rule_id: boundary_foreground
+      applies_to: "edition_release"
+      rule: "Include ingest, preparation of package and launch metadata, navigation and rendering checks, client proof review within the job, conformance checking, release transfer, initial availability verification and record handoff. Include attributable project storage, failed builds, corrections and resubmissions through the gate."
+      source_ids:
+        - w3c-epub33-2026
+        - apple-books-web-release
+        - apple-books-status
+    - rule_id: boundary_gate
+      applies_to: "release_channel"
+      rule: "Record a timestamped platform report or equivalent evidence of public availability for the identified edition in the declared territory and the customer's acceptance of that release. For example, Apple distinguishes a reviewed and scheduled book from an edition that is available to the public. Submission receipt, review pass, preorder and final proof remain intermediate states."
+      source_ids:
+        - apple-books-web-release
+        - apple-books-status
+    - rule_id: boundary_resources
+      applies_to: "edition_release"
+      rule: "Account for owned devices and any actual pre-gate purchased compute, validation, storage and transfer segments. Add distinct atomic exchanges for actual physical consumables, fuels, cooling water, device waste or direct emissions where relevant. Record which resource layers a supplier already covers and keep non-covered layers visible."
+      source_ids:
+        - gsf-sci110
+    - rule_id: boundary_exclusions
+      applies_to: "downstream_and_adjacent"
+      rule: "Keep independent originals and print proofing, printing and recorded-media reproduction separate. After the gate, keep platform retention, sales, distribution of additional copies, promotion and reading in separate modules. Record unavoidable waiting as elapsed time and attribute only documented supporting activity or reserved capacity to it."
+      source_ids:
+        - unsd-cpc30-notes
+        - unsd-cpc30-online-books
+        - apple-books-status
+        - gsf-sci110
+boundary_abstraction:
+  declared_starting_condition: "Customer-approved versioned digital manuscript and cover received for an authorized fee-based release"
+  starting_condition_role: "Intangible foreground inputs with documented provenance and limited permission"
+  product_classification_scope: "The contracted publication service through first availability and job acceptance"
+  recursive_input_rule: "Bind earlier manuscript or cover inventories to their identified source revisions. For reused layouts or assets, record the attributable use of the identified input and the new work separately."
+  upstream_dataset_requirement: "Link geography-matched electricity and relevant provider, equipment and source-asset inventories when their boundaries and shares are evidenced. Disclose gaps."
+  disclosure: "State owned and outsourced activities, temporary storage and launch transfer scope, release evidence, customer rights, resource attribution, included asset layers and later activities excluded from the service."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted first-release EPUB book publishing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Customer and service role"
+    - "fee and retained rights"
+    - "project permission and channel authority"
+    - "work and edition identifiers and language"
+    - "accepted manuscript and cover revisions"
+    - "EPUB version and reflowable layout"
+    - "final package hash and validator/version"
+    - "launch channel and territory"
+    - "channel release identifier and availability timestamp"
+    - "job acceptance"
+    - "cohort window"
+    - "resource geography and provider scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: release_count
+    applies_to: "accepted_epub_release"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "1 item = one unique completed edition-release service. Match the final package, channel release and signed or traceable customer acceptance."
+  - id: convert_electricity
+    applies_to: "publishing_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve raw metered kWh, meter boundary and interval. Convert using 1 kWh = 3.6 MJ. W expresses power and needs the matching measured interval to calculate energy."
+  - id: operational_activity
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Record actual work time, device state, cloud workload, storage duration and transfer bytes to describe the cohort and support an evidenced attribution. Pages, bytes and time alone establish neither service output nor energy."
+process_map:
+  - id: edition_release
+    name: "Contract EPUB production and first public release"
+    inclusion: "required"
+    inclusion_condition: "One fee-based job covering material intake, edition build, QA, launch and acceptance"
+    role: "Foreground unit process; track stages and supplier interfaces in job ledger"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: edition_release
+    label: "Contract EPUB production and first public release"
+    inputs:
+      product:
+        - row_id: manuscript_input
+          role: "Commissioned manuscript input"
+          name: "Customer-approved digital book manuscript"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the approved manuscript revision received under project permission. Retain version lineage if a correction supersedes the input and document any separately linked original creation burden once at the appropriate share."
+          amount:
+            expression: "Count the approved manuscript input once and identify superseded revisions in the job ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc30-notes
+            ranges: []
+        - row_id: cover_input
+          role: "Approved digital cover input"
+          name: "Customer-approved ebook cover artwork"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the approved versioned cover artwork received from the customer. Track retries in the work ledger and document separately acquired physical or digital inputs individually if they occur."
+          amount:
+            expression: "Count each approved cover artwork used in the release once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc30-notes
+                - apple-books-web-release
+            ranges: []
+        - row_id: publishing_electricity
+          role: "Grid electricity at the publishing facility"
+          name: "Grid electricity at the publishing facility"
+          flow_type: "product"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Attribute operated workstations, displays, preview devices and any in-house storage or network equipment to the measured scope, including retry time and applicable reserved overhead. Record the site, grid region, voltage and meter boundary. Model a different supply as its own verified exchange."
+          amount:
+            expression: "Metered or causally attributed energy for the matched cohort, converted from kWh and divided by its accepted release count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - gsf-sci110
+                - nist-si-conversion
+            ranges: []
+        - row_id: cloud_epub_build
+          role: "Purchased cloud package build"
+          name: "Cloud EPUB package build service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include this input only for an actual purchased cloud EPUB build. Reconcile the billed work with attributable run records, retries and the provider's compute, storage, network, cooling and equipment scope. Count each run once."
+          amount:
+            expression: "Attributable number of provider builds including attempted builds evidenced by the supplier."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - w3c-epub33-2026
+                - gsf-sci110
+            ranges: []
+        - row_id: external_epub_qa
+          role: "Purchased EPUB conformance validation"
+          name: "Outsourced EPUB conformance validation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include this input only for conformance validation purchased separately from package builds and channel review. Link the checked package hash and actual provider scope, and count purchased failed and successful validation runs attributable to the job."
+          amount:
+            expression: "Attributable number of separately purchased validation runs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - w3c-epub33-2026
+                - gsf-sci110
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_epub_release
+          role: "Accepted first-release EPUB book publishing service"
+          name: "Accepted first-release EPUB book publishing service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count the contract service after the conforming final package is matched to first public availability and the customer has accepted the completed job. Maintain scope, release identity and evidence with the job record."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc30-notes
+                - w3c-epub33-2026
+                - apple-books-status
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_jobs
+    applies_to: "edition_release"
+    rule: "Assign exclusive logged activities directly to each job. Subdivide shared devices and services by stage and provider first. Use measured device-state energy, occupied device minutes for comparable measured loads, or documented reserved processing or storage capacity-time where it causes usage. Reconcile the meter or supplier total with attributed shares and retained residual."
+    source_ids:
+      - gsf-sci110
+  - rule_id: allocate_revisions
+    applies_to: "accepted_epub_release"
+    rule: "Keep every pre-gate build, preview, failed validation and submission retry with its originating job, including earlier reporting periods for completed jobs. Carry unresolved jobs forward. For permanently cancelled or rejected jobs report work separately and report the effect of assigning it to the closed operating cohort if causal and material. Count only accepted editions in its denominator."
+    source_ids:
+      - apple-books-web-release
+      - apple-books-status
+      - gsf-sci110
+  - rule_id: allocate_joint
+    applies_to: "shared_production"
+    rule: "For work shared with a print or separately commissioned edition, attribute exclusive work first. Split the measured shared pool with an evidenced workload basis, document included beneficiaries, and report uncertainty for inseparable work. A sample generated for launch, the associated metadata and delivery receipts are parts of this service. Retained rights, electronic copies and later sales yield no co-product or allocation credit."
+    source_ids:
+      - unsd-cpc30-notes
+      - gsf-sci110
+  - rule_id: allocate_provider
+    applies_to: "outsourced_operations"
+    rule: "Use the purchased service inventory or disjoint measured components for the same operations. Reconcile owned and supplier coverage of storage, cooling, network transfer, equipment and embodied impacts. Use observed device provision and evidenced asset lives if linking embodied burdens."
+    source_ids:
+      - gsf-sci110
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job_gate
+      process_id: "edition_release"
+      flow_role: "Authority, edition and acceptance ledger"
+      record_type: "Contract and job records"
+      raw_fields: "customer role; fee and permitted acts; channel authorization; job ID; edition and language; manuscript and cover revisions; EPUB SHA-256; validator version and report; preview results; channel release ID and linked upload; first availability timestamp and territory; sign-off"
+      collection_method: "Join the approved materials, final candidate and validator report to the edition listing and customer acceptance. Retain a keyed record of accepted version and one declared release channel."
+      unit: "item"
+      frequency: "Each job and attempt"
+      temporal_coverage: "Intake through the later of first availability and sign-off"
+      site_scope: "Provider and authorized channel"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Version lineage, unique evidence of live availability and documented contract acceptance"
+    - protocol_id: cp_site_energy
+      process_id: "edition_release"
+      flow_role: "Owned device and facility energy ledger"
+      record_type: "Meter readings and matching device sessions"
+      raw_fields: "meter and device identifiers; active and idle intervals; kWh; job stage; geography; voltage; meter coverage and calibration; other loads; overlap"
+      collection_method: "Submeter directly or use contemporaneous measured device-state power integrated over attributable durations. Subdivide shared scopes and reconcile to primary data."
+      unit: "kWh"
+      frequency: "By metered interval and job stage"
+      temporal_coverage: "All included sessions and rework, including preceding periods"
+      site_scope: "Actual publishing and test sites"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Timestamp alignment, meter uncertainty and total reconciliation"
+    - protocol_id: cp_provider_scope
+      process_id: "edition_release"
+      flow_role: "Provider and transfer ledger"
+      record_type: "Supplier activity and measured scope"
+      raw_fields: "operation and supplier; service ID; job attempt; region; compute time or reserved capacity; storage duration; uploaded and retried bytes; supplier energy and coverage; exclusions"
+      collection_method: "Match supplier evidence by job and interval. Record transfer and temporary retention for launch, provider calculation basis, documented coverage gaps and overlaps."
+      unit: "Provider-declared unit"
+      frequency: "Each outsourced activity and release attempt"
+      temporal_coverage: "First intake through the defined gate"
+      site_scope: "Provider site or declared region, channel intake and observed transfer segment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Activity-to-job join, actual or modelled energy identified, convergence with invoices or equivalent reports"
+    - protocol_id: cp_work_disposition
+      process_id: "edition_release"
+      flow_role: "Work, rework and material disposition ledger"
+      record_type: "Job events and measured physical records"
+      raw_fields: "attempt ID; job stage; worker and device duration; result; cancelled or open status; digital retention or purge; measured physical exchange where actual; treatment and recipient"
+      collection_method: "Tag each stage and classify accepted, failed, open or cancelled work. Trace disposal for actual segregated physical waste and distinguish it from deletion of digital intermediates."
+      unit: "Recorded unit"
+      frequency: "Each stage, carryover and discard"
+      temporal_coverage: "Job lifecycle within the declared closed reporting cohort and carryover window"
+      site_scope: "Provider and relevant subcontractor or waste interface"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Reconciled work register and applicable waste documentation"
+  calculation_rules:
+    - id: count_releases
+      applies_to: "accepted_epub_release"
+      rule: "For the declared cohort, count distinct completed job and edition identifiers linked to first availability and acceptance. Multiple builds, metadata corrections, receipts and repeated listings of that release add no count. A cohort with zero accepted releases has no normalized result."
+      inputs:
+        - cp_job_gate
+        - cp_work_disposition
+      output: "Accepted release count"
+      source_ids:
+        - apple-books-status
+    - id: calculate_intensity
+      applies_to: "all inventory rows"
+      rule: "Divide each conserved attributable exchange quantity by the positive accepted release count for the same jobs and route; retain the raw total, accepted count, covered intervals and any separate amounts for open or cancelled work."
+      inputs:
+        - cp_job_gate
+        - cp_site_energy
+        - cp_provider_scope
+        - cp_work_disposition
+      output: "Exchange amount per declared reference flow"
+      source_ids:
+        - gsf-sci110
+    - id: calculate_meter_energy
+      applies_to: "publishing_electricity"
+      rule: "Convert measured kWh to MJ using 3.6 MJ/kWh. For matching measured device states, sum measured average kW multiplied by corresponding hours. Use disjoint intervals and disclose shares, coverage and residual."
+      inputs:
+        - cp_site_energy
+      output: "Electricity attributable to the matched cohort in MJ"
+      source_ids:
+        - gsf-sci110
+        - nist-si-conversion
+  data_quality_requirements:
+    - id: quality_gate
+      applies_to: "accepted_epub_release"
+      requirement: "Bind the approved EPUB to both the public launch and the signed or traceable acceptance. Check title, edition and language, package manifest, spine, navigation and reading preview. Record applicable accessibility requirements and results separately."
+      evidence: "cp_job_gate"
+    - id: quality_temporal
+      applies_to: "edition_release"
+      requirement: "Use the same accepted-job cohort for exchange numerators and output count. Extend activity collection to responsible earlier periods, retain cut-off and carryover logic, and report sample size and differences between job configurations."
+      evidence: "cp_job_gate; cp_work_disposition"
+    - id: quality_coverage
+      applies_to: "edition_release"
+      requirement: "Distinguish direct measurement, corroborated provider activity, model, demonstrable absence and unresolved data. Preserve inventories and evidence for physical residuals when they occur. No transferable category range is supplied for electricity, workload, duration, device life or waste."
+      evidence: "cp_site_energy; cp_provider_scope; cp_work_disposition"
+validation_rules:
+  - rule_id: validate_applicability
+    applies_to: "edition_release"
+    rule: "Verify contract scope, customer retention of manuscript and asset rights, the provider's job-limited permission, and separate channel authorization. A contract limited to editing, proofing, file conversion or delivery of a file for someone else to publish does not complete this service."
+    source_ids:
+      - unsd-cpc30-notes
+      - unsd-cpc30-online-books
+  - rule_id: validate_release
+    applies_to: "accepted_epub_release"
+    rule: "Check the final identified EPUB for conformance evidence and preview, match the approved revision to the live listing and availability timestamp, and verify the customer's sign-off against the same edition and channel. Reject preorders, scheduled launches, uploads or review passes alone as completed items."
+    source_ids:
+      - w3c-epub33-2026
+      - apple-books-web-release
+      - apple-books-status
+  - rule_id: validate_measurement
+    applies_to: "all inventory rows"
+    rule: "Verify native count compatibility, one accepted service per reference, correct energy conversion, unique job identifiers and matched numerators and denominator. Investigate negative quantities, overlapping intervals, missing workload and any use of bytes or file or sales counts to substitute for accepted output."
+    source_ids:
+      - gsf-sci110
+      - nist-si-conversion
+  - rule_id: validate_boundaries
+    applies_to: "edition_release"
+    rule: "Reconcile provider and owned stages, shared-load allocation, failed or open work, equipment layer and physical residuals. Mark unresolved identity or material evidence gaps explicitly. Structural checks establish declared consistency and evidence coverage for review."
+    source_ids:
+      - unsd-cpc30-notes
+      - w3c-epub33-2026
+      - gsf-sci110
+published_dataset_profile:
+  dataset_role: "Foreground inventory for one first-release EPUB publishing service under contract"
+  downstream_use: "secondary_dataset; background_dataset"
+  allowed_use: "Use in another product system after verifying equal publication scope, functional quality and compatible equipment/provider boundary"
+  excluded_use: "Impacts per readership event, sale, byte or file; print or media reproduction proxy; complete book lifecycle claim from this foreground alone"
+  required_metadata: "Reference qualifiers, edition and release evidence, customer/provider roles, study dates and geography, stage and supplier boundaries, actual exchange values and sources, shared allocation and retries"
+  required_quality_disclosure: "Evidence quality and incomplete layers, unresolved exchanges, exclusions, treatment of cancelled jobs and coverage of equipment, platform intake and temporary storage"
+  update_trigger: "Changed book specification or scope, publishing or rights arrangement, EPUB version or acceptance checks, site, supplier or grid, resource method, or material rework pattern"
+data_sources:
+  - id: "unsd-cpc30-notes"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 485–486. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Intangible input and retained rights test in Group 891, fee-based publication and separation from printing, prepress and duplication"
+  - id: "unsd-cpc30-online-books"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0, 84311 On-line books. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/84311"
+    used_for: "Distinction between online book supply and commissioned publishing activity"
+  - id: "w3c-epub33-2026"
+    type: "standard"
+    reference: "W3C Recommendation EPUB 3.3, 13 January 2026, §§ 2, 4, 5 and 7. https://www.w3.org/TR/2026/REC-epub-33-20260113/"
+    used_for: "Package, rendering, metadata, navigation and documented conformance checks for the declared edition"
+  - id: "apple-books-web-release"
+    type: "handbook"
+    reference: "Apple Books for Authors, Learn to publish your book from the web. https://authors.apple.com/support/4574-publish-book-from-web"
+    used_for: "First-party workflow example showing package validation, release submission, metadata, cover and availability settings"
+  - id: "apple-books-status"
+    type: "handbook"
+    reference: "Apple Books Partner Support, How to check your book status. https://itunespartner.apple.com/books/support/23-check-book-status"
+    used_for: "First-party example of observable status evidence distinguishing review, scheduled availability and actual public release"
+  - id: "gsf-sci110"
+    type: "standard"
+    reference: "Green Software Foundation, Software Carbon Intensity Specification 1.1.0, Energy, Software Boundary and Quantification Method. https://sci.greensoftware.foundation/"
+    used_for: "Computing measurement, scope and causal attribution context for this service inventory"
+  - id: "nist-si-conversion"
+    type: "official_guidance"
+    reference: "NIST SP 811, Appendix B.8, kilowatt hour. https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    used_for: "Energy conversion from kWh to MJ"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a14940da0729c66eacbdd8b50e35a2fcf7f6c84cacd539271de3e3b36e11ac0d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6564"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6564
+          line: 61
+          column: 1
+        end:
+          offset: 9790
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-approved versioned digital manuscript and cover received for an authorized fee-based release |\n| starting_condition_role | Intangible foreground inputs with documented provenance and limited permission |\n| product_classification_scope | The contracted publication service through first availability and job acceptance |\n| recursive_input_rule | Bind earlier manuscript or cover inventories to their identified source revisions. For reused layouts or assets, record the attributable use of the identified input and the new work separately. |\n| upstream_dataset_requirement | Link geography-matched electricity and relevant provider, equipment and source-asset inventories when their boundaries and shares are evidenced. Disclose gaps. |\n| disclosure | State owned and outsourced activities, temporary storage and launch transfer scope, release evidence, customer rights, resource attribution, included asset layers and later activities excluded from the service. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_rights | edition_release | Verify commissioning, retained input rights and project-specific permission to publish. Record who authorizes channel distribution and who performs each operation. The customer's files and rights are separate from the provider's service output. | unsd-cpc30-notes |\n| boundary_foreground | edition_release | Include ingest, preparation of package and launch metadata, navigation and rendering checks, client proof review within the job, conformance checking, release transfer, initial availability verification and record handoff. Include attributable project storage, failed builds, corrections and resubmissions through the gate. | w3c-epub33-2026; apple-books-web-release; apple-books-status |\n| boundary_gate | release_channel | Record a timestamped platform report or equivalent evidence of public availability for the identified edition in the declared territory and the customer's acceptance of that release. For example, Apple distinguishes a reviewed and scheduled book from an edition that is available to the public. Submission receipt, review pass, preorder and final proof remain intermediate states. | apple-books-web-release; apple-books-status |\n| boundary_resources | edition_release | Account for owned devices and any actual pre-gate purchased compute, validation, storage and transfer segments. Add distinct atomic exchanges for actual physical consumables, fuels, cooling water, device waste or direct emissions where relevant. Record which resource layers a supplier already covers and keep non-covered layers visible. | gsf-sci110 |\n| boundary_exclusions | downstream_and_adjacent | Keep independent originals and print proofing, printing and recorded-media reproduction separate. After the gate, keep platform retention, sales, distribution of additional copies, promotion and reading in separate modules. Record unavoidable waiting as elapsed time and attribute only documented supporting activity or reserved capacity to it. | unsd-cpc30-notes; unsd-cpc30-online-books; apple-books-status; gsf-sci110 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 300
+              line: 10
+              column: 1
+            end:
+              offset: 346
+              line: 10
+              column: 47
+          text: "# Contract publishing of reflowable EPUB books"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6564
+              line: 61
+              column: 1
+            end:
+              offset: 6585
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15711"
+      family: "allocation"
+      span:
+        start:
+          offset: 15711
+          line: 192
+          column: 1
+        end:
+          offset: 17615
+          line: 201
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_jobs | edition_release | Assign exclusive logged activities directly to each job. Subdivide shared devices and services by stage and provider first. Use measured device-state energy, occupied device minutes for comparable measured loads, or documented reserved processing or storage capacity-time where it causes usage. Reconcile the meter or supplier total with attributed shares and retained residual. | gsf-sci110 |\n| allocate_revisions | accepted_epub_release | Keep every pre-gate build, preview, failed validation and submission retry with its originating job, including earlier reporting periods for completed jobs. Carry unresolved jobs forward. For permanently cancelled or rejected jobs report work separately and report the effect of assigning it to the closed operating cohort if causal and material. Count only accepted editions in its denominator. | apple-books-web-release; apple-books-status; gsf-sci110 |\n| allocate_joint | shared_production | For work shared with a print or separately commissioned edition, attribute exclusive work first. Split the measured shared pool with an evidenced workload basis, document included beneficiaries, and report uncertainty for inseparable work. A sample generated for launch, the associated metadata and delivery receipts are parts of this service. Retained rights, electronic copies and later sales yield no co-product or allocation credit. | unsd-cpc30-notes; gsf-sci110 |\n| allocate_provider | outsourced_operations | Use the purchased service inventory or disjoint measured components for the same operations. Reconcile owned and supplier coverage of storage, cooling, network transfer, equipment and embodied impacts. Use observed device provision and evidenced asset lives if linking embodied burdens. | gsf-sci110 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 300
+              line: 10
+              column: 1
+            end:
+              offset: 346
+              line: 10
+              column: 47
+          text: "# Contract publishing of reflowable EPUB books"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15711
+              line: 192
+              column: 1
+            end:
+              offset: 15751
+              line: 192
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23657"
+      family: "validation"
+      span:
+        start:
+          offset: 23657
+          line: 230
+          column: 1
+        end:
+          offset: 25305
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | edition_release | Verify contract scope, customer retention of manuscript and asset rights, the provider's job-limited permission, and separate channel authorization. A contract limited to editing, proofing, file conversion or delivery of a file for someone else to publish does not complete this service. | unsd-cpc30-notes; unsd-cpc30-online-books |\n| validate_release | accepted_epub_release | Check the final identified EPUB for conformance evidence and preview, match the approved revision to the live listing and availability timestamp, and verify the customer's sign-off against the same edition and channel. Reject preorders, scheduled launches, uploads or review passes alone as completed items. | w3c-epub33-2026; apple-books-web-release; apple-books-status |\n| validate_measurement | all inventory rows | Verify native count compatibility, one accepted service per reference, correct energy conversion, unique job identifiers and matched numerators and denominator. Investigate negative quantities, overlapping intervals, missing workload and any use of bytes or file or sales counts to substitute for accepted output. | gsf-sci110; nist-si-conversion |\n| validate_boundaries | edition_release | Reconcile provider and owned stages, shared-load allocation, failed or open work, equipment layer and physical residuals. Mark unresolved identity or material evidence gaps explicitly. Structural checks establish declared consistency and evidence coverage for review. | unsd-cpc30-notes; w3c-epub33-2026; gsf-sci110 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 300
+              line: 10
+              column: 1
+            end:
+              offset: 346
+              line: 10
+              column: 47
+          text: "# Contract publishing of reflowable EPUB books"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23657
+              line: 230
+              column: 1
+            end:
+              offset: 23679
+              line: 230
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_rights"
+      identity_kind: "explicit"
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 7722
+          line: 76
+          column: 1
+        end:
+          offset: 8025
+          line: 76
+          column: 304
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_foreground"
+      identity_kind: "explicit"
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 8026
+          line: 77
+          column: 1
+        end:
+          offset: 8456
+          line: 77
+          column: 431
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 8457
+          line: 78
+          column: 1
+        end:
+          offset: 8921
+          line: 78
+          column: 465
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 8922
+          line: 79
+          column: 1
+        end:
+          offset: 9315
+          line: 79
+          column: 394
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 9316
+          line: 80
+          column: 1
+        end:
+          offset: 9788
+          line: 80
+          column: 473
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_15711"
+      source_span:
+        start:
+          offset: 15824
+          line: 196
+          column: 1
+        end:
+          offset: 16253
+          line: 196
+          column: 430
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_revisions"
+      identity_kind: "explicit"
+      unit_id: "normative_15711"
+      source_span:
+        start:
+          offset: 16254
+          line: 197
+          column: 1
+        end:
+          offset: 16756
+          line: 197
+          column: 503
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_joint"
+      identity_kind: "explicit"
+      unit_id: "normative_15711"
+      source_span:
+        start:
+          offset: 16757
+          line: 198
+          column: 1
+        end:
+          offset: 17265
+          line: 198
+          column: 509
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_15711"
+      source_span:
+        start:
+          offset: 17266
+          line: 199
+          column: 1
+        end:
+          offset: 17613
+          line: 199
+          column: 348
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_23657"
+      source_span:
+        start:
+          offset: 23752
+          line: 234
+          column: 1
+        end:
+          offset: 24130
+          line: 234
+          column: 379
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_release"
+      identity_kind: "explicit"
+      unit_id: "normative_23657"
+      source_span:
+        start:
+          offset: 24131
+          line: 235
+          column: 1
+        end:
+          offset: 24548
+          line: 235
+          column: 418
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_measurement"
+      identity_kind: "explicit"
+      unit_id: "normative_23657"
+      source_span:
+        start:
+          offset: 24549
+          line: 236
+          column: 1
+        end:
+          offset: 24943
+          line: 236
+          column: 395
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_boundaries"
+      identity_kind: "explicit"
+      unit_id: "normative_23657"
+      source_span:
+        start:
+          offset: 24944
+          line: 237
+          column: 1
+        end:
+          offset: 25303
+          line: 237
+          column: 360
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 6564
+          line: 61
+          column: 1
+        end:
+          offset: 6585
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6564"
+      source_span:
+        start:
+          offset: 6613
+          line: 65
+          column: 1
+        end:
+          offset: 7649
+          line: 72
+          column: 228
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15711"
+      source_span:
+        start:
+          offset: 15711
+          line: 192
+          column: 1
+        end:
+          offset: 15751
+          line: 192
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23657"
+      source_span:
+        start:
+          offset: 23657
+          line: 230
+          column: 1
+        end:
+          offset: 23679
+          line: 230
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a14940da0729c66eacbdd8b50e35a2fcf7f6c84cacd539271de3e3b36e11ac0d"
+  generated_content_sha256: "sha256:51dceea2ae08e2b0eb42b42de75f3f2b8e264ab94e7c0c290b5e355be18d4886"

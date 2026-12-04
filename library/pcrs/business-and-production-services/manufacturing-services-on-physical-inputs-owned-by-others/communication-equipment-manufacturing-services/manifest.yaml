@@ -1,37 +1,108 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.communication-equipment-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.communication-equipment-manufacturing-services"
 title:
-  en-US: "Communication equipment manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Fee-based first workshop assembly of new amateur radios from customer-owned kits"
+  zh-CN: "使用客户自有套件在工场首次组装全新业余无线电台的收费服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88743"
     title: "Communication equipment manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "Separately paid first workshop assembly of a new enclosed civilian nonbroadcast two-way amateur radio from the same customer's previously acquired unstarted kit, through first conforming complete article and actual accepted return under continuous customer title. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and their decision references."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Verify a dedicated fee-based amateur radio first-assembly service flow and its compatibility with native item count independently of the physical radio custody exchange."
+  unresolved_quantity_evidence:
+    - "Collect actual closed jobs with prior acquisition, continuous title to principal inputs and resulting article, separately paid fee, complete-article conformance and accepted handback."
+    - "Collect attributable site energy, measured component and packaging masses, input consumption, rejects and residual treatment, with segregation and allocation evidence. The public offer and manufacturer sources do not supply transferable site data, yields or ranges."
+    - "Verify actual hand-solder and authorized correction windows, supplied solder and flux identity, captured waste and verified ambient outlet species in the same closed cohort. Available evidence demonstrates conditional mechanisms only. It establishes no default composition, outlet or quantity."
+  unresolved_inventory_flow_candidates:
+    - row_id: "kit_board_in"
+      candidate: "Customer-owned amateur radio main board assembly"
+      rejection_reason: "Verify the exact supplied board assembly and native mass support."
+    - row_id: "kit_enclosure_in"
+      candidate: "Customer-owned aluminium radio enclosure"
+      rejection_reason: "Verify the actual enclosure identity, item boundary and native mass support."
+    - row_id: "kit_steel_screw_in"
+      candidate: "Customer-owned steel machine screw"
+      rejection_reason: "Verify the distinct screw material and native mass support."
+    - row_id: "owner_box_in"
+      candidate: "Customer-owned corrugated fibreboard box"
+      rejection_reason: "Verify corrugated packaging identity and native mass support independently of ownership."
+    - row_id: "grid_electricity_in"
+      candidate: "Purchased grid electricity"
+      rejection_reason: "Verify actual electricity market and voltage, and check native energy support."
+    - row_id: "shop_solder_in"
+      candidate: "Tin-silver-copper solder alloy"
+      rejection_reason: "Verify the workshop material identity and native mass support. No composition or quantity is assumed."
+    - row_id: "bench_flux_in"
+      candidate: "Separately issued hand-soldering flux"
+      rejection_reason: "undefined"
+    - row_id: "captured_hand_solder_residue_waste"
+      candidate: "Separately removed hand-solder fume residue sent to treatment"
+      rejection_reason: "undefined"
+    - row_id: "spent_hand_solder_filter_waste"
+      candidate: "Spent hand-solder capture filter sent to treatment"
+      rejection_reason: "undefined"
+    - row_id: "shop_box_in"
+      candidate: "New provider-supplied corrugated fibreboard box"
+      rejection_reason: "Verify new corrugated packaging identity and native mass support."
+    - row_id: "radio_assembly_service"
+      candidate: "Fee-based first workshop assembly service for a new amateur radio"
+      rejection_reason: "Resolve the dedicated service exchange and verify that it uses native Number of items support."
+    - row_id: "accepted_radio_out"
+      candidate: "First accepted enclosed amateur radio"
+      rejection_reason: "Resolve the complete enclosed physical radio custody exchange and its mass support independently of the paid service."
+    - row_id: "rejected_board_return"
+      candidate: "Rejected amateur radio main board assembly returned to its owner"
+      rejection_reason: "Verify rejected board identity, custody transfer and native mass support."
+    - row_id: "owner_box_out"
+      candidate: "Reused customer-owned corrugated fibreboard box"
+      rejection_reason: "Verify the reused corrugated packaging identity and native mass support."
+    - row_id: "shop_box_out"
+      candidate: "Provider-supplied corrugated fibreboard box handed over with the radio"
+      rejection_reason: "Verify packaging identity and native mass support for the documented outward transfer."
+    - row_id: "rejected_board_waste"
+      candidate: "Discarded amateur radio main board assembly"
+      rejection_reason: "Verify the actual discarded assembly, applicable waste identity, destination and native mass support."
+    - row_id: "corrugated_box_waste"
+      candidate: "Discarded corrugated fibreboard box"
+      rejection_reason: "Verify the waste exchange by actual material, receiver and native mass support."
+    - row_id: "spent_solder_waste"
+      candidate: "Discarded tin-silver-copper solder residue"
+      rejection_reason: "Confirm the actual discarded material identity, authorized route and native mass support."
+updated_at_utc: "2026-11-30T10:25:25.982Z"

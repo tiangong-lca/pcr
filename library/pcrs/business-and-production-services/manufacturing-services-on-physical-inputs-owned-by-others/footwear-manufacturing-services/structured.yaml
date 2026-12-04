@@ -1,10 +1,1024 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88233"
-  title: "Footwear manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.footwear-manufacturing-services"
+  classification_refs: "CPC 3.0 Footwear manufacturing services, narrower assembly route under subclass 88233"
+  covered_products: "Fee-based water-based polyurethane adhesive assembly of new adult nonprotective casual shoes from customer-owned finished textile uppers and preformed rubber outsoles"
+  excluded_products: "Separate component production, own-account goods, used-shoe repair, other bonding or sole-forming routes, specialized footwear and separate packing or downstream activity"
+  representative_product: "Contract assembly service for one accepted matching pair"
+  production_route: "Receive and match components, fit on lasts, apply the approved water-based adhesive, dry or reactivate as specified for that formulation, mate and press, set, inspect, match and release"
+  market_state: "Unpacked accepted matching pair at the factory gate under continued customer title with a documented service fee and release"
+functional_unit:
+  what: "Assemble, inspect and release customer-owned casual shoes by adhesively attaching preformed rubber outsoles to finished textile uppers"
+  how_much: "Service for one unique accepted pair comprising one left and one right shoe of the same approved style, size, width and colourway"
+  how_well: "Both shoes and their matching satisfy the order's documented bond, assembly, appearance and identification release checks, including the specified sample disposition where applicable"
+  how_long_or_cycle: "A matched site, line, style and order cohort over the declared reporting period through recorded release and closure of related stock, rework and reject dispositions"
+  reference_flow_link: "footwear_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: scope_ownership
+      applies_to: "contract eligibility"
+      rule: "Verify ownership of finished uppers, outsoles and shoes through the factory release and separately identify the service fee. Verify the site, line, component condition and adhesive route."
+      source_ids:
+        - unsd-cpc-3-2025
+        - eu-footwear-decision-2016
+        - jrc-footwear-background-2013
+    - rule_id: scope_related_activities
+      applies_to: "related services and goods"
+      rule: "Assess own-account footwear goods, standalone component manufacture, tanning and used-footwear repair under their distinct scopes. A custody transfer of customer goods retains the physical classification of the article while the fee-based assembly remains the service."
+      source_ids:
+        - unsd-cpc-3-2025
+        - unsd-cpc-footwear-goods-2025
+    - rule_id: scope_assembly_gate
+      applies_to: "provider foreground"
+      rule: "Include component receipt verification, staging and matching, lasting support, adhesive application, necessary drying or activation, pressing, setting, quality checks and documented gate release. Include attributable starts, waiting and setting loads, cleaning, rework and reject handling. Record actual steps from site logs and distinguish them from the external manufacture or pretreatment of components."
+      source_ids:
+        - eu-footwear-decision-2016
+        - jrc-footwear-background-2013
+    - rule_id: scope_linkage
+      applies_to: "physical transfers and supply burdens"
+      rule: "Account for the provider's supplies and residue handling. Retain the quantities of received and returned customer materials and tags for title and custody. Attribute owner-side upstream component production once in any integrated product system, including extra components consumed through the provider's losses. Keep the physical return as a separate custody record."
+      source_ids:
+        - unsd-cpc-3-2025
+        - jrc-footwear-background-2013
+    - rule_id: scope_emissions
+      applies_to: "adhesive drying and cleaning"
+      rule: "Identify any actual volatile organic constituents from formulation and usage evidence, and record their actual route and release evidence. Distinguish ventilation exhaust from captured residues, wastewater sent to treatment and any direct discharge. Use adhesive_vapour_load for evidenced adhesive carrier water reaching outdoor air. Water-based adhesive can contain organic constituents. No generic solvent or release factor applies."
+      source_ids:
+        - eu-footwear-decision-2016
+        - jrc-footwear-background-2013
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned finished textile uppers with fitted interior components and preformed ready-to-bond rubber outsoles received in identifiable matching lots at the provider site's custody interface"
+  starting_condition_role: "Custody receipt of prepared components and entry to assembly service foreground"
+  product_classification_scope: "Fee-based manufacture on customer-owned physical inputs with continuing customer title to the assembled shoes"
+  recursive_input_rule: "Track the physical components and footwear custody movements separately from the service; keep in-plant staging, transfers and authorized rework internal and avoid linking the service to itself."
+  upstream_dataset_requirement: "Link actual provider-supplied utilities, assembly materials and attributable external residue treatment. Supply the customer with the component custody inventory and measured losses for one upstream linkage in a separate footwear goods model."
+  disclosure: "Record contract roles, start and release gates, metered utility coverage, treatment responsibility, customer material linkage and the location of any separately modelled packing and downstream activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract adhesive assembly service for adult casual shoes"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "customer title and service fee"
+    - "fixed site and line"
+    - "order and reporting period"
+    - "declared style and matching criteria"
+    - "finished upper and preformed outsole specifications and batch IDs"
+    - "adhesive specification"
+    - "process and release records"
+    - "accepted pair count"
+    - "custody and residual routes"
+    - "allocation and utility coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_pair_basis
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count unique paired release records or reconciled traceable lot-pair counts. Match left and right at the declared style, size, width and colourway. Record substitutions, pair breaks and re-pairing by original shoe or controlled lot and side. Exclude single shoes, unmatched stock, duplicate releases, retained or destroyed samples, rejects and holds."
+  - id: matched_service_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Divide attributable exchange totals by accepted pairs in the same cohort. Keep footwear count and net footwear mass as separate measurements. Use actual count and mass records for the same lot and item configuration, with tare excluded."
+  - id: energy_conversion
+    applies_to: "metered electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Preserve actual meter readings in kWh and convert to MJ by multiplying by 3.6 when needed. Record line and support loads once across the same metered footprint."
+  - id: adhesive_basis
+    applies_to: "adhesive, residues and volatiles"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Track the adhesive as supplied and actual wet product used separately from solids remaining in the bond. Use lot-specific composition, net weighed issues and returns. Record waste and evaporated water or organic constituents at the applicable measured state and report the unresolved difference."
+process_map:
+  - id: bond_press_release
+    name: "Textile-upper and rubber-outsole bonding, inspection and release"
+    inclusion: "required"
+    inclusion_condition: "Every scoped order on the declared line"
+    role: "Provider foreground including attributable ancillary operations and release"
+    quantitative_reference: "1 Item(s) of the assembly service"
+process_inventory:
+  - id: bond_press_release
+    label: "Textile-upper and rubber-outsole bonding, inspection and release"
+    inputs:
+      product:
+        - row_id: textile_upper_input
+          role: "Finished textile shoe upper"
+          name: "Finished textile shoe upper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass, count by side, size and lot of finished uppers issued to the cohort. Reconcile the receipt, stock, return and rejection records to capture every customer-owned upper used or lost."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: rubber_outsole_input
+          role: "Preformed bond-ready rubber outsole"
+          name: "Preformed bond-ready rubber outsole"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net mass, count by side, size and lot of issued outsoles. Confirm the received bonding-surface specification and reconcile unused and lost pieces."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: aqueous_pu_adhesive
+          role: "Water-based polyurethane footwear adhesive"
+          name: "Water-based polyurethane footwear adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record lot-specific mass as supplied under the approved bond specification. Use net container weights or calibrated dispensing and account for reusable returns, staged stock and purge."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+        - row_id: assembly_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Read coverage-verified line meters and allocate measured support loads for ventilation and any onsite compressed air. Include actual equipment use, starts, attributable idle demand and cleaning. Avoid repeating any load contained in a parent reading."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+        - row_id: cleaning_water
+          role: "Municipal water for adhesive applicator cleaning"
+          name: "Municipal water for adhesive applicator cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use this exchange only where the declared site uses municipal water for wet applicator cleaning. Measure actual fresh water drawn by dedicated meter or calibrated container, tracking recirculation as an internal transfer."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+        - row_id: cotton_wipe_input
+          role: "Disposable cotton cleaning wipe"
+          name: "Disposable cotton cleaning wipe"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the line uses disposable cotton wipes to remove wet adhesive, weigh clean issued wipes and reconcile unused returns. Record other wipe materials separately if used."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: footwear_assembly_service
+          role: "Contract adhesive assembly service for adult casual shoes"
+          name: "Contract adhesive assembly service for adult casual shoes"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "A unique accepted left–right pair at documented factory release completes one item of the service."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: accepted_footwear_return
+          role: "Released adult casual footwear pair"
+          name: "Released adult casual footwear pair"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile the customer's accepted shoe handoff against the released pair records. Weigh net unpacked shoes on the cohort basis and declare any matched, representative sampling and uncertainty."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: unused_upper_return
+          role: "Unused finished textile shoe upper"
+          name: "Unused finished textile shoe upper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record lot and side, net weight and custody handoff for unused uppers returned to the customer. Closing stock awaiting future use stays in inventory until actual disposition."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: unused_outsole_return
+          role: "Unused preformed rubber outsole"
+          name: "Unused preformed rubber outsole"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record lot and side, net weight and custody handoff for unused outsoles returned to the customer. Reconcile stock and exclude components undergoing in-line rework."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+      waste:
+        - row_id: scrapped_upper
+          role: "Discarded textile shoe upper"
+          name: "Discarded textile shoe upper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh unbonded uppers written off to actual waste handling, separately recording count, lot, reject cause and destination. Record a return under customer custody separately if the part leaves as a return."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: scrapped_outsole
+          role: "Discarded rubber outsole"
+          name: "Discarded rubber outsole"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh unbonded outsoles written off to actual waste handling, with counts, lot and destination. Keep separately dispositioned components out of the bonded reject stream."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - eu-footwear-decision-2016
+            ranges: []
+        - row_id: scrapped_bonded_shoe
+          role: "Discarded bonded casual shoe"
+          name: "Discarded bonded casual shoe"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track discarded bonded shoes by reason and actual disposition, including any destructive test samples discarded. Weigh them as complete rejects when they leave together. Keep held or returned rejects in their own custody state."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+        - row_id: bulk_adhesive_residue
+          role: "Collected water-based polyurethane adhesive residue"
+          name: "Collected water-based polyurethane adhesive residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separately collected unusable adhesive from dispensing and cleanup. Identify wet or cured state and actual treatment. Avoid including residue managed with wipes or in washwater again."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+        - row_id: contaminated_cotton_wipe
+          role: "Cotton wipe contaminated with polyurethane adhesive"
+          name: "Cotton wipe contaminated with polyurethane adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When used, weigh the used wipes sent to actual treatment. Retain clean wipe mass and contamination evidence for the adhesive balance, and count treatment of the combined residue once."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+        - row_id: aqueous_cleaning_effluent
+          role: "Adhesive-bearing applicator washwater for treatment"
+          name: "Adhesive-bearing applicator washwater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record measured wastewater routed to a sewer or treatment provider if wet cleaning generates it. Retain actual receiving path and validated concentration or composition where needed. This row represents a treatment transfer."
+          amount:
+            expression: "Attributable cohort total divided by accepted pairs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-footwear-decision-2016
+                - jrc-footwear-background-2013
+            ranges: []
+      elementary:
+        - row_id: adhesive_carrier_water_vapour
+          role: "Adhesive carrier water vapour to outdoor air"
+          name: "Water vapour to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material carrier-water release from actual aqueous polyurethane adhesive drying or activation when outdoor delivery is evidenced. Account separately for water retained in film or substrates, recovered as condensate, or sent with waste and wastewater."
+          amount:
+            expression: "Divide attributable net outdoor adhesive carrier-water mass in kg by the matched cohort's positive number of first-accepted pairs."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: adhesive_carrier_water_release
+              source_ids:
+                - covestro-dispercoll-u2710
+                - jrc-footwear-background-2013
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_measured_loads
+    applies_to: "shared line and supports"
+    rule: "Subdivide and assign order-level readings before allocating shared electricity. Reconcile interval submeter reads to their parent, then allocate measured shared loads using the actual load and time or independent compressed-air draw at comparable supply conditions. For ventilation, use evidenced station airflow and occupied operating time where applicable. Use time alone only when loads are demonstrated comparable and report sensitivity."
+    source_ids:
+      - jrc-footwear-background-2013
+  - rule_id: allocate_failed_runs
+    applies_to: "setup, rework and failed releases"
+    rule: "Assign setup, interruptions, waiting and cleaning to the order or eligible line cohort causing the load. Include repeat handling and incremental adhesive and energy. Track pairs and component movements through rework and count their final accepted release only once. Retain failed lots in the matched order or justify assignment to a production pool serving the same scoped style. Report any unsupported assignment or zero-acceptance cohort as unresolved."
+    source_ids:
+      - eu-footwear-decision-2016
+      - jrc-footwear-background-2013
+  - rule_id: allocate_custody_and_residues
+    applies_to: "service, materials and treatment"
+    rule: "Attribute the service to the reference output and assign no co-product credit to customer-owned shoes or unused components. Record returned rejects with the actual owner transfer and purpose. For residues sent to treatment, follow actual route and documented responsibility and count the burdens once. Require a separately justified multi-output model if a real saleable co-product arises. Do not allocate by the fee or value of the shoes."
+    source_ids:
+      - unsd-cpc-3-2025
+      - jrc-footwear-background-2013
+dataset_production:
+  collection_protocols:
+    - protocol_id: ownership_and_release
+      process_id: "bond_press_release"
+      flow_role: "Customer custody and accepted service output"
+      record_type: "Contract, custody, pairing and inspection ledger"
+      raw_fields: "Fee and ownership terms; site and line ID; order and component lot IDs; shoe or controlled lot ID and side; style, size, width and colourway; inspection and release status; disposition"
+      collection_method: "Keep fee and ownership terms, custody receipts, site and line ID, approved bill of materials and bonding specification, order and component lot IDs, completed shoe side and pair records, inspection method and acceptance criteria, test results and sampling plan, exceptions, and signed release or eligible electronic confirmation. Track each shoe or controlled lot by side and style, size, width and colourway. Separately keep hold, re-pairing, sample, rejection and custody-return records."
+      unit: "Item(s) of service per accepted matching pair; individual shoe counts for custody"
+      frequency: "Each agreement and lot at receipt, inspection and release on the declared line"
+      temporal_coverage: "Reporting period and cohort from receipt through signed release and related disposition closure"
+      site_scope: "Declared fixed assembly line and its receipt, inspection and release points"
+      aggregation_rule: "Match left and right shoes by the approved criteria and record one service item per unique released pair. Keep hold, sample, rejection and custody-return records separate. Reconcile re-pairing without recounting either shoe."
+      quality_evidence: "Contract and custody receipts, approved bill of materials and bonding specification, documented inspection and sampling results, and signed or eligible electronic release"
+    - protocol_id: component_and_process_balance
+      process_id: "bond_press_release"
+      flow_role: "Customer component custody, work in process and final disposition"
+      record_type: "Material movements, calibrated weighings and piece-count ledger"
+      raw_fields: "Part, side, specification and lot ID; opening and closing work in process; receipt and issue counts; in-process movements; net mass; disposition and sample custody"
+      collection_method: "Record opening work in process, receipts, issues by side and design, in-process transfers, accepted shoe mass and counts, unpaired items, samples, rejects, recovered or returned stock, and closing work in process. Use calibrated mass data and count records matched to the component configuration. Keep balances for uppers and outsoles individually and preserve origin when re-pairing. For any retained reject sample, record its continuing custody."
+      unit: "pieces by part and side; kg net mass"
+      frequency: "Each issued lot, run, rework cycle and final disposition"
+      temporal_coverage: "Matched cohort from opening stock through final disposition and closing stock"
+      site_scope: "Declared line and its component stock, in-process transfer and final disposition points"
+      aggregation_rule: "Balance uppers and outsoles separately by lot, side and configuration. Keep net mass and count as separate measurements. Record each destination once and track retained samples as stock."
+      quality_evidence: "Calibrated scale records, lot movement and count records, re-pairing trace and retained sample custody evidence"
+    - protocol_id: adhesive_and_waste
+      process_id: "bond_press_release"
+      flow_role: "Adhesive use, constituent releases and residue disposition"
+      record_type: "Formulation, stock, usage, outlet measurement and residue ledger"
+      raw_fields: "Formulation and delivery lot; composition and solids data; net issue and return; applied amount and stock change; residue mass and state; liquid volume and composition; measured or balanced release; treatment destination"
+      collection_method: "Record the formulation identifier, supplier safety and technical data and any supplementary composition evidence, net container weighings or dispenser readings, stock change, product solids, applied amount, returns, captured waste, contaminants and actual treatment receipts. Weigh residues at their recorded wet or cured state. Track any measured liquid stream by volume and composition and confirm the receiving route. Use matched outlet measurements or a justified constituent balance for actual air emissions, with the boundary, measurement coverage, and uncertainty recorded."
+      unit: "kg net mass by recorded state and constituent; m3 for measured liquids; composition on the documented basis"
+      frequency: "Each adhesive delivery lot, setup, application run, cleaning event and residue dispatch"
+      temporal_coverage: "Matched cohort covering opening and closing stock, delivery, use, cleaning and residue or release records"
+      site_scope: "Declared line, associated adhesive use and cleaning points, and the residue or emission pathways attributable to them"
+      aggregation_rule: "Reconcile opening stock and measured incoming product with closing stock, returns, retained adhesive, residues and supported releases. Keep solids, water and any applicable organic constituents separate."
+      quality_evidence: "Supplier safety and technical records, net weight or dispenser evidence, treatment receipts, and outlet monitoring or supported constituent balance with measurement coverage and uncertainty"
+    - protocol_id: utilities_and_duty
+      process_id: "bond_press_release"
+      flow_role: "Attributable electricity, equipment duty and cleaning water"
+      record_type: "Metered interval, equipment operation and cleaning ledger"
+      raw_fields: "Meter and served footprint; unit; opening and closing readings and time; run and downtime events; actual load and occupied duty; press, ventilation and compressor coverage; cleaning water quantity and source"
+      collection_method: "Record the meter and served footprint, installed units, start and end readings and timestamps, calibration, line and support operation, actual load and occupied duty, press demand where measured, and ventilation and compressor data where applicable. For shared circuits, reconcile the totals and distinguish read-through versus additional loads. Record cleaning water quantity and actual source if used."
+      unit: "kWh for electricity; recorded units for meter and duty records; m3 for cleaning water"
+      frequency: "Each metered interval and run, start, stop and cleaning event within the matched period"
+      temporal_coverage: "Matched meter intervals covering runs, starts, stops and cleaning within the reporting period"
+      site_scope: "Declared assembly line and the measured footprint of its attributable shared supports"
+      aggregation_rule: "Reconcile interval submeters with parent totals. Attribute shared loads with measured load and duty as applicable and avoid double counting. Sum cleaning water by actual source for the matched cohort."
+      quality_evidence: "Time-stamped readings, calibration and meter footprint records, equipment duty data and reconciliation of shared readings"
+    - protocol_id: adhesive_carrier_water_release
+      process_id: "bond_press_release"
+      flow_role: "Adhesive carrier water mass and environmental path"
+      record_type: "Formulation and issue, drying interval and measurement or capture records"
+      raw_fields: "supplied lot and verified water content, actual application, matched coated and substrate weights under documented conditioning, equipment and duty, inlet and external exhaust humidity and paired flow, outdoor path, recirculation, condensate, retained and waste or wastewater water"
+      collection_method: "Align actual formulation and operation to the cohort. Trace external paths and internal return and match measured mass or humidity and flow with coverage disclosed."
+      unit: "kg water, original humidity, flow and time units"
+      frequency: "Each relevant adhesive lot and representative bonding stage"
+      temporal_coverage: "Matched accepted pair cohort"
+      site_scope: "Actual dryer or activation zone and evidenced outdoor path"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Formulation water evidence, operating records and documented release or retention"
+  calculation_rules:
+    - id: released_pairs
+      applies_to: "service denominator"
+      rule: "Sum unique released matching pairs by the declared style and order cohort after reconciling left and right shoes with the release record. Each released shoe can support at most one accepted pair."
+      inputs:
+        - "left and right IDs or controlled lot quantities"
+        - "match criteria"
+        - "recorded disposition and release"
+      output: "N_pairs, number of accepted matching pairs"
+      source_ids:
+        - unsd-cpc-3-2025
+        - eu-footwear-decision-2016
+    - id: exchange_intensity
+      applies_to: "all inventory rows"
+      rule: "Divide attributable row quantity by positive N_pairs. Reconcile direct and allocated portions before division. Keep each exchange's native numerator unit."
+      inputs:
+        - "measured and attributable exchange amount"
+        - N_pairs
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - jrc-footwear-background-2013
+    - id: component_reconciliation
+      applies_to: "upper and outsole data"
+      rule: "Reconcile opening count plus receipts by component, side and specification against accepted pieces, unused returns, rejected returns, scrap, destructive samples and closing stock or work in process. Track retained samples in closing stock. Use each destination only once. Check measured net input and outcome mass separately, preserving measurement uncertainty and changes such as retained adhesive and evaporated carrier."
+      inputs:
+        - "component and lot count and net mass"
+        - "product and reject records"
+        - stock
+        - "retained adhesive and loss evidence"
+      output: "unexplained count or mass difference by constituent and cohort"
+      source_ids:
+        - eu-footwear-decision-2016
+        - jrc-footwear-background-2013
+    - id: adhesive_reconciliation
+      applies_to: "wet adhesive and chemical release"
+      rule: "Reconcile opening stock and measured incoming quantity against closing stock, unused returns, incorporated or retained amount, residues and measured or justified releases. Keep solids, water and any applicable organic constituent accounts distinct. If estimating a constituent release, use the matching formulation content and documented retention, capture and other destinations on a consistent mass basis. An unexplained difference or an SDS reporting threshold alone cannot establish the air release or absence."
+      inputs:
+        - "net issues and returns"
+        - composition
+        - stock
+        - "retention and residue records"
+        - "outlet data"
+      output: "measured or evidenced quantity by identified constituent and fate, residual gap"
+      source_ids:
+        - eu-footwear-decision-2016
+        - jrc-footwear-background-2013
+    - id: adhesive_vapour_load
+      applies_to: "adhesive_carrier_water_vapour"
+      rule: "Prefer representative measurements of the net adhesive-derived moisture from the final outdoor exhaust under matched conditions. For humidity and airflow measurement integrate measured inlet and outdoor exhaust moisture on a consistent dry-air mass basis and account for other water sources. For formulation and conditioned mass evidence, reconcile actual applied water with retained moisture, recovered condensate, waste and wastewater, and attribute only the independently evidenced outdoor fraction. Control for substrate moisture and other volatile constituents. Indoor evaporation, undisclosed formulation content or an unexplained residual alone provides no environmental load. Normalize under exchange_intensity for the same positive accepted pair count."
+      inputs:
+        - adhesive_carrier_water_release
+        - adhesive_and_waste
+        - adhesive_reconciliation
+        - released_pairs
+      output: "Net adhesive carrier water kg released outdoors and unresolved amount"
+      source_ids:
+        - covestro-dispercoll-u2710
+        - jrc-footwear-background-2013
+  data_quality_requirements:
+    - id: quality_release_cohort
+      applies_to: "title, paired release and allocation"
+      requirement: "Ensure records describe the same line, style, period and order cohort. Retain closure records for later rework or reject dispositions and document how carryover is attributed without counting it twice."
+      evidence: "contract, dated order and lot ledgers, pairing and inspection records, documented allocation"
+    - id: quality_measured_site
+      applies_to: "material and utility values"
+      requirement: "Retain meter, scale, stock, calibration and sampling coverage together with actual completeness, metering uncertainty and unresolved differences. Disclose any failed closure, missing load data or indirect basis. Use contractual inspection requirements and a documented site measurement tolerance."
+      evidence: "raw measurement extracts, calibration and sampling evidence, balances and treatment or custody records"
+    - id: quality_quantitative_limits
+      applies_to: "all quantitative assumptions"
+      requirement: "No transferable range is established for energy, adhesive use, pair mass, reject fraction or direct releases. Published case studies and label criteria inform evidence categories. Use actual measured site data and keep uncertainty and gaps explicit."
+      evidence: "source boundary comparison and matched site evidence"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "declared applicability"
+    rule: "Require evidence of customer title and service fee, factory custody and release, the scoped components and one water-based adhesive assembly route. A different sole-attachment method, own-account production or used-shoe repair falls outside this rule. Missing contract or route evidence requires review."
+    source_ids:
+      - unsd-cpc-3-2025
+      - eu-footwear-decision-2016
+      - jrc-footwear-background-2013
+  - rule_id: validate_positive_pairs
+    applies_to: "reference and production amount"
+    rule: "Require a single service output reference and strictly positive accepted pair count. Test for matching sides, eligible style, size, width and colourway, deduplication after rework, removal of held or sampled shoes, and agreement with the signed release. A gross output count, an invoice count, or a goods flow cannot substitute for the service evidence."
+    source_ids:
+      - unsd-cpc-3-2025
+      - eu-footwear-decision-2016
+  - rule_id: validate_balance_and_energy
+    applies_to: "normalized inventory and disposition"
+    rule: "Check each exchange uses the matched denominator. Reconcile component piece counts and net mass, adhesive and actual release balances, electricity meters and any shared increment to the underlying totals. Investigate missing paths or material differences outside the documented uncertainty. Flag incomplete evidence and confirm custody, waste treatment and any direct release are counted distinctly."
+    source_ids:
+      - eu-footwear-decision-2016
+      - jrc-footwear-background-2013
+  - rule_id: validate_claims_and_identity
+    applies_to: "native linkage and use"
+    rule: "Confirm one compatible native identity, flow property and unit for each linked exchange, and separately confirm the service identity. Record unverified identities and uncovered checks. Qualify representativeness and background links for the intended use. Any ecolabel, restricted-substance, durability or protective-performance claim requires an independent applicable assessment."
+    source_ids:
+      - unsd-cpc-3-2025
+      - eu-footwear-decision-2016
+      - jrc-footwear-background-2013
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the documented assembly service after applicable evidence and review requirements are fulfilled"
+  downstream_use: "Link once as the assembly-service stage of a matching footwear goods model. Track the physical custody return in the product model and link upstream customer components once."
+  allowed_use: "Declared fixed-line water-based polyurethane assembly of the representative adult casual style, with compatible ownership, components, metric and gate"
+  excluded_use: "A full footwear product model, another sole construction or complete product comparison, repair, or proof of ecolabel or technical compliance"
+  required_metadata: "Site, time and line, customer title and fee basis, order and style, upper and outsole specification, adhesive identity, accepted pair definition, custody gate, metering scope and disposition routes"
+  required_quality_disclosure: "Representative coverage, measurement and allocation uncertainty, evidence completeness, native identity verification status, customer material upstream linkage and unresolved balances or direct releases"
+  update_trigger: "Change in component construction, adhesive or joining technology, finish or release specification, contract or gate, metered coverage, representative acceptance, or residue route"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee rule, PDF p. 473; subclasses 88231 and 88233, PDF pp. 476–477; used-shoe repair subclass 87210, PDF p. 470"
+  - id: "unsd-cpc-footwear-goods-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Division 29 detail](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/29)"
+    used_for: "Separate footwear goods and parts groups 293 and 296"
+  - id: "eu-footwear-decision-2016"
+    type: "official_guidance"
+    reference: "[Commission Decision (EU) 2016/1349, consolidated 6 January 2026](https://eur-lex.europa.eu/eli/dec/2016/1349/2026-01-06/eng)"
+    used_for: "Article 2 on footwear components and assembly. Annex criteria on materials, organic constituents and fitness for use inform evidence categories for the service."
+  - id: "covestro-dispercoll-u2710"
+    type: "literature"
+    reference: "[Covestro, Dispercoll U 2710, product description and evaporation note](https://solutions.covestro.com/en/products/dispercoll/dispercoll-u-2710_000000000081070572)"
+    used_for: "Supplier example of a waterborne polyurethane raw material for footwear adhesives and evaporation of its carrier. Verify the actual finished formulation, outlet and quantity."
+  - id: "jrc-footwear-background-2013"
+    type: "literature"
+    reference: "[European Commission JRC, Preliminary Background Report for Revision of the EU Ecolabel for Footwear, 2013](https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581683171/EU_Ecolabel_Footwear_%20Background%20Report.pdf)"
+    used_for: "Printed pp. 51–52 and Table 10 distinguish attachment from component manufacture. Printed p. 165 describes a water-based cement case. Printed pp. 259–264 and Table 90 support monitoring and the water-based polyurethane bonding route."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7499fa5ba851f8dbac35516678434f9865321cf4de210f4bbf912a552fe0d7c1"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6748"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6748
+          line: 60
+          column: 1
+        end:
+          offset: 10380
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned finished textile uppers with fitted interior components and preformed ready-to-bond rubber outsoles received in identifiable matching lots at the provider site's custody interface |\n| starting_condition_role | Custody receipt of prepared components and entry to assembly service foreground |\n| product_classification_scope | Fee-based manufacture on customer-owned physical inputs with continuing customer title to the assembled shoes |\n| recursive_input_rule | Track the physical components and footwear custody movements separately from the service; keep in-plant staging, transfers and authorized rework internal and avoid linking the service to itself. |\n| upstream_dataset_requirement | Link actual provider-supplied utilities, assembly materials and attributable external residue treatment. Supply the customer with the component custody inventory and measured losses for one upstream linkage in a separate footwear goods model. |\n| disclosure | Record contract roles, start and release gates, metered utility coverage, treatment responsibility, customer material linkage and the location of any separately modelled packing and downstream activities. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_ownership` | contract eligibility | Verify ownership of finished uppers, outsoles and shoes through the factory release and separately identify the service fee. Verify the site, line, component condition and adhesive route. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `scope_related_activities` | related services and goods | Assess own-account footwear goods, standalone component manufacture, tanning and used-footwear repair under their distinct scopes. A custody transfer of customer goods retains the physical classification of the article while the fee-based assembly remains the service. | `unsd-cpc-3-2025`, `unsd-cpc-footwear-goods-2025` |\n| `scope_assembly_gate` | provider foreground | Include component receipt verification, staging and matching, lasting support, adhesive application, necessary drying or activation, pressing, setting, quality checks and documented gate release. Include attributable starts, waiting and setting loads, cleaning, rework and reject handling. Record actual steps from site logs and distinguish them from the external manufacture or pretreatment of components. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `scope_linkage` | physical transfers and supply burdens | Account for the provider's supplies and residue handling. Retain the quantities of received and returned customer materials and tags for title and custody. Attribute owner-side upstream component production once in any integrated product system, including extra components consumed through the provider's losses. Keep the physical return as a separate custody record. | `unsd-cpc-3-2025`, `jrc-footwear-background-2013` |\n| `scope_emissions` | adhesive drying and cleaning | Identify any actual volatile organic constituents from formulation and usage evidence, and record their actual route and release evidence. Distinguish ventilation exhaust from captured residues, wastewater sent to treatment and any direct discharge. Use adhesive_vapour_load for evidenced adhesive carrier water reaching outdoor air. Water-based adhesive can contain organic constituents. No generic solvent or release factor applies. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 202
+              line: 8
+              column: 1
+            end:
+              offset: 252
+              line: 8
+              column: 51
+          text: "# Contract adhesive assembly of adult casual shoes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6748
+              line: 60
+              column: 1
+            end:
+              offset: 6769
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23907"
+      family: "allocation"
+      span:
+        start:
+          offset: 23907
+          line: 346
+          column: 1
+        end:
+          offset: 25703
+          line: 354
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_measured_loads` | shared line and supports | Subdivide and assign order-level readings before allocating shared electricity. Reconcile interval submeter reads to their parent, then allocate measured shared loads using the actual load and time or independent compressed-air draw at comparable supply conditions. For ventilation, use evidenced station airflow and occupied operating time where applicable. Use time alone only when loads are demonstrated comparable and report sensitivity. | `jrc-footwear-background-2013` |\n| `allocate_failed_runs` | setup, rework and failed releases | Assign setup, interruptions, waiting and cleaning to the order or eligible line cohort causing the load. Include repeat handling and incremental adhesive and energy. Track pairs and component movements through rework and count their final accepted release only once. Retain failed lots in the matched order or justify assignment to a production pool serving the same scoped style. Report any unsupported assignment or zero-acceptance cohort as unresolved. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `allocate_custody_and_residues` | service, materials and treatment | Attribute the service to the reference output and assign no co-product credit to customer-owned shoes or unused components. Record returned rejects with the actual owner transfer and purpose. For residues sent to treatment, follow actual route and documented responsibility and count the burdens once. Require a separately justified multi-output model if a real saleable co-product arises. Do not allocate by the fee or value of the shoes. | `unsd-cpc-3-2025`, `jrc-footwear-background-2013` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 202
+              line: 8
+              column: 1
+            end:
+              offset: 252
+              line: 8
+              column: 51
+          text: "# Contract adhesive assembly of adult casual shoes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23907
+              line: 346
+              column: 1
+            end:
+              offset: 23947
+              line: 346
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38368"
+      family: "validation"
+      span:
+        start:
+          offset: 38368
+          line: 386
+          column: 1
+        end:
+          offset: 40427
+          line: 395
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | declared applicability | Require evidence of customer title and service fee, factory custody and release, the scoped components and one water-based adhesive assembly route. A different sole-attachment method, own-account production or used-shoe repair falls outside this rule. Missing contract or route evidence requires review. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `validate_positive_pairs` | reference and production amount | Require a single service output reference and strictly positive accepted pair count. Test for matching sides, eligible style, size, width and colourway, deduplication after rework, removal of held or sampled shoes, and agreement with the signed release. A gross output count, an invoice count, or a goods flow cannot substitute for the service evidence. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016` |\n| `validate_balance_and_energy` | normalized inventory and disposition | Check each exchange uses the matched denominator. Reconcile component piece counts and net mass, adhesive and actual release balances, electricity meters and any shared increment to the underlying totals. Investigate missing paths or material differences outside the documented uncertainty. Flag incomplete evidence and confirm custody, waste treatment and any direct release are counted distinctly. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `validate_claims_and_identity` | native linkage and use | Confirm one compatible native identity, flow property and unit for each linked exchange, and separately confirm the service identity. Record unverified identities and uncovered checks. Qualify representativeness and background links for the intended use. Any ecolabel, restricted-substance, durability or protective-performance claim requires an independent applicable assessment. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 202
+              line: 8
+              column: 1
+            end:
+              offset: 252
+              line: 8
+              column: 51
+          text: "# Contract adhesive assembly of adult casual shoes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38368
+              line: 386
+              column: 1
+            end:
+              offset: 38390
+              line: 386
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_ownership"
+      identity_kind: "explicit"
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 8127
+          line: 77
+          column: 1
+        end:
+          offset: 8442
+          line: 77
+          column: 316
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "scope_related_activities"
+      identity_kind: "explicit"
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 8443
+          line: 78
+          column: 1
+        end:
+          offset: 8825
+          line: 78
+          column: 383
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "scope_assembly_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 8826
+          line: 79
+          column: 1
+        end:
+          offset: 9344
+          line: 79
+          column: 519
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "scope_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 9345
+          line: 80
+          column: 1
+        end:
+          offset: 9826
+          line: 80
+          column: 482
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "scope_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 9827
+          line: 81
+          column: 1
+        end:
+          offset: 10378
+          line: 81
+          column: 552
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_measured_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 24020
+          line: 350
+          column: 1
+        end:
+          offset: 24553
+          line: 350
+          column: 534
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_failed_runs"
+      identity_kind: "explicit"
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 24554
+          line: 351
+          column: 1
+        end:
+          offset: 25136
+          line: 351
+          column: 583
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_custody_and_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 25137
+          line: 352
+          column: 1
+        end:
+          offset: 25701
+          line: 352
+          column: 565
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_38368"
+      source_span:
+        start:
+          offset: 38463
+          line: 390
+          column: 1
+        end:
+          offset: 38895
+          line: 390
+          column: 433
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_positive_pairs"
+      identity_kind: "explicit"
+      unit_id: "normative_38368"
+      source_span:
+        start:
+          offset: 38896
+          line: 391
+          column: 1
+        end:
+          offset: 39364
+          line: 391
+          column: 469
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balance_and_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_38368"
+      source_span:
+        start:
+          offset: 39365
+          line: 392
+          column: 1
+        end:
+          offset: 39901
+          line: 392
+          column: 537
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_claims_and_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_38368"
+      source_span:
+        start:
+          offset: 39902
+          line: 393
+          column: 1
+        end:
+          offset: 40425
+          line: 393
+          column: 524
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 6748
+          line: 60
+          column: 1
+        end:
+          offset: 6769
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6748"
+      source_span:
+        start:
+          offset: 6797
+          line: 64
+          column: 1
+        end:
+          offset: 8034
+          line: 71
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 23907
+          line: 346
+          column: 1
+        end:
+          offset: 23947
+          line: 346
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38368"
+      source_span:
+        start:
+          offset: 38368
+          line: 386
+          column: 1
+        end:
+          offset: 38390
+          line: 386
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7499fa5ba851f8dbac35516678434f9865321cf4de210f4bbf912a552fe0d7c1"
+  generated_content_sha256: "sha256:dd65ac7fabe245b7df5f2272438749cd74bb042f105f8d4a85b4d058763777ea"

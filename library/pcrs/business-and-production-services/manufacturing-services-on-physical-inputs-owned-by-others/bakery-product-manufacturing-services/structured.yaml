@@ -1,10 +1,1251 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88163"
-  title: "Bakery product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.bakery-product-manufacturing-services"
+  classification_refs: "CPC 3.0 88163, narrower scope within bakery product manufacturing services (unsd-cpc3-manufacturing-services-2025)"
+  covered_products: "Completed toll manufacturing service through first accepted release of the specified customer's sliced, bagged white wheat pan bread"
+  excluded_products: "Separately contracted milling, ingredient preparation or packaging, bread made on the operator's own account, other styles and preservation routes, and post-release activities"
+  representative_product: "One documented fixed-recipe, straight-dough white wheat pan loaf, fully baked, sliced, heat-sealed in an LDPE bag and released at ambient conditions"
+  production_route: "Accepted customer input custody → straight-dough mixing and fermentation → dividing and panning → final proof → indirect natural-gas baking → ambient-air cooling → slicing and bag sealing → accepted release"
+  market_state: "Completed fee-based conversion at bakery release, with package integrity and product acceptance documented and the finished bread owned by the customer"
+functional_unit:
+  what: "Completed toll manufacture of the specified sliced packaged white wheat pan bread"
+  how_much: "Service corresponding to 1 kg of net bread accepted at first release, on its actual as-released moisture basis"
+  how_well: "Bread matches the agreed fixed recipe and loaf/slice specifications, is fully baked and cooled within the release specification, and passes net-content, moisture and sealed-bag checks"
+  how_long_or_cycle: "From accepted input custody through first documented finished-goods release, including attributable holding, start-up, stoppage, rework and sanitation"
+  reference_flow_link: "toll_baking_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_eligibility
+      applies_to: "Contract, custody and release"
+      rule: "Match the service fee, terms of title and job order to the lot ledger. Start with documented accepted site intake. End at the customer's first acceptance recorded at the bakery release station once cooling, bag sealing and product checks pass, before post-release storage or loading for onward transport. Include pre-release holds, repeat checks and handling attributable to the lot."
+      source_ids:
+        - unsd-cpc3-manufacturing-services-2025
+        - jrc-emas-bakery-2018
+    - rule_id: boundary_operations
+      applies_to: "Operating line and supporting activities"
+      rule: "Include in-plant holding and weighing, mixing, fermentation, dividing, panning, proofing, baking, ambient cooling, slicing, bag sealing, testing and release. Include attributable oven heat-up, idle and run-out, pre-release rework, line sanitation, process emissions and residual handling. Use a separate route assessment for steam-assisted, direct-fired, frozen or part-baked lines."
+      source_ids:
+        - jrc-emas-bakery-2018
+        - jrc-fdm-bref-2019
+    - rule_id: boundary_client_interface
+      applies_to: "Customer's ingredient, packaging and bread ledgers"
+      rule: "Track physical issues, returns, finished goods and any separately released fraction. Use separate balance records if the modelling format would automatically attach upstream production to custody flows or treat goods handovers as additional service references. Reconcile upstream material quantities losses included, the single service link, and every treatment link when assembling the goods model."
+      source_ids:
+        - unsd-cpc3-manufacturing-services-2025
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "Accepted transfer into bakery custody of the specified customer-owned ingredients and LDPE bags at site intake, with metered formula water assigned to the same lots"
+  starting_condition_role: "Customer material custody input with upstream material supplies and off-site transport accounted for separately by the customer"
+  product_classification_scope: "Fee-based outsourced straight-dough baking, slicing and bagging with title to finished bread retained by the customer, through accepted release"
+  recursive_input_rule: "Link the service once in the customer's model. Reconcile approved same-cohort internal rework within the bakery ledger before consolidation."
+  upstream_dataset_requirement: "Assign upstream production of customer ingredients and bags to the customer material chain. Include attributable operator utilities, sanitation inputs and treatment according to the documented handover of responsibility."
+  disclosure: "Declare actual intake and release points, product and package criteria, cohort and stocks, ownership and disposition, meter and emissions coverage, uncertainty and any omitted operations or material data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacturing service for sliced packaged white wheat pan bread"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Fee-based contract and customer title to formula inputs and primary bags and finished bread"
+    - "fixed recipe version and style"
+    - "line and oven"
+    - "lot cohort and reporting period"
+    - "fully baked cooled release criteria and measurements"
+    - "bag and tare basis"
+    - "acceptance point"
+    - "reject and residual dispositions"
+    - "utility and treatment responsibility"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_net_bread
+    applies_to: "Completed service reference and inventory"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use 1 kg reference flow per 1 kg net bread accepted at first release. Weigh eligible sealed loaves at the declared cooled release state, deduct verified bag tare by packaging lot, and exclude held, rejected, duplicate and unreleased units. Use actual net weights and documented measurement coverage for the cohort."
+  - id: moisture_and_yield
+    applies_to: "Ingredient, dough, bread and organic residue records"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg and wet-basis mass fraction"
+    rule: "Record dough and accepted bread moisture and sample time on the same identified batches. Compute water mass as wet mass times wet-basis moisture fraction and dry matter as their difference. Convert metered formula-water volume using density at the measured temperature when needed for mass balance. Preserve the as-released net mass denominator. Keep baking and cooling losses separate from slicing losses and from differences in stock."
+  - id: energy_basis
+    applies_to: "Metered electricity, gas and delivered thermal energy"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Keep electricity meter readings in kWh or apply 1 kWh = 3.6 MJ. Calculate gas energy from corrected gas volume and the supplier's matching lower heating value, or convert an invoice on a documented higher-heating-value basis. Identify the heat-delivery point and measurement basis before reporting useful heat."
+  - id: packaging_tare
+    applies_to: "Bag inputs, attached bags, and bag rejects"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reconcile issue, returns, stock, accepted bags and rejects by packaging lot. Where counted, calculate mass using measured representative unit tare for that lot. Use the matching measured tare for accepted gross weights and retain measurement uncertainty."
+process_map:
+  - id: intake_mixing
+    name: "Intake and straight-dough mixing"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Custody, recipe issue, mixing and bulk fermentation"
+    quantitative_reference: "kg net ingredients and dough"
+  - id: proof_bake_cool
+    name: "Forming, proofing, baking and cooling"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Thermally convert and cool the bread"
+    quantitative_reference: "kg cooled bread and measured energy"
+  - id: slice_pack_release
+    name: "Slicing, bagging and release"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Reconcile accepted bread and packaging to service completion"
+    quantitative_reference: "1 kg reference flow"
+  - id: site_utilities_cleaning
+    name: "Line electricity, sanitation and residual handling"
+    inclusion: "required"
+    inclusion_condition: "Every covered cohort"
+    role: "Attribute common utilities, cleaning and treatment"
+    quantitative_reference: "Per 1 kg reference flow"
+process_inventory:
+  - id: intake_mixing
+    label: "Intake and straight-dough mixing"
+    inputs:
+      product:
+        - row_id: customer_flour
+          role: "Customer flour issued"
+          name: "Refined white wheat flour"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record weighed issues and unused returns by flour lot. Capture flour moisture and account for any loss before dough mixing."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: customer_yeast
+          role: "Customer yeast issued"
+          name: "Compressed baker's yeast"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh yeast issued to the declared dough recipe and reconcile lot and initial moisture information."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: customer_salt
+          role: "Customer salt issued"
+          name: "Food-grade sodium chloride"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile weighed salt from the issue ledger to dough batch records."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: customer_formula_water
+          role: "Customer formula water"
+          name: "Potable formula water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the formula water meter at the declared custody point and reconcile the doses to batch records. Keep it separate from line cleaning water."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: captured_flour_dust
+          role: "Captured flour dust"
+          name: "Captured wheat flour dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh flour dust collected and discarded at dosing or extraction. Report separate actual treatment and avoid also assigning it to an air release."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_wheat_dough
+          role: "Discarded raw dough"
+          name: "Waste unbaked wheat dough"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded unbaked dough by batch with its moisture, and record the destination. Approved rework remaining within the cohort stays in the internal ledger."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+      elementary:
+        - row_id: flour_particulate_to_air
+          role: "Uncaptured flour particulate"
+          name: "Wheat flour particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific evidence of uncaptured flour particulate and state measured size class and compartment. Separate it from collected dust."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+  - id: proof_bake_cool
+    label: "Forming, proofing, baking and cooling"
+    inputs:
+      product:
+        - row_id: oven_natural_gas
+          role: "Fuel to the baking oven"
+          name: "Piped natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Reconcile corrected meter volume to the same interval and supplier heating value. Enter the gas once as fuel input and keep oven thermal delivery as a documented internal measurement. Verify background gas end-use coverage under oven_gas_dataset_coverage."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: baking_water_vapour
+          role: "Dough water released in proofing, baking and cooling"
+          name: "Water vapour to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record water lost from the product from matched moisture and mass measurements or a compatible measurement of the actual release. Keep combustion water outside this product-water balance."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: fermentation_biogenic_co2
+          role: "Carbon dioxide from dough"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use evidence for net yeast-fermentation carbon dioxide released across fermentation, proof and baking. Keep it separately identified from fuel carbon dioxide."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-bread-baking-1992
+            ranges: []
+        - row_id: baking_ethanol_to_air
+          role: "Ethanol from baking"
+          name: "Ethanol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Prefer measurements. An estimate requires compatible straight-dough formulation, yeast activity time, exhaust and controls. Retain measured compound coverage and do not duplicate ethanol within an aggregate VOC flow."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-bread-baking-1992
+            ranges: []
+        - row_id: gas_fossil_co2
+          role: "Combustion carbon dioxide"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured stack data or a fuel-carbon calculation using compatible gas data, including documented adjustment for unoxidized carbon if material."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-gas-combustion-2026
+            ranges: []
+        - row_id: gas_nitrogen_oxides
+          role: "Combustion nitrogen oxides"
+          name: "Nitrogen oxides to air as nitrogen dioxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match stack measurements and reporting convention to the selected NOx flow. Confirm burner applicability and controls before using a factor."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-gas-combustion-2026
+            ranges: []
+        - row_id: gas_carbon_monoxide
+          role: "Combustion carbon monoxide"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative stack tests or compatible source-specific estimates covering actual burner operation and start-up if material."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-gas-combustion-2026
+            ranges: []
+        - row_id: gas_methane_to_air
+          role: "Unburned methane in burner exhaust"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record a material burner-exhaust methane release separately from upstream gas losses."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-gas-combustion-2026
+            ranges: []
+        - row_id: gas_nitrous_oxide
+          role: "Combustion nitrous oxide"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use evidence specific to the installed burner and exhaust for material nitrous oxide emissions. Review gaps in factor applicability."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-gas-combustion-2026
+            ranges: []
+  - id: slice_pack_release
+    label: "Slicing, bagging and release"
+    inputs:
+      product:
+        - row_id: customer_ldpe_bag
+          role: "Customer primary bag issued"
+          name: "Food-contact low-density polyethylene bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record bag issues, verified lot tare and return to stock independently from bread. Heat-sealed bags use no distinct closure in this route."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: toll_baking_service_out
+          role: "Completed toll manufacture"
+          name: "Toll manufacturing service for sliced packaged white wheat pan bread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record one accepted service output after the matched bread release and reconcile the customer's material handover separately."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-manufacturing-services-2025
+            ranges: []
+        - row_id: accepted_sliced_bread
+          role: "Released customer bread"
+          name: "Sliced white wheat pan bread at net release mass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Link the same accepted lot and net bread weight in the physical custody ledger, with the bag reconciled separately."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: released_ldpe_bag
+          role: "Released bag on customer bread"
+          name: "Heat-sealed low-density polyethylene bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Retain the attached bag mass as a custody quantity using the accepted package count and corresponding measured tare."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: released_bread_crumbs
+          role: "Separately accepted bread crumbs"
+          name: "Recovered white wheat bread crumbs"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this conditional transfer only with separate weighing, grade, customer title, named receiver and evidence of an actual approved use. The quantity stays outside the service denominator."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        - row_id: discarded_baked_bread
+          role: "Discarded baked loaves"
+          name: "Waste baked white wheat bread"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected baked loaves sent to treatment, including those rejected before slicing. Remove and separately account for any discarded bag."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: discarded_slice_crumbs
+          role: "Discarded slicing crumbs"
+          name: "Waste white wheat bread slicing crumbs"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate collected slice crumbs sent to treatment from usable crumbs released with records. Preserve measured mass and destination."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-emas-bakery-2018
+            ranges: []
+        - row_id: discarded_ldpe_bag
+          role: "Discarded bags"
+          name: "Low-density polyethylene bag waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track setup and seal-failure bags and bags removed from rejected loaves. Measure mass by bag lot and actual treatment destination."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+  - id: site_utilities_cleaning
+    label: "Line electricity, sanitation and residual handling"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Line electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure all covered operation and auxiliary electricity, including oven drives, electrically heated proofing, packing and cleaning. Attribute shared load to the matching interval."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: potable_cleaning_water
+          role: "Potable sanitation water"
+          name: "Potable cleaning water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use cleaning water meter or event measurements matched to cleaning records. Track cleaning water separately from formula water."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: sodium_hydroxide_solution
+          role: "Alkaline cleaner when applied"
+          name: "Aqueous sodium hydroxide cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the issued mass and sodium hydroxide fraction of the actual supplied solution if selected by the site. Keep other cleaning agents separately identified."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cleaning_wastewater
+          role: "Sanitation wastewater to treatment"
+          name: "Bakery sanitation wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use flow measurements or a supported drain balance for the treatment-provider handoff. Retain location, treatment responsibility, measured or estimated load and agreement of applicable quality parameters."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_metered_load
+    applies_to: "Shared line and oven utilities"
+    rule: "Attribute dedicated meters and isolated production intervals first. Allocate only the shared remainder. For simultaneous oven loads, use occupied pan-slot time weighted by measured heat demand for the relevant oven zones and recipe loads, with corresponding meter readings. For shared electrical loads, use measured power times attributable duty time. Use the job/event record to assign warm-up, stoppage, run-out, cooling and cleaning, including associated rejected runs. Show allocation factors, meter closure and sensitivity. A material shared load without a supported driver remains a data gap."
+    source_ids:
+      - jrc-emas-bakery-2018
+      - jrc-fdm-bref-2019
+      - eu-pef-method-2021
+  - rule_id: assign_rework_and_residues
+    applies_to: "Failed runs, rejects, rework and disposal"
+    rule: "Assign all covered inputs and utilities of failed passes and attributable residues to the completed cohort's inventory. Tag approved same-cohort rework by origin and destination. Count the accepted output once after it passes release. Move unfinished stock with its assigned activity to the receiving cohort. Reconcile cancelled jobs separately and carry attributable starts and losses for the completed work order. Require destination and responsibility evidence for each external residue stream."
+    source_ids:
+      - jrc-emas-bakery-2018
+      - jrc-fdm-bref-2019
+  - rule_id: retain_one_service
+    applies_to: "Customer-owned material transfers and any usable crumbs"
+    rule: "Assign the covered conversion burden to the single measured service. Keep title, quantity, grade, receiver and actual use evidence for any separately recovered and accepted crumbs, and account for discarded crumbs on their actual treatment route. Keep both outside accepted bread mass. If the customer's goods model includes joint useful outputs, trace separable burdens first and justify allocation of the remaining joint burdens using a supported physical relationship or the applicable method's fallback. Document shares and reconcile the unallocated balance before applying them. Apply no displacement credit to the toll service."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: record_custody_recipe
+      process_id: "intake_mixing"
+      flow_role: "Customer custody, ingredient and dough balance"
+      record_type: "Contract, batch ledger, scale and moisture records"
+      raw_fields: "Customer and plant, title, fee, work order, lot and recipe version, amounts issued and returned, formula-water meter, dough net weight and moisture, opening and closing work-in-process"
+      collection_method: "Match accepted intake and lot issues to calibrated weighing and dosing meters. Take representative samples with a documented wet-basis moisture method at the dough weighing point. Reconcile stock and returns by material."
+      unit: "kg, m3, mass fraction"
+      frequency: "Each receipt, dose, lot and stock cut"
+      temporal_coverage: "Intake and production dates for covered cohort"
+      site_scope: "Identified intake, water meter and mixer"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Signed contract, calibrated scale/meter records, moisture and stock checks"
+    - protocol_id: record_oven_moisture
+      process_id: "proof_bake_cool"
+      flow_role: "Thermal stages and product loss"
+      record_type: "Oven and cooling logs, stage weighing and moisture tests"
+      raw_fields: "Batch and pan loading, recipe, measured proof, time and temperatures of baking and cooling, net mass and moisture at defined stages, ventilation/controls"
+      collection_method: "Track the same representative batches before proof/bake, at a defined point after baking and after ambient cooling. Preserve test timing and sample coverage and retain the validated site process and release criteria."
+      unit: "kg, mass fraction, °C, time, pan slots"
+      frequency: "By lot or production interval"
+      temporal_coverage: "Proof through cooled condition, including starts, holds and repeats"
+      site_scope: "Specified proofer, oven and cooling line"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Verified sensors, sampling protocol and batch linkage"
+    - protocol_id: record_release
+      process_id: "slice_pack_release"
+      flow_role: "First accepted service release and package balance"
+      record_type: "Release, checkweigher and packaging records"
+      raw_fields: "Job and lot, recipe and line, release timestamps and status, package-lot tare, weighed gross mass, unique accepted units, moisture and cooled state, bag integrity, bag issues, returned, attached and waste quantities"
+      collection_method: "Reconcile first accepted lots to signed acceptance and calibrated checkweigher or calibrated scale weights. Weigh representative empty bags from each applicable lot and reconcile package counts to weighed issues and returns."
+      unit: "kg, package count, mass fraction, °C"
+      frequency: "Each released lot and packaging lot"
+      temporal_coverage: "First release with earlier holds and rejects reconciled"
+      site_scope: "Identified release station"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Net-weight checks, scale checks, bag tare sample, specification and traceable acceptance"
+    - protocol_id: record_energy
+      process_id: "site_utilities_cleaning"
+      flow_role: "Electricity, gas and delivered heat"
+      record_type: "Submeters, thermal balance records, fuel bills and duty logs"
+      raw_fields: "Meter hierarchy and start/end readings, kWh, gas volume and corrections, supplier calorific value and its basis, oven zones, loading, measured power and heat demand, productive and nonproductive time, delivered heat measurement boundary, gas dataset identity and version, delivery point, whether it includes use and which emissions it covers"
+      collection_method: "Align meters and duty evidence to matched intervals. Reconcile subprocesses to supply and keep the gas energy input distinct from actual heat at oven delivery. Use metered or calibrated thermal balance evidence for reported useful heat."
+      unit: "kWh, corrected m3, MJ, MJ/m3, time and pan slots"
+      frequency: "By batch or time interval"
+      temporal_coverage: "Full covered operating windows, including start-up, run-out, idle and rework"
+      site_scope: "Line utilities, oven zones and applicable shared equipment"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Meter checks, supplier calorific evidence, load logs and allocation reconciliation"
+    - protocol_id: record_residue_rework
+      process_id: "slice_pack_release"
+      flow_role: "Rework, held stock, packaging and bakery residues"
+      record_type: "Rework tickets, holds, weights and manifests"
+      raw_fields: "Lot, stage, stream, net mass, moisture or dry mass, hold or rework link, opening and closing mass, grade, destination, receiver, purpose and treatment party"
+      collection_method: "Track rework between origin and destination, measure rejects before transfer and separate the bread, dough, crumbs, captured flour dust and bags. Match useful transfer or treatment to receiver evidence."
+      unit: "kg, mass fraction"
+      frequency: "Each event or transfer"
+      temporal_coverage: "Same cohort through disposition"
+      site_scope: "All covered process and waste handoff points"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Weigh tickets, sample reports, documented use and treatment receipts"
+    - protocol_id: record_sanitation
+      process_id: "site_utilities_cleaning"
+      flow_role: "Cleaning inputs and wastewater"
+      record_type: "Event log, water and drain readings, inventory and effluent records"
+      raw_fields: "Cleaning event and line, water readings, chemical identity and concentration, issued amount, effluent quantity, sample time, reported load and treatment connection"
+      collection_method: "Use cleaning-event meters or supported drain balance with representative quality measurements. Reconcile externally treated effluent to the receiving system and clear responsibility."
+      unit: "m3, kg, concentration"
+      frequency: "Each event with representative effluent sampling"
+      temporal_coverage: "Complete sanitation events attributable to the cohort"
+      site_scope: "Applicable wash zones and discharge point"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Discharge documentation, meter records, safety data sheets and sample records"
+    - protocol_id: record_air
+      process_id: "proof_bake_cool"
+      flow_role: "Furnace exhaust, dough emissions and flour handling source contributions"
+      record_type: "Stack and process measurements or documented source-specific calculations"
+      raw_fields: "Source and compartment, substance and basis, measured concentration and flow conditions or compatible activity and factor, runtime, control and measurement coverage"
+      collection_method: "Separate burner exhaust from dough releases and flour dust. Measure representative conditions or document why a factor matches the route, recipe, burner, source and controls. Separate bakery exhaust water from fuel-derived water."
+      unit: "kg of each substance, concentration, flow and time"
+      frequency: "Representative condition and following material changes"
+      temporal_coverage: "Matched campaign or representative operating periods"
+      site_scope: "Actual stacks and fugitive points"
+      aggregation_rule: "Per 1 kg reference flow"
+      quality_evidence: "Test or factor report, exhaust and control records and applicability assessment"
+  calculation_rules:
+    - id: accepted_net_mass
+      applies_to: "toll_baking_service_out"
+      rule: "For each uniquely accepted lot, subtract the verified mass of attached primary bags from measured accepted gross mass. Sum eligible net masses as D in kg, recording accepted release moisture and temperature state. Require positive D. Deduplicate release or repeat check records. Exclude rejects, pre-release holds and bags from D."
+      inputs:
+        - record_release
+        - record_custody_recipe
+      output: "D, as-released net bread in kg"
+      source_ids:
+        - jrc-emas-bakery-2018
+        - eu-pef-method-2021
+    - id: scale_to_reference
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable exchange total by D in kg to express the exchange per 1 kg reference flow. Across lots divide the sum of attributable exchanges by the sum of accepted net masses. Account for failed runs attributable to completed work, and reconcile activities for excluded or pending lots with the stock and energy ledgers."
+      inputs:
+        - D
+        - "matched exchange totals"
+      output: "Each exchange per 1 kg reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: stage_mass_balance
+      applies_to: "Recipe, dough, cooled bread, packaging, handover and residues"
+      rule: "Reconcile net ingredients and opening stock against independently weighed outputs, closing stock, documented process losses and releases. Pair net mass with wet-basis moisture and track water and dry-matter residuals separately. Compare raw dough, baked and cooled stages before comparing slicing output. For the same batch cohort, report each stage’s net output relative to its corresponding input mass, with the measured moisture of both. Record separately the mass of rejected bread, crumbs and known process losses. Attribute an oven or cooling residual to evaporated water only with supporting moisture measurements and after correcting for stock, waste, fermentation gases and other releases. Keep sanitation water separately reconciled, with any dough/product solids in the effluent recorded once in the material balance. Reconcile bag mass separately. Quantify residuals and justify tolerances from scale, tare, sampling and meter uncertainties before accepting closure."
+      inputs:
+        - record_custody_recipe
+        - record_oven_moisture
+        - record_release
+        - record_residue_rework
+        - record_sanitation
+        - record_air
+      output: "Recorded wet and dry matter, product water and packaging balances with residuals and uncertainty"
+      source_ids:
+        - jrc-emas-bakery-2018
+        - jrc-fdm-bref-2019
+    - id: utility_carrier_balance
+      applies_to: "Electricity, fuel and useful oven heat"
+      rule: "Multiply corrected gas volume by the matching supplied lower calorific value. Preserve actual metered electricity in kWh and use 3.6 MJ per kWh if conversion is needed. When reporting useful oven heat in MJ at the declared delivery point, require a measured thermal transfer or calibrated oven energy balance with actual load, exhaust and other documented losses. Retain the resulting value and expanded uncertainty as an internal result. Leave delivered heat unquantified when the measurement and calibrated balance are both unavailable. Link grid electricity and fuel once and reconcile each carrier's apportioned total to the meter."
+      inputs:
+        - record_energy
+        - record_oven_moisture
+      output: "Attributable electricity, fuel energy, and separately documented internal thermal delivery"
+      source_ids:
+        - jrc-emas-bakery-2018
+        - jrc-fdm-bref-2019
+    - id: oven_gas_dataset_coverage
+      applies_to: "oven_natural_gas and burner exhaust"
+      rule: "For separately modelled burner exhaust, link gas supplied to the declared oven inlet using a background dataset verified to exclude this use phase. If an integrated activity is used, verify that it represents the same fuel, duty, indirect oven and end-use boundary. Record the species and native bases it covers and omit duplicate foreground loads. Use representative measured stack loads or source-matched factors for separately modelled quantities only. Keep fermentation and baking process releases separate and apply the original accepted_net_mass denominator once."
+      inputs:
+        - record_energy
+        - record_air
+        - "fuel dataset scope and elementary flows"
+      output: "A documented supply and direct emission boundary with one contribution per covered species"
+      source_ids:
+        - epa-ap42-gas-combustion-2026
+        - epa-ap42-bread-baking-1992
+  data_quality_requirements:
+    - id: quality_cohort
+      applies_to: "Title, route and reference"
+      requirement: "Match customer title, fee, installed route, recipe, unique accepted lots, release measurements, packaging tare and reporting period. Preserve opening and closing inventory, rejects, incomplete lots and their utility attribution."
+      evidence: "Contract, work order, route and release records, batch and stock ledger"
+    - id: quality_meter
+      applies_to: "Energy, material balances and emissions"
+      requirement: "Report calibrated-measurement coverage, residuals, estimated share and uncertainty. Investigate material excess residuals or unsupported allocation, missing source coverage or nonrepresentative measurements before accepting the model."
+      evidence: "Meter records, weigh and lab evidence, air test records and signed reconciliation"
+    - id: quality_handover
+      applies_to: "Client material and treatment links"
+      requirement: "Record every material return, accepted handover and actual residue or wastewater destination once. Cross-check the agreed service and treatment responsibilities against the customer's model and mark unresolved database identities."
+      evidence: "Custody ledger, named treatment and use records, model link check"
+validation_rules:
+  - rule_id: validate_contract_gate
+    applies_to: "Applicability and reference completeness"
+    rule: "Confirm service-only fee and title, fixed white wheat recipe, single indirect-gas oven route, cooled, fully baked release state and sealed-bag integrity. Confirm actual first accepted release and positive net bread quantity for the same cohort. Verify one service reference output and separate customer material quantities."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - jrc-emas-bakery-2018
+  - rule_id: validate_balance
+    applies_to: "Cohort, stage yields and tare"
+    rule: "Recompute D and the ratio of sums. Check accepted state, net mass, measured moisture, matching tare, unique releases, stock cut and allocation of failed attempts, and retain wet, dry and water residuals. Review unexplained material discrepancies outside documented measurement uncertainty."
+    source_ids:
+      - jrc-emas-bakery-2018
+      - eu-pef-method-2021
+  - rule_id: validate_utilities_air
+    applies_to: "Metering, source coverage and site evidence"
+    rule: "Reconcile electricity, gas energy and useful heat calculations and allocations to attributable intervals. Check heating value and meter condition bases, distinct combustion and dough sources, air pollutant applicability and documented sanitation and effluent treatment. Treat unsupported estimates, gaps or skipped checks as incomplete coverage, and declare when a stream is demonstrated absent."
+    source_ids:
+      - jrc-emas-bakery-2018
+      - jrc-fdm-bref-2019
+      - epa-ap42-bread-baking-1992
+      - epa-ap42-gas-combustion-2026
+  - rule_id: validate_links
+    applies_to: "Downstream model assembly"
+    rule: "Verify one conversion link, count customer raw-material supplies and onsite service resources once, reconcile applicable waste-treatment links, and check actual use or treatment documentation for each crumb stream. Keep unconfirmed database identities visible and require resolution before linking the exchange."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for evidence-matched toll conversion of the specified bread"
+  downstream_use: "Link completed conversion to the customer's bread model once by the matched net mass at first accepted release. Account separately for upstream customer ingredients and packaging and the treatment assigned to the customer."
+  allowed_use: "Comparable style, line, oven fuel and configuration, release state, geography and contract boundary with disclosed data quality"
+  excluded_use: "Bakery goods footprint on its own, cradle-to-gate bread supply, other bakery routes, flour milling, standalone bagging or off-site distribution and use"
+  required_metadata: "Reference qualifiers, customer-material scope, measured net accepted mass, bag basis and specification, site and dates, quantities and provider or treatment links"
+  required_quality_disclosure: "Release sampling, moisture and mass balances, utility allocation, thermal and emissions evidence, residues, uncertainties and unverified or omitted data"
+  update_trigger: "Recipe/style, title, process, oven or energy source, packaging, release gate or condition, site, residue handling, treatment allocation or evidence changes"
+data_sources:
+  - id: "unsd-cpc3-manufacturing-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473–475 (division 88 general note p. 473, subclasses 88161 and 88163 p. 474), subclass 85400 and class 2349](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Fee-based service and ownership rule, subclass scope, separation from flour milling, packaging services and bread goods"
+  - id: "jrc-emas-bakery-2018"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Best Environmental Management Practice for the Food and Beverage Manufacturing Sector, JRC113418, 2018, Chapter 11 §§11.2–11.3 and 11.4.2 including Fig. 11.1 and Tables 11.5–11.7](https://publications.jrc.ec.europa.eu/repository/handle/JRC113418)"
+    used_for: "Bread operations, oven technology and assessment of operating loads, factors affecting heat demand, and food waste context"
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, §§2.1.3.2 and 17.1, adopted 2019](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627)"
+    used_for: "Cleaning methods, utility and wastewater inventory, and source monitoring context"
+  - id: "epa-ap42-bread-baking-1992"
+    type: "official_guidance"
+    reference: "[US EPA, Alternative Control Technology Document for Bakery Oven Emissions, EPA-453/R-92-017, 1992, §§2.2.2.5–2.2.3 and 2.3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100AUBP.TXT)"
+    used_for: "Indirect-fired oven and separate exhausts, cooling and slicing stages, fermentation emissions and ethanol estimation applicability"
+  - id: "epa-ap42-gas-combustion-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42, Volume I, §1.4 Natural Gas Combustion, Section 1.4 corrected October 2026](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-1-external-0)"
+    used_for: "Screening combustion species and evidence compatibility, including the source's equipment and operating boundaries"
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1–3.2.2, 4.4.2 and 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Reference flow, primary activity data and allocation principles as methodology support without a PEF conformity claim"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b9337f433e0efc2d09ca84fa8a916bd5b7add3d6c5131e1b55142175a4a49239"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6630"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6630
+          line: 58
+          column: 1
+        end:
+          offset: 9533
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted transfer into bakery custody of the specified customer-owned ingredients and LDPE bags at site intake, with metered formula water assigned to the same lots |\n| starting_condition_role | Customer material custody input with upstream material supplies and off-site transport accounted for separately by the customer |\n| product_classification_scope | Fee-based outsourced straight-dough baking, slicing and bagging with title to finished bread retained by the customer, through accepted release |\n| recursive_input_rule | Link the service once in the customer's model. Reconcile approved same-cohort internal rework within the bakery ledger before consolidation. |\n| upstream_dataset_requirement | Assign upstream production of customer ingredients and bags to the customer material chain. Include attributable operator utilities, sanitation inputs and treatment according to the documented handover of responsibility. |\n| disclosure | Declare actual intake and release points, product and package criteria, cohort and stocks, ownership and disposition, meter and emissions coverage, uncertainty and any omitted operations or material data gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_eligibility` | Contract, custody and release | Match the service fee, terms of title and job order to the lot ledger. Start with documented accepted site intake. End at the customer's first acceptance recorded at the bakery release station once cooling, bag sealing and product checks pass, before post-release storage or loading for onward transport. Include pre-release holds, repeat checks and handling attributable to the lot. | `unsd-cpc3-manufacturing-services-2025`; `jrc-emas-bakery-2018` |\n| `boundary_operations` | Operating line and supporting activities | Include in-plant holding and weighing, mixing, fermentation, dividing, panning, proofing, baking, ambient cooling, slicing, bag sealing, testing and release. Include attributable oven heat-up, idle and run-out, pre-release rework, line sanitation, process emissions and residual handling. Use a separate route assessment for steam-assisted, direct-fired, frozen or part-baked lines. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019` |\n| `boundary_client_interface` | Customer's ingredient, packaging and bread ledgers | Track physical issues, returns, finished goods and any separately released fraction. Use separate balance records if the modelling format would automatically attach upstream production to custody flows or treat goods handovers as additional service references. Reconcile upstream material quantities losses included, the single service link, and every treatment link when assembling the goods model. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 60
+          text: "# Toll manufacture of sliced packaged white wheat pan bread"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6630
+              line: 58
+              column: 1
+            end:
+              offset: 6651
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29239"
+      family: "allocation"
+      span:
+        start:
+          offset: 29239
+          line: 526
+          column: 1
+        end:
+          offset: 31487
+          line: 534
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_metered_load` | Shared line and oven utilities | Attribute dedicated meters and isolated production intervals first. Allocate only the shared remainder. For simultaneous oven loads, use occupied pan-slot time weighted by measured heat demand for the relevant oven zones and recipe loads, with corresponding meter readings. For shared electrical loads, use measured power times attributable duty time. Use the job/event record to assign warm-up, stoppage, run-out, cooling and cleaning, including associated rejected runs. Show allocation factors, meter closure and sensitivity. A material shared load without a supported driver remains a data gap. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `assign_rework_and_residues` | Failed runs, rejects, rework and disposal | Assign all covered inputs and utilities of failed passes and attributable residues to the completed cohort's inventory. Tag approved same-cohort rework by origin and destination. Count the accepted output once after it passes release. Move unfinished stock with its assigned activity to the receiving cohort. Reconcile cancelled jobs separately and carry attributable starts and losses for the completed work order. Require destination and responsibility evidence for each external residue stream. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019` |\n| `retain_one_service` | Customer-owned material transfers and any usable crumbs | Assign the covered conversion burden to the single measured service. Keep title, quantity, grade, receiver and actual use evidence for any separately recovered and accepted crumbs, and account for discarded crumbs on their actual treatment route. Keep both outside accepted bread mass. If the customer's goods model includes joint useful outputs, trace separable burdens first and justify allocation of the remaining joint burdens using a supported physical relationship or the applicable method's fallback. Document shares and reconcile the unallocated balance before applying them. Apply no displacement credit to the toll service. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 60
+          text: "# Toll manufacture of sliced packaged white wheat pan bread"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29239
+              line: 526
+              column: 1
+            end:
+              offset: 29279
+              line: 526
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43712"
+      family: "validation"
+      span:
+        start:
+          offset: 43712
+          line: 568
+          column: 1
+        end:
+          offset: 45674
+          line: 577
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_contract_gate` | Applicability and reference completeness | Confirm service-only fee and title, fixed white wheat recipe, single indirect-gas oven route, cooled, fully baked release state and sealed-bag integrity. Confirm actual first accepted release and positive net bread quantity for the same cohort. Verify one service reference output and separate customer material quantities. | `unsd-cpc3-manufacturing-services-2025`; `jrc-emas-bakery-2018` |\n| `validate_balance` | Cohort, stage yields and tare | Recompute D and the ratio of sums. Check accepted state, net mass, measured moisture, matching tare, unique releases, stock cut and allocation of failed attempts, and retain wet, dry and water residuals. Review unexplained material discrepancies outside documented measurement uncertainty. | `jrc-emas-bakery-2018`; `eu-pef-method-2021` |\n| `validate_utilities_air` | Metering, source coverage and site evidence | Reconcile electricity, gas energy and useful heat calculations and allocations to attributable intervals. Check heating value and meter condition bases, distinct combustion and dough sources, air pollutant applicability and documented sanitation and effluent treatment. Treat unsupported estimates, gaps or skipped checks as incomplete coverage, and declare when a stream is demonstrated absent. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019`; `epa-ap42-bread-baking-1992`; `epa-ap42-gas-combustion-2026` |\n| `validate_links` | Downstream model assembly | Verify one conversion link, count customer raw-material supplies and onsite service resources once, reconcile applicable waste-treatment links, and check actual use or treatment documentation for each crumb stream. Keep unconfirmed database identities visible and require resolution before linking the exchange. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 60
+          text: "# Toll manufacture of sliced packaged white wheat pan bread"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43712
+              line: 568
+              column: 1
+            end:
+              offset: 43734
+              line: 568
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6630"
+      source_span:
+        start:
+          offset: 7970
+          line: 73
+          column: 1
+        end:
+          offset: 8480
+          line: 73
+          column: 511
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6630"
+      source_span:
+        start:
+          offset: 8481
+          line: 74
+          column: 1
+        end:
+          offset: 8980
+          line: 74
+          column: 500
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_client_interface"
+      identity_kind: "explicit"
+      unit_id: "normative_6630"
+      source_span:
+        start:
+          offset: 8981
+          line: 75
+          column: 1
+        end:
+          offset: 9531
+          line: 75
+          column: 551
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_metered_load"
+      identity_kind: "explicit"
+      unit_id: "normative_29239"
+      source_span:
+        start:
+          offset: 29352
+          line: 530
+          column: 1
+        end:
+          offset: 30079
+          line: 530
+          column: 728
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_rework_and_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_29239"
+      source_span:
+        start:
+          offset: 30080
+          line: 531
+          column: 1
+        end:
+          offset: 30702
+          line: 531
+          column: 623
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_one_service"
+      identity_kind: "explicit"
+      unit_id: "normative_29239"
+      source_span:
+        start:
+          offset: 30703
+          line: 532
+          column: 1
+        end:
+          offset: 31485
+          line: 532
+          column: 783
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_contract_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_43712"
+      source_span:
+        start:
+          offset: 43807
+          line: 572
+          column: 1
+        end:
+          offset: 44270
+          line: 572
+          column: 464
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_43712"
+      source_span:
+        start:
+          offset: 44271
+          line: 573
+          column: 1
+        end:
+          offset: 44664
+          line: 573
+          column: 394
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_utilities_air"
+      identity_kind: "explicit"
+      unit_id: "normative_43712"
+      source_span:
+        start:
+          offset: 44665
+          line: 574
+          column: 1
+        end:
+          offset: 45245
+          line: 574
+          column: 581
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_links"
+      identity_kind: "explicit"
+      unit_id: "normative_43712"
+      source_span:
+        start:
+          offset: 45246
+          line: 575
+          column: 1
+        end:
+          offset: 45672
+          line: 575
+          column: 427
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6630"
+      source_span:
+        start:
+          offset: 6630
+          line: 58
+          column: 1
+        end:
+          offset: 6651
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6630"
+      source_span:
+        start:
+          offset: 6679
+          line: 62
+          column: 1
+        end:
+          offset: 7897
+          line: 69
+          column: 227
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29239"
+      source_span:
+        start:
+          offset: 29239
+          line: 526
+          column: 1
+        end:
+          offset: 29279
+          line: 526
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43712"
+      source_span:
+        start:
+          offset: 43712
+          line: 568
+          column: 1
+        end:
+          offset: 43734
+          line: 568
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b9337f433e0efc2d09ca84fa8a916bd5b7add3d6c5131e1b55142175a4a49239"
+  generated_content_sha256: "sha256:090a03ddab02d736c76f7ec16b88b75377c6f58d25824066f2c99bcec4a81a15"

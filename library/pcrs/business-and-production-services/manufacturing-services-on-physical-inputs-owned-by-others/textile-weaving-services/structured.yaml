@@ -1,10 +1,931 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88212"
-  title: "Textile weaving services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.textile-weaving-services"
+  classification_refs: "CPC 3.0 textile weaving services; narrower; see manifest and unsd-cpc3-2025"
+  covered_products: "Fee-based air-jet weaving of customer-owned pre-sized cotton warp and cotton weft into accepted undyed plain-weave greige rolls."
+  excluded_products: "Own-account cloth production; cotton cultivation and ginning; fibre preparation and spinning; warping and sizing before receipt; knitting; other weaves, fibres or loom routes; wet finishing, and later transport."
+  representative_product: "Weaving service performed on one declared cotton yarn and fabric construction at an identified weaving site."
+  production_route: "Receive yarn; mount or tie in warp, load weft, set up and trial; weave, take up, inspect, and release before wet finishing."
+  market_state: "Completed weaving service at the mill's first positive greige acceptance gate, with cloth available for return to the owner."
+functional_unit:
+  what: "Deliver the contracted air-jet weaving service on customer-owned yarn, evidenced by the accepted greige cloth."
+  how_much: "Service for 1 kg net accepted greige cloth. The mass includes residual size and moisture at the documented gate and excludes the roll core, wrapping, rejected cloth and free yarn."
+  how_well: "Meet the declared plain-weave construction, width, warp and weft counts, areal mass, and purchaser-agreed visual grading and acceptance criteria under identified method revisions and test conditions. [astm-d3775; astm-d3776; astm-d5430]"
+  how_long_or_cycle: "Receipt of ready-to-weave inputs through first positive release of the finished greige run, including attributable setup and rework. No service life is assigned."
+  reference_flow_link: "weaving_service"
+system_boundary:
+  rules:
+    - rule_id: b_route
+      applies_to: "weaving"
+      rule: "Include receipt and internal handling, beam mounting or tie-in, weft loading, loom settings and trial lengths, air-jet insertion and take-up, trimming and dry corrections, inspection, sampling and any reruns up to first acceptance. Include on-site compression, electricity and allocable room services."
+      source_ids:
+        - jrc-textiles-bref-2023
+        - toyota-air-jet
+        - astm-d5430
+    - rule_id: b_gate
+      applies_to: "weaving_service"
+      rule: "Cut off service at first positive quality release before transport wrapping, storage after release, dispatch and wet treatments. Carry prior-period WIP and related burdens into the cohort once; opening finished stock or a later shipment or reinspection generates no further Q."
+      source_ids: []
+    - rule_id: b_owner
+      applies_to: "all material transfers"
+      rule: "Keep order-linked custody for supplied yarn, greige cloth and returned unused materials. Report customer yarn amounts and losses without assigning yarn production impacts again when the owner's product model already carries them. A standalone product model using the service must include the actual yarn and upstream preparation burden including attributable yarn losses."
+      source_ids:
+        - unsd-cpc3-2025
+    - rule_id: b_other
+      applies_to: "all inventory rows"
+      rule: "Report actual additional utilities, gases, chemicals, water, wastes and elementary releases as distinct exchanges if present. Trace air internally from the compressor to the loom; include its electricity once. Purchased air or on-site warp sizing changes the declared route and requires separately supported modelling."
+      source_ids:
+        - jrc-textiles-bref-2023
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned undyed cotton on pre-sized warp beams and undyed cotton weft packages arrive at the weaving mill ready for loom setup. Record the order, ownership, tare, supplied size state and custody handoffs."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower coverage of CPC 3.0 textile weaving services on inputs owned by others, for the stated air-jet cotton greige route."
+  recursive_input_rule: "The input is prepared yarn, not a purchased weaving service or finished cloth. Keep internal dry correction and reinspection in the same cohort with carried burdens; no second service output is created."
+  upstream_dataset_requirement: "Link cotton cultivation, ginning, spinning, warping, sizing and ingress transport in the owner's upstream product model when included. Model actual supplier burdens of mill-purchased utilities and consumables in the service. The linked finished-fabric model includes each upstream yarn and service burden once."
+  disclosure: "Report the gate and period, ownership and transport responsibilities, service contribution versus material custody, actual compression and humidification boundary, first acceptance, stock changes, rejects, waste treatment and excluded finishing."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract air-jet weaving service for accepted greige plain-weave cotton fabric"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "customer ownership of input yarn and output cloth"
+    - "service order and fee basis"
+    - "site and reporting period"
+    - "lot and roll links"
+    - "loom configuration and air supply boundary"
+    - "pre-sized warp and sizing state"
+    - "cotton composition and yarn linear density in both directions"
+    - "plain weave"
+    - "agreed width and selvedge convention"
+    - "warp ends and weft picks per length"
+    - "areal mass"
+    - "moisture and conditioning at gate and in tests"
+    - "specification revision"
+    - sampling
+    - "visual grading option and accepted disposition"
+    - "Q cohort"
+    - "WIP and utility attribution"
+    - "residual destinations and linked material boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use calibrated net roll mass at first acceptance, with actual core and other non-fabric tare. Keep the release moisture condition. One accepted roll or one linear metre is not a mass conversion."
+  - id: fabric_construction
+    applies_to: "accepted cloth"
+    required_property_ref:
+      name: "Length, fabric count and areal mass"
+      uuid: ""
+    required_unit: "m; ends/cm; picks/cm; g/m²"
+    rule: "Declared test method, sample and selvedge convention must match the specification. A sample areal mass describes its method and conditioning. Do not use it to infer a roll mass at a different moisture or width basis. [astm-d3775; astm-d3776]"
+  - id: aligned_air
+    applies_to: "compressor attribution"
+    required_property_ref:
+      name: "Energy and air volume at declared reference conditions"
+      uuid: ""
+    required_unit: "kWh; m³"
+    rule: "Record integrated meter intervals. Convert gas volume readings to one documented pressure, temperature and humidity basis before forming ratios. Keep operating pressure separately. Metered kWh and metered m³ have different units and no universal conversion. [jrc-textiles-bref-2023]"
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Divide actual attributable numerator totals A_i once by positive Q, the sum of net accepted roll mass for the same site, route, construction and release cohort. Preserve the physical ledgers and report material transfers alongside service results without adding their mass to Q again."
+process_map:
+  - id: weaving
+    name: "Contract air-jet cotton weaving and greige acceptance"
+    inclusion: "required"
+    inclusion_condition: "Prepared customer yarn at receipt through first acceptance; keep setup, loom, compressor, inspection and residual subledgers."
+    role: "foreground"
+    quantitative_reference: "weaving_service"
+process_inventory:
+  - id: weaving
+    label: "Contract air-jet cotton weaving and greige acceptance"
+    inputs:
+      product:
+        - row_id: warp_on_beam
+          role: "Pre-sized warp supplied on a beam"
+          name: "Pre-sized undyed cotton warp yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the net warp received and issued to the matched orders. Exclude the actual beam tare. Retain the supplied size and moisture basis and identify the lot and transfers of unused yarn."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: weft_on_package
+          role: "Weft supplied on packages"
+          name: "Undyed cotton weft yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net customer weft yarn allocated to the matched orders by package and lot, excluding actual cone tare."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity delivered to the mill"
+          name: "Grid electricity at the site supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use reconciled site supply for the attributed loom, compressor, air treatment, inspection and room-service subledgers. Record the actual regional supply and voltage. Use a single external row for the same electricity supply."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+                - usdoe-compressed-air
+            ranges: []
+        - row_id: humidifier_water
+          role: "Municipal water for room humidification"
+          name: "Municipal tap water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Include only if the relevant room humidifier uses this supply. Meter the actual feed to the served room. For another supply, model its actual distinct exchange."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: weaving_service
+          role: "Completed contract weaving service"
+          name: "Contract air-jet weaving service for accepted greige plain-weave cotton fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This row is the sole reference. Use the accepted net greige mass as its quantity basis. Keep the material transfer visible on its own line."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: greige_to_owner
+          role: "Accepted greige cloth for return to the owner"
+          name: "Undyed plain-weave greige cotton fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "At release record the owner's physical fabric, identified by accepted roll and order. The transferred cloth amount at this gate is the same accepted net mass used to measure the service. Subsequent transport records may lag release; reconcile them in the custody ledger without generating another service or allocating service burdens away from the reference."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: warp_return
+          role: "Unused warp returned to customer stock"
+          name: "Unused pre-sized undyed cotton warp yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only usable unused warp physically released from the process to documented customer stock. Yarn retained for the current order stays in stock or WIP as appropriate."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: weft_return
+          role: "Unused weft returned to customer stock"
+          name: "Unused undyed cotton weft yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net usable unused weft physically released from the process to documented customer stock, without cone tare."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        - row_id: warp_scrap
+          role: "Sized warp yarn waste"
+          name: "Waste sized cotton warp yarn"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh unusable free warp ends including threading and beam-end losses. These are yarn scrap rather than woven cloth or a usable return."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: weft_scrap
+          role: "Weft yarn waste"
+          name: "Waste undyed cotton weft yarn"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh rejected free weft from setup, broken or removed picks and package remnants separately from warp and fabric waste."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - toyota-air-jet
+            ranges: []
+        - row_id: greige_scrap
+          role: "Greige offcuts and reject cloth waste"
+          name: "Waste undyed plain-weave greige cotton fabric"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record trial fabric, trimmed fabric, discarded test specimens and rejected fabric actually destined to waste, by disposition. Segments accepted on the original order are reference quantity only once. A saleable off-grade piece or an unaccepted piece returned as customer property follows its own transfer ledger, separate from waste sent for treatment."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - astm-d5430
+            ranges: []
+        - row_id: cotton_lint
+          role: "Captured cotton lint waste"
+          name: "Captured cotton weaving lint"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separately when captured and sent for disposal or recycling. For a measured discharge across the boundary, record the applicable elementary emission separately from captured material."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-cotton-controls-1980
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "weaving"
+    rule: "Subdivide meters and segregate material records by service order first. Assign setup changes, trial production, failed attempts, dry correction and subsequent acceptance to the orders that caused them. Include associated meter readings and scrap even during intervals with zero accepted mass."
+    source_ids:
+      - jrc-textiles-bref-2023
+  - rule_id: a_shared
+    applies_to: "grid_electricity"
+    rule: "Allocate shared compressor kWh with synchronized delivered air demand across all served branches within a common pressure tier, including other processes. Meter or test distinct pressure tiers and material differences in operating state. Assign branch losses directly where measured and distribute evidenced common loss and idling via the documented demand relationship. Keep non-productive intervals and an auditable residual; missing branch data or a failed reconciliation requires quantified uncertainty or review."
+    source_ids:
+      - usdoe-compressed-air
+      - jrc-textiles-bref-2023
+  - rule_id: a_room
+    applies_to: "shared room utilities"
+    rule: "Attribute shared lighting, humidification or inspection by measured use first. Where directly metering is not feasible, use hours of actual service with an evidenced machine, zone or station load. Check it against site totals and test material sensitivity."
+    source_ids:
+      - jrc-textiles-bref-2023
+  - rule_id: a_residue
+    applies_to: "material transfers and wastes"
+    rule: "Accepted cloth and unused yarn remain custody outputs. Waste has measured treatment and no assumed recycling displacement credit. If separately marketed off-grade cloth or recovered material serves an independent function, identify ownership, quantity and destination and review whether subdivision or a justified allocation is necessary before using the results. The normal service fee never allocates burdens to the customer's physical property."
+    source_ids:
+      - unsd-cpc3-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "weaving"
+      flow_role: "customer custody and cohort"
+      record_type: "custody and order ledger"
+      raw_fields: "Order, owner of yarn and output, contract/fee, delivery records, yarn lot, beam and cone identity, tare and gross mass, issue/return, fibre, yarn linear density, size status, opening/closing inventory and WIP weights and associated burdens"
+      collection_method: "Join signed receipt, issue, transfer and return records to loom-run and fabric-roll IDs; use calibrated weight or traceable lot weight with actual tare"
+      unit: "kg; tex"
+      frequency: "Each movement and period close"
+      temporal_coverage: "All orders and prior-period carry-in used by the release cohort"
+      site_scope: "Receiving area through first handoff at site"
+      aggregation_rule: "Sum attributable lot masses and adjust inventory by state for the same accepted cohort"
+      quality_evidence: "Signed order and transfer proof; no duplicated issued or returned stock"
+    - protocol_id: cp_release
+      process_id: "weaving"
+      flow_role: "roll mass and quality release"
+      record_type: "roll inspection and net mass ledger"
+      raw_fields: "Run, order, roll and segment IDs; gross weight and actual tare; meter ID; first disposition and time; dimensions; yarn specification; warp ends and weft picks; areal mass; inspection option, points and sampling; moisture and conditioning"
+      collection_method: "Weigh and record each accepted roll or segregated accepted segment; measure contract tests using declared methods and record failed or retested segments and ultimate disposition"
+      unit: "kg; m; ends/cm; picks/cm; g/m²"
+      frequency: "Every roll and release; tests at contract sampling rate"
+      temporal_coverage: "First positive release for the whole reporting cohort"
+      site_scope: "Inspection and mill gate"
+      aggregation_rule: "Sum positive first-release net weights as Q; never add retests or dispatch mass"
+      quality_evidence: "Calibrated scale and traceability to width/count/areal-mass results and grading evidence; document methods and agreed limits"
+    - protocol_id: cp_air
+      process_id: "weaving"
+      flow_role: "internal air and power"
+      record_type: "interval meter and operations ledger"
+      raw_fields: "Compressor and dryer/air-treatment kWh; branch delivered air volume at reference conditions, temperature, humidity and operating pressure; header total; load/idle/purge/leak evidence; loom run/setup/stop periods, air settings and loom kWh"
+      collection_method: "Synchronize meters and clocks, separate branches and pressure tiers, reconcile dedicated and shared supply including idle operation and the site's purchases"
+      unit: "kWh; m³; kPa; h"
+      frequency: "Metered intervals and each loom state change"
+      temporal_coverage: "All intervals supplying matched released orders, including setup and stops"
+      site_scope: "Actual weaving loom bank, compressor room and each other served branch"
+      aggregation_rule: "Attribute total raw kWh of each identified service to the matched cohort, then express per 1 kg reference flow"
+      quality_evidence: "Meter IDs, coverage, calibration, pressure/volume basis, balance against plant meter and allocation residual"
+    - protocol_id: cp_room
+      process_id: "weaving"
+      flow_role: "room and inspection services"
+      record_type: "site ancillary ledger"
+      raw_fields: "Zone and station loads, service hours, humidifier water meter or room use, recorded humidity and routing; any other electricity and consumables"
+      collection_method: "Meter direct usage; link service hours and equipment or zone loads to orders for shared loads; distinguish consumption and transfer"
+      unit: "kWh; m³; h"
+      frequency: "Each shift or metered interval"
+      temporal_coverage: "All matching production and inspection, including dry correction and idle loads that serve the cohort"
+      site_scope: "Weaving room and acceptance area"
+      aggregation_rule: "Attribute raw quantities to the same cohort, then express per 1 kg reference flow"
+      quality_evidence: "Bill/meter reconciliation and interval/zone coverage; document any estimate"
+    - protocol_id: cp_residues
+      process_id: "weaving"
+      flow_role: "residues and discrepancies"
+      record_type: "sorted material and disposition ledger"
+      raw_fields: "Yarn, trial fabric, trim, rejects, testing specimens, lint; net kg by lot, handling state, owner, temporary storage, transfer, treatment and weigh dates; evidence for retained-size or moisture changes"
+      collection_method: "Weigh sorted material, separate internal rework and customer returns from exits; cross-check against waste manifests and opening/closing storage"
+      unit: "kg"
+      frequency: "Each container, disposition event and period close"
+      temporal_coverage: "All events attributable to the cohort and carried stocks"
+      site_scope: "Weaving and inspection through custody transfer or treatment handoff"
+      aggregation_rule: "Sum by measured material and destination, then express per 1 kg reference flow"
+      quality_evidence: "Scale records, matched tickets, treatment records and disposition of unexplained residual"
+  calculation_rules:
+    - id: first_release_mass
+      applies_to: "weaving_service"
+      rule: "Q equals the sum of gross mass less actual tare for each uniquely positively released roll or accepted segment at the gate. If Q is zero, carry the measured burdens by causal order or retain the failed order disclosed as a period loss by the justified sharing rule. A per-kg result requires positive Q."
+      inputs:
+        - cp_release
+        - cp_orders
+      output: "Q in kg"
+      source_ids: []
+    - id: net_textile_balance
+      applies_to: "all material transfers and waste"
+      rule: "Reconcile opening stock plus receipts against closing stock plus accepted cloth, unused returns, waste and sampling, separate off-grade transfers and real textile losses. Do not count the same sample as both waste and a separate output. Compare on a common supported moisture basis and track real net moisture change separately when needed. Retained size goes with the associated measured material; partition size and fibre only with evidence. Quantify uncertainty and investigate a gap outside the justified measurement tolerance."
+      inputs:
+        - cp_orders
+        - cp_release
+        - cp_residues
+      output: "Material reconciliation and residual"
+      source_ids: []
+    - id: allocate_air_power
+      applies_to: "grid_electricity"
+      rule: "For a common pressure tier and matched interval, multiply measured shared compressor and air-treatment kWh by the order's appropriately attributed delivered volume divided by the total volume delivered to all users on the same reference basis. Reconcile monitored demand and common/branch losses without counting the same kWh twice. Separate dedicated submeter kWh. Intervals with zero measured demand require direct tracing or a supported overhead allocation that preserves these kWh."
+      inputs:
+        - cp_air
+        - cp_orders
+      output: "Attributed compressor and air-treatment kWh with residual and uncertainty"
+      source_ids:
+        - usdoe-compressed-air
+    - id: divide_by_release
+      applies_to: "all inventory rows"
+      rule: "Report each attributable numerator A_i / Q once after completing custody, material and electricity reconciliation. This also reports physical accepted cloth of 1 kg per reference flow at the same gate. Keep original units and the unnormalized numerator and Q for audit."
+      inputs:
+        - cp_orders
+        - cp_release
+        - cp_air
+        - cp_room
+        - cp_residues
+      output: "Inventory amount per 1 kg reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_cohort
+      applies_to: "all inventory rows"
+      requirement: "Pair records for the same owner order, grade, site, route and effective release window. Carry WIP already worked on across the reporting boundary with its material and burdens; store produced, accepted and dispatched quantities separately."
+      evidence: "Order linkage, WIP journal, calibrated weigh tickets and release timestamps"
+    - id: dq_quality
+      applies_to: "accepted roll"
+      requirement: "Record purchaser agreement, acceptance and revisions of methods for fabric count, area mass and visual grading. Include test conditions, full-width or sample method option, selvedge basis and grading points/limits. Use actual specification and measurement."
+      evidence: "ASTM D3775, ASTM D3776/D3776M and ASTM D5430; sampling, lab and release records"
+    - id: dq_utility
+      applies_to: "grid_electricity"
+      requirement: "Demonstrate measured or derived shares, sufficient interval coverage and the uncertainty of estimates. Keep air pressure, actual volume basis, idle demand and coverage of other branches observable."
+      evidence: "Meter boundary diagram, calibration dates, interval data, estimation notes and supply reconciliation"
+    - id: dq_no_defaults
+      applies_to: "quantities and comparable use"
+      requirement: "Collect route-specific energy, air, material yields and reject rates. The sources support process and test selection. They supply no representative quantitative default for this particular route, fabric construction and gate."
+      evidence: "Batch data, meter readings, residual evidence and declared sampling coverage"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "dataset"
+    rule: "Reject applicability if inputs or finished cloth belong to the service provider, or if route, yarn state, construction or gate is incompatible. Require a signed order and traceable custody and release evidence when verifying this claim."
+    source_ids:
+      - unsd-cpc3-2025
+  - rule_id: v_reference
+    applies_to: "weaving_service"
+    rule: "Require a unique service reference of 1 kg of accepted output basis, with positive measured Q and all qualifiers. Fail a denominator based on gross roll weight, scheduled or shipped mass, rejected or test material, or a roll counted again after reinspection."
+    source_ids:
+      - astm-d5430
+  - rule_id: v_quality
+    applies_to: "accepted roll"
+    rule: "Verify width, fabric count, areal mass, selvedge/conditioning conventions and actual visual grading against the declared contract. Flag unsupported claims of equivalence or universal acceptance tolerances."
+    source_ids:
+      - astm-d3775
+      - astm-d3776
+      - astm-d5430
+  - rule_id: v_closure
+    applies_to: "material and electricity"
+    rule: "Verify each stock, transfer, waste and loss once; check balance residual and independent submeter-to-supply reconciliation against a justified site uncertainty. Check that internal compressed air does not duplicate supply electricity, and confirm linked product models count upstream yarn burdens once."
+    source_ids:
+      - jrc-textiles-bref-2023
+      - usdoe-compressed-air
+  - rule_id: v_limits
+    applies_to: "dataset"
+    rule: "Review incomplete native identities, material unexplained gaps, inadequately supported allocations, unmatched cohorts or untested comparability. A mechanical gate or an observed fabric transfer alone does not validate the site's measured inventory or confer approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use an independently qualified weaving contribution in a linked customer-owned greige fabric model with separately accounted prepared yarn and later operations."
+  allowed_use: "The declared single-site, same-route, pre-sized warp, plain-weave cotton and first release gate, with compatible construction, quality, reporting period and energy boundary."
+  excluded_use: "Complete woven fabric, cotton or yarn supply, wet finishing, other loom or ownership arrangements, direct comparison with dissimilar fabric or geography, or quantitative defaults for factory estimates."
+  required_metadata: "All reference qualifiers, ownership and gate evidence, material linkage, inventory and test method, site and period, WIP and release reconciliation, electricity supply and meter/pressure boundaries."
+  required_quality_disclosure: "Report coverage and uncertainty, allocation choices, retained moisture and size, waste fate, unresolved flow identities and checks still requiring review."
+  update_trigger: "Change in ownership, yarn or sizing supply, loom or pressure tier, fabric design, acceptance method, gate, material or electricity sourcing, residual outlet or evidence quality."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473, 475–476; [subclass detail](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88212)"
+    used_for: "Scope and classification inference; Division 88 ownership, fee and classification of the service; adjacent weaving and finishing routes."
+  - id: "jrc-textiles-bref-2023"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Textiles Industry BREF, 2023](https://publications.jrc.ec.europa.eu/repository/handle/JRC131874), § 4.3.2.3, pp. 612–613"
+    used_for: "Air-jet weaving, preparatory sizing distinction, electrical consumption, compressed air and room humidification. No site-specific performance values are adopted."
+  - id: "toyota-air-jet"
+    type: "handbook"
+    reference: "[Toyota Industries, weaving machinery technical description](https://www.toyota-industries.com/products/textile/shokki/index.html) and [JAT910 technical catalogue](https://textile-machinery.toyota-industries.com/en/catalog2022/catalog/jat910_e.pdf)"
+    used_for: "Air insertion distinct from water insertion, shedding, warp beams and weft equipment, take-up and setup characteristics. No catalogue performance values are adopted."
+  - id: "usdoe-compressed-air"
+    type: "handbook"
+    reference: "[U.S. Department of Energy, Improving Compressed Air System Performance, Third Edition](https://www.energy.gov/sites/prod/files/2016/03/f30/Improving%20Compressed%20Air%20Sourcebook%20version%203.pdf), chapter 10"
+    used_for: "Measure electrical energy, delivered air flow and operating pressure; identify non-production leaks and verify volume reference conditions."
+  - id: "astm-d3775"
+    type: "standard"
+    reference: "[ASTM D3775-17(2023)](https://store.astm.org/d3775-17r23.html)"
+    used_for: "Warp ends and filling picks per length."
+  - id: "astm-d3776"
+    type: "standard"
+    reference: "[ASTM D3776/D3776M-20(2025)](https://store.astm.org/d3776_d3776m-20r25.html)"
+    used_for: "Fabric areal mass, test option and the distinction between sample and full-piece measurements."
+  - id: "astm-d5430"
+    type: "standard"
+    reference: "[ASTM D5430-26](https://store.astm.org/standards/d5430)"
+    used_for: "Visual inspection and grading for acceptance with the declared option and purchaser/supplier criteria."
+  - id: "niosh-cotton-controls-1980"
+    type: "official_guidance"
+    reference: "[NIOSH, Control Technology Assessment of Raw Cotton Processing Operations, 1980](https://stacks.cdc.gov/view/cdc/241260)"
+    used_for: "Evidence of air filtration or extraction in surveyed raw-cotton processing facilities including fabric weaving; captured lint and any measured boundary discharge require separate records."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0bb2abc4fa2ec495dac2757b1ac2d262e4b3f91f7d75fa21cb0fcd583b5054ec"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6435"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6435
+          line: 59
+          column: 1
+        end:
+          offset: 9379
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned undyed cotton on pre-sized warp beams and undyed cotton weft packages arrive at the weaving mill ready for loom setup. Record the order, ownership, tare, supplied size state and custody handoffs. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower coverage of CPC 3.0 textile weaving services on inputs owned by others, for the stated air-jet cotton greige route. |\n| recursive_input_rule | The input is prepared yarn, not a purchased weaving service or finished cloth. Keep internal dry correction and reinspection in the same cohort with carried burdens; no second service output is created. |\n| upstream_dataset_requirement | Link cotton cultivation, ginning, spinning, warping, sizing and ingress transport in the owner's upstream product model when included. Model actual supplier burdens of mill-purchased utilities and consumables in the service. The linked finished-fabric model includes each upstream yarn and service burden once. |\n| disclosure | Report the gate and period, ownership and transport responsibilities, service contribution versus material custody, actual compression and humidification boundary, first acceptance, stock changes, rejects, waste treatment and excluded finishing. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | weaving | Include receipt and internal handling, beam mounting or tie-in, weft loading, loom settings and trial lengths, air-jet insertion and take-up, trimming and dry corrections, inspection, sampling and any reruns up to first acceptance. Include on-site compression, electricity and allocable room services. | jrc-textiles-bref-2023; toyota-air-jet; astm-d5430 |\n| b_gate | weaving_service | Cut off service at first positive quality release before transport wrapping, storage after release, dispatch and wet treatments. Carry prior-period WIP and related burdens into the cohort once; opening finished stock or a later shipment or reinspection generates no further Q. | |\n| b_owner | all material transfers | Keep order-linked custody for supplied yarn, greige cloth and returned unused materials. Report customer yarn amounts and losses without assigning yarn production impacts again when the owner's product model already carries them. A standalone product model using the service must include the actual yarn and upstream preparation burden including attributable yarn losses. | unsd-cpc3-2025 |\n| b_other | all inventory rows | Report actual additional utilities, gases, chemicals, water, wastes and elementary releases as distinct exchanges if present. Trace air internally from the compressor to the loom; include its electricity once. Purchased air or on-site warp sizing changes the declared route and requires separately supported modelling. | jrc-textiles-bref-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 63
+          text: "# Contract air-jet weaving of greige plain-weave cotton fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6435
+              line: 59
+              column: 1
+            end:
+              offset: 6456
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18176"
+      family: "allocation"
+      span:
+        start:
+          offset: 18176
+          line: 267
+          column: 1
+        end:
+          offset: 20064
+          line: 276
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | weaving | Subdivide meters and segregate material records by service order first. Assign setup changes, trial production, failed attempts, dry correction and subsequent acceptance to the orders that caused them. Include associated meter readings and scrap even during intervals with zero accepted mass. | jrc-textiles-bref-2023 |\n| a_shared | grid_electricity | Allocate shared compressor kWh with synchronized delivered air demand across all served branches within a common pressure tier, including other processes. Meter or test distinct pressure tiers and material differences in operating state. Assign branch losses directly where measured and distribute evidenced common loss and idling via the documented demand relationship. Keep non-productive intervals and an auditable residual; missing branch data or a failed reconciliation requires quantified uncertainty or review. | usdoe-compressed-air; jrc-textiles-bref-2023 |\n| a_room | shared room utilities | Attribute shared lighting, humidification or inspection by measured use first. Where directly metering is not feasible, use hours of actual service with an evidenced machine, zone or station load. Check it against site totals and test material sensitivity. | jrc-textiles-bref-2023 |\n| a_residue | material transfers and wastes | Accepted cloth and unused yarn remain custody outputs. Waste has measured treatment and no assumed recycling displacement credit. If separately marketed off-grade cloth or recovered material serves an independent function, identify ownership, quantity and destination and review whether subdivision or a justified allocation is necessary before using the results. The normal service fee never allocates burdens to the customer's physical property. | unsd-cpc3-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 63
+          text: "# Contract air-jet weaving of greige plain-weave cotton fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18176
+              line: 267
+              column: 1
+            end:
+              offset: 18216
+              line: 267
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28572"
+      family: "validation"
+      span:
+        start:
+          offset: 28572
+          line: 308
+          column: 1
+        end:
+          offset: 30217
+          line: 318
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | dataset | Reject applicability if inputs or finished cloth belong to the service provider, or if route, yarn state, construction or gate is incompatible. Require a signed order and traceable custody and release evidence when verifying this claim. | unsd-cpc3-2025 |\n| v_reference | weaving_service | Require a unique service reference of 1 kg of accepted output basis, with positive measured Q and all qualifiers. Fail a denominator based on gross roll weight, scheduled or shipped mass, rejected or test material, or a roll counted again after reinspection. | astm-d5430 |\n| v_quality | accepted roll | Verify width, fabric count, areal mass, selvedge/conditioning conventions and actual visual grading against the declared contract. Flag unsupported claims of equivalence or universal acceptance tolerances. | astm-d3775; astm-d3776; astm-d5430 |\n| v_closure | material and electricity | Verify each stock, transfer, waste and loss once; check balance residual and independent submeter-to-supply reconciliation against a justified site uncertainty. Check that internal compressed air does not duplicate supply electricity, and confirm linked product models count upstream yarn burdens once. | jrc-textiles-bref-2023; usdoe-compressed-air |\n| v_limits | dataset | Review incomplete native identities, material unexplained gaps, inadequately supported allocations, unmatched cohorts or untested comparability. A mechanical gate or an observed fabric transfer alone does not validate the site's measured inventory or confer approval. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 296
+              line: 9
+              column: 63
+          text: "# Contract air-jet weaving of greige plain-weave cotton fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28572
+              line: 308
+              column: 1
+            end:
+              offset: 28594
+              line: 308
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 7882
+          line: 74
+          column: 1
+        end:
+          offset: 8260
+          line: 74
+          column: 379
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 8261
+          line: 75
+          column: 1
+        end:
+          offset: 8570
+          line: 75
+          column: 310
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_owner"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 8571
+          line: 76
+          column: 1
+        end:
+          offset: 8998
+          line: 76
+          column: 428
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_other"
+      identity_kind: "explicit"
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 8999
+          line: 77
+          column: 1
+        end:
+          offset: 9377
+          line: 77
+          column: 379
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_18176"
+      source_span:
+        start:
+          offset: 18289
+          line: 271
+          column: 1
+        end:
+          offset: 18631
+          line: 271
+          column: 343
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18176"
+      source_span:
+        start:
+          offset: 18632
+          line: 272
+          column: 1
+        end:
+          offset: 19230
+          line: 272
+          column: 599
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_room"
+      identity_kind: "explicit"
+      unit_id: "normative_18176"
+      source_span:
+        start:
+          offset: 19231
+          line: 273
+          column: 1
+        end:
+          offset: 19549
+          line: 273
+          column: 319
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_residue"
+      identity_kind: "explicit"
+      unit_id: "normative_18176"
+      source_span:
+        start:
+          offset: 19550
+          line: 274
+          column: 1
+        end:
+          offset: 20062
+          line: 274
+          column: 513
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_28572"
+      source_span:
+        start:
+          offset: 28667
+          line: 312
+          column: 1
+        end:
+          offset: 28944
+          line: 312
+          column: 278
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_28572"
+      source_span:
+        start:
+          offset: 28945
+          line: 313
+          column: 1
+        end:
+          offset: 29252
+          line: 313
+          column: 308
+    - pointer: "/validation_rules/2"
+      rule_id: "v_quality"
+      identity_kind: "explicit"
+      unit_id: "normative_28572"
+      source_span:
+        start:
+          offset: 29253
+          line: 314
+          column: 1
+        end:
+          offset: 29527
+          line: 314
+          column: 275
+    - pointer: "/validation_rules/3"
+      rule_id: "v_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_28572"
+      source_span:
+        start:
+          offset: 29528
+          line: 315
+          column: 1
+        end:
+          offset: 29920
+          line: 315
+          column: 393
+    - pointer: "/validation_rules/4"
+      rule_id: "v_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_28572"
+      source_span:
+        start:
+          offset: 29921
+          line: 316
+          column: 1
+        end:
+          offset: 30215
+          line: 316
+          column: 295
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 6435
+          line: 59
+          column: 1
+        end:
+          offset: 6456
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6435"
+      source_span:
+        start:
+          offset: 6484
+          line: 63
+          column: 1
+        end:
+          offset: 7809
+          line: 70
+          column: 263
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18176"
+      source_span:
+        start:
+          offset: 18176
+          line: 267
+          column: 1
+        end:
+          offset: 18216
+          line: 267
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28572"
+      source_span:
+        start:
+          offset: 28572
+          line: 308
+          column: 1
+        end:
+          offset: 28594
+          line: 308
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0bb2abc4fa2ec495dac2757b1ac2d262e4b3f91f7d75fa21cb0fcd583b5054ec"
+  generated_content_sha256: "sha256:5434c1cf89d0fece13e74f6833faec3515b44aa8e19021123a2aea97b23d5962"

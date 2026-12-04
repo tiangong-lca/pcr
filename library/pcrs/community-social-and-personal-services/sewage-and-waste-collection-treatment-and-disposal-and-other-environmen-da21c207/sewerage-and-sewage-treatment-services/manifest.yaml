@@ -1,37 +1,123 @@
 schema_version: 1
-id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.sewerage-and-sewage-treatment-services
+id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.sewerage-and-sewage-treatment-services"
 title:
-  en-US: "Sewerage and sewage treatment services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Municipal sewage treatment by activated sludge"
+  zh-CN: "城镇污水活性污泥处理服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "community-social-and-personal-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "94110"
     title: "Sewerage and sewage treatment services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reference_output_rows:
+      - "treatment_service"
+    support_review:
+      status: "confirmed_volume_support"
+      flow_property_uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+      unit_group_uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+      reference_unit: "m3"
+      evidence_path: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+      evidence_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    service_volume_linkage: "pending_service_flow_readback"
+    resolution_rule: "Confirm the exact treatment service flow and verify that its native quantitative reference links to the confirmed Volume property and m3 unit before binding. Neither sewage nor final effluent represents this service output."
+  unresolved_flow_identities:
+    - row_id: "sewage_inlet"
+      reason: "Confirm the direct-read Tiangong flow identity for municipal sewage at plant inlet, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "screenings"
+      reason: "Confirm the direct-read Tiangong flow identity for screenings from municipal sewage, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "grit"
+      reason: "Confirm the direct-read Tiangong flow identity for grit from municipal sewage, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "ferric_chloride"
+      reason: "Confirm the direct-read Tiangong flow identity for ferric chloride solution, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "air_nitrous_oxide"
+      reason: "Confirm the direct-read Tiangong flow identity for nitrous oxide to air, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "air_methane"
+      reason: "Confirm the direct-read Tiangong flow identity for methane to air, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "sodium_hypochlorite"
+      reason: "Confirm the direct-read Tiangong flow identity for sodium hypochlorite solution, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "treatment_service"
+      reason: "Confirm the direct-read Tiangong flow identity for municipal sewage treatment by activated sludge, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "water_ammonium"
+      reason: "Confirm the direct-read Tiangong flow identity for ammonium to surface water, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "water_nitrate"
+      reason: "Confirm the direct-read Tiangong flow identity for nitrate to surface water, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "water_orthophosphate"
+      reason: "Confirm the direct-read Tiangong flow identity for orthophosphate to surface water, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "polyacrylamide"
+      reason: "Confirm the direct-read Tiangong flow identity for cationic polyacrylamide, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "dewatered_sludge"
+      reason: "Confirm the direct-read Tiangong flow identity for dewatered municipal sewage sludge, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "purchased_electricity"
+      reason: "Confirm the direct-read Tiangong flow identity for grid electricity, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "purchased_water"
+      reason: "Confirm the direct-read Tiangong flow identity for purchased potable water, applicable property and unit, and receiving compartment where relevant."
+    - row_id: "diesel"
+      reason: "Confirm the direct-read Tiangong flow identity for diesel fuel, applicable property and unit, and receiving compartment where relevant."
+    - row_id: diesel_co2_fossil
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_co2_biogenic
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_ch4
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_n2o
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_co
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_no
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_no2
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_so2
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: diesel_pm25
+      reason: Confirm the exact Tiangong flow identity, chemical or particle reporting basis, mass unit and receiving-air compartment for attributable stationary diesel emissions.
+    - row_id: "sodium_bisulfite_solution"
+      reason: "Confirm the direct-read Tiangong product flow for the documented as-supplied sodium bisulfite solution and its mass property and unit."
+    - row_id: "water_nitrite"
+      reason: "Confirm the direct-read Tiangong nitrite ion flow, mass property and unit, and actual receiving-water compartment."
+    - row_id: "water_hypochlorous_acid"
+      reason: "Confirm the direct-read Tiangong hypochlorous acid flow, species-mass basis and actual receiving-water compartment. An aggregate chlorine result is insufficient."
+    - row_id: "water_hypochlorite"
+      reason: "Confirm the direct-read Tiangong hypochlorite ion flow, species-mass basis and actual receiving-water compartment. An aggregate chlorine result is insufficient."
+    - row_id: "water_monochloramine"
+      reason: "Confirm the direct-read Tiangong monochloramine flow, species-mass basis and actual receiving-water compartment. An aggregate chlorine result is insufficient."
+  unresolved_range_evidence:
+    - "Route- and load-matched evidence is needed before specifying transferable operating-intensity or emissions ranges. Collect representative plant-specific records."
+    - "water_nitrite needs representative outfall or bypass concentrations, measured water volumes and evidence of seasonal and event coverage before defining a route-matched quantity range."
+    - "water_hypochlorous_acid, water_hypochlorite and water_monochloramine need representative sample-specific species results at actual releases with matched discharge volumes and documented controls before defining any species range. Aggregate residuals do not resolve these ranges."
+    - "sodium_bisulfite_solution needs documented use of the supplied form, strength, stock-reconciled consumption and completed service volume before defining a route-matched supply range."
+updated_at_utc: "2026-12-04T17:26:31.714Z"

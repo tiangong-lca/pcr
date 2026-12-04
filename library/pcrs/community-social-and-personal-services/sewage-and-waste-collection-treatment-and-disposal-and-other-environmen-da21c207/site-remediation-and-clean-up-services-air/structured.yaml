@@ -1,10 +1,777 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94411"
-  title: "Site remediation and clean-up services, air"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.site-remediation-and-clean-up-services-air"
+  classification_refs: "Narrower than the air site remediation subclass recorded in the manifest (unsd-cpc3-air-site-2025)"
+  covered_products: "Contracted operation and maintenance of existing stationary dry particulate filtration treating contaminated outdoor ambient air at an approved facility-linked or incident-linked site"
+  excluded_products: "Indoor remediation, source and exhaust control, standalone suppression, containment or monitoring, mobile exposure control, construction and standalone waste treatment"
+  representative_product: "Accepted stationary outdoor particulate air remediation service from a measured site operating cohort"
+  production_route: "Authorized handover, metered treatment and matched particulate verification, attributable upkeep and residual custody, signed service acceptance"
+  market_state: "Accepted operation service for the documented reporting cohort"
+functional_unit:
+  what: "Accepted on-site stationary outdoor particulate air remediation service under an approved plan"
+  how_much: "Service for 1 m3 of qualifying ambient air measured at the declared treatment boundary and on one common stated air-volume basis"
+  how_well: "The signed cohort meets the approved plan and contractual criterion for the same target size fraction. Matched inlet and outlet observations demonstrate positive net device-boundary capture after uncertainty and show that credited air passed through the verified treatment path."
+  how_long_or_cycle: "One identified reporting cohort for the same site, installed configuration, criteria and measurement basis, from authorized operation to signed acceptance and known residual status, with linked corrections"
+  reference_flow_link: "accepted_air_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_approval_and_start
+      applies_to: "Site and authorized start"
+      rule: "Start at documented handover of an existing system with an authority-approved plan defining the named contamination boundary, documented facility or incident link, target particulate fraction and legal requirements. Admit already released outdoor ambient air within that scope. Separate operation for other sources, media or regional background from the eligible contract scope."
+      source_ids:
+        - unsd-cpc3-air-site-2025
+        - india-supreme-court-hotspot-order-2020
+        - delhi-economic-survey-environment-2025-26
+    - rule_id: boundary_operation_and_gate
+      applies_to: "O&M and acceptance"
+      rule: "Include inspection, filtration, metering and acceptance testing, attributable idle, startup and failed work, upkeep, consumables, allocated asset use and residual management through approved retained storage or first verified custody. Close the cohort only when the authorized client signs for the applicable conditions and the operator supplies matched treatment and residual records. If the plan requires a site-scale endpoint for acceptance, obtain and meet it separately."
+      source_ids:
+        - unsd-cpc3-air-site-2025
+        - delhi-dpcc-tower-outcomes-2023
+        - iitb-outdoor-air-field-report-2023
+    - rule_id: boundary_air_and_residual_fate
+      applies_to: "Air interface and waste handoff"
+      rule: "Use ambient inlet and outlet measurements as performance evidence. Record attributable incremental fugitive release independently where supported. Keep retained particulate with the corresponding residual or in measured stock. Document carrier, receiver, first custody and actual fate, and link the subsequent treatment burden once. Mark unknown subsequent fate incomplete."
+      source_ids:
+        - delhi-dpcc-tower-outcomes-2023
+        - iitb-outdoor-air-field-report-2023
+boundary_abstraction:
+  declared_starting_condition: "Approved site plan with mapped outdoor contamination, documented facility or incident link and an existing released stationary dry-filtration system"
+  starting_condition_role: "Physical, regulatory and contractual starting state at authorized O&M handover"
+  product_classification_scope: "Contracted treatment of already contaminated outdoor ambient air through signed acceptance of the measured service cohort"
+  recursive_input_rule: "Repeated or corrective passes are internal work. Retain their burdens and count qualifying first-pass through-flow once at a distinct boundary. Do not buy back or credit the same service at another meter or stage. The boundary defines distinct device passages, without claiming identifiable unique air parcels across the surrounding airshed."
+  upstream_dataset_requirement: "Link actual electricity, supplies, attributable transport and allocated asset burdens through matched records. Link documented downstream waste treatment once where covered by the study."
+  disclosure: "Disclose approvals and parties, site and meter perimeter, dates, target and criteria, accepted and rejected coverage, measurement and allocation, custody and fate gaps, and any distinct area-scale finding."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted stationary outdoor particulate air remediation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - "approved plan and authority and applicable legal requirements"
+    - "mapped site and documented facility or incident relationship"
+    - "client and operator roles and service contract"
+    - "installed system and control-volume ID"
+    - "target particle fraction and signed criterion"
+    - "cohort interval IDs and time basis"
+    - "meter boundary and volume conditions including temperature and pressure and wet/dry basis"
+    - "paired recordings and calibration and uncertainty"
+    - "excluded volume or coverage and reasons"
+    - "signed acceptance and residual class and custody or authorized retained stock and recorded fate"
+    - "separate area-scale outcome when required or measured"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_qualified_volume
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Integrate calibrated actual through-treatment air flow over disjoint eligible intervals. Declare meter position, duration, temperature, pressure and wet/dry basis. Match flow and concentration on the same declared air conditions before calculation. Retain raw readings, conversions and uncertainty. Rated flow, run-hours or site geometry alone cannot establish volume."
+  - id: verify_particle_capture
+    applies_to: "Treatment gate"
+    required_property_ref:
+      name: "Mass concentration"
+      uuid: ""
+    required_unit: "mg/m3"
+    rule: "Match target size fraction, inlet and outlet sampling windows, flow and concentration basis for each credited interval or validated measured stratum of equivalent operating conditions. Establish positive net particulate mass difference after uncertainty and meet the plan and contract criterion. Resolve leaks, missing pairs and confounding entrainment before crediting. Keep overlapping size fractions separate."
+  - id: preserve_metered_energy
+    applies_to: "Actual electrical use"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Preserve metered kWh and reconcile parent and subordinate meters. Where the downstream energy basis requires it, use 1 kWh = 3.6 MJ."
+process_map:
+  - id: outdoor_filtration_operation
+    name: "Stationary ambient particulate filtration and O&M"
+    inclusion: "required"
+    inclusion_condition: "Existing system, approved site scope, measured cohort and signed acceptance"
+    role: "Filtration, acceptance measurements, upkeep and residual custody"
+    quantitative_reference: "1 m3 reference flow"
+process_inventory:
+  - id: outdoor_filtration_operation
+    label: "Stationary ambient particulate filtration and O&M"
+    inputs:
+      product:
+        - row_id: filtration_grid_electricity
+          role: "Metered site grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity drawn by treatment, attributable acceptance measurements, standby and maintenance."
+          amount:
+            expression: "Reconcile parent and subordinate meters, support use and bills. Record grid geography, voltage and productive and non-producing intervals allocated to the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - delhi-dpcc-tower-outcomes-2023
+            ranges: []
+        - row_id: filtration_dry_element_in
+          role: "Replacement dry filter element"
+          name: "Dry particulate filter element"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the dry particulate filter element used, separating distinct actual physical specifications."
+          amount:
+            expression: "Reconcile issues, unused returns, installed stock and measured lot-specific dry element mass. For a wear cycle spanning cohorts, use supported stock or service-life records and carry forward the remaining balance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iitb-outdoor-air-field-report-2023
+            ranges: []
+        - row_id: filtration_fan_capital
+          role: "Installed fan use"
+          name: "Stationary filtration fan"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Account for the attributable share of the installed primary air-moving fan. Account separately for distinct asset components where supported."
+          amount:
+            expression: "Record the attributable fractional asset unit from asset ID, usage driver and total usable service life on the same driver. Account for replacements at their actual boundaries. Prevent overlap with a whole-system dataset."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iitb-outdoor-air-field-report-2023
+                - delhi-dpcc-tower-outcomes-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_air_service
+          role: "Accepted air remediation service"
+          name: "Accepted stationary outdoor particulate air remediation service"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "One reference is credited for one measured cubic metre of qualifying treated ambient air under the site plan and acceptance gate."
+          amount:
+            expression: "1 m3"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-air-site-2025
+                - iitb-outdoor-air-field-report-2023
+            ranges: []
+      waste:
+        - row_id: filtration_spent_dry_element
+          role: "Spent dry filter element"
+          name: "Spent dry particulate filter element"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded filters by actual specification, waste class and custody. Keep housed or stored elements in closing stock until dispatched."
+          amount:
+            expression: "Obtain manifested or measured mass minus matched packaging tare. Retain moisture basis and opening/closing stock. Use independent rows for loose residue, each distinct classified waste stream, transport and treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iitb-outdoor-air-field-report-2023
+            ranges: []
+      elementary:
+        - row_id: filtration_fugitive_pm25
+          role: "Incremental fugitive PM2.5 to outdoor air"
+          name: "Particulate matter, PM2.5, to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record incremental PM2.5 released to outdoor air from media handling or another attributable operation where demonstrated and not already recorded in another release."
+          amount:
+            expression: "Record incremental emitted mass with its source, fraction, receiving compartment, period, method and uncertainty. Record ambient signals and pass-through in the treatment QA ledger. Use separate rows for other actual releases and avoid particle-size overlap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iitb-outdoor-air-field-report-2023
+            ranges: []
+allocation_rules:
+  - rule_id: direct_site_attribution
+    applies_to: "Operation burdens"
+    rule: "First subdivide by equipment, meter, work package or custody. Assign attributable off-specification, bypass, idle and correction burdens to the responsible service, including failed attempts of an otherwise delivered cohort. A wholly unaccepted cohort retains a separate burden record and has no normalized output."
+    source_ids:
+      - delhi-dpcc-tower-outcomes-2023
+      - iitb-outdoor-air-field-report-2023
+  - rule_id: allocate_actual_shared_use
+    applies_to: "Shared operation and assets"
+    rule: "Use direct metering or a measured causal physical driver for common burdens, such as documented duty-specific equipment time where loads are comparable. For durable assets divide cohort-attributed operation or wear by the supported total usable service life on the same basis. Record the usage, denominator, source, standby and replacement treatment and uncertainty. Reconcile shares. Flag incomplete coverage when a material share is unresolved."
+    source_ids:
+      - delhi-dpcc-tower-outcomes-2023
+      - iitb-outdoor-air-field-report-2023
+  - rule_id: no_ambient_credit
+    applies_to: "Service, residuals and site outcomes"
+    rule: "Assign burdens to the accepted service. Treated ambient air and spent filters are outside saleable co-product scope. Report captured mass, actual disposal and separate site outcomes in their own records. Assign no credit for repeated or bypassed flow, avoided emissions, substituted air supply or health benefit."
+    source_ids:
+      - unsd-cpc3-air-site-2025
+      - delhi-dpcc-tower-outcomes-2023
+      - iitb-outdoor-air-field-report-2023
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_air_plan_acceptance
+      process_id: "outdoor_filtration_operation"
+      flow_role: "Site eligibility and buyer acceptance"
+      record_type: "Approved plan and signed closeout"
+      raw_fields: "Site ID and map revision; approval and legal provisions; facility or incident evidence; target and criterion; party roles and service order; cohort IDs; sign-off and exceptions"
+      collection_method: "Link dated approval, baseline and site attribution to signed operator and commissioning-party records. Compare achieved results against approval and contract."
+      unit: "document, timestamp"
+      frequency: "At entry, change and close"
+      temporal_coverage: "Approval through closed corrections and acceptance"
+      site_scope: "Named contaminated site, system and parties"
+      aggregation_rule: "Retain one applicable approval version and resolved signed acceptance per cohort. Preserve superseded versions."
+      quality_evidence: "Competent authority record, accountable signatories, mapped boundary and traceable clauses"
+    - protocol_id: cp_air_flow_and_path
+      process_id: "outdoor_filtration_operation"
+      flow_role: "Measured throughput and exclusions"
+      record_type: "Calibrated flow and state records"
+      raw_fields: "Timestamp, duration, inlet and outlet flow, meter ID, physical path, air conditions, bypass, repeat-path evidence, downtime, uncertainty and exclusions"
+      collection_method: "Measure actual flow at the declared device boundary. Reconcile inlet, outlet, off-path and repeat flow across equipment positions. Record gaps without using rated capacity."
+      unit: "m3/h, h, m3 and air conditions"
+      frequency: "Each metered interval and state change"
+      temporal_coverage: "All cohort intervals including rejected and unobserved periods"
+      site_scope: "Declared device boundary and verified flow path"
+      aggregation_rule: "Sum distinct qualified first-pass volumes only. Retain denied volume and evidence coverage."
+      quality_evidence: "Calibrations, synchronized clocks, path and reading reconciliation and coverage check"
+    - protocol_id: cp_air_particle_pairs
+      process_id: "outdoor_filtration_operation"
+      flow_role: "Particle fraction and treatment gate"
+      record_type: "Paired primary observations"
+      raw_fields: "Sample IDs and time windows; configuration; target size fraction; inlet and outlet concentrations and flows; basis, limits, invalidations, uncertainty and signed criterion"
+      collection_method: "Sample at representative inlet and outlet positions with comparable calibrated methods. Extend measured strata only where equivalent conditions and coverage are documented in the approved plan."
+      unit: "mg/m3, m3/h, h"
+      frequency: "Concurrent with credited intervals or validated representative measured strata"
+      temporal_coverage: "Submitted cohort and actual covered operating conditions"
+      site_scope: "Linked inlet and outlet device positions"
+      aggregation_rule: "Evaluate each interval or justified stratum on a common basis. Flag partial coverage and exclude uncertain outcomes."
+      quality_evidence: "Paired original observations, method and calibration, detection and uncertainty treatment, signed criterion"
+    - protocol_id: cp_air_utilities_assets
+      process_id: "outdoor_filtration_operation"
+      flow_role: "Power, parts, assets and transport"
+      record_type: "Meter, invoice and duty records"
+      raw_fields: "Disjoint energy intervals; supply and voltage; parts, issue and return; stocks; asset ID, materials, age, lifetime and duty; attributable trips and basis"
+      collection_method: "Reconcile main and submetered electricity, physical issues and returns, installed and replaced assets and documented trips with shift and work records."
+      unit: "kWh, kg, item, h and actual transport units"
+      frequency: "Each meter interval, issue, trip or work order"
+      temporal_coverage: "Full cohort and relevant asset or consumable lifetime"
+      site_scope: "Named system and defined shared support boundary"
+      aggregation_rule: "Total direct and support burdens, including failed or standby work. Allocate supported common shares."
+      quality_evidence: "Meters, invoices, work, stock and asset registers and allocation evidence"
+    - protocol_id: cp_air_residual_custody
+      process_id: "outdoor_filtration_operation"
+      flow_role: "Loaded media, stocks, custody and actual releases"
+      record_type: "Weighing, stock, manifests and release records"
+      raw_fields: "Element or residual ID and class; gross, tare and moisture; source periods; opening, incoming, outgoing and closing stocks; releases; operator, carrier, receiver and confirmed treatment"
+      collection_method: "Weigh streams by class or verify load weights. Track custody or approved retention and separately document incremental releases and uncertainty. Obtain treatment confirmation or flag pending fate."
+      unit: "kg and custody evidence"
+      frequency: "Each media change, release, stocktake or transfer"
+      temporal_coverage: "Opening stock through closing stock and linked receipt or follow-up"
+      site_scope: "Site custody boundary, first receiver and linked destination"
+      aggregation_rule: "Reconcile distinct masses and custody per stream. Retain unclosed masses and downstream fates."
+      quality_evidence: "Calibrated weights, characterization, dated custody/stock records, treatment receipt and release evidence"
+    - protocol_id: cp_air_site_outcome
+      process_id: "outdoor_filtration_operation"
+      flow_role: "Separate area-scale outcome"
+      record_type: "Authorized site assessment"
+      raw_fields: "Area and period; monitoring positions; baseline or control; confounders, uncertainty and assessment decision"
+      collection_method: "Retain a distinct assessment when measured or required by the approved plan. Record its area-scale endpoint and authority or customer decision independently."
+      unit: "documented concentration or approved endpoint"
+      frequency: "At assessment and decision"
+      temporal_coverage: "Plan assessment window linked to actual cohort"
+      site_scope: "Designated assessment area"
+      aggregation_rule: "Report independently by assessment period without converting findings to device volume, capture or LCIA credit."
+      quality_evidence: "Primary monitoring evidence, interpretation including adverse or inconclusive findings and governing plan"
+  calculation_rules:
+    - id: air_check_net_capture
+      applies_to: "accepted_air_service"
+      rule: "Calculate the time-integrated inlet minus outlet particulate mass from paired target-fraction concentration times corresponding flow using common declared air conditions and consistent mass units. Resolve bypass, leakage, entrainment and uncertainty. Require positive net capture after uncertainty and conformance with the criterion per interval or justified stratum. Keep the device balance as evidence and reconcile retained loading and losses separately."
+      inputs:
+        - cp_air_flow_and_path
+        - cp_air_particle_pairs
+        - cp_air_plan_acceptance
+        - cp_air_residual_custody
+      output: "Device treatment gate and uncertainty by measured interval or justified stratum"
+      source_ids:
+        - iitb-outdoor-air-field-report-2023
+        - unsd-cpc3-air-site-2025
+    - id: air_sum_accepted_volume
+      applies_to: "accepted_air_service"
+      rule: "V = sum of actual through-treatment flow multiplied by duration in distinct verified first-pass intervals meeting the treatment gate and signed service acceptance. Exclude bypass, known internal recirculation and repeated passes. Exclude the affected share where traceable, or the whole interval where it cannot be separated. Retain the exclusions and unknown coverage with reasons."
+      inputs:
+        - cp_air_flow_and_path
+        - cp_air_particle_pairs
+        - cp_air_plan_acceptance
+      output: "V in m3 at declared common air conditions"
+      source_ids:
+        - unsd-cpc3-air-site-2025
+        - iitb-outdoor-air-field-report-2023
+    - id: air_reconcile_media_balance
+      applies_to: "filtration_dry_element_in, filtration_spent_dry_element, filtration_fugitive_pm25"
+      rule: "Reconcile opening stock plus receipts and measured additions against transfers, releases and closing stock. Count installed and stored quantities as distinct portions of closing stock. Preserve comparable moisture and particle class. Separate element substrate, retained loading, loose residues and releases where observed. Link each final disposition once and record balance gaps."
+      inputs:
+        - cp_air_residual_custody
+        - cp_air_utilities_assets
+        - cp_air_particle_pairs
+      output: "Stream-specific inventory, fugitive release and custody ledger"
+      source_ids:
+        - iitb-outdoor-air-field-report-2023
+        - delhi-dpcc-tower-outcomes-2023
+    - id: air_normalize_exchange
+      applies_to: "All inventory rows"
+      rule: "Divide attributable cohort physical exchange totals in the recorded units by V. The result is the exchange quantity per 1 m3 of accepted service. Join the same site, cohort, acceptance and coverage for numerator and denominator and include attributable failed work and shared burdens. Withhold normalized output when V is zero, unknown or unqualified."
+      inputs:
+        - cp_air_plan_acceptance
+        - cp_air_flow_and_path
+        - cp_air_utilities_assets
+        - cp_air_residual_custody
+      output: "Exchange quantity per 1 m3 reference flow"
+      source_ids:
+        - iitb-outdoor-air-field-report-2023
+        - delhi-dpcc-tower-outcomes-2023
+  data_quality_requirements:
+    - id: air_approval_traceability
+      applies_to: "Eligibility and gate"
+      requirement: "Establish facility or incident relationship, legal and site scope and applicable acceptance criteria for the same client and cohort."
+      evidence: "Approved plan and map, contamination attribution, service contract and verifiable signatures"
+    - id: air_time_and_conditions
+      applies_to: "Flow and matched particles"
+      requirement: "Establish calibration, alignment, matched size fraction, common air conditions and uncertainty. Preserve repeat path, bypass, missing and adverse records."
+      evidence: "Synchronized raw flow, paired observations, calibration and exclusions"
+    - id: air_custody_completeness
+      applies_to: "Physical inventory"
+      requirement: "Confirm material electricity, supplies, allocated assets, residual class and custody, stock and the destination evidence. Mark uncovered exchanges and unknown fate."
+      evidence: "Bills, work and asset registers, calibrated weights and carrier, consignee and treatment documentation"
+    - id: air_site_outcome_separation
+      applies_to: "Claims and acceptance"
+      requirement: "Keep area-scale attainment, limitations and adverse findings distinct from device performance. Relate them to acceptance where applicable."
+      evidence: "Site assessment or documented availability and approval and contract"
+validation_rules:
+  - rule_id: validate_air_eligibility
+    applies_to: "Applicability and qualifiers"
+    rule: "Withhold service output when the approved on-site plan, documented facility or incident connection, outdoor ambient path, target fraction or legal and contractual acceptance evidence is missing or unresolved. Confirm that the authorized sign-off covers the same site, system and cohort."
+    source_ids:
+      - unsd-cpc3-air-site-2025
+      - india-supreme-court-hotspot-order-2020
+      - delhi-dpcc-tower-outcomes-2023
+  - rule_id: validate_air_volume_and_performance
+    applies_to: "Cohort and measurement"
+    rule: "Exclude duplicate intervals, known repeat and bypass, unresolved paths or particle classes, nonpositive or uncertain treatments, unsigned or off-specification intervals and missing paired observations from V. Reconcile volume, units and coverage. Withhold output when no qualified V remains or when the cohort gate fails."
+    source_ids:
+      - iitb-outdoor-air-field-report-2023
+      - delhi-dpcc-tower-outcomes-2023
+  - rule_id: validate_air_custody_and_coverage
+    applies_to: "Residuals and inventory"
+    rule: "Require resolved waste class and qualifying custody at approved retention or first verified receipt. Missing class or custody prevents the affected service output. Flag incomplete subsequent fate or uncovered material input and asset shares, disclose unmeasured releases and prevent complete-dataset claims. Verify identity and compatible property for every native exchange."
+    source_ids:
+      - iitb-outdoor-air-field-report-2023
+      - delhi-dpcc-tower-outcomes-2023
+  - rule_id: validate_air_no_benefit_equivalence
+    applies_to: "Claims and reuse"
+    rule: "Do not use ambient AQI, treated volume, modelled radius, runtime, concentration difference alone or purchased capacity as pollutant removal mass, site restoration, avoided emissions or population benefit. Report separate area-scale results including failure or inconclusiveness. An unmet site-scale gate prevents acceptance where the plan requires it."
+    source_ids:
+      - delhi-dpcc-tower-outcomes-2023
+      - iitb-outdoor-air-field-report-2023
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for a qualified site O&M cohort after independent methodology and dataset review"
+  downstream_use: "Service exchange per 1 m3 on the declared air basis for the named site, target fraction and acceptance conditions"
+  allowed_use: "LCA of comparable contracted stationary ambient particulate filtration with explicit comparison of plan, site, acceptance, electricity, assets and waste boundary"
+  excluded_use: "Emission-removal or avoided-burden credits, ambient concentration or exposure modelling, site restoration claims, source-control substitution, indoor remediation or regional performance"
+  required_metadata: "Reference qualifiers, plan and contract evidence, time and path boundaries, metering and paired sampling basis, scope, burdens, allocation and destination links"
+  required_quality_disclosure: "Accepted and excluded coverage, uncertainty, unmeasured work and release, allocation and gaps, custody and fate, separate site outcome and transferability limits"
+  update_trigger: "Changes in site linkage, plan, target, criterion, equipment, meter path or conversion basis, supply and allocation, residual classification or destination, or acceptance and reported site outcomes"
+data_sources:
+  - id: "unsd-cpc3-air-site-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, p. 516](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=516)"
+    used_for: "Scope of approved on-site air remediation and neighboring site remediation services."
+  - id: "india-supreme-court-hotspot-order-2020"
+    type: "official_guidance"
+    reference: "[Supreme Court of India, M.C. Mehta v. Union of India, 13 January 2020 order, p. 4, directions (iv)–(v)](https://api.sci.gov.in/supremecourt/1985/63998/63998_1985_3_1501_19445_Order_13-Jan-2020.pdf#page=4)"
+    used_for: "Official hotspot context and separate site pilot directives."
+  - id: "delhi-economic-survey-environment-2025-26"
+    type: "official_guidance"
+    reference: "[Delhi Planning Department, Economic Survey of Delhi 2025–26, Environmental Concerns, §2.11](https://delhiplanning.delhi.gov.in/sites/default/files/Planning/8_chapter_8_environment_concerns.pdf)"
+    used_for: "Anand Vihar bus-terminal siting and limited demonstrated area-scale effectiveness."
+  - id: "india-moeffcc-outdoor-air-pilots-2024"
+    type: "official_guidance"
+    reference: "[India Ministry of Environment, Forest and Climate Change, Lok Sabha reply Innovative Methods to Control Air Pollution, 29 July 2024, Annex I](https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2038298&lang=2&reg=48)"
+    used_for: "Official pilot route, contracting participants and incurred project expenditure."
+  - id: "delhi-dpcc-tower-outcomes-2023"
+    type: "official_guidance"
+    reference: "[Delhi Pollution Control Committee, report to National Green Tribunal in OA No. 663 of 2023, 8 November 2023, folios 387–391, §§5 and 7](https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20DPCC%20IN%20OA%20NO.663%20of%202023%20In%20re%20News%20item%20published%20in%20Indian%20Express%20dated%2007.10.2023%20titled%20GRAP%20Stage%201%20kicks%20in%20as%20air%20quality%20dips%20to%20poor%2C%20condition%20likely%20....pdf)"
+    used_for: "Actual Connaught Place O&M and power expenditures, operating agency and inadequate or ineffective improvement in outdoor ambient air."
+  - id: "iitb-outdoor-air-field-report-2023"
+    type: "literature"
+    reference: "[IIT Bombay, final outdoor air cleaning field report for Connaught Place, 5 October 2023, GNCTD submission in OA No. 663 of 2023, preamble and §§4.1–4.2, report pp. 72–87](https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20GNCTD%20IN%20OA%20NO.663%20of%202023%20In%20re%20%20News%20item%20published%20in%20Indian%20Express%20dated%2007.10.2023%20titled%20GRAP%20Stage%201%20kicks%20in%20as%20air%20quality%20dips%20to%20poor%2C%20condition%20likely%20....pdf)"
+    used_for: "Actual agreement, air-flow and paired particulate observations and media loading as foreground evidence fields."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:db3338092d550a94d6530de669214ef2161317b1a4d93c2ebe646a2673dd17bf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7216"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7216
+          line: 57
+          column: 1
+        end:
+          offset: 10322
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Approved site plan with mapped outdoor contamination, documented facility or incident link and an existing released stationary dry-filtration system |\n| starting_condition_role | Physical, regulatory and contractual starting state at authorized O&M handover |\n| product_classification_scope | Contracted treatment of already contaminated outdoor ambient air through signed acceptance of the measured service cohort |\n| recursive_input_rule | Repeated or corrective passes are internal work. Retain their burdens and count qualifying first-pass through-flow once at a distinct boundary. Do not buy back or credit the same service at another meter or stage. The boundary defines distinct device passages, without claiming identifiable unique air parcels across the surrounding airshed. |\n| upstream_dataset_requirement | Link actual electricity, supplies, attributable transport and allocated asset burdens through matched records. Link documented downstream waste treatment once where covered by the study. |\n| disclosure | Disclose approvals and parties, site and meter perimeter, dates, target and criteria, accepted and rejected coverage, measurement and allocation, custody and fate gaps, and any distinct area-scale finding. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_approval_and_start | Site and authorized start | Start at documented handover of an existing system with an authority-approved plan defining the named contamination boundary, documented facility or incident link, target particulate fraction and legal requirements. Admit already released outdoor ambient air within that scope. Separate operation for other sources, media or regional background from the eligible contract scope. | unsd-cpc3-air-site-2025, india-supreme-court-hotspot-order-2020, delhi-economic-survey-environment-2025-26 |\n| boundary_operation_and_gate | O&M and acceptance | Include inspection, filtration, metering and acceptance testing, attributable idle, startup and failed work, upkeep, consumables, allocated asset use and residual management through approved retained storage or first verified custody. Close the cohort only when the authorized client signs for the applicable conditions and the operator supplies matched treatment and residual records. If the plan requires a site-scale endpoint for acceptance, obtain and meet it separately. | unsd-cpc3-air-site-2025, delhi-dpcc-tower-outcomes-2023, iitb-outdoor-air-field-report-2023 |\n| boundary_air_and_residual_fate | Air interface and waste handoff | Use ambient inlet and outlet measurements as performance evidence. Record attributable incremental fugitive release independently where supported. Keep retained particulate with the corresponding residual or in measured stock. Document carrier, receiver, first custody and actual fate, and link the subsequent treatment burden once. Mark unknown subsequent fate incomplete. | delhi-dpcc-tower-outcomes-2023, iitb-outdoor-air-field-report-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 334
+              line: 8
+              column: 93
+          text: "# On-site outdoor particulate air remediation by operation of a stationary filtration system"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7216
+              line: 57
+              column: 1
+            end:
+              offset: 7237
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16261"
+      family: "allocation"
+      span:
+        start:
+          offset: 16261
+          line: 184
+          column: 1
+        end:
+          offset: 17858
+          line: 192
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_site_attribution | Operation burdens | First subdivide by equipment, meter, work package or custody. Assign attributable off-specification, bypass, idle and correction burdens to the responsible service, including failed attempts of an otherwise delivered cohort. A wholly unaccepted cohort retains a separate burden record and has no normalized output. | delhi-dpcc-tower-outcomes-2023, iitb-outdoor-air-field-report-2023 |\n| allocate_actual_shared_use | Shared operation and assets | Use direct metering or a measured causal physical driver for common burdens, such as documented duty-specific equipment time where loads are comparable. For durable assets divide cohort-attributed operation or wear by the supported total usable service life on the same basis. Record the usage, denominator, source, standby and replacement treatment and uncertainty. Reconcile shares. Flag incomplete coverage when a material share is unresolved. | delhi-dpcc-tower-outcomes-2023, iitb-outdoor-air-field-report-2023 |\n| no_ambient_credit | Service, residuals and site outcomes | Assign burdens to the accepted service. Treated ambient air and spent filters are outside saleable co-product scope. Report captured mass, actual disposal and separate site outcomes in their own records. Assign no credit for repeated or bypassed flow, avoided emissions, substituted air supply or health benefit. | unsd-cpc3-air-site-2025, delhi-dpcc-tower-outcomes-2023, iitb-outdoor-air-field-report-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 334
+              line: 8
+              column: 93
+          text: "# On-site outdoor particulate air remediation by operation of a stationary filtration system"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16261
+              line: 184
+              column: 1
+            end:
+              offset: 16301
+              line: 184
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27814"
+      family: "validation"
+      span:
+        start:
+          offset: 27814
+          line: 225
+          column: 1
+        end:
+          offset: 29807
+          line: 234
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_air_eligibility | Applicability and qualifiers | Withhold service output when the approved on-site plan, documented facility or incident connection, outdoor ambient path, target fraction or legal and contractual acceptance evidence is missing or unresolved. Confirm that the authorized sign-off covers the same site, system and cohort. | unsd-cpc3-air-site-2025, india-supreme-court-hotspot-order-2020, delhi-dpcc-tower-outcomes-2023 |\n| validate_air_volume_and_performance | Cohort and measurement | Exclude duplicate intervals, known repeat and bypass, unresolved paths or particle classes, nonpositive or uncertain treatments, unsigned or off-specification intervals and missing paired observations from V. Reconcile volume, units and coverage. Withhold output when no qualified V remains or when the cohort gate fails. | iitb-outdoor-air-field-report-2023, delhi-dpcc-tower-outcomes-2023 |\n| validate_air_custody_and_coverage | Residuals and inventory | Require resolved waste class and qualifying custody at approved retention or first verified receipt. Missing class or custody prevents the affected service output. Flag incomplete subsequent fate or uncovered material input and asset shares, disclose unmeasured releases and prevent complete-dataset claims. Verify identity and compatible property for every native exchange. | iitb-outdoor-air-field-report-2023, delhi-dpcc-tower-outcomes-2023 |\n| validate_air_no_benefit_equivalence | Claims and reuse | Do not use ambient AQI, treated volume, modelled radius, runtime, concentration difference alone or purchased capacity as pollutant removal mass, site restoration, avoided emissions or population benefit. Report separate area-scale results including failure or inconclusiveness. An unmet site-scale gate prevents acceptance where the plan requires it. | delhi-dpcc-tower-outcomes-2023, iitb-outdoor-air-field-report-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 242
+              line: 8
+              column: 1
+            end:
+              offset: 334
+              line: 8
+              column: 93
+          text: "# On-site outdoor particulate air remediation by operation of a stationary filtration system"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27814
+              line: 225
+              column: 1
+            end:
+              offset: 27836
+              line: 225
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_approval_and_start"
+      identity_kind: "explicit"
+      unit_id: "normative_7216"
+      source_span:
+        start:
+          offset: 8632
+          line: 72
+          column: 1
+        end:
+          offset: 9181
+          line: 72
+          column: 550
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_operation_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7216"
+      source_span:
+        start:
+          offset: 9182
+          line: 73
+          column: 1
+        end:
+          offset: 9806
+          line: 73
+          column: 625
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_air_and_residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7216"
+      source_span:
+        start:
+          offset: 9807
+          line: 74
+          column: 1
+        end:
+          offset: 10320
+          line: 74
+          column: 514
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_site_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_16261"
+      source_span:
+        start:
+          offset: 16374
+          line: 188
+          column: 1
+        end:
+          offset: 16807
+          line: 188
+          column: 434
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_actual_shared_use"
+      identity_kind: "explicit"
+      unit_id: "normative_16261"
+      source_span:
+        start:
+          offset: 16808
+          line: 189
+          column: 1
+        end:
+          offset: 17386
+          line: 189
+          column: 579
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_ambient_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_16261"
+      source_span:
+        start:
+          offset: 17387
+          line: 190
+          column: 1
+        end:
+          offset: 17856
+          line: 190
+          column: 470
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_air_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_27814"
+      source_span:
+        start:
+          offset: 27909
+          line: 229
+          column: 1
+        end:
+          offset: 28355
+          line: 229
+          column: 447
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_air_volume_and_performance"
+      identity_kind: "explicit"
+      unit_id: "normative_27814"
+      source_span:
+        start:
+          offset: 28356
+          line: 230
+          column: 1
+        end:
+          offset: 28813
+          line: 230
+          column: 458
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_air_custody_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_27814"
+      source_span:
+        start:
+          offset: 28814
+          line: 231
+          column: 1
+        end:
+          offset: 29323
+          line: 231
+          column: 510
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_air_no_benefit_equivalence"
+      identity_kind: "explicit"
+      unit_id: "normative_27814"
+      source_span:
+        start:
+          offset: 29324
+          line: 232
+          column: 1
+        end:
+          offset: 29805
+          line: 232
+          column: 482
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7216"
+      source_span:
+        start:
+          offset: 7216
+          line: 57
+          column: 1
+        end:
+          offset: 7237
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7216"
+      source_span:
+        start:
+          offset: 7265
+          line: 61
+          column: 1
+        end:
+          offset: 8559
+          line: 68
+          column: 223
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16261"
+      source_span:
+        start:
+          offset: 16261
+          line: 184
+          column: 1
+        end:
+          offset: 16301
+          line: 184
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27814"
+      source_span:
+        start:
+          offset: 27814
+          line: 225
+          column: 1
+        end:
+          offset: 27836
+          line: 225
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:db3338092d550a94d6530de669214ef2161317b1a4d93c2ebe646a2673dd17bf"
+  generated_content_sha256: "sha256:42d7f349a4ba7781b24e6db99b65f0ff2b8703be3062ed92eec9e63c8bdf0c34"

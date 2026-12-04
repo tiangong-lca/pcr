@@ -1,10 +1,1041 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88746"
-  title: "Watch and clock manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.watch-and-clock-manufacturing-services"
+  classification_refs: "CPC 3.0 88746 (narrower)"
+  covered_products: "Paid workshop first assembly of one conventional mechanical wristwatch from the owner's compatible new movement, case and principal complementary parts"
+  excluded_products: "Own-account goods manufacture and sales, stand-alone parts and fitting work, prior-watch modification and repair, clocks, electronic and quartz watches, standalone certification"
+  representative_product: "One first-assembly service accepted on release of a complete working mechanical wristwatch to its owner"
+  production_route: "Verified parts and title at intake → fitting and casing → documented release checks → accepted handback to the owner and tracked residuals"
+  market_state: "Separately chargeable first assembly completed and accepted, with the client's finished property handed back"
+functional_unit:
+  what: "First workshop assembly of a customer-owned conventional mechanical wristwatch from new compatible principal parts"
+  how_much: "One qualifying completed paid assembly service for one newly assembled watch"
+  how_well: "Verify part and configuration match, case closure, clear hand travel, winding and setting, and secure fitting of the specified strap or bracelet, and sustained running or measured rate under the applicable documented manufacturer procedure or pre-agreed technically justified release criteria. Record instrument or comparison reference, winding state, observation duration and applicable positions, results, release decision and accepted handback."
+  how_long_or_cycle: "One build from verified workshop intake through first documented accepted release, with attributable residuals tracked through first recorded transfer or evidenced closing holding"
+  reference_flow_link: "accepted_first_assembly"
+system_boundary:
+  rules:
+    - rule_id: first_build_gate
+      applies_to: "watch_first_assembly"
+      rule: "Begin at documented parts intake. Include inspection, verified fit and alignment, dial and hand fitting, seating and casing, crown and closure, wrist attachment, authorized finishing and functional checks, in-scope retries before release, and accepted handback. Evidence must tie the separate assembly payment, title and first finished working release to the same build."
+      source_ids:
+        - unsd-cpc3-88746
+        - unsd-cpc3-division88
+        - lucius-watch-assembly
+        - weezmods-full-assembly
+        - horologic-new-watch-build
+    - rule_id: release_scope
+      applies_to: "watch_first_assembly"
+      rule: "Record the applicable model or approved release procedure before checks. Include an incidental dry seal check only when required by the agreed scope, compatible, documented and measured. Record equipment, parameters, outcome and power and distinguish those builds from the timekeeping-only stratum. Exclude separate testing and certification. Record any other selected authorized functional check against the same build and procedure."
+      source_ids:
+        - lucius-watch-assembly
+        - tmi-nh3-guide
+        - witschi-dry-seal-test
+    - rule_id: customer_custody_boundary
+      applies_to: "watch_first_assembly"
+      rule: "Keep customer component transfers and finished-watch custody distinct from the service output. The workshop service profile covers gate-to-gate execution plus disclosed linked workshop inputs and residual processes. Retain owner part consumption data for the buyer's model, which links component production once. Exclude customer travel, owner parts and watch freight before intake and after handback, use, future repair and end-of-life. Disclose capital treatment and whether any separate shop packaging and inbound supply transport are covered."
+      source_ids:
+        - unsd-cpc3-division88
+        - unsd-cpc3-watch-goods
+        - ghg-product-standard
+    - rule_id: residual_custody_boundary
+      applies_to: "watch_first_assembly"
+      rule: "Record unused reusable returns, other non-waste reject returns, documented actual waste transfers, and evidenced controlled closing holdings as distinct custody outcomes. Count an irreversibly unusable part as a permanent loss even when returned to the owner. A returned part with unresolved condition remains a coverage gap until its status is established. Include on-site segregation to first transfer or closing holding. Verify material and owner authorization for disposal. First receipt establishes transfer only. A treatment claim requires verified treatment evidence."
+      source_ids:
+        - unsd-cpc3-division88
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "One new, purpose-matched set of never-used customer-owned parts is identified at the workshop intake, including the mechanical movement, case and principal complements. Ownership, condition, the absence of a prior assembled watch and the separately paid work scope are evidenced before work."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "First workshop assembly of a new conventional mechanical wristwatch on customer-owned principal parts through documented first working release to that customer"
+  recursive_input_rule: "Owner parts are custody and consumption records. Record installed parts and incremental failed-part consumption. In the workshop service profile the customer-side assembly model links those owner-part production burdens once using the reconciled amounts. Link actual shop consumables, packing and power when in scope. Require documented execution and checks at the selected workshop."
+  upstream_dataset_requirement: "Match linked providers to site electricity, attributable shop consumables and packaging and any included supply or residue routes. For a combined watch model, use compatible part providers and account for each retained part and permanently consumed eligible replacement or trial part once, at documented condition and scope."
+  disclosure: "Declare facility and dates, product configuration and eligible ownership evidence, documented check and acceptance scope, electricity and measured coverage, cohort disposition, care of owner parts and residual custody, linked background boundaries and any separate capital treatment."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted first assembly service for a mechanical wristwatch"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Workshop and observation dates"
+    - "unique build key and protected owner linkage"
+    - "model or caliber and configuration"
+    - "principal part identifiers and unused condition"
+    - "title before processing and through release"
+    - "separate assembly charge and payment evidence"
+    - "check method and conditions"
+    - "results and acceptance"
+    - "same-owner release record"
+    - "cohort outcomes"
+    - "incremental consumables"
+    - "electricity coverage and residual fate"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_build
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one service per unique eligible build with documented passed checks, separately paid assembly and acceptance on release to the same owner or the owner's authorized recipient. Count it once across linked tickets and repetitions."
+  - id: measure_parts_and_residuals
+    applies_to: "customer-owned parts, bench consumables and waste"
+    required_property_ref:
+      name: "Number of items for parts, mass for consumables and residuals"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Reconcile discrete counts by identified part and lot. Measure consumables and residuals using tared net mass, converting g to kg by dividing by 1,000. Derive mass from item count only using measured net mass per unit matched to part, lot and material. Keep item and material-mass balances distinct for cut pieces."
+  - id: measure_bench_power
+    applies_to: "bench_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Read attributable kWh directly or divide measured average active power in W multiplied by elapsed operating minutes by 60,000 for each device and mode. Use kWh × 3.6 for a compatible provider requiring MJ. Keep interval and meter evidence and account for overlapping loads once."
+  - id: record_release_checks
+    applies_to: "accepted_first_assembly"
+    required_property_ref:
+      name: "Elapsed time and recorded check result"
+      uuid: ""
+    required_unit: "s"
+    rule: "Retain actual duration in seconds or reconstruct it from start and end. Record the method, applicable rate or running criterion and its original result unit, relevant winding state and positions, instrument or comparison reference and technician decision. No category-wide numerical release threshold is assigned."
+process_map:
+  - id: watch_first_assembly
+    name: "First bench assembly, functional checks and accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Single-workshop cohort matched to authorized orders, unused customer-owned parts, check records and terminal build outcomes"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: watch_first_assembly
+    label: "First bench assembly, functional checks and accepted handback"
+    inputs:
+      product:
+        - row_id: customer_movement
+          role: "New customer-owned mechanical wristwatch movement"
+          name: "New customer-owned mechanical wristwatch movement"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Identify the manufacturer and caliber, winding type and part or lot identifier. Record compatibility and unused condition at intake and track any replacement under the same build key."
+          amount:
+            expression: "Count net movement units installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lucius-watch-assembly
+                - tmi-nh3-guide
+            ranges: []
+        - row_id: customer_case
+          role: "New customer-owned wristwatch case subassembly"
+          name: "New customer-owned wristwatch case subassembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Identify the case and note which components, such as the crystal or bezel, arrived already installed. Model each separately issued part distinctly and avoid overlapping the case supplier boundary."
+          amount:
+            expression: "Count net case subassemblies installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lucius-watch-assembly
+                - weezmods-full-assembly
+            ranges: []
+        - row_id: customer_dial
+          role: "New customer-owned wristwatch dial"
+          name: "New customer-owned wristwatch dial"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Verify fit of the dial to the actual movement and case. Track the original dial and replacements by part or lot."
+          amount:
+            expression: "Count net dials installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - weezmods-full-assembly
+                - tmi-nh3-guide
+            ranges: []
+        - row_id: customer_hour_hand
+          role: "New customer-owned mechanical watch hour hand"
+          name: "New customer-owned mechanical watch hour hand"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Distinguish the hour hand from the minute hand and any other display hand in the fitting and fate ledger."
+          amount:
+            expression: "Count net hour hands installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - weezmods-full-assembly
+                - tmi-nh3-guide
+            ranges: []
+        - row_id: customer_minute_hand
+          role: "New customer-owned mechanical watch minute hand"
+          name: "New customer-owned mechanical watch minute hand"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Distinguish the minute hand from other hands and reconcile any hand damaged during installation."
+          amount:
+            expression: "Count net minute hands installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - weezmods-full-assembly
+                - tmi-nh3-guide
+            ranges: []
+        - row_id: customer_seconds_hand
+          role: "New customer-owned mechanical watch seconds hand"
+          name: "New customer-owned mechanical watch seconds hand"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use where required by the accepted configuration. Verify whether the seconds hand was issued independently or already included in a linked supplier set."
+          amount:
+            expression: "Count net seconds hands installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - weezmods-full-assembly
+                - tmi-nh3-guide
+            ranges: []
+        - row_id: customer_winding_stem
+          role: "New customer-owned winding stem"
+          name: "New customer-owned winding stem"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for a separately issued new stem. If trimming is required by the documented build, keep the installed stem count and record the removed mass separately without issuing another stem."
+          amount:
+            expression: "Count net winding stems installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lucius-watch-assembly
+                - tmi-nh3-guide
+                - handson-stem-fitting
+            ranges: []
+        - row_id: customer_crown
+          role: "New customer-owned winding crown"
+          name: "New customer-owned winding crown"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for a separately issued crown. Identify the actual part and its compatibility with the case and stem."
+          amount:
+            expression: "Count net winding crowns installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lucius-watch-assembly
+                - weezmods-full-assembly
+            ranges: []
+        - row_id: customer_strap
+          role: "New customer-owned wristwatch strap"
+          name: "New customer-owned wristwatch strap"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for the specified strap when supplied for the accepted build. Record actual material and part identity, and count separately issued spring bars or fastening pieces independently."
+          amount:
+            expression: "Count net units installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - weezmods-full-assembly
+                - horologic-new-watch-build
+            ranges: []
+        - row_id: customer_bracelet
+          role: "New customer-owned wristwatch bracelet"
+          name: "New customer-owned wristwatch bracelet"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for the specified bracelet when supplied for the accepted build. Record actual material. Track usable extra links in custody and record any material discarded during fitting."
+          amount:
+            expression: "Count net units installed or irreversibly consumed by eligible terminal jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - weezmods-full-assembly
+                - horologic-new-watch-build
+            ranges: []
+        - row_id: bench_seal_grease
+          role: "Silicone-based wristwatch case gasket grease"
+          name: "Silicone-based wristwatch case gasket grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card when the authorized first-assembly bench actually applies a verified silicone-based grease to the wristwatch case gasket specified for the job. Verify the product grade, batch, silicone base and whole formulation from actual supplier or lot records and match it to the closure specification. Record the grease as supplied. Integral gasket material and movement lubricant remain distinct. Keep grease already present on a supplied gasket or closure subassembly within that supplier boundary. Use a separate formulation identity for any differently formulated grease actually applied."
+          amount:
+            expression: "Divide the measured fresh net silicone-based case gasket grease in kg attributed to the closed cohort by its positive count of first accepted assemblies."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_seal_grease
+              source_ids:
+                - lucius-case-seal-material
+                - moebius-silicone-grease-8513
+            ranges: []
+        - row_id: bench_electricity
+          role: "Attributable workshop grid electricity"
+          name: "Attributable workshop grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include observed powered building, bench lighting and authorized check loads and repeats within the site boundary. Separate directly measured load from any then-remaining shared meter load."
+          amount:
+            expression: "Sum measured or measured-power-derived direct kWh and supported shared kWh once for the closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_first_assembly
+          role: "Accepted first assembly service for a mechanical wristwatch"
+          name: "Accepted first assembly service for a mechanical wristwatch"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The output is a chargeable completed service for one accepted build. Record transfer of the finished customer property in the custody ledger under the same build key."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-88746
+                - lucius-watch-assembly
+                - weezmods-full-assembly
+            ranges: []
+      waste:
+        - row_id: waste_steel_stem_offcut
+          role: "Waste steel winding-stem offcut"
+          name: "Waste steel winding-stem offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for a documented steel stem offcut discarded to an observed waste route. Retain owner authorization and identify the actual receiver or controlled closing holding. Model other materials and dispositions separately. Record other irreversibly discarded parts, consumables, packaging and machining remnants in material- and route-specific exchanges when observed. Returns of usable material and customer property stay in the custody ledger. Measure and record residue kept at the gate without asserting onward treatment."
+          amount:
+            expression: "Use tared net mass of attributable steel stem offcuts transferred or held in closing waste stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - handson-stem-fitting
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_closed_cohort
+    applies_to: "watch_first_assembly"
+    rule: "Apply these rules to the same site and agreed check stratum for every numerator and denominator. Follow all eligible attempts to terminal disposition and carry all open work in progress with its burden into the next matched cohort."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: assign_direct_assembly
+    applies_to: "watch_first_assembly"
+    rule: "Assign directly measured parts use, materials, electricity and waste to their build including repeats and terminal eligible failures. Separate declined, unauthorized or out-of-route work and its burdens. A failed or non-accepted project yields zero accepted units. Close failures in the eligible stratum with their attributable burdens retained in the numerator."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: allocate_measured_shared_power
+    applies_to: "bench_electricity"
+    rule: "Subdivide first. For any nonnegative shared residual, use logged energized minutes from all served jobs and modes only when measured loads establish comparable intensity. Otherwise submeter or use measured mode-specific power and time as a physical driver. Retain the direct subtotal, shared denominator, excluded loads and reconciliation against the meter. Where coverage or causal allocation fails, record a gap and withhold representative reuse."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: avoid_watch_cooutput_credit
+    applies_to: "watch_first_assembly"
+    rule: "Supply one service reference. Deliver the assembled owner property and returned parts under custody records. Assign actual scrap burdens under the documented receiving route and keep any verified material recovery modelling explicit. This profile grants zero substitution or revenue credit for scrap and zero scrap or owner-property contribution to the reference count. Segregate a separately marketed output outside this workshop profile."
+    source_ids:
+      - unsd-cpc3-division88
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_build_gate
+      process_id: "watch_first_assembly"
+      flow_role: "eligibility and service output"
+      record_type: "authorized work order, title and release ledger"
+      raw_fields: "Build key, protected owner key, order and charge, receipt or settled invoice, part identity and condition, intake time, terminal outcome, first release time and acceptance"
+      collection_method: "Join signed intake and ownership evidence with build, checks and separately settled assembly payment. Verify recipient authorization and closure of each eligible job."
+      unit: "item"
+      frequency: "Each order at intake and disposition"
+      temporal_coverage: "Full history of each terminal eligible build in the cohort, with open balances carried"
+      site_scope: "Selected workshop and documented check stratum"
+      aggregation_rule: "Count unique passed and accepted paid first builds only. Track terminal failures and carry open work separately."
+      quality_evidence: "Signed intake, title record, technician release, accepted receipt and payment match"
+    - protocol_id: cp_parts_custody
+      process_id: "watch_first_assembly"
+      flow_role: "component custody and net consumption"
+      record_type: "component bill, part issue and fate ledger"
+      raw_fields: "Build key, part and lot, owner, unused condition, opening holding, receipts, issues, installed parts, retry removals, usable returns, non-waste reject transfers, permanent losses, closing holding"
+      collection_method: "Log each custody and installation change. Reconcile physical count at closure by unique part or lot. Record any linked provider boundary for supplied subassemblies or sets."
+      unit: "item"
+      frequency: "Every intake, issue, retry, transfer and stock close"
+      temporal_coverage: "Same eligible build history and reconciled closing interval"
+      site_scope: "Identified workshop receiving, bench and stores"
+      aggregation_rule: "Compute installed plus permanently consumed parts by identity. Separately disclose non-waste reject returns and any unverified fate."
+      quality_evidence: "Intake and inventory match, fitted configuration evidence, stock count, returns and transfer receipts"
+    - protocol_id: cp_check_record
+      process_id: "watch_first_assembly"
+      flow_role: "authorized checks and repeats"
+      record_type: "bench inspection and instrument log"
+      raw_fields: "Build key, configuration and caliber, procedure and release criterion, winding state, position and duration, equipment or comparison reference, reading and unit, pass or fail, date and sign-off, linked prior attempts"
+      collection_method: "Log fit, secure attachment and operation and assess running or measured rate under the approved procedure. Use verified instrument performance or a traceable comparison reference. Log each authorized incidental dry seal check independently."
+      unit: "s, original reading unit"
+      frequency: "Every check and repeat"
+      temporal_coverage: "From intake through terminal disposition in the eligible cohort"
+      site_scope: "Selected workshop and approved equipment"
+      aggregation_rule: "Link all attempts to a single build and preserve failed results before final decision."
+      quality_evidence: "Procedure version and approval, instrument verification, raw observations and technician sign-off"
+    - protocol_id: cp_bench_power
+      process_id: "watch_first_assembly"
+      flow_role: "attributable electricity"
+      record_type: "device meter, shared meter and activity log"
+      raw_fields: "Build or served cohort, device and mode, meter interval, direct kWh or measured W and minutes, shared total, unrelated loads, operating driver"
+      collection_method: "Read attributable meters or record measured active power and actual runtime by mode. Reconcile non-overlapping direct and shared scopes before allocation."
+      unit: "kWh, W, min"
+      frequency: "Every powered operation or matching meter interval"
+      temporal_coverage: "Full measured exposure for closed eligible histories including repeats"
+      site_scope: "Bench and separately defined shared workshop circuit"
+      aggregation_rule: "Sum direct plus reconciled assigned shared energy once. Retain the site residual and other jobs' shares."
+      quality_evidence: "Meter identifiers and calibration or verification, clock synchronization and meter closure"
+    - protocol_id: cp_seal_grease
+      process_id: "watch_first_assembly"
+      flow_role: "Fresh silicone-based case gasket grease"
+      record_type: "Actual supplier grade, bench issue/return and tare ledger"
+      raw_fields: "product, silicone base and formulation, batch, supplier and owner, build and gasket site, closure specification, application and repeat event, issue and unused return weights or tared container readings, retained stock and identifiable residue"
+      collection_method: "Match the grade and batch to the actual eligible gasket application. Reconcile fresh issues and unused return or container balances by build or recorded group. Record pre-greased subassemblies as received without a fresh site issue."
+      unit: "kg as supplied"
+      frequency: "Each issue, repeat application, stock close and supported measurement interval"
+      temporal_coverage: "Full work history of the same closed eligible cohort over its bench issue windows"
+      site_scope: "Selected bench and its identified grease issue and return points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier specification or safety data sheet, tare and scale record, approved closure specification and job or batch crosswalk"
+    - protocol_id: cp_material_fate
+      process_id: "watch_first_assembly"
+      flow_role: "consumables, packaging and residual mass"
+      record_type: "issue record, weighing sheet and custody or waste receipt"
+      raw_fields: "Build or assigned batch, product or material grade, lot, issued and returned quantity, scale tare, measured net mass, residue condition, owner authorization, recipient, transfer and closing balance"
+      collection_method: "Weigh tared quantities or use a documented same-material lot net mass. Join residue identity and receipt or evidenced closing stock. Track actual site packaging scope and each material separately."
+      unit: "kg"
+      frequency: "Every material issue, attributable loss and transfer or stock close"
+      temporal_coverage: "Cohort work stages and associated first disposition or evidenced holding"
+      site_scope: "Selected bench, stores and segregation handoff point"
+      aggregation_rule: "Sum actual fresh use and observed waste by material and recipient. Keep custody transfers and verified treatment distinct."
+      quality_evidence: "Traceable purchase and issue, scale check, material identification, owner authorization and waste or custody evidence"
+  calculation_rules:
+    - id: calc_first_assembly_count
+      applies_to: "accepted_first_assembly"
+      rule: "Determine N by counting unique eligible builds with passed applicable checks, separately settled assembly payment and documented first accepted handback. Count repeats and failures as zero additional services. A zero denominator prevents normalization."
+      inputs:
+        - cp_build_gate
+        - cp_check_record
+      output: "N, accepted assembly services"
+      source_ids:
+        - unsd-cpc3-division88
+        - lucius-watch-assembly
+    - id: calc_part_closure
+      applies_to: "watch_first_assembly"
+      rule: "By part and lot, opening holding plus receipts equals final installations plus usable returns plus separately recorded reusable non-waste reject transfers plus irreversibly lost units plus closing holding. Record a returned irreversibly unusable part within loss once and record owner receipt separately as its custody destination. Reissue within a build is an internal movement. Preserve counts of parts trimmed and measure offcuts separately."
+      inputs:
+        - cp_parts_custody
+        - cp_material_fate
+      output: "Reconciled counts and separately weighed material losses"
+      source_ids:
+        - lucius-watch-assembly
+        - weezmods-full-assembly
+        - ghg-product-standard
+    - id: calc_bench_energy
+      applies_to: "bench_electricity"
+      rule: "Sum measured direct kWh and the eligible share of verified shared kWh after deducting separately metered and excluded load within the same parent meter interval. Derive direct W-minute observations using section 4. Reconcile the full meter interval before division by N."
+      inputs:
+        - cp_bench_power
+        - cp_build_gate
+      output: "Attributable kWh per accepted assembly"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_seal_grease
+      applies_to: "bench_seal_grease"
+      rule: "Reconcile fresh tared issues less unused returns and any retained usable quantity. Use traceable container stock change over the same builds if direct issue mass cannot be resolved. Include measured fresh grease consumed during attributable repeats and terminal eligible failures. Carry open-build quantities with those builds and record evidenced discarded residue separately from the net input without adding its mass twice. Divide the attributable cohort mass by the same positive count of first accepted assemblies once."
+      inputs:
+        - cp_seal_grease
+        - cp_build_gate
+        - cp_material_fate
+      output: "Mass of silicone-based gasket grease per accepted assembly"
+      source_ids:
+        - lucius-case-seal-material
+        - moebius-silicone-grease-8513
+    - id: calc_closed_cohort
+      applies_to: "watch_first_assembly"
+      rule: "Divide each included exchange total for the same closed cohort by N. Include resources and irreversible losses from eligible terminal failures and repeats. Carry open builds with all burdens. Keep retained and irrevocably lost owner components visible separately for the combined watch model."
+      inputs:
+        - cp_build_gate
+        - cp_parts_custody
+        - cp_material_fate
+        - cp_seal_grease
+        - cp_bench_power
+      output: "Measured inventory per accepted assembly and separate owner-part reconciliation"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_route_identity
+      applies_to: "cp_build_gate"
+      requirement: "Owner title and unused component condition precede work. The accepted watch and claim of separately paid first assembly must match the same authorized order and protected build key."
+      evidence: "Intake, title and fee evidence, component list, check and handback records"
+    - id: dq_measured_acceptance
+      applies_to: "cp_check_record"
+      requirement: "Use the recorded calibrated, verified or traceable comparison procedure applicable to the configuration. Preserve unsuccessful results and all repeated attempts. Distinguish measured running or rate and ancillary checks from a certification claim."
+      evidence: "Raw check data, approved procedures, verification status and decision record"
+    - id: dq_physical_closure
+      applies_to: "cp_parts_custody, cp_material_fate"
+      requirement: "Close count per part and mass per material without duplicating internal receipts or offcuts. Mark applicable missing data, evidenced zero, unused returns, closed reusable rejections, permanent losses and pending fate separately."
+      evidence: "Reconciled balances, scale records, closing stock and receiver evidence"
+    - id: dq_power_and_cohort
+      applies_to: "cp_bench_power, cp_build_gate"
+      requirement: "Check dates, site and build scope for all activity data before normalization. Apply measured overlap control and preserve other jobs' meter shares. Do not replace missing observations with zero or published turnaround."
+      evidence: "Parent and child meter coverage, verified time basis and closed cohort audit"
+validation_rules:
+  - rule_id: validate_applicable_evidence
+    applies_to: "watch_first_assembly"
+    rule: "Apply these gates to the selected study cohort. Each non-applicable conditional check needs a recorded reason. Missing evidence for an applicable required check leaves its result inconclusive and blocks representative reuse."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_first_build_scope
+    applies_to: "watch_first_assembly"
+    rule: "Reject a cohort presented as in scope when it contains work on a previously assembled watch, an inseparable goods sale, incomplete parts-only work or an ownership mismatch. Require evidence of unused owner-owned principal parts before assembly and separate payment for the completed service."
+    source_ids:
+      - unsd-cpc3-88746
+      - unsd-cpc3-division88
+      - unsd-cpc3-87220
+      - lucius-watch-assembly
+  - rule_id: validate_release_link
+    applies_to: "accepted_first_assembly"
+    rule: "Require one unique reference item per eligible accepted output, matched to passed documented functional checks and authorized handback to the same owner. Reject duplicate outputs and undocumented implied passes. Where dry seal testing is included verify the authorized stratum and evidence."
+    source_ids:
+      - lucius-watch-assembly
+      - tmi-nh3-guide
+      - witschi-dry-seal-test
+  - rule_id: validate_closed_inventory
+    applies_to: "watch_first_assembly"
+    rule: "Require a positive count, matched closed numerators and denominator, reconciled part counts and masses, finite nonnegative inventory and traceable electricity. Fail duplicated meter loads, lost retries, mismatched observation intervals and unbalanced custody. Preserve measured zero separately from missing records or unknown downstream treatment."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_profile_claims
+    applies_to: "watch_first_assembly"
+    rule: "Check flow and provider identity and unit compatibility before any native dataset export. Require known owner-component linkage and a declared background boundary before combined watch modelling. Reject generalizations to a whole-watch footprint, waterproof rating, accuracy certification, warranty, operating life or all 88746 services based only on this service dataset."
+    source_ids:
+      - unsd-cpc3-88746
+      - unsd-cpc3-watch-goods
+      - tmi-nh3-guide
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset for comparable first mechanical wristwatch assembly where this workshop profile is demonstrably applicable"
+  downstream_use: "Link the assembly service and actual owner component production separately in a documented combined model when scopes match. Preserve the matched site and check stratum."
+  allowed_use: "One original paid assembly of a conventional mechanical wristwatch with valid title, documented functional release and accepted same-owner handback. Report whether checks include any authorized incidental dry seal test."
+  excluded_use: "Whole-watch footprint by itself, repair and alteration, clock assembly, parts sales, certification, warranties, useful life and unsupported geographic or technology transfers"
+  required_metadata: "Site, observation coverage, configuration and movement type, paid first-build scope, reference unit, included linked inputs and residual processes, checks, acceptance, cohort denominator, and companion part custody and fate record"
+  required_quality_disclosure: "Meter and parts ledger coverage, owner-input linkage, allocation method, failures and carryover, actual residual destinations, uncertain fates and missing native identities. No published route-specific representative ranges for energy, consumables, failure or scrap are assigned here."
+  update_trigger: "Change in configuration family, part ownership or sale structure, bench technology or site, release criteria, allocation or meter basis, residual route or representative foreground evidence"
+data_sources:
+  - id: "unsd-cpc3-88746"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, p. 481](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=481)"
+    used_for: "Subclass label and cross-reference to Division 88"
+  - id: "unsd-cpc3-division88"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, p. 473](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473)"
+    used_for: "Ownership of physical inputs and outputs, outsourced manufacturing and service fee"
+  - id: "unsd-cpc3-watch-goods"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, p. 270](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=270)"
+    used_for: "Goods subclasses for finished watches, movements and other parts"
+  - id: "unsd-cpc3-87220"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, p. 470](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=470)"
+    used_for: "Separate repair and alteration subclass"
+  - id: "lucius-watch-assembly"
+    type: "literature"
+    reference: "[Lucius Atelier, Assemble Watch Case](https://luciusatelier.com/products/assemble-watch-case)"
+    used_for: "Separately offered labour on owner parts, documented advertised fitting and check scope"
+  - id: "lucius-assembly-faq"
+    type: "literature"
+    reference: "[Lucius Atelier, Installation and Assembly FAQ](https://luciusatelier.com/pages/faq)"
+    used_for: "Separate assembly pricing and the concurrent retail and assembly option"
+  - id: "weezmods-full-assembly"
+    type: "literature"
+    reference: "[WEEZMODS, Full Assembly Service](https://weezmods.com/en-gb/products/full-assembly-service)"
+    used_for: "Independent paid assembly offer and separate component purchases, with configurational fit"
+  - id: "tmi-nh3-guide"
+    type: "handbook"
+    reference: "[Time Module, NH3 Series Technical Guide and Parts Catalogue, technical guide sections 8–9](https://www.timemodule.com/uploads/attachments/download/Technical%20Guide/NH34_TG.pdf)"
+    used_for: "Example of caliber-specific hand fitting and measurement conditions, without general numerical limits"
+  - id: "horologic-new-watch-build"
+    type: "handbook"
+    reference: "<https://horologic.shop/pages/build-guide>"
+    used_for: "First assembly from compatible unfitted components through wrist attachment and final functional checks"
+  - id: "handson-stem-fitting"
+    type: "handbook"
+    reference: "<https://www.handson.watch/guides/nh35-casing>"
+    used_for: "Example of fitting a separately supplied stem to the selected movement and case, including optional trimming"
+  - id: "moebius-silicone-grease-8513"
+    type: "handbook"
+    reference: "Moebius, Silicone Grease 8513, Description and Application; <https://www.moebius-lubricants.ch/sites/default/files/security_sheet/tinf_8513_en.pdf>"
+    used_for: "Manufacturer technical data identify a silicone-based seal grease and example applications. The example grade supplies no usage amount or compatibility claim for the studied watch."
+  - id: "lucius-case-seal-material"
+    type: "handbook"
+    reference: "Lucius Atelier, How to Lubricate Watch Gaskets; <https://luciusatelier.com/blogs/news/how-to-waterproof-seiko-mod>"
+    used_for: "Example of silicone grease applied to a case gasket. Actual grade, closure compatibility and use must come from the eligible first-assembly job."
+  - id: "witschi-dry-seal-test"
+    type: "handbook"
+    reference: "[Witschi, ProofMaster CP](https://www.witschi.com/en/products/proofmaster-cp/)"
+    used_for: "Equipment example for a dry case seal check using case deformation under pressure or vacuum"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable system boundary, primary records, subdivision and physical allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:cdf779f2555dab4d4a29981a0559306329f5a9c52713d4edb799555b1e62e275"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7956"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7956
+          line: 66
+          column: 1
+        end:
+          offset: 12174
+          line: 86
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One new, purpose-matched set of never-used customer-owned parts is identified at the workshop intake, including the mechanical movement, case and principal complements. Ownership, condition, the absence of a prior assembled watch and the separately paid work scope are evidenced before work. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | First workshop assembly of a new conventional mechanical wristwatch on customer-owned principal parts through documented first working release to that customer |\n| recursive_input_rule | Owner parts are custody and consumption records. Record installed parts and incremental failed-part consumption. In the workshop service profile the customer-side assembly model links those owner-part production burdens once using the reconciled amounts. Link actual shop consumables, packing and power when in scope. Require documented execution and checks at the selected workshop. |\n| upstream_dataset_requirement | Match linked providers to site electricity, attributable shop consumables and packaging and any included supply or residue routes. For a combined watch model, use compatible part providers and account for each retained part and permanently consumed eligible replacement or trial part once, at documented condition and scope. |\n| disclosure | Declare facility and dates, product configuration and eligible ownership evidence, documented check and acceptance scope, electricity and measured coverage, cohort disposition, care of owner parts and residual custody, linked background boundaries and any separate capital treatment. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `first_build_gate` | watch_first_assembly | Begin at documented parts intake. Include inspection, verified fit and alignment, dial and hand fitting, seating and casing, crown and closure, wrist attachment, authorized finishing and functional checks, in-scope retries before release, and accepted handback. Evidence must tie the separate assembly payment, title and first finished working release to the same build. | unsd-cpc3-88746, unsd-cpc3-division88, lucius-watch-assembly, weezmods-full-assembly, horologic-new-watch-build |\n| `release_scope` | watch_first_assembly | Record the applicable model or approved release procedure before checks. Include an incidental dry seal check only when required by the agreed scope, compatible, documented and measured. Record equipment, parameters, outcome and power and distinguish those builds from the timekeeping-only stratum. Exclude separate testing and certification. Record any other selected authorized functional check against the same build and procedure. | lucius-watch-assembly, tmi-nh3-guide, witschi-dry-seal-test |\n| `customer_custody_boundary` | watch_first_assembly | Keep customer component transfers and finished-watch custody distinct from the service output. The workshop service profile covers gate-to-gate execution plus disclosed linked workshop inputs and residual processes. Retain owner part consumption data for the buyer's model, which links component production once. Exclude customer travel, owner parts and watch freight before intake and after handback, use, future repair and end-of-life. Disclose capital treatment and whether any separate shop packaging and inbound supply transport are covered. | unsd-cpc3-division88, unsd-cpc3-watch-goods, ghg-product-standard |\n| `residual_custody_boundary` | watch_first_assembly | Record unused reusable returns, other non-waste reject returns, documented actual waste transfers, and evidenced controlled closing holdings as distinct custody outcomes. Count an irreversibly unusable part as a permanent loss even when returned to the owner. A returned part with unresolved condition remains a coverage gap until its status is established. Include on-site segregation to first transfer or closing holding. Verify material and owner authorization for disposal. First receipt establishes transfer only. A treatment claim requires verified treatment evidence. | unsd-cpc3-division88, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 59
+          text: "# First assembly of a customer-owned mechanical wristwatch"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7956
+              line: 66
+              column: 1
+            end:
+              offset: 7977
+              line: 66
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24608"
+      family: "allocation"
+      span:
+        start:
+          offset: 24608
+          line: 307
+          column: 1
+        end:
+          offset: 26546
+          line: 316
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_closed_cohort` | watch_first_assembly | Apply these rules to the same site and agreed check stratum for every numerator and denominator. Follow all eligible attempts to terminal disposition and carry all open work in progress with its burden into the next matched cohort. | ghg-product-standard |\n| `assign_direct_assembly` | watch_first_assembly | Assign directly measured parts use, materials, electricity and waste to their build including repeats and terminal eligible failures. Separate declined, unauthorized or out-of-route work and its burdens. A failed or non-accepted project yields zero accepted units. Close failures in the eligible stratum with their attributable burdens retained in the numerator. | ghg-product-standard |\n| `allocate_measured_shared_power` | bench_electricity | Subdivide first. For any nonnegative shared residual, use logged energized minutes from all served jobs and modes only when measured loads establish comparable intensity. Otherwise submeter or use measured mode-specific power and time as a physical driver. Retain the direct subtotal, shared denominator, excluded loads and reconciliation against the meter. Where coverage or causal allocation fails, record a gap and withhold representative reuse. | ghg-product-standard |\n| `avoid_watch_cooutput_credit` | watch_first_assembly | Supply one service reference. Deliver the assembled owner property and returned parts under custody records. Assign actual scrap burdens under the documented receiving route and keep any verified material recovery modelling explicit. This profile grants zero substitution or revenue credit for scrap and zero scrap or owner-property contribution to the reference count. Segregate a separately marketed output outside this workshop profile. | unsd-cpc3-division88, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 59
+          text: "# First assembly of a customer-owned mechanical wristwatch"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24608
+              line: 307
+              column: 1
+            end:
+              offset: 24648
+              line: 307
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36835"
+      family: "validation"
+      span:
+        start:
+          offset: 36835
+          line: 348
+          column: 1
+        end:
+          offset: 39012
+          line: 358
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_applicable_evidence` | watch_first_assembly | Apply these gates to the selected study cohort. Each non-applicable conditional check needs a recorded reason. Missing evidence for an applicable required check leaves its result inconclusive and blocks representative reuse. | ghg-product-standard |\n| `validate_first_build_scope` | watch_first_assembly | Reject a cohort presented as in scope when it contains work on a previously assembled watch, an inseparable goods sale, incomplete parts-only work or an ownership mismatch. Require evidence of unused owner-owned principal parts before assembly and separate payment for the completed service. | unsd-cpc3-88746, unsd-cpc3-division88, unsd-cpc3-87220, lucius-watch-assembly |\n| `validate_release_link` | accepted_first_assembly | Require one unique reference item per eligible accepted output, matched to passed documented functional checks and authorized handback to the same owner. Reject duplicate outputs and undocumented implied passes. Where dry seal testing is included verify the authorized stratum and evidence. | lucius-watch-assembly, tmi-nh3-guide, witschi-dry-seal-test |\n| `validate_closed_inventory` | watch_first_assembly | Require a positive count, matched closed numerators and denominator, reconciled part counts and masses, finite nonnegative inventory and traceable electricity. Fail duplicated meter loads, lost retries, mismatched observation intervals and unbalanced custody. Preserve measured zero separately from missing records or unknown downstream treatment. | ghg-product-standard |\n| `validate_profile_claims` | watch_first_assembly | Check flow and provider identity and unit compatibility before any native dataset export. Require known owner-component linkage and a declared background boundary before combined watch modelling. Reject generalizations to a whole-watch footprint, waterproof rating, accuracy certification, warranty, operating life or all 88746 services based only on this service dataset. | unsd-cpc3-88746, unsd-cpc3-watch-goods, tmi-nh3-guide, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 209
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 59
+          text: "# First assembly of a customer-owned mechanical wristwatch"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36835
+              line: 348
+              column: 1
+            end:
+              offset: 36857
+              line: 348
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "first_build_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7956"
+      source_span:
+        start:
+          offset: 9749
+          line: 81
+          column: 1
+        end:
+          offset: 10281
+          line: 81
+          column: 533
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "release_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7956"
+      source_span:
+        start:
+          offset: 10282
+          line: 82
+          column: 1
+        end:
+          offset: 10823
+          line: 82
+          column: 542
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "customer_custody_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7956"
+      source_span:
+        start:
+          offset: 10824
+          line: 83
+          column: 1
+        end:
+          offset: 11495
+          line: 83
+          column: 672
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_custody_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7956"
+      source_span:
+        start:
+          offset: 11496
+          line: 84
+          column: 1
+        end:
+          offset: 12172
+          line: 84
+          column: 677
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_closed_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_24608"
+      source_span:
+        start:
+          offset: 24721
+          line: 311
+          column: 1
+        end:
+          offset: 25029
+          line: 311
+          column: 309
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_direct_assembly"
+      identity_kind: "explicit"
+      unit_id: "normative_24608"
+      source_span:
+        start:
+          offset: 25030
+          line: 312
+          column: 1
+        end:
+          offset: 25469
+          line: 312
+          column: 440
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_measured_shared_power"
+      identity_kind: "explicit"
+      unit_id: "normative_24608"
+      source_span:
+        start:
+          offset: 25470
+          line: 313
+          column: 1
+        end:
+          offset: 26000
+          line: 313
+          column: 531
+    - pointer: "/allocation_rules/3"
+      rule_id: "avoid_watch_cooutput_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_24608"
+      source_span:
+        start:
+          offset: 26001
+          line: 314
+          column: 1
+        end:
+          offset: 26544
+          line: 314
+          column: 544
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicable_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_36835"
+      source_span:
+        start:
+          offset: 36930
+          line: 352
+          column: 1
+        end:
+          offset: 37237
+          line: 352
+          column: 308
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_first_build_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_36835"
+      source_span:
+        start:
+          offset: 37238
+          line: 353
+          column: 1
+        end:
+          offset: 37667
+          line: 353
+          column: 430
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_release_link"
+      identity_kind: "explicit"
+      unit_id: "normative_36835"
+      source_span:
+        start:
+          offset: 37668
+          line: 354
+          column: 1
+        end:
+          offset: 38076
+          line: 354
+          column: 409
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_closed_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_36835"
+      source_span:
+        start:
+          offset: 38077
+          line: 355
+          column: 1
+        end:
+          offset: 38504
+          line: 355
+          column: 428
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_profile_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_36835"
+      source_span:
+        start:
+          offset: 38505
+          line: 356
+          column: 1
+        end:
+          offset: 39010
+          line: 356
+          column: 506
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7956"
+      source_span:
+        start:
+          offset: 7956
+          line: 66
+          column: 1
+        end:
+          offset: 7977
+          line: 66
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7956"
+      source_span:
+        start:
+          offset: 8005
+          line: 70
+          column: 1
+        end:
+          offset: 9676
+          line: 77
+          column: 301
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24608"
+      source_span:
+        start:
+          offset: 24608
+          line: 307
+          column: 1
+        end:
+          offset: 24648
+          line: 307
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36835"
+      source_span:
+        start:
+          offset: 36835
+          line: 348
+          column: 1
+        end:
+          offset: 36857
+          line: 348
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:cdf779f2555dab4d4a29981a0559306329f5a9c52713d4edb799555b1e62e275"
+  generated_content_sha256: "sha256:c984432aabc806ee03dca83abac8b249a55c1b9555ebaaf729ef194a74f26127"

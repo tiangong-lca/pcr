@@ -1,0 +1,75 @@
+{
+  "code": "88184",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/soft-drink-manufacturing-services",
+  "authorCommit": "ab8f40078d55c0db473c4b0f9a08daf0b8dfdd19",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "b30b9e72280a3ed091db95fcac9c6078b170ff2c1ae7417b354a1e6259e30ee4",
+    "pcr.en-US.md": "76871e1c63c341e27fa201048dea005aff9d8fdaeae0162ead3ae4a1a0ada4cd",
+    "pcr.zh-CN.md": "12361d54956c01def4bae2d01644067adb771d85f560e52b67a9e54f52a20666",
+    "structured.yaml": "d7f3b96b10fd9a2b0f2dc067c2ddc700a61d2e0af35e2ab39765dd16a3d60da6"
+  },
+  "sources": [
+    {
+      "id": "lebal-beverage-opp-labeling",
+      "url": "https://lebal.com.tw/en/products/roll-fed-800r-round-bottle-labeler/",
+      "locator": "Selection requirements and specifications, carbonated beverages, PET and OPP/BOPP film",
+      "judgment": "The manufacturer identifies one physically applicable PET beverage labeling and roll-change route. It does not establish grade, fitted label, adhesives, separately generated waste or actual receiving fate for the service lot."
+    },
+    {
+      "id": "ec-jrc-fdm-bref-2019",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf#page=603",
+      "locator": "§§2.1.3.1–2, 2.2.3 and §§13.2–13.4",
+      "judgment": "Supports distinct cleaning and shared utilities and soft-drink bottling. Does not identify a site fuel or provide amounts for this toll conversion."
+    },
+    {
+      "id": "epa-ap42-natural-gas-combustion",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "AP-42 §1.4.3, §1.4.5 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Identifies natural gas CH4, N2O, NOx, CO and CO2, and shows distinct equipment, load and control categories as well as standard volume factor units. Boiler/furnace factors need source matching and are not assigned by default to a foundry burner."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "label_waste_fate",
+      "cip_gas_supply_balance",
+      "cip_combustion_load"
+    ],
+    "collectionProtocols": [
+      "label_discard_records",
+      "cip_actual_gas_firing"
+    ],
+    "inventoryRows": [
+      "discarded_pp_labels",
+      "cip_pipeline_natural_gas",
+      "cip_gas_fossil_co2",
+      "cip_gas_methane",
+      "cip_gas_nitrous_oxide"
+    ]
+  },
+  "evidenceGaps": [
+    "No qualifying site-specific label issue, separable waste quantity or receiver, verified CIP equipment, gas composition and firing basis, measured emissions, or ranges. Exact five flow searches returned SUPABASE_OAUTH_LOGIN_REQUIRED. The PP supply article does not identify a distinct liner or refrigerant release."
+  ],
+  "reviewNotes": [
+    "Verified loose PP labels only. Preserve measured whole-reject treatment once, no separate subtraction for an attached label. Verify lot, actual physical transfer and mass without unverified core/liner inference.",
+    "Actual CIP-attributable onsite gas supply and burner releases require confirmed firing, separated nonburn fates, fuel/carrier proof and measured or matched factors. Internal steam cancels on consolidation, purchased steam separate, and carbonation vent CO2 maintains its own origin ledger. Existing accepted net liquid beverage m³ remains denominator."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "88184-author-check.json",
+    "checkReceiptSha256": "b0182801d7536ff3e2daa23983857253b680b3b62c45038d5432b5ead55afc68",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 60,
+      "performed": 105,
+      "skipped": 0
+    },
+    "warnings": 30,
+    "amountRangeWarnings": 30
+  }
+}

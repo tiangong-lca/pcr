@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-general-purpose-machinery-manufacturing-services
 title:
-  en-US: "Other general-purpose machinery manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Contract manufacture of copper-tube aluminium-fin coils for industrial air conditioning
+  zh-CN: 工业空调铜管铝翅片盘管来料制造服务
+version: "0.1.0"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,86 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88769"
-    title: "Other general-purpose machinery manufacturing services"
-    mapping_type: exact
+    title: Other general-purpose machinery manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  scope_note: >-
+    Fee-paid factory conversion of customer-owned copper tube and aluminium fin
+    stock into an accepted new complete coil dedicated to industrial air-conditioning
+    machinery, with customer title continuing through first accepted factory handback.
+    The canonical classification relation and decision are governed by
+    classifications/mappings/cpc-3.0-to-pcr.yaml.
+  evidence_limits: >-
+    Issuer and reporting accountant disclosures support the actual customer-material
+    conversion route, the physical exchanger family and the contrasting provider-stock
+    sale. The filings do not expose the complete signed order, coil-level dedication
+    and title chain, first accepted handback, or measured environmental quantities
+    needed for an actual cohort. No environmental range or standard mass is adopted.
+  unresolved_quantity_evidence:
+    - Verify actual order and coil role, forming/cleaning/joining sequence and consumables, energy source/device and receive or release records, compatible species and field quantity ranges. Issuer equipment descriptions establish no installed machine, utility split, emission or site quantity for the selected coil.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  native_identity_limits: >-
+    Direct public native dataset reads verified tap water and the specified
+    copper and aluminium waste exchanges when site evidence matches the supply,
+    material state and documented recovery destination. Their mass properties
+    carry no PCR treatment or density defaults. The count unit group and property
+    do not identify a compatible service product flow.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: No directly verified dedicated service flow with the compatible item basis was identified.
+  unresolved_flow_uuids:
+    - row_id: copper_tube_in
+      flow_name: Customer-owned new copper tube
+      reason: Verify the lot-specific product with consistent native copper tube metadata and the actual material grade and state.
+    - row_id: aluminium_fin_stock_in
+      flow_name: Customer-owned aluminium fin foil
+      reason: Verify the actual aluminium fin foil grade, coating and state against a compatible native foil product.
+    - row_id: grid_electricity
+      flow_name: Grid electricity supplied to the conversion factory
+      reason: Verify the actual regional grid, voltage and supply boundary before binding.
+    - row_id: coil_conversion_service
+      flow_name: Contract conversion service for an accepted industrial air-conditioning heat-exchange coil
+      reason: No compatible native fee-paid coil conversion service with an item basis was identified. Broad goods flows are insufficient.
+    - row_id: coil_custody_out
+      flow_name: Customer-owned finished industrial air-conditioning heat-exchange coil
+      reason: No exact native goods flow for a dedicated copper-tube aluminium-fin coil in the accepted custody state was verified.
+    - row_id: copper_tube_return
+      flow_name: Unused customer-owned copper tube
+      reason: Verify that the material remains usable new stock and confirm an applicable native copper tube identity.
+    - row_id: aluminium_foil_return
+      flow_name: Unused customer-owned aluminium fin foil
+      reason: Verify the actual foil grade, coating, reusable returned state and matching native foil product.
+    - row_id: coil_forming_lubricant
+      reason: undefined
+    - row_id: coil_cleaning_agent
+      reason: undefined
+    - row_id: coil_joining_filler
+      reason: undefined
+    - row_id: coil_joining_flux
+      reason: undefined
+    - row_id: coil_spent_forming_oil
+      reason: undefined
+    - row_id: coil_washwater_to_treatment
+      reason: undefined
+    - row_id: coil_captured_stage_residue
+      reason: undefined
+    - row_id: rejected_coil
+      flow_name: Rejected copper-tube aluminium-fin coil waste
+      reason: Verify the native waste identity for an intact rejected composite coil and its actual route.

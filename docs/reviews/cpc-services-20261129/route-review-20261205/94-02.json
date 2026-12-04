@@ -1,0 +1,330 @@
+[
+  {
+    "code": "94239",
+    "route": "Scheduled paid pickup of one mixed nonhazardous retail/office residual stream by diesel compaction vehicle through first authorized weighed acceptance; 1 net eligible accepted kg. Route-caused returns and failed attempts counted; receiving operations after custody excluded.",
+    "keyInputs": "`collected_customer_waste` is matched custody mass, with waste generation excluded; `road_diesel` reconciles route duty, tank records and gate cohort.",
+    "auxiliaries": "`polyethylene_sacks` only for operator-supplied reconciled use. `cp_vehicle` separates embedded PTO/lift/compactor duty from transport estimates.",
+    "wastes": "`accepted_customer_waste`, `nonaccepted_customer_waste`, `discarded_sacks`; `cp_exceptions` separates refused, rerouted, retained and spilled material by fate. Downstream sorting and disposal outside boundary.",
+    "directEmissions": "Four combustion GHG cards (`fossil_carbon_dioxide`, `biogenic_carbon_dioxide`, `combustion_methane`, `nitrous_oxide`). No cards for documented applicable CO, NOx or particulate exhaust. A handled spill/wash transfer is a technosphere path; an actual ambient spill requires identified substances/compartments, not the gross refuse mass. No landfill treatment emissions here.",
+    "collectionCalculation": "`cp_vehicle`, `cp_emissions`, `direct_exhaust`, `material_reconciliation` and `route_normalization` provide route-share, failed-leg, PTO, acceptance and measurement/factor match. EN/ZH and projection represent all 11 IDs. Exhaust and fuel supply currently both use 'consumed' fuel without separate documented loss quantity.",
+    "sources": [
+      {
+        "id": "ea-waste-intake-2023",
+        "url": "https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/3-waste-pre-acceptance-acceptance-and-tracking",
+        "locator": "§3, pre-acceptance, acceptance and tracking",
+        "judgment": "Supports weighed gate evidence and rejection boundaries; doesn't support inclusion of post-acceptance facility operations."
+      },
+      {
+        "id": "ipcc-mobile-combustion-2006",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "locator": "§§3.2.1.1–3.2.1.3, Eqs. 3.2.1–3.2.5",
+        "judgment": "Canonical cited www PDF failed via web; official EFDB copy confirmed road-vehicle GHG fuel/distance bases and controls."
+      },
+      {
+        "id": "epa-moves6-overview-2026",
+        "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf",
+        "locator": "Onroad emission rates, source bins, running and idle modes",
+        "judgment": "Potential supporting source for refuse-truck applicability and actual regime; no direct inference from US defaults into UK service."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "An otherwise operational GHG-only exhaust inventory leaves the applicable local-pollutant exchanges and supply-versus-burn boundary implicit.",
+    "proposedChanges": [
+      "Add conditional `direct_exhaust` cards for CO, method-defined NOx without overlapping species, and applicable exhaust PM fractions, tied to actual vehicle class/year/controls and residential-style stop/start only where duty matches the modeled commercial route. Distinguish non-exhaust PM when supported.",
+      "Count documented attributable unburned fuel loss once in `road_diesel` supply with actual fate; use physically burned fuel, run-, idle- and accessory-duty factors once on exhaust. Keep same eligible accepted mass and contractor exclusivity."
+    ],
+    "evidenceGaps": [
+      "Local duty and factor transferability, true fleet/blend, quantified exhaust pollutant coverage, spill fate and site-specific quantities remain study evidence."
+    ]
+  },
+  {
+    "code": "94311",
+    "route": "Paid first-gate-to-first-outbound custody and consolidation of already closed, intact hazardous vehicle lead-acid batteries, no transformation, 1 verified net outbound qualifying kg. No after-dispatch haul or recycling, battery opening, charging or broken-at-intake cohort.",
+    "keyInputs": "`received_vehicle_battery_waste` traces stock across cutoffs without duplicate receipt; `facility_grid_electricity` subdivided or attributed physically.",
+    "auxiliaries": "`wooden_pallet_input` actual issue/reuse. No candidate for documented containment or response media when damage occurs; no default fuel in intact electric handling route.",
+    "wastes": "`dispatched_vehicle_battery_waste` is matched handoff; `damaged_vehicle_battery_waste` captures whole units damaged in custody, but collected leaking electrolyte and separately shipped contaminated materials can leave distinct fates.",
+    "directEmissions": "No routine process emission for intact uncharged batteries. An incident escape may yield actual named substance, e.g. lab-supported lead or acidic electrolyte constituents to soil or water, only with evidence of transfer beyond containment. Retained leak and captured solids are waste or inventory stock. No inferred releases from overall battery mass or sitewide ambient records.",
+    "collectionCalculation": "`cp_exception_evidence` already records lot, actual recipient/compartment, measured/calculated species and uncertainty. The same physical material cannot remain in full outgoing damaged-unit weight and recovered/residual weights; reconcile only measured net splits and use matching outbound denominator. Six EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "ea-grange-mill-ar8-2026",
+        "url": "https://assets.publishing.service.gov.uk/media/6a86d5fab0504df9f2c89859/Permit_Review_-_Variation_Notice_-_14082026.pdf",
+        "locator": "AR8 printed pp. 19–20 and Table S2.6 printed pp. 31–32",
+        "judgment": "Receipt/storage/off-site transfer, explicit compatible impervious storage and treatment/repackaging excluded; lead batteries included. Multiactivity permit data cannot establish AR8 emissions or price."
+      },
+      {
+        "id": "oregon-deq-waste-batteries",
+        "url": "https://www.oregon.gov/deq/FilterDocs/UWBatteryManagement.pdf",
+        "locator": "pp. 1–2, exclusions, containment and release provisions",
+        "judgment": "Supports physically separate leaked component and damaged battery management; lead-acid reclamation and household exceptions make regulatory classification site-specific."
+      },
+      {
+        "id": "columbia-battery-program-2026",
+        "url": "https://www.columbiacountyor.gov/news/post/22695/",
+        "locator": "May 15, 2026 notice, final program and vehicle-battery paragraphs",
+        "judgment": "Interim household program and paid vehicle acceptance are distinguished. No proof for exact completed vehicle lot, stage price or releases."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Conditional in-custody leakage is credible and the actual exception process is authorized by the PCR. Existing damaged unit card and generic ledger do not express separately retained electrolyte and contaminated media.",
+    "proposedChanges": [
+      "Add conditional separate measured recovered leaked electrolyte and spent acid-compatible spill medium waste cards when separately transferred, with input for the actually used medium. Restore source/stock splits if packed together with damaged unit; prohibit duplicate gross weights.",
+      "Only when incident evidence confirms release beyond containment, add named applicable metal/acidic species by observed receiving compartment from actual measurement or justified substantiated mass balance. No default ambient flow, battery breakage activity or treatment burdens."
+    ],
+    "evidenceGaps": [
+      "Actual containment, exception records, receiver mass/speciation, custody and fee allocation evidence are unresolved per study. No expected leak rate or species range."
+    ]
+  },
+  {
+    "code": "94312",
+    "route": "Paid authorized land-site dismantling of surrendered recreational GFRP vessels through signed closeout and first receiver per separated stream; 1 completed item. Separately contracted staging, collection and downstream processing excluded.",
+    "keyInputs": "`surrendered_vessel` net weighed with retained components only; `grid_electricity`, `equipment_diesel` and conditional `purchased_outbound_haul` use the order or reconciled pool. Carrier fuel belongs to transport factor only once.",
+    "auxiliaries": "`cp_job_activity` can record media actually used; hydrocarbon spill recovery absorbents and cutting dust collection media not operationally identified. Screen only observed conditions, no generic formulation.",
+    "wastes": "`gfrp_hull_waste`, `carbon_steel_scrap`, `aluminum_scrap`, `spent_engine_oil`, `lead_acid_battery`. Missing separate drained residual fuel and oily bilge where present and separately managed; preacceptance removals excluded, and combined pump-out stays one measured receiver stream.",
+    "directEmissions": "`fossil_carbon_dioxide` only. Onsite diesel requires conditional actual biogenic CO2, CH4, N2O, CO, method-defined NOx and particle basis; offroad factor by equipment and regime. Cutting or breaking can create dust, but indoor exposure alone or separated product mass supports no direct ambient quantity. Document measured ambient escaped size fraction only; captured dust remains waste.",
+    "collectionCalculation": "`cp_job_activity`, `cp_first_transfer`, `material_reconciliation`, `verify_mass_and_matching`, `cp_provider_handoff` support order/cohort assignments and closure. Add pump-out, containment response and source-specific fuel/exhaust evidence. 11 EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "scdes-vtip-outcomes",
+        "url": "https://des.sc.gov/sites/des/files/Documents/BCM/CS/BCM_Section_309_for_2026-2030_FINAL.pdf#page=5",
+        "locator": "p. 5, Marine Debris",
+        "judgment": "Confirms realized fiberglass landfill rather than intended processing and metal recovery in 2024. Pilot aggregates cannot populate individual material or fuel quantities."
+      },
+      {
+        "id": "sc-dhec-vtip-bid-2024",
+        "url": "https://apps.sceis.sc.gov/SCSolicitationWeb/attachmentDisplay.do?attachName=Solicitation&attachType=PDF&dateModified=02%2F09%2F2024+02%3A55%3A07+PM&phioClass=BBP_P_DOC&phioObject=005056AC2E171EEEB1F09F2F25252C47&solicitNumber=5400026443&type=S#page=17",
+        "locator": "Scope §§3.1, 3.5–3.6, 3.13.2–3.13.4 as cited",
+        "judgment": "Original PDF did not open via web during audit. Use verified state outcomes for actual route; no technical details inferred from the failed retrieval."
+      },
+      {
+        "id": "noaa-rimta-vessel-materials",
+        "url": "https://marinedebris-dev.orr.noaa.gov/live/s3fs-public/publications-files/RIMTA-End-of-Life-Vessel-Material-Management-Guide.pdf",
+        "locator": "pp. 4–7, vessel components, Other, and Hazards",
+        "judgment": "Cited production file did not open via web; NOAA mirror confirms conditional bilge contamination, tank/engine fluids and material separation requiring distinct actual handling."
+      },
+      {
+        "id": "epa-nonroad-ci-moves3",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+        "locator": "§§2, 4–6, nonroad CI technology and equipment adjustment",
+        "judgment": "Supports conditional CO, NOx and PM by compatible equipment tier/duty. National road vehicle rates and moved vessel's own fuel are not in-scope machinery exhaust."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Verified route-specific fluids and attributable diesel emissions lack individual coverage despite otherwise substantial material and order controls.",
+    "proposedChanges": [
+      "Add separately measured ship-origin waste fuel and oily bilge water or actual combined managed waste, excluding components removed before acceptance. Document containers/receiver and tare, with oily cleanup residue only when actually generated and transferred. Keep engine-supply fuel distinct.",
+      "Add source-matched conditional combustion emissions for machinery, and separately identified ambient dust only where a supported release method and size fraction exist. Reconcile stock and nonburned loss independently of engine burn; divide matched coverage by completed items."
+    ],
+    "evidenceGaps": [
+      "No actual lot-fluid quantity, fuel blend/tier, dust measurement or operator used-media records. The bid retrieval gap does not invalidate independently sourced waste-route observations."
+    ]
+  },
+  {
+    "code": "94313",
+    "route": "Fixed first-receiver preparation of source-separated nonresidential dry corrugated waste, manual/electric handling, electric baling with steel wire, gate release as waste to recycler. 1 kg accepted as-received net input from completed intake cohort.",
+    "keyInputs": "`accepted_corrugated` keeps ordinary moisture; `grid_electricity` covers site sorting, handling, storage, baling and idle or storage-period shares.",
+    "auxiliaries": "`steel_binding_wire` closes issued, integrated, wire scrap and inventory. Conditional filter media and hydraulic losses only if actual equipment and servicing support them.",
+    "wastes": "`released_corrugated`, `released_binding_wire`, `rejected_corrugated`, `rejected_stretch_film`, `binding_wire_scrap` track separate documented destinies. Captured sorting/baling dust if separately removed differs from ambient release and may need its own output.",
+    "directEmissions": "No routine onsite combustion in defined manual/electric route and no pulp mill/wet recycler release. Conditional process dust from transfer, storage, handling or baling exists only for measured/validated ambient source and selected particulate fraction; captured dust and occupational concentrations cannot establish outdoor release.",
+    "collectionCalculation": "`net_bale_transfer`, `grade_and_moisture`, `inventory_normalization` and `dq_native_links` reconcile physical and dry/wet mass, wire, cohort returns, power, stock and applicability. Existing generic `residual_destinations` and observed release instruction lack point/fugitive source measurement hook. Nine EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "ea-sr2021-15",
+        "url": "https://www.gov.uk/government/publications/sr2021-no-15-storage-and-mechanical-treatment-of-waste-paper-cardboard-and-plastic-for-recovery/sr2021-no-15-storage-and-mechanical-treatment-of-waste-paper-cardboard-and-plastic-for-recovery",
+        "locator": "§§2.1–2.3 and 3.2",
+        "judgment": "Confirms sorting/compaction/baling examples and control of unsupported emissions. Other allowed materials and incidental onsite processes are not automatic."
+      },
+      {
+        "id": "cepi-pfr-quality-2016",
+        "url": "https://www.cepi.org/wp-content/uploads/2022/02/PaperforRecyclingQuality-Control-GuidelinesWITHANNEX.pdf",
+        "locator": "§6.4 and mill receiving checks",
+        "judgment": "Supports grade, wire, bale particulars and contaminants, not per-kg electricity, dust composition or exact losses."
+      },
+      {
+        "id": "ea-nonhazardous-emissions",
+        "url": "https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/6-emissions-control",
+        "locator": "§6, point source/fugitive air emissions and extraction",
+        "judgment": "Supports screening for point/fugitive particulate releases and abatements at permitted mechanical waste sites. No presumption that every dry cardboard baler has an emitting stack."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The route-specific mass and electricity rules can stand. A compact conditional dust pair is warranted so captured solids and documented ambient mass are distinguished rather than lost in a stock residual.",
+    "proposedChanges": [
+      "Add conditional captured sorting/baling dust by weighed collection and actual waste handoff where separate. For actual ambient particulate, use supported size basis and matched vent flow/time or a validated site-specific fugitive estimate, distinguishing point and fugitive sources once. Do not use worker exposure or inlet/outlet mass discrepancy as emitted mass."
+    ],
+    "evidenceGaps": [
+      "Actual dust capture, outlet and ambient mass, size cut, representativeness and any hydraulic maintenance remain site-specific."
+    ]
+  },
+  {
+    "code": "94319",
+    "route": "Indoor brief noncompacting tipping-floor transfer/consolidation of one ordinary mixed municipal residual stream through station's documented weighed outbound release, with no transformation. 1 qualified released net kg. Upstream collection, onward haul and treatment outside.",
+    "keyInputs": "`accepted_residual_inbound`; `station_electricity`, `handling_diesel`, `cleaning_mains_water` by actual gate/cohort and loader duty.",
+    "auxiliaries": "Site support water where evidenced. Captured solids from an actual sump/trap or separator are distinctly managed at some washdown stations; no default wash chemicals or treatment configuration.",
+    "wastes": "`consolidated_residual_outbound`, `removed_residual_reject`, `removed_floor_sweepings`, `floor_wash_wastewater`, `separate_floor_leachate`. Distinguish separate measured wash/leachate flows from a common outlet once, and segregated clean water. Captured sump solids or separator oil only if independently removed and documented.",
+    "directEmissions": "`handling_fossil_co2` only. For actual offroad station diesel cover biogenic CO2 if fuel evidence supports, CH4/N2O, CO, NOx and particulate with compatible basis. A vented station can have evidenced point/fugitive PM; no emission inferred from dust within building, receptor samples, residual balance, or mere mixed waste presence. Actual aqueous discharge by matched constituent load and compartment only. No decomposition at destination in facility inventory.",
+    "collectionCalculation": "`cp_station_resources` tracks duty, stores and cohorts; `cp_exception_fate` separates transfer/ambient/hold but lacks specific constituent volume×concentration calculation and additive PM source coverage. Maintain same `cp_gate_out` denominator. Eleven EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "epa-transfer-stations-2002",
+        "url": "https://www.epa.gov/sites/default/files/2016-03/documents/r02002.pdf",
+        "locator": "Ch. 4, Design and Operations, Fig. 4A; Ch. 5 Surface Water Quality and Air Quality",
+        "judgment": "Supports managed leachate/cleaning water, sewer/outbound pathways, potential capture of solids or separator oil and transfer-station control pathways."
+      },
+      {
+        "id": "minnesota-transfer-rule-7035-2870",
+        "url": "https://www.revisor.mn.gov/rules/7035.2870/",
+        "locator": "Subp. 2, Subp. 4 H(5)–(6), Subp. 5 C–H",
+        "judgment": "Washdown where specified can require a solids trap and liquid sump. This verifies pathway possibility, not use at any particular station."
+      },
+      {
+        "id": "epa-nonroad-ci-moves3",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+        "locator": "§§2, 4–6 nonroad CI engines and adjusters",
+        "judgment": "Supports equipment-regime qualification for engine CO, NOx and PM, not assumptions from road trucks or generic material throughput."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "System boundary and liquid transfer cards are sound. Pollutant-source and fuel-supply coverage is incomplete for the supported handling diesel, and a separate-trapped-solids scenario is substantiated.",
+    "proposedChanges": [
+      "Add conditional nonroad exhaust cards and supply-vs-engine burn calculation with shared hours, grade, control and current released cohort. If using captured/fugitive PM, preserve distinct size/point pathways and validate no overlap.",
+      "For documented combined liquid transfers use one actual receiver exchange. Keep accessible physical exits distinct. Add conditional sump/trap residual output upon separately evidenced handoff, and give ambient outlet calculation by actual representative concentration, compatible volume, period and species basis."
+    ],
+    "evidenceGaps": [
+      "Actual engine inventory, fuel blend, monitor scope, routine dust and water-compartment evidence, sump output and local site factors remain unknown."
+    ]
+  },
+  {
+    "code": "94331",
+    "route": "Engineered sanitary landfill disposal of ordinary mixed municipal residual waste in one dated cell cohort. Measured offsite leachate handoff and monitored on-site flaring without useful output. 1 kg actually accepted and placed, with attributable closure/aftercare.",
+    "keyInputs": "`admitted_residual_waste`, `cell_grid_electricity`, `offroad_diesel`, `operational_cover_soil` by actual cell/activity/aftercare scope. Screen any documented flare start-up/pilot fuel separately without credit or generic default.",
+    "auxiliaries": "Cover soil accounted as evidenced procured/placed; match closure cover and maintenance resources if used. Captured gas internal flow only unless independently documented otherwise within route.",
+    "wastes": "`transferred_raw_leachate` and `returned_residual_waste` separate actual receiver fates. Collected liquids to offsite receiver are technosphere. Independent treatment/external haul must appear once if a study includes those modules.",
+    "directEmissions": "`landfill_methane_to_air` and `landfill_biogenic_carbon_dioxide` cover evidenced fugitive, captured leakage, vent, flare slip and oxidized carbon with matched pathways; `diesel_fossil_carbon_dioxide` covers offroad machinery CO2 only. Flare lacks operational CO and NOx despite actual flare route; add any other applicable monitored named pollutants conditionally. `ammonium_to_surface_water` currently labelled species but amount in kg as N. `chloride_to_surface_water` depends actual outlet. Ambient surveillance is concentration only. Cell N2O indicated in IPCC appendix but no generic transferable factor.",
+    "collectionCalculation": "`accepted_cohort_denominator`, `cp_gas_register`, `reconcile_methane`, `cp_leachate_register`, `reconcile_leachate` correctly preserve lagged dated cohort, measured-vs-model domain dedup, captured/feed/vent/oxidation distinct, and matched direct sample-volume. Add assay-level NH4/total ammoniacal-N distinction and flare data calculation without duplicate methane; 12 EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "ipcc-2019-solid-waste-disposal",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf#page=7",
+        "locator": "§§3.2.1–3.2.3, §§3.7, App. 3A.1",
+        "judgment": "Canonical indexed PDF with page anchor accessed; EFDB alternate failed. FOD and only uncaptured methane subject to cover oxidation. Appendix discusses spatially variable N2O; no justified all-cell estimate."
+      },
+      {
+        "id": "ea-landfill-leachate-monitoring",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ece0840f0b62305b8349c/LFTGN02.pdf",
+        "locator": "Table 7.4 (actual surface-water discharge); pp. 51–55 and App. 13 ion balance",
+        "judgment": "Recognizes chloride and ammoniacal N measured as N and distinguishes sample location/compartment. Total ammoniacal N is not resolved NH4+ by default. Guidance indicator concentrations do not supply direct mass."
+      },
+      {
+        "id": "ea-lftgn05-flare",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7e4e21e5274a2e8ab47286/LFTGN05.pdf",
+        "locator": "Table 2.1, §§5.1–5.4 and Annex 1 mass emission calculation",
+        "judgment": "Supports conditional CO, NOx as NO2 and total VOC as carbon with specific stack/dry/O2 basis. Limits are not data; reported scale must match actual volumetric flow normalization."
+      },
+      {
+        "id": "ipcc-2006-mobile-combustion",
+        "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "locator": "§3.3",
+        "judgment": "Cited www URL previously failed web; official EFDB equivalent discusses offroad factors and fuel match."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Covered standalone flare has supported uncovered point pollutants and the ammonium label can misbind nitrogen-basis analytical mass. Preserve the robust carbon/pathway and leachate gates.",
+    "proposedChanges": [
+      "Use supported assay species basis for NH4+ and convert kg as N using molar ratio only if NH4+ specifically established. Match an analytically defined total ammoniacal-N exchange as N only where compatible and nonoverlapping, or disclose gap. Retain separate offsite liquid route and outlet concentration×volume evidence.",
+      "Add flare CO and method-matched NOx with actual interval stack flow and matching moisture, temperature, pressure and oxygen basis; condition any additional named pollutant on measured material release. Keep methane slip and CO2 oxidation/flare carbon once, avoid adding regulatory limits or undocumented flare input.",
+      "Add conditional machine GHG and supported local pollutants with source and actual combustion/burden fuel split. Screen material noncombustion cell species only on site-specific evidence."
+    ],
+    "evidenceGaps": [
+      "No actual sampled outlet, NH4+/NH3 resolution, flare mode tests, pilot fuel records, machine blend/duty or representative emissions ranges."
+    ]
+  },
+  {
+    "code": "94332",
+    "route": "Fee-paid permanent disposal of one grade of uncontaminated nonhazardous inert mineral construction subsoil at a designated non-sanitary quarry landfill, through first permanent placement and attributable later duties. 1 verified placed kg. Independent resource recovery, quarry production, recycling and outside transport excluded.",
+    "keyInputs": "`received_construction_subsoil`, `landfill_grid_electricity`, `placement_diesel`, `closure_cover_soil` by actual disposal cohort excluding concurrent recovery. No imported fill as avoided product.",
+    "auxiliaries": "Closure soil actual grade/placement. Audit spatially attributable documented dust control water when used and record supply source; internal contact-water recirculation is not a new imported water input.",
+    "wastes": "`returned_construction_subsoil` and `hauled_landfill_contact_water` traced by handoff, site stock and phase. No routine captured leachate or gas system assumed for dedicated inert waste. Separate clean run-off, retained/contact water, actual authorized or documented incident ambient releases.",
+    "directEmissions": "`placement_pm10` uses supported attributable airborne release; retain separate unpaved/paved traffic, movement and wind erosion source evidence when material, avoid nested PM cut overlap. `diesel_fossil_co2` only combustion card; add other applicable offroad sources with compatible factors. `landfill_methane_to_air` only evidenced, no sanitary population/FOD default; `chloride_to_surface_water` only matched direct outfall. Exclude surveillance-only signals and sitewide contamination or construction activity.",
+    "collectionCalculation": "`cp_site_resources`, `cp_releases_and_residuals`, `cp_closure_and_aftercare`, `completed_cohort_mass`, `reconcile_release_and_handoff` separate observed from forecast, local outlet flow×result and handling stock. `estimate_diesel_co2` recognizes actual grade and LHV but no activity/contaminant matching for other exhaust. 11 EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "ea-old-quarrington-permit",
+        "url": "https://environment.data.gov.uk/public-register/waste-operations/registration/BB3007CA",
+        "locator": "Permit status and site's authorized activity details",
+        "judgment": "Verifies effective permit, not actual fee and disposal fate for a given load."
+      },
+      {
+        "id": "tarmac-quarrington-hydrogeology",
+        "url": "https://docs.planning.org.uk/20230127/87/RN8XSGGDI6Y00/ppboccnftdfmng85.pdf",
+        "locator": "Appendix 7.4 §1.1.3 as cited",
+        "judgment": "Cited report failed via web during audit. Independent public register verifies authorization only; operator deposits and specific service evidence remain study checks."
+      },
+      {
+        "id": "ea-inert-landfills",
+        "url": "https://www.gov.uk/guidance/landfill-operators-environmental-permits/landfills-for-inert-waste",
+        "locator": "Protect soil and water; Water management plan and Dust management plan",
+        "judgment": "Distinguishes dedicated inert drainage and conditional dust concern, without need by default for typical sanitary leachate/gas infrastructure or evidence of methane."
+      },
+      {
+        "id": "epa-ap42-fugitive-dust",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-13-miscellaneous-0",
+        "locator": "§§13.2.1, 13.2.2, 13.2.4 and 13.2.5",
+        "judgment": "Different road, transfer and wind sources need actual site inputs. Fugitive models cannot supply tailpipe PM, and transferring default coefficients warrants fit checks."
+      },
+      {
+        "id": "epa-nonroad-ci-moves3",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+        "locator": "Nonroad CI §§2, 4–6 and equipment adjustments",
+        "judgment": "Provides local-pollutant applicability by engine and duty, without establishing native flow identity or actual UK site emissions."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Inert direct outlet rules are already specific. Planned amendments can close actual machinery pollutant and water-for-dust coverage while preserving the much narrower inert landfill route.",
+    "proposedChanges": [
+      "Add conditional biogenic CO2, CH4, N2O and applicable CO/NOx/PM exhaust where supported. Use documented engine/phase/duty with factor or measurement, reconcile documented attributable unburned losses in fuel supply only, and preserve completed placed denominator.",
+      "Add a documented actual dust-control water source/quantity hook without double counting recirculated water. Retain PM10, PM2.5/other fractions only on supported nonoverlap basis and avoid combining concurrent quarry/recovery, exhaust and fugitive dust. Keep gas and water only for evidence-supported site routes."
+    ],
+    "evidenceGaps": [
+      "Permit and generic route do not supply attributable water, fuel, dust or delayed emission quantities. Exact site outlet, observed chemical species and activity are required."
+    ]
+  },
+  {
+    "code": "94333",
+    "route": "Paid grate incineration of nonhazardous municipal residual solid waste with boiler/turbine, dry flue-gas cleaning and electricity-only export; from verified acceptance to actual burn and residue and electricity handoffs. 1 kg actually incinerated after stock/diversions. Excludes wet-scrubber route, outdoor burning and separate ash processing.",
+    "keyInputs": "`accepted_waste`, `purchased_electricity`, `auxiliary_natural_gas`, `supplied_water`; direction-specific electricity and auxiliary burner and carbon inputs reconcile to matched period.",
+    "auxiliaries": "`sodium_bicarbonate`, `activated_carbon`, `urea_solution` qualified by actual consumption. Dry lime and aqueous ammonia are documented variants within formation/control equipment and absent as candidate forms. Use exact grade/site quantity if actually selected.",
+    "wastes": "`bottom_ash`, `dry_cleaning_residue`, `segregated_boiler_fly_ash`, `diverted_residual_waste` and `sewered_process_wastewater` use actual quantities, moisture/stock and recipients. No duplicate segregated fly ash, residue constituent or separate landfill/disposal burdens. No verified wet scrubber effluent/common direct discharges from this dry route.",
+    "directEmissions": "26 total cards include 12 air outputs: CO2 of both origins, CH4, N2O, NOx as NO2, CO, SO2, HCl, HF, NH3, Hg and total stack particles. Scientifically material sampled Cd/Tl and other specific metals and PCDD/F/dioxin-like PCB congeners currently absent. Global grouped metals, TVOC as carbon, particle size totals and TEQ are monitoring bases, not inferred individual kg. If a compatible group inventory/characterization convention exists, enforce exact definition, physical basis and nonoverlap.",
+    "collectionCalculation": "`site_stack_ledger`, `stack_mass_basis`, `interval_air_load`, `measured_co2_partition`, `verified_treated_cohort`, `validate_air_measurement` already operational including reference oxygen/moisture and nonroutine strata. Extend source/interval entries with method, sample grouping, physical individual result vs equivalence, compatible assay and units, and power joint allocation from unchanged Q. 26 EN/ZH/projected IDs align.",
+    "sources": [
+      {
+        "id": "jrc-waste-incineration-bref-2019",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118637_WI_Bref_2019_published_0.pdf",
+        "locator": "§§2.5.4.3, 2.5.5.2, Ch. 5 Tables 5.3 and 5.7, Annex Figs. 8.116–8.118 and 8.127–8.133",
+        "judgment": "Dry reagent alternatives, SNCR reducers, monitored metals and PCB/dioxin endpoints supported. Survey values and limits are not line-specific default factors."
+      },
+      {
+        "id": "eu-wi-bat-2019-2010",
+        "url": "https://www.legislation.gov.uk/eudn/2019/2010/annexes/2020-12-31",
+        "locator": "BAT 4 monitoring; BAT 25 Table 3; BAT 30 Table 7",
+        "judgment": "Readable official legislation mirror for BAT endpoints after direct ELI page presented verification. EN 14385 and 1948 monitor metal and PCDD/F/dl-PCB bases; TEQ is a weighted reporting convention. No transposition of regulatory thresholds."
+      },
+      {
+        "id": "ipcc-waste-incineration-2019",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_5_Ch05_IOB.pdf#page=9",
+        "locator": "§§5.1 and 5.2.1, dry composition and origin fractions",
+        "judgment": "Supports scope and independent GHG identification. Gasification-melting and pyrolysis factors cannot be applied to this grate line."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The routed dry grate facility has a robust stack normalization, but omits well-established scope-matched periodic monitoring toxics and common dry control variants. The generic TEQ caution cannot itself quantify them.",
+    "proposedChanges": [
+      "Add conditional distinct species cards for measured Cd, Tl and material additional metals such as Pb only with applicable measured elemental/compound reporting basis. Add measured individual high-significance congeners or an explicit replicateable congener hook for PCDD/F and dioxin-like PCBs. Retain summed metals/TVOC/TEQ as monitoring where no compatible exchange exists and never infer constituent masses from them.",
+      "Add dry hydrated lime and aqueous ammonia product inputs where documented, with actual as-supplied mass and strength, and verify no duplicate reagent carbon or gas burner load in the paired CO2 total. Preserve residue identities, actual dry route and treated Q."
+    ],
+    "evidenceGaps": [
+      "Lab individual metal/congener data, synchronization to stack flow and line, across-mode full coverage, used reagent forms, native species/aggregate mappings and ranges unresolved."
+    ]
+  }
+]

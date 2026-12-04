@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-electrical-machinery-and-apparatus-n-e-c
 title:
-  en-US: "Maintenance and repair services of electrical machinery and apparatus n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Workshop stator rewinding of failed industrial AC motors"
+  zh-CN: "故障工业交流电动机定子绕组车间重绕服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,69 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87152"
     title: "Maintenance and repair services of electrical machinery and apparatus n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope: "Paid workshop restoration of the failed winding in the retained original stator core of an identified customer-owned conventional industrial AC motor, through verified and accepted same-asset return. The canonical CPC mapping records classification acceptance."
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/flowproperties/3"
+    unit_group_evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/unitgroups/3"
+    fresh_remote_verification: false
+    semantic_basis: "Count one accepted rewind service. The normalized singular item token represents native Item(s)."
+  unresolved_quantity_evidence:
+    - "Require actual retained-core job material grade and issues, separable residue and receiver evidence, and identified source-specific releases or documented absence. Published documents provide no transferable per-rewind amounts or ranges."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: inbound_road_freight
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for provider-contracted road freight of the identified failed motor."
+      - row_id: repair_electricity
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for grid electricity supplied to the repair workshop."
+      - row_id: verification_electricity
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for grid electricity supplied at the verification site."
+      - row_id: winding_copper_wire
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for enamel-insulated copper winding wire."
+      - row_id: polyester_resin
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for polyester electrical insulation resin."
+      - row_id: outbound_road_freight
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for provider-contracted road freight of the original repaired motor."
+      - row_id: accepted_motor_rewind
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for accepted paid workshop stator rewind of one failed industrial ac motor."
+      - row_id: removed_insulated_copper
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for discarded insulated copper motor winding."
+      - row_id: copper_wire_offcuts
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for discarded enamel-insulated copper winding wire offcuts."
+      - row_id: cured_polyester_residue
+        reason_code: lookup_unavailable
+        explanation: "Authenticated Tiangong lookup was unavailable. Confirm the compatible flow for discarded cured polyester electrical insulation resin."
+      - row_id: "nomex_410_slot_liner"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify the compatible native supply flow for separately issued single-material Nomex Type 410 aramid paper liner in Mass / kg."
+      - row_id: "discarded_nomex_410_slot_liner"
+        reason_code: "lookup_unavailable"
+        explanation: "Verify the compatible native waste flow for the actual separately identified Type 410 liner discard, supported first receiver and Mass / kg basis."
+    evidence:
+      - "Obtain representative controlled records linking owner, original serial and core, initial failure, accepted verification, handback and paid invoice. Public contracts and repair cases establish the route and records, without publishing a complete qualifying job."
+      - "Obtain matched utility meter records, replacement material issue and mass balances, segregated removed windings and other residue masses, actual transfers and treatment destinations, and included freight records. The public evidence supplies no representative site intensity range."

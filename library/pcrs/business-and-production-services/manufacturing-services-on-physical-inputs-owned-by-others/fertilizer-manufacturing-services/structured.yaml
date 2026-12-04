@@ -1,10 +1,862 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88422"
-  title: "Fertilizer manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fertilizer-manufacturing-services"
+  classification_refs: "CPC 3.0 fertilizer manufacturing services, narrower. See the manifest and canonical mapping for the classification relation."
+  covered_products: "Fee-only dry granulation of already classified agricultural potassium sulfate fertilizer fines in continuous customer ownership."
+  excluded_products: "Own-account fertilizer goods and merchant sales, mineral extraction and beneficiation, fertilizer synthesis, ammonium and nitrate products, mixtures, coated products, hazardous or waste feed, packaging-only services, external transport, distribution and field application."
+  representative_product: "Workshop conversion service for one declared uncoated agricultural potassium sulfate granule grade."
+  production_route: "Receive segregated fines, dry-granulate and classify by size, manage within-order rework, inspect and release the first conforming material."
+  market_state: "First documented conforming release at the workshop gate, measured before dispatch and net of container, liner and pallet tare."
+functional_unit:
+  what: "Deliver the contracted dry granulation service evidenced by first release of the customer's conforming agricultural potassium sulfate granules."
+  how_much: "Service corresponding to 1 kg of net first accepted granules at measured release moisture, with all packaging and tare excluded."
+  how_well: "Meet the agreed single grade and release criteria. Record agricultural fertilizer identity and specification revision, declared sieve fraction, assay basis, moisture criterion, sampling method and actual release results. [da-agriculture; da-toll; renovo-services; compass-ag]"
+  how_long_or_cycle: "Workshop receipt through first conforming release for each order cohort, including its attributable setup, sampling and rework."
+  reference_flow_link: "granulation_service"
+system_boundary:
+  rules:
+    - rule_id: b_gate
+      applies_to: "workshop_granulation"
+      rule: "Include receipt and attributable internal handling, line preparation, dry granulation, sizing, dust capture, quality sampling, same-order rework and first accepted release. End at first documented conformity and availability to the owner. Account for later dispatch, external transport and downstream use separately."
+      source_ids:
+        - da-agriculture
+        - da-toll
+        - renovo-services
+    - rule_id: b_fee_title
+      applies_to: "fee and custody"
+      rule: "Verify title using the contract and custody records for input and processed material. Verify fee using separately identifiable conversion charges and order billing. Link both to the same order. Provider sale or purchase of the fertilizer is outside the scope."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2012
+        - da-toll
+        - renovo-services
+    - rule_id: b_rework
+      applies_to: "material genealogy"
+      rule: "Record trial material, screened fines and off-grade granules by lot and disposition. Reintroduce only documented eligible material under the same covered order. Keep already released stock separate. A hold, re-test, repack, reweigh or subsequent shipment creates no new first release."
+      source_ids:
+        - da-agriculture
+        - da-toll
+    - rule_id: b_residual
+      applies_to: "ancillary activity and residuals"
+      rule: "Include actual supplies, measured direct releases and residual management attributable to the cohort. Add relevant separately identified exchanges with site evidence when present. Keep captured dust, stock and independently quantified releases separate and document their actual fate."
+      source_ids:
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Receipt of customer-owned segregated non-hazardous, non-waste agricultural potassium sulfate fertilizer fines, with lot, grade, prior condition, title, net mass, moisture basis and intended conversion order documented."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Fee-only physical conversion of one customer-owned agricultural potassium sulfate fertilizer form into another under the covered service. The material retains its separate commodity identity."
+  recursive_input_rule: "Carry internal clean fines rework and other same-order in-process material by lot and recorded state. Preserve original receipts and previous burdens through reuse. A new order or off-site reprocessing requires an explicit additional boundary."
+  upstream_dataset_requirement: "Account for attributable purchased electricity, other actual service supplies and waste treatment. Link upstream fertilizer manufacture to the owner's product model once using the actual incoming grade and mass basis. Preserve physical custody records for that linkage."
+  disclosure: "Declare site, line, grade, cohort, fee and title evidence, intake and first-release gates, moisture basis, prior and closing stocks, energy coverage, residual fate and the owner-side material linkage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll dry granulation service for accepted agricultural potassium sulfate granules"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "customer title to input and output"
+    - "fee-only contract and billing evidence"
+    - "workshop and line"
+    - "order and input lot and accepted lot identifiers"
+    - "reporting period and carryover status"
+    - "incoming fertilizer identity and material condition"
+    - "one declared grade and specification revision"
+    - "sieve fraction and assay and moisture basis"
+    - "sampling and acceptance evidence and first release event"
+    - "actual gate net mass and tare"
+    - "attributable energy and residual disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "At first conforming release, weigh the accepted lot or segregated sublot with a calibrated scale. Deduct actual container, liner and pallet tare. Preserve the measured release moisture for Q and retain the scale and release records."
+  - id: common_dry_basis
+    applies_to: "material reconciliation"
+    required_property_ref:
+      name: "Mass and wet-basis water mass fraction"
+      uuid: ""
+    required_unit: "kg, kg/kg"
+    rule: "Record net mass m and representative wet-basis moisture w separately at receipt, release, stock checkpoints and relevant residue handovers. Calculate dry solids D = m × (1 − w) for reconciliation only. If a result uses dry-basis moisture w_d, retain the original and convert by w = w_d / (1 + w_d). Retain distinct prior and current measurements and state basis, method and uncertainty."
+  - id: electricity_units
+    applies_to: "electricity inputs"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Keep original meter readings in kWh. When the selected dataset requires MJ, convert that same electricity by 1 kWh = 3.6 MJ before aggregation and normalization as applicable."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Divide each attributable quantity A_i by Q once after matching carryover, utilities and quantities to the same first-release cohort. Use the as-weighed gate mass for Q and the separate dry-solids basis to check material closure."
+process_map:
+  - id: workshop_granulation
+    name: "Toll dry granulation and first workshop release"
+    inclusion: "required"
+    inclusion_condition: "One declared workshop line, one agricultural fertilizer grade and traceable first-release cohort."
+    role: "foreground"
+    quantitative_reference: "granulation_service"
+process_inventory:
+  - id: workshop_granulation
+    label: "Toll dry granulation and first workshop release"
+    inputs:
+      product:
+        - row_id: sop_fines_receipt
+          role: "Customer fertilizer fines at receipt"
+          name: "Agricultural potassium sulfate fertilizer fines"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace as-received net mass and moisture to each incoming fertilizer lot. Retain unprocessed stock and carryover by lot and period."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - da-agriculture
+                - da-toll
+                - unsd-cpc3-34632
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased workshop electricity"
+          name: "Grid electricity at the workshop supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include directly metered and evidenced shared load serving this cohort, including setup, sizing, dust capture, applicable inspection and rework. Reconcile the supply point to nested meters."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: granulation_service
+          role: "Quantitative reference service"
+          name: "Toll dry granulation service for accepted agricultural potassium sulfate granules"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only the first conforming, tared, documented release to the owner at the declared gate."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - da-toll
+                - renovo-services
+            ranges: []
+        - row_id: accepted_granules
+          role: "Conforming fertilizer made available to the owner"
+          name: "Accepted uncoated agricultural potassium sulfate fertilizer granules"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the granules and linked acceptance event used to establish Q. The physical transfer has the same net mass but a distinct role from the fee service."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-34632
+                - da-toll
+                - compass-ag
+            ranges: []
+        - row_id: unused_fines_return
+          role: "Unprocessed stock returned to owner"
+          name: "Unused agricultural potassium sulfate fertilizer fines"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only actual returns of unused identifiable fines as material. Keep stored fines in the stock ledger."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - da-toll
+            ranges: []
+        - row_id: off_grade_granules_return
+          role: "Off-grade material returned to owner"
+          name: "Off-grade uncoated potassium sulfate granules"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for off-grade granules with a documented non-waste return. Keep this mass outside Q and record the recipient and claimed use."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - da-toll
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        - row_id: discarded_sop_fines
+          role: "Discarded screened fines"
+          name: "Discarded screened potassium sulfate fines"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh screened fines sent for waste treatment and record the receiving route. Material held for documented internal rework stays in the stock and rework log."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - da-agriculture
+            ranges: []
+        - row_id: discarded_sop_granules
+          role: "Discarded rejected granules"
+          name: "Discarded potassium sulfate granules"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed rejected granules relinquished as waste, using their final disposition. Track samples separately in the ledger and count discarded material once under its verified stream."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - da-agriculture
+                - renovo-services
+            ranges: []
+        - row_id: captured_sop_dust
+          role: "Captured dust sent for treatment"
+          name: "Discarded captured potassium sulfate dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh dust captured from the line when it is discarded. Keep dust inventories until a recorded handover and separate the waste stream from airborne releases."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        - row_id: sop_particulate_air
+          role: "Independently quantified potassium sulfate particulate release"
+          name: "Potassium sulfate particulate released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only attributable potassium sulfate particulate directly released to air with a verified measurement or site-specific estimate and documented medium, particle fraction and time coverage. Unexplained mass or dry-solids difference and captured dust are separate from this row."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "workshop_granulation"
+    rule: "Subdivide by order and line using direct meter and run records first. Attribute setup, idle time serving the order, failed attempts, rework and inspection to the triggering cohort. Carry open-order burdens with stock and work in progress. Account for a documented failed order with no future release separately under a justified loss rule and disclose its treatment."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_shared
+    applies_to: "shared electricity"
+    rule: "Reconcile the parent meter against its submeter readings for the same periods. Allocate the relevant remainder only among users it actually serves using metered use or synchronized runtime and measured load, including evidenced shared standby. Reconcile quantities to the source total, disclose unassigned use and test material uncertainty."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_custody
+    applies_to: "service and material transfers"
+    rule: "Assign in-scope conversion burdens to the fee service. Accepted granules, unused stock and eligible off-grade returns are customer custody transfers, not independently sold co-products. Include documented waste treatment without an assumed substitution credit. A separately offered product or recovery service requires a separate scope and allocation review."
+    source_ids:
+      - unsd-cpc3-2025
+      - da-toll
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "workshop_granulation"
+      flow_role: "Eligibility, input and lot custody"
+      record_type: "Contract, billing, material identity and custody ledger"
+      raw_fields: "Site and line, signed order, customer title terms, fee invoice and separate charge, incoming lot and fertilizer declaration, material acceptance, container and tare, gross and net mass, moisture and sampling basis, timestamp, owner and receiver"
+      collection_method: "Link fee evidence and title evidence independently to the same signed order, then join the material declaration and calibrated weigh tickets to the lot and custody transfer records."
+      unit: "kg, kg/kg"
+      frequency: "Each order, receipt and transfer"
+      temporal_coverage: "All receipts and transfers attributed to the release cohort including earlier receipts"
+      site_scope: "Workshop intake and identified storage"
+      aggregation_rule: "Sum traceable net receipts by original lot and retain unused and transferred amounts as distinct states."
+      quality_evidence: "Signed documents and weigh tickets with lot and scale identification, independent fee and title evidence"
+    - protocol_id: cp_release
+      process_id: "workshop_granulation"
+      flow_role: "First accepted release"
+      record_type: "Grade, assay and release ledger"
+      raw_fields: "Order, input lot lineage, unique accepted lot or segregated sublot, gross mass, actual component tare, net gate mass, test method, sieve and assay results and bases, measured moisture, release authority, timestamp, prior status and event"
+      collection_method: "Reconcile the order's grade specification, certificate of analysis or test sheet and calibrated tare and weight records to the first authorized release for the owner."
+      unit: "kg, kg/kg"
+      frequency: "Each tested lot or sublot and each release"
+      temporal_coverage: "The selected reporting period and antecedent order records for each first release"
+      site_scope: "Workshop quality and release gate"
+      aggregation_rule: "Sum net mass once for unique first conforming releases under one grade. Keep held, rejected, re-tested and shipment records separately identified."
+      quality_evidence: "Calibrated weighing and documented sampling, test and signed acceptance records"
+    - protocol_id: cp_energy
+      process_id: "workshop_granulation"
+      flow_role: "Attributable electricity"
+      record_type: "Meter series and equipment statuses"
+      raw_fields: "Meter identity and parent links, start and end readings, timing, kWh, order activity, auxiliaries, runtime, observed power, shared standby, calibration or check"
+      collection_method: "Match intervals with workshop order and equipment logs. Use direct meters and sufficient measurements for shared use. Check against the supply-point records."
+      unit: "kWh, kW, h"
+      frequency: "Each metered interval and order or equipment status change"
+      temporal_coverage: "All intervals serving the cohort, including prior work, setup, rework and holds where applicable"
+      site_scope: "Workshop line, metered auxiliaries and shared supply point"
+      aggregation_rule: "Reconcile parent and child meters and keep attributable and unassigned amounts distinct. Carry uncompleted work burdens with the lot."
+      quality_evidence: "Meter hierarchy, time records, field checks, shared load measurements and utility reconciliation"
+    - protocol_id: cp_stock_residue
+      process_id: "workshop_granulation"
+      flow_role: "Inventory, rework and residual fate"
+      record_type: "Movement, stock, sampling, disposal and direct-release records"
+      raw_fields: "Original lot and rework link, prior and current stock checkpoints with net mass and basis, representative moisture, accrued energy and other burden, rejected, reused and discarded amounts, waste transfer and receiver, particulate measurement or estimate and fraction"
+      collection_method: "Join receiving, work-in-progress and stock counts by lot. Verify samples and residues by weighing and receiver records. Trace eligible internal rework by original lot. Use an independent site method for any direct release."
+      unit: "kg, kg/kg, kWh"
+      frequency: "Each movement, disposition or measurement and each opening and closing stocktake"
+      temporal_coverage: "Complete cohort history and opening and closing checkpoints, including measured or explicitly incomplete residual evidence"
+      site_scope: "Workshop inventory, process, dust capture, waste handoff and direct-release points"
+      aggregation_rule: "Retain each final fate once, link prior burdens and quantities, and reconcile stocks, qualified product, returns, waste and measured releases."
+      quality_evidence: "Stocktakes with calibrated tare and matched moisture, movement and waste receipts, sampling records, applicable release measurement evidence"
+  calculation_rules:
+    - id: c_release
+      applies_to: "granulation_service"
+      rule: "Q is the sum of gross mass less actual tare for each unique first released conforming lot or segregated sublot available to the owner. Require finite Q > 0 before division. Keep the burdens of unresolved lots with the lot, and account for failed orders with no release separately."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_stock_residue
+      output: "Q in kg at the measured workshop gate condition"
+      source_ids:
+        - da-toll
+        - renovo-services
+    - id: c_stock
+      applies_to: "cohort stock and dry solids"
+      rule: "Reconcile opening material and WIP plus first receipts against closing material and WIP, accepted granules, other physical returns, measured discarded solids and independently quantified dry solids released. Convert each comparable net mass with its own measured moisture to dry solids. Carry prior checkpoint quantities and accrued burdens to the order with lineage. Preserve differences and quantified uncertainty. Internal circulation appears in the movement log only and no unexplained difference becomes an emission or waste estimate."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_stock_residue
+        - cp_energy
+      output: "Dry-solids reconciliation with explained and unexplained variance in kg and carried burdens by cohort"
+      source_ids: []
+    - id: c_energy
+      applies_to: "grid_electricity"
+      rule: "Sum directly metered electricity and the supported share of residual electricity, including prior accrued electricity for the release cohort. Reconcile to site meters while closing WIP and unrelated loads remain outside the released numerator. Convert energy units where required."
+      inputs:
+        - cp_energy
+        - cp_stock_residue
+      output: "Attributable cohort electricity in kWh or MJ"
+      source_ids:
+        - ec-pef-2021
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "After cohort and fate reconciliation, divide each attributable quantity A_i by Q once. For the service and physical accepted transfer A_i is the same positive Q, yielding 1 kg per reference flow for each distinct role."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_energy
+        - cp_stock_residue
+      output: "Exchange quantity in its own unit per 1 kg reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "contract and fertilizer"
+      requirement: "Verify separate ownership and fee records, one agricultural potassium sulfate grade and qualifying input state. Require documentary continuity from incoming lots to release."
+      evidence: "Contract, fee invoice, input material declaration, custody log and release specification"
+    - id: dq_gate
+      applies_to: "first release and net kilograms"
+      requirement: "Verify actual tare, positive net mass, first acceptance event and deduplication for lot splits, previous releases and repeat tests. Test results must identify method and basis, and meet contracted criteria."
+      evidence: "Scale checks and tickets, deduplicated lot genealogy, test record or certificate and authorized release"
+    - id: dq_balance
+      applies_to: "stock, rework and residuals"
+      requirement: "Compare representative measured moisture on one declared basis, record opening and closing quantities and burdens, and explain variance in relation to measurement uncertainty. Record the fate of rework, waste and samples. Hold completeness when a material discrepancy is unexplained."
+      evidence: "Timed stocktakes, matched sampling, weighed movements, linked rework log, waste handover and applicable emissions evidence"
+    - id: dq_power
+      applies_to: "attributable energy"
+      requirement: "Check meter coverage and hierarchy, energy reconciliation and the chosen physical basis for shared loads. Material unmetered or unassigned amounts require disclosure and review."
+      evidence: "Meter records, shared-load observations, documented allocation and sensitivity checks"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "model and fee boundary"
+    rule: "Reject an ineligible activity or material. Withhold a complete result when fee, continuing customer title, agricultural fertilizer eligibility, distinct commodity linkage or same-order custody cannot be independently substantiated."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-34632
+      - unsd-isic4-2012
+      - da-toll
+  - rule_id: v_reference
+    applies_to: "granulation_service"
+    rule: "Require one grade and exactly one service reference output. Confirm positive finite Q and non-overlapping accepted lots, the first-release gate, scale and tare, compatible moisture basis, and that Q equals the separate accepted custody mass. Reject a denominator based on dispatch, invoice estimate, feed mass, nutrient equivalent, dry-solids mass, rejected mass or repeated release."
+    source_ids:
+      - da-toll
+      - renovo-services
+  - rule_id: v_reconcile
+    applies_to: "activity and material data"
+    rule: "Confirm receipt, release, returns, rework, waste, stocks and energy use refer to the same cohort. Keep prior quantities and prior burden through carryover. Verify matched moisture basis, material fate, and energy allocation. An unexplained residual or unsupported zero prevents a complete result. Independently verify air-release data and keep captured dust distinct."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: v_disclose
+    applies_to: "completeness"
+    rule: "Declare verification performed, missing evidence and any unresolved native exchange identity or unit compatibility. Zero requires evidence of measured zero or actual absence. Public sources support scope and typical evidence types. Require actual site quantities for energy, yields and residues and refrain from filling missing data with commercial specification numbers."
+    source_ids:
+      - da-agriculture
+      - renovo-services
+      - compass-ag
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link a separately verified workshop service contribution to the owner's product model and include upstream fertilizer production and later stages once as applicable."
+  allowed_use: "Same fee and custody arrangement, eligible agricultural potassium sulfate fines, dry route, equivalent declared grade, gate and mass basis, and representative site and period."
+  excluded_use: "Full fertilizer supply chain, agronomic efficacy, field emissions, own-account fertilizer manufacture, other fertilizer inputs and granulation routes or comparison of unverified equivalent grades."
+  required_metadata: "Reference qualifiers, title and billing evidence, gate specification and first release, calibrated as-weighed net mass, energy boundaries, lot genealogy, disposition, stocks and carryover, and material linkage."
+  required_quality_disclosure: "Site coverage and uncertainty of weighing, moisture, meter attribution, shared use and material balances, status of native identities and completeness of site evidence. Public evidence supplies no transferable quantitative ranges for electricity, yield, rework or residues."
+  update_trigger: "Change of material title, fee basis, fertilizer grade, route, measurement or acceptance basis, shared energy attribution, work-in-progress practice or residual treatment."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 478](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 customer-ownership and service-fee rule, subclass 88422 and its distinction from adjacent chemical and agrochemical services."
+  - id: "unsd-cpc3-34632"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 subclass 34632](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/34632)"
+    used_for: "Separate agricultural potassium sulfate commodity within potassic mineral or chemical fertilizers."
+  - id: "unsd-isic4-2012"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 2012](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2012)"
+    used_for: "Fertilizer manufacturing activity class and inclusion of straight potassic fertilizers."
+  - id: "da-agriculture"
+    type: "handbook"
+    reference: "[D&A Granulation, Agriculture and Fertilizer Toll Granulation](https://dandagranulation.com/agriculture-fertilizer)"
+    used_for: "Primary evidence for agricultural potassium sulfate fines and commercial physical granulation with size classification."
+  - id: "da-toll"
+    type: "handbook"
+    reference: "[D&A Granulation, How Toll Processing Works](https://dandagranulation.com/how-toll-processing-works)"
+    used_for: "Customer title, lot tracking, same material returned, fee basis, specification checks and weighing."
+  - id: "renovo-services"
+    type: "handbook"
+    reference: "[Renovo Sustainable Products, Granulation, Coating and Blending Toll Services](https://renovo.eco/services)"
+    used_for: "Commercial conversion fees and campaign certificates of analysis, including particle size and moisture test capability."
+  - id: "qc-investment-2014"
+    type: "handbook"
+    reference: "[Paine and Partners and QC Corporation, Strategic Investment Announcement, 12 May 2014](https://www.sdaventures.com/_files/ugd/d9e73d_75322cfce08041698035d3d0ffb1a1e9.pdf)"
+    used_for: "Industry corroboration of custom fertilizer-related toll granulation from the parties' transaction announcement."
+  - id: "compass-ag"
+    type: "handbook"
+    reference: "[Compass Minerals, Protassium+ Ag Granular product label](https://s3-us-west-2.amazonaws.com/protassium-product-collateral-2023/Ag_Granular.pdf)"
+    used_for: "A granular potassium sulfate fertilizer labeled for use on agricultural crops, with distinct nutrient and net weight statements."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I sections 4.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Supply and inventory coverage and the hierarchy of subdivision and evidenced physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:802f6acc91df6296a0903f0b5ab1a6533758cbecab21ec82d7f9a83a334d53cf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6957"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6957
+          line: 61
+          column: 1
+        end:
+          offset: 9885
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of customer-owned segregated non-hazardous, non-waste agricultural potassium sulfate fertilizer fines, with lot, grade, prior condition, title, net mass, moisture basis and intended conversion order documented. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee-only physical conversion of one customer-owned agricultural potassium sulfate fertilizer form into another under the covered service. The material retains its separate commodity identity. |\n| recursive_input_rule | Carry internal clean fines rework and other same-order in-process material by lot and recorded state. Preserve original receipts and previous burdens through reuse. A new order or off-site reprocessing requires an explicit additional boundary. |\n| upstream_dataset_requirement | Account for attributable purchased electricity, other actual service supplies and waste treatment. Link upstream fertilizer manufacture to the owner's product model once using the actual incoming grade and mass basis. Preserve physical custody records for that linkage. |\n| disclosure | Declare site, line, grade, cohort, fee and title evidence, intake and first-release gates, moisture basis, prior and closing stocks, energy coverage, residual fate and the owner-side material linkage. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_gate | workshop_granulation | Include receipt and attributable internal handling, line preparation, dry granulation, sizing, dust capture, quality sampling, same-order rework and first accepted release. End at first documented conformity and availability to the owner. Account for later dispatch, external transport and downstream use separately. | da-agriculture; da-toll; renovo-services |\n| b_fee_title | fee and custody | Verify title using the contract and custody records for input and processed material. Verify fee using separately identifiable conversion charges and order billing. Link both to the same order. Provider sale or purchase of the fertilizer is outside the scope. | unsd-cpc3-2025; unsd-isic4-2012; da-toll; renovo-services |\n| b_rework | material genealogy | Record trial material, screened fines and off-grade granules by lot and disposition. Reintroduce only documented eligible material under the same covered order. Keep already released stock separate. A hold, re-test, repack, reweigh or subsequent shipment creates no new first release. | da-agriculture; da-toll |\n| b_residual | ancillary activity and residuals | Include actual supplies, measured direct releases and residual management attributable to the cohort. Add relevant separately identified exchanges with site evidence when present. Keep captured dust, stock and independently quantified releases separate and document their actual fate. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 303
+              line: 9
+              column: 61
+          text: "# Toll dry granulation of potassium sulfate fertilizer fines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6957
+              line: 61
+              column: 1
+            end:
+              offset: 6978
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17083"
+      family: "allocation"
+      span:
+        start:
+          offset: 17083
+          line: 243
+          column: 1
+        end:
+          offset: 18457
+          line: 251
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | workshop_granulation | Subdivide by order and line using direct meter and run records first. Attribute setup, idle time serving the order, failed attempts, rework and inspection to the triggering cohort. Carry open-order burdens with stock and work in progress. Account for a documented failed order with no future release separately under a justified loss rule and disclose its treatment. | ec-pef-2021 |\n| a_shared | shared electricity | Reconcile the parent meter against its submeter readings for the same periods. Allocate the relevant remainder only among users it actually serves using metered use or synchronized runtime and measured load, including evidenced shared standby. Reconcile quantities to the source total, disclose unassigned use and test material uncertainty. | ec-pef-2021 |\n| a_custody | service and material transfers | Assign in-scope conversion burdens to the fee service. Accepted granules, unused stock and eligible off-grade returns are customer custody transfers, not independently sold co-products. Include documented waste treatment without an assumed substitution credit. A separately offered product or recovery service requires a separate scope and allocation review. | unsd-cpc3-2025; da-toll; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 303
+              line: 9
+              column: 61
+          text: "# Toll dry granulation of potassium sulfate fertilizer fines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17083
+              line: 243
+              column: 1
+            end:
+              offset: 17123
+              line: 243
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26602"
+      family: "validation"
+      span:
+        start:
+          offset: 26602
+          line: 282
+          column: 1
+        end:
+          offset: 28359
+          line: 291
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | model and fee boundary | Reject an ineligible activity or material. Withhold a complete result when fee, continuing customer title, agricultural fertilizer eligibility, distinct commodity linkage or same-order custody cannot be independently substantiated. | unsd-cpc3-2025; unsd-cpc3-34632; unsd-isic4-2012; da-toll |\n| v_reference | granulation_service | Require one grade and exactly one service reference output. Confirm positive finite Q and non-overlapping accepted lots, the first-release gate, scale and tare, compatible moisture basis, and that Q equals the separate accepted custody mass. Reject a denominator based on dispatch, invoice estimate, feed mass, nutrient equivalent, dry-solids mass, rejected mass or repeated release. | da-toll; renovo-services |\n| v_reconcile | activity and material data | Confirm receipt, release, returns, rework, waste, stocks and energy use refer to the same cohort. Keep prior quantities and prior burden through carryover. Verify matched moisture basis, material fate, and energy allocation. An unexplained residual or unsupported zero prevents a complete result. Independently verify air-release data and keep captured dust distinct. | ec-pef-2021 |\n| v_disclose | completeness | Declare verification performed, missing evidence and any unresolved native exchange identity or unit compatibility. Zero requires evidence of measured zero or actual absence. Public sources support scope and typical evidence types. Require actual site quantities for energy, yields and residues and refrain from filling missing data with commercial specification numbers. | da-agriculture; renovo-services; compass-ag |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 9
+              column: 1
+            end:
+              offset: 303
+              line: 9
+              column: 61
+          text: "# Toll dry granulation of potassium sulfate fertilizer fines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26602
+              line: 282
+              column: 1
+            end:
+              offset: 26624
+              line: 282
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6957"
+      source_span:
+        start:
+          offset: 8434
+          line: 76
+          column: 1
+        end:
+          offset: 8829
+          line: 76
+          column: 396
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_fee_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6957"
+      source_span:
+        start:
+          offset: 8830
+          line: 77
+          column: 1
+        end:
+          offset: 9185
+          line: 77
+          column: 356
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_6957"
+      source_span:
+        start:
+          offset: 9186
+          line: 78
+          column: 1
+        end:
+          offset: 9532
+          line: 78
+          column: 347
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_6957"
+      source_span:
+        start:
+          offset: 9533
+          line: 79
+          column: 1
+        end:
+          offset: 9883
+          line: 79
+          column: 351
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_17083"
+      source_span:
+        start:
+          offset: 17196
+          line: 247
+          column: 1
+        end:
+          offset: 17617
+          line: 247
+          column: 422
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17083"
+      source_span:
+        start:
+          offset: 17618
+          line: 248
+          column: 1
+        end:
+          offset: 18008
+          line: 248
+          column: 391
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_17083"
+      source_span:
+        start:
+          offset: 18009
+          line: 249
+          column: 1
+        end:
+          offset: 18455
+          line: 249
+          column: 447
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26602"
+      source_span:
+        start:
+          offset: 26697
+          line: 286
+          column: 1
+        end:
+          offset: 27027
+          line: 286
+          column: 331
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_26602"
+      source_span:
+        start:
+          offset: 27028
+          line: 287
+          column: 1
+        end:
+          offset: 27478
+          line: 287
+          column: 451
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_26602"
+      source_span:
+        start:
+          offset: 27479
+          line: 288
+          column: 1
+        end:
+          offset: 27907
+          line: 288
+          column: 429
+    - pointer: "/validation_rules/3"
+      rule_id: "v_disclose"
+      identity_kind: "explicit"
+      unit_id: "normative_26602"
+      source_span:
+        start:
+          offset: 27908
+          line: 289
+          column: 1
+        end:
+          offset: 28357
+          line: 289
+          column: 450
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6957"
+      source_span:
+        start:
+          offset: 6957
+          line: 61
+          column: 1
+        end:
+          offset: 6978
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6957"
+      source_span:
+        start:
+          offset: 7006
+          line: 65
+          column: 1
+        end:
+          offset: 8361
+          line: 72
+          column: 218
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17083"
+      source_span:
+        start:
+          offset: 17083
+          line: 243
+          column: 1
+        end:
+          offset: 17123
+          line: 243
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26602"
+      source_span:
+        start:
+          offset: 26602
+          line: 282
+          column: 1
+        end:
+          offset: 26624
+          line: 282
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:802f6acc91df6296a0903f0b5ab1a6533758cbecab21ec82d7f9a83a334d53cf"
+  generated_content_sha256: "sha256:01cfbca2871688279626a437a0f7a086a287cdf235aff4ae66026c8fc7af08ed"

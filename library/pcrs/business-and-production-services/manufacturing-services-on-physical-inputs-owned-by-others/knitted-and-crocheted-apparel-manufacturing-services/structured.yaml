@@ -1,10 +1,1013 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88223"
-  title: "Knitted and crocheted apparel manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.knitted-and-crocheted-apparel-manufacturing-services"
+  classification_refs: "CPC 3.0 88223, Knitted and crocheted apparel manufacturing services, narrower service scope"
+  covered_products: "Fee-based fully fashioned panel knitting, linking and steam pressing of a declared long-sleeve nonprotective V-neck pullover style from customer-owned 100% merino wool yarn"
+  excluded_products: "Own-account pullover sale, crocheted and seamless apparel, roll fabric, cutting and making from woven fabric, separate finishing and other garment styles"
+  representative_product: "Contract manufacture of one accepted long-sleeve merino V-neck pullover with linked seams in a declared style and size"
+  production_route: "Identified yarn receipt, programmed flat knitting to panel shape, linking and trimming, steam pressing using onsite electric steam, conditioning, inspection and factory release"
+  market_state: "Accepted conversion service at the factory gate. The pullover remains customer property awaiting or undergoing custody handoff."
+functional_unit:
+  what: "Convert the customer's 100% merino yarn to a fully fashioned, linked, steam-pressed long-sleeve V-neck pullover under a separately paid order."
+  how_much: "1 item of completed service, counted by one qualifying pullover at its first authorized accepted release."
+  how_well: "Meet the approved physical sample and order's revised size specifications, stated measurement and conditioning procedure, dimensional tolerances, linking integrity and appearance and defect acceptance criteria. Use the actual authorized disposition of the pieces."
+  how_long_or_cycle: "One completed factory transformation and acceptance cycle for an eligible piece, including attributable work before its first accepted release."
+  reference_flow_link: "pullover_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_service_gate
+      applies_to: "Fee, title and factory gate"
+      rule: "Require the separately identifiable processing fee and records that the customer owns both the received yarn and resulting garment through release. Follow custody from identified yarn receipt to factory authorization for return to the same owner. Reconcile later pickup or transfer separately from the release event."
+      source_ids:
+        - unsd-cpc-3-2025
+        - linknit-customer-yarn-2026
+        - langfield-merino-order
+    - rule_id: boundary_factory_steps
+      applies_to: "Production, support and finishing"
+      rule: "Include inspection and yarn staging, order-specific programming, test swatches and setup, knit-to-shape, panel identification, linking and trimming, onsite electrically generated steam pressing and conditioning, quality checks and release, along with attributable waiting loads, cleaning and authorized pre-release rework. Verify the steam-only route in actual job records. Document the point at which wet finishing or a separately supplied activity would fall outside this scope."
+      source_ids:
+        - china-knits-faq
+        - woolmark-worsted-finishing
+        - lin-merino-pressing
+        - domus-electric-steam-press
+    - rule_id: boundary_custody_once
+      applies_to: "Material and residual paths"
+      rule: "Resolve incompatible lot, owner or facility records before claiming scope. Disclose purchased supplies, stock, customer returns, waste responsibilities and any measured direct releases. Preserve custody and background links so that yarn, energy and downstream treatment each enter the integrated account once."
+      source_ids:
+        - unsd-cpc-3-2025
+        - linknit-customer-yarn-2026
+        - ilcd-lca-guide-2010
+boundary_abstraction:
+  declared_starting_condition: "Receipt of identified customer-owned production yarn, linked to a separately priced order, owner-approved physical sample and ordered size specification."
+  starting_condition_role: "Yarn enters custody at the declared factory. Background production of the customer material is held in the integrated garment model."
+  product_classification_scope: "One style of paid knitted apparel manufacture on physical inputs owned by the customer, with continued customer ownership of the outputs."
+  recursive_input_rule: "Keep cone issues, knitted panels, garment bundles, rework and press steam internal to this service. Preserve lot genealogy and avoid links that would feed the service's own output back into its foreground."
+  upstream_dataset_requirement: "In a combined garment study attach customer-supplied wool yarn and any customer trims once at a declared material node, using reconciled consumption and losses. Include attributable operator-provided materials, utilities and managed treatment in the service inventory."
+  disclosure: "Report contract and title evidence, approved geometry and size mix, plant and meter footprints, technology and period, first release and handoff, residual destination, gaps and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract fully fashioned knitting service for a long-sleeve merino V-neck pullover"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Customer and separate fee evidence"
+    - "yarn and pullover title"
+    - "factory and cohort period"
+    - "declared style and colorway"
+    - "approved sample ID and revision"
+    - "accepted size or size mix and size chart revision"
+    - "yarn lot and composition"
+    - "actual gauge and panel and linking construction"
+    - "steam-press and conditioning route"
+    - "inspection method and tolerances"
+    - "first acceptance and custody evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count distinct eligible first authorized releases. Reconcile order, physical identity or nonoverlapping controlled lot quantities, size and status. Where a sample inspection authorizes a larger quantity, use the actual accepted and released quantity. Send unreleased, held, scrapped and sample-only pieces to their respective dispositions."
+  - id: fixed_cohort_basis
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Define the reconciled cohort before dividing its attributable totals by its positive first release count N. Use the same site, style, colorway, size population and matched period for all numerators, including the work attributable to unsuccessful pieces."
+  - id: net_wool_basis
+    applies_to: "Yarn, panels, garments and wool residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh net mass excluding cones and transfer packaging at a documented common moisture basis or using a supported measured moisture correction. Keep wool constituent mass separate from total garment mass with trims. Use actual constituent data and disclose any conversion and balance uncertainty."
+  - id: meter_basis
+    applies_to: "Electricity and press makeup water"
+    required_property_ref:
+      name: "Energy and volume"
+      uuid: ""
+    required_unit: "kWh and m3"
+    rule: "Reconcile meter intervals to the production cohort, disclose calibration and any supported conversion, and convert kWh to MJ using 1 kWh = 3.6 MJ where required. Keep press makeup, internal condensate return and discharged water distinct."
+process_map:
+  - id: merino_pullover_service
+    name: "Customer yarn through fully fashioned pullover release"
+    inclusion: "required"
+    inclusion_condition: "Eligible fee-based work, one declared style, site, pressing route and matched release cohort"
+    role: "Model one foreground service with traceable receipt, knitting, linking, pressing, inspection and disposition stage ledgers"
+    quantitative_reference: "1 item of completed service at first accepted release"
+process_inventory:
+  - id: merino_pullover_service
+    label: "Customer yarn through fully fashioned pullover release"
+    inputs:
+      product:
+        - row_id: customer_yarn
+          role: "Customer-owned 100% merino wool knitting yarn"
+          name: "Customer-owned 100% merino wool knitting yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure net received yarn by lot, excluding cone and packaging tare. Reconcile receipt, line issues, stock and usable returns, including verified linking yarn charged to the same order."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - linknit-customer-yarn-2026
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity delivered to the factory"
+          name: "Grid electricity delivered to the factory"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Sum attributable measured demand for knitting, linking, steam generation and pressing, inspection and shared support. Separate each actual additional supply and disclose its technology, voltage and geography."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+        - row_id: press_makeup_water
+          role: "Mains water supplied as electric steam generator makeup"
+          name: "Mains water supplied as electric steam generator makeup"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the attributable metered makeup at the water supply inlet. Account separately for any additional actual water input, and track internal recirculation separately from fresh supply."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - domus-electric-steam-press
+            ranges: []
+        - row_id: stolltex_t46_needle_bed_oil
+          role: "Stolltex T46 needle-bed lubricating oil"
+          name: "Stolltex T46 needle-bed lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when purchase and issue records identify Stolltex T46 actually supplied to a compatible installed flat-knitting machine. Assign as-supplied mass after stock and returns. Keep distinct any other confirmed oil grade; internal lubrication circulation or reused oil adds no fresh supply."
+          amount:
+            expression: "Attributable supported kg divided by the matched positive first accepted pullover count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - stoll-machine-lubricating
+                - stoll-lubricant-product-list
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pullover_service
+          role: "Contract fully fashioned knitting service for a long-sleeve merino V-neck pullover"
+          name: "Contract fully fashioned knitting service for a long-sleeve merino V-neck pullover"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only authorized first accepted factory releases for return to the same owner."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+            ranges: []
+        - row_id: accepted_pullover_transfer
+          role: "Accepted fully fashioned merino wool V-neck pullover returned to its owner"
+          name: "Accepted fully fashioned merino wool V-neck pullover returned to its owner"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Quantify the physical handoff by piece count and retain net mass separately for the wool balance. Reconcile timing differences between authorization and actual handoff."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - glenmuir-wilkie
+            ranges: []
+        - row_id: unused_yarn_return
+          role: "Usable unused 100% merino wool knitting yarn returned to its owner"
+          name: "Usable unused 100% merino wool knitting yarn returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh net returned usable yarn by originating lot on the same measurement basis as receipt. Distinguish external return from line return to on-site stock."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - linknit-customer-yarn-2026
+            ranges: []
+        - row_id: rejected_pullover_return
+          role: "Rejected fully fashioned merino wool V-neck pullover returned for owner evaluation"
+          name: "Rejected fully fashioned merino wool V-neck pullover returned for owner evaluation"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only for documented physical return as a garment. Count returned pieces and separately retain wool mass evidence. These transfers remain outside accepted service throughput."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - langfield-merino-order
+            ranges: []
+      waste:
+        - row_id: yarn_tail_waste
+          role: "Discarded merino wool yarn ends from knitting or linking"
+          name: "Discarded merino wool yarn ends from knitting or linking"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded yarn ends separately from captured lint and knitted material. Use documented destination and actual handoff weight."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - linknit-customer-yarn-2026
+            ranges: []
+        - row_id: defective_panel_waste
+          role: "Discarded defective shaped merino knit panel"
+          name: "Discarded defective shaped merino knit panel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded short-knit or otherwise rejected unassembled panels. Keep used replacement yarn and internal repairs in the original order account. Track separately recovered usable yarn where it crosses the gate."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - china-knits-faq
+            ranges: []
+        - row_id: finished_reject_waste
+          role: "Discarded assembled merino wool V-neck pullover"
+          name: "Discarded assembled merino wool V-neck pullover"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use net mass for discarded assembled garments where they leave for treatment. Identify actual composition including attached trims and keep counts for disposition reconciliation."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - langfield-merino-order
+            ranges: []
+        - row_id: captured_merino_lint
+          role: "Captured merino wool lint from panel knitting"
+          name: "Captured merino wool lint from panel knitting"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately collected lint weighed or determined by supported site records. Document the waste destination and prevent double counting with direct airborne release or yarn trim."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+        - row_id: press_blowdown
+          role: "Electric steam generator blowdown wastewater"
+          name: "Electric steam generator blowdown wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Account for separately discharged blowdown where observed. Record the measured amount and route to treatment, keeping internal condensate return separate."
+          amount:
+            expression: "Attributable cohort quantity divided by first accepted releases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - domus-electric-steam-press
+            ranges: []
+        - row_id: used_stolltex_t46_oil
+          role: "Separately collected used Stolltex T46 needle-bed oil"
+          name: "Separately collected used Stolltex T46 needle-bed oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when separately collected used oil from the verified equipment has a recorded receiver, actual transferred mass and compatible waste identity. If co-collected with other oils or cleaning residues, keep it in the one characterized combined waste transfer."
+          amount:
+            expression: "Attributable supported kg divided by the matched positive first accepted pullover count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - stoll-machine-lubricating
+                - stoll-lubricant-product-list
+            ranges: []
+      elementary:
+        - row_id: press_water_vapour_air
+          role: "Electric pressing steam released as water vapour to air"
+          name: "Electric pressing steam released as water vapour to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for separately substantiated water vapour reaching the actual in-scope outdoor-air interface when the relevant inventory convention represents it. Distinguish water carried in conditioned knitwear, internal condensate, captured or treated discharge, and unrelated ambient humidity. An unreconciled generator water balance alone does not establish airborne mass."
+          amount:
+            expression: "Attributable supported kg divided by the matched positive first accepted pullover count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - domus-electric-steam-press
+                - us-doe-steam-sourcebook
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_stage_utilities
+    applies_to: "Shared lines, electric steam and site loads"
+    rule: "Subdivide directly metered workloads and attribute order-specific setup, swatching, operating, waiting and rework events. Allocate shared heterogeneous machine loads by measured duty and observed event duration, with a stated calibration, reconciliation and uncertainty. Use elapsed time alone only when supported by comparable measured loads or the documented source of a fixed load. Add parent-meter residual and downstream meters without overlap."
+    source_ids:
+      - ilcd-lca-guide-2010
+      - domus-electric-steam-press
+  - rule_id: allocate_release_and_rework
+    applies_to: "Matched service workload"
+    rule: "Assign qualifying corrective reknitting, relinking, repressing and subsequent inspection to the original cohort when documented before first acceptance. Retain the burdens of failed pieces and samples charged to that cohort in its measured numerator. Count one accepted service per eligible distinct release. Model a separately commissioned post-release correction as separate work."
+    source_ids:
+      - langfield-merino-order
+      - ilcd-lca-guide-2010
+  - rule_id: allocate_owner_material
+    applies_to: "Custody, coproduct and fate"
+    rule: "Keep accepted garments and usable owner returns as custody transfers without allocating a coproduct share merely because material crosses the gate. Apply documented recovery or waste routing and link treatment under the declared responsibility once. If actual independently supplied co-products are observed, document and justify any allocation or boundary extension under the study method before applying the result."
+    source_ids:
+      - unsd-cpc-3-2025
+      - linknit-customer-yarn-2026
+      - ilcd-lca-guide-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: knit_order_acceptance
+      process_id: "merino_pullover_service"
+      flow_role: "Fee, title and eligible acceptance"
+      record_type: "Signed order and release ledger"
+      raw_fields: "Order, fee and invoice references, owner at incoming and release, approved sample ID and revision, style and colorway, separate size-chart revision and ordered sizes, actual measurement position and threshold, sample or piece IDs, signed disposition, release and handoff dates"
+      collection_method: "Verify the actual approved physical sample and the size chart. Read the finished chest width, body and sleeve lengths, neckline dimensions and seam and appearance checks at the agreed condition. Document the actual sampling plan or individual checks and tie the decision to unique eligible pieces or nonoverlapping lot quantities."
+      unit: "item and specified garment dimension units"
+      frequency: "At each order approval, inspection, status change or release event"
+      temporal_coverage: "From linked receipt and order approval to first release, with later handoff reconciliation"
+      site_scope: "Declared factory and its inspection and custody points"
+      aggregation_rule: "Reconcile first accepted release by actual size and physical count. Keep first release and handoff as separate records."
+      quality_evidence: "Order and fee evidence, sample approval, dated measurement records, release authorization and custody receipt"
+    - protocol_id: merino_stock_and_panels
+      process_id: "merino_pullover_service"
+      flow_role: "Yarn, components, work in process and wool balance"
+      record_type: "Stock, yarn issue and panel genealogy ledger"
+      raw_fields: "Owner, composition and yarn lot, net receipts and tare, color, yarn count, programmed gauge, panel roles, qualified sets, initial and closing stock, issued and returned weights, weight state, samples, trim identity and supplier"
+      collection_method: "Use calibrated net weighing, order-tagged issue and return, and panel bundle counts by front, back, sleeve and any separately linked pieces. Reconcile knit, linking and finish progress against the approval and size. Weigh or obtain supported lot-specific wool constituent mass when trims attach."
+      unit: "kg, item, panel and bundle counts"
+      frequency: "Each receipt, lot and stage change, issue, return, shift close or job close"
+      temporal_coverage: "Matched opening and closing stock, including all attributable pre-release movements"
+      site_scope: "Factory store, stock points, flat knitting and linking stations and output staging"
+      aggregation_rule: "Reconcile lot-tagged stock and dispositions, with net issue kept distinct from incoming and outgoing gate movements."
+      quality_evidence: "Yarn specifications, source lot labels, calibration, tare and conditioning evidence, bundle records and weigh tickets"
+    - protocol_id: knit_stage_resources
+      process_id: "merino_pullover_service"
+      flow_role: "Staged electricity and press inputs"
+      record_type: "Meter, machine and finishing duty ledger"
+      raw_fields: "Site and supply identity, parent and submeter circuit IDs, readings and timestamps, load state and runtime, setup, linking mode, standby, actual steam press and conditioning activity, water inlet and internal condensate, rework and support logs Record the electric generator and press IDs, fresh supply, opening/closing feed and return stock, measured condensate recovery/use, recipient and measured blowdown, evidenced garment moisture influence and actual outdoor-air assessment for matched intervals."
+      collection_method: "Meter attributable electricity by production and support stages and press water by meter, as available. Validate shared loads using observed duty and measured load evidence. Confirm the actual onsite electric steam and vacuum/press configuration where applicable. Reconcile time-matched meter hierarchies and document uncovered loads."
+      unit: "kWh, m3 and operating hours"
+      frequency: "Each meter interval, setup, production stage, press run and status change"
+      temporal_coverage: "All periods feeding the same release cohort, from earliest setup and swatching through acceptance"
+      site_scope: "Factory machine circuits, press and steam generator, water inlet and attributable shared equipment"
+      aggregation_rule: "Sum nonoverlapping contributions by supply and measured stage. Reconcile to parent totals and retain unresolved coverage separately."
+      quality_evidence: "Reading exports, calibration, resource invoices, circuit map, actual equipment identification and timed work records"
+    - protocol_id: knit_lubrication
+      process_id: "merino_pullover_service"
+      flow_role: "Flat-knitting lubricant and maintenance fates"
+      record_type: "Equipment, stock, issue and disposal records"
+      raw_fields: "Machine and benefited work IDs, source oil grade or part number, recorded issues/returns, reservoirs and stock at both cutoffs, central or manual supply evidence, actual use and recovery, service timing, waste quantities and destinations"
+      collection_method: "Join grade and exact machine compatibility to actual site records. Reconcile assigned net issue with device service and disjoint measured residuals, stock and returns."
+      unit: "kg as supplied and kg as transferred, retain original units"
+      frequency: "Each issue, service or transfer and inventory closure"
+      temporal_coverage: "Actual work cohort and matching machine-service window"
+      site_scope: "Declared knitting equipment and verified collected oil receiver"
+      aggregation_rule: "Use dedicated evidence first. Allocate shared consumption over verified duty; do not duplicate a measured waste receiver in stock and use."
+      quality_evidence: "Supplier grade and machine documents, verified measurements and waste receipt"
+    - protocol_id: knit_defects_and_fate
+      process_id: "merino_pullover_service"
+      flow_role: "Defect, rework and residual disposition"
+      record_type: "Disposition, rework and transfer ledger"
+      raw_fields: "Original owner, lot and piece or bundle identity, fault and stage, hold or repair authorization, replacement wool and energy, new inspection, release status, net residual weight, condition, discharge collection point and transfers"
+      collection_method: "Follow each defect through actual reknit, relink, repress, return, retained sample or discard. Record rejected panels, yarn ends, captured lint and assembled rejects separately. Verify actual wastewater discharge, treatment or other observed releases and preserve the receiver record."
+      unit: "item, kg and m3 by fate"
+      frequency: "Each defect, correction, transfer, discharge or later disposition"
+      temporal_coverage: "Same production cohort and documented hold and disposition closure"
+      site_scope: "Factory production and press boundary, owner handoff and documented waste receiving point"
+      aggregation_rule: "Reconcile unit count and wool mass independently. Record a single disposition per physical quantity and protect already counted releases from re-counts."
+      quality_evidence: "Job tickets, first and repeated inspection records, calibrated weighings, return authorizations and waste or treatment receipts"
+  calculation_rules:
+    - id: first_accepted_release
+      applies_to: "Service throughput"
+      rule: "Sum disjoint quantities of the actual first authorized accepted releases to obtain N. Reconcile lots split across events, reversals and rework. Count qualifying units admitted by a sampling disposition only when released. Reconcile with the separate physical custody tally."
+      inputs:
+        - "Style and size"
+        - "approved criteria"
+        - "unique piece or controlled lot quantities"
+        - authorization
+        - "transfer and revision history"
+      output: "N, eligible first released service items"
+      source_ids:
+        - unsd-cpc-3-2025
+        - langfield-merino-order
+    - id: wool_balance
+      applies_to: "Customer wool mass"
+      rule: "Compare opening raw wool stock and wool in work in process plus net receipts with closing wool stock and wool in work in process plus usable returns, wool in each external garment disposition and weighed residuals. Keep samples in stock until actual disposition and avoid adding internal panel movements a second time. Record the signed mass difference at a common conditioning or supported moisture-corrected basis."
+      inputs:
+        - "Comparable opening and closing weights"
+        - "lot receipts and returns"
+        - "measured or supported wool constituents"
+        - residues
+        - "tare and conditioning evidence"
+      output: "Net cohort wool allocation by physical destination and unexplained balance difference"
+      source_ids:
+        - linknit-customer-yarn-2026
+        - ilcd-lca-guide-2010
+    - id: stage_utility_reconciliation
+      applies_to: "Electricity and press water"
+      rule: "Attribute each measured interval first where dedicated. For a shared variable load, use the applicable measured active or idle load multiplied by actual attributed duration and reconcile the fractions to the parent reading. Retain one supply total per actual source and document water makeup, any discharge and internal water loops."
+      inputs:
+        - "Stage meter reads or calibrated load observations"
+        - "event duty log"
+        - "parent meter"
+        - "actual onsite steam and water records"
+      output: "Reconciled observed or estimated electricity and makeup water by stage and source, with coverage gaps"
+      source_ids:
+        - domus-electric-steam-press
+        - ilcd-lca-guide-2010
+    - id: reconcile_knitting_lubricant
+      applies_to: "New needle-bed oil and verified waste handover"
+      rule: "Use verified separate oil grade and measured receipt or reconciled actual issue. Subtract unused supplier returns and net increases in usable stock when reconciling purchased supply; keep internal charge and transfers in the control ledger. Check new additions and opening machine charge against closing charge, observed retained use, recovery and actual collected waste. Allocate shared demand by evidenced duty across the relevant served work. Use separate net transfer for separately collected used oil, and keep other identified fates and unresolved losses explicit. Normalize the matched raw quantities once."
+      inputs:
+        - knit_lubrication
+        - "knit_stage_resources and knit_defects_and_fate"
+      output: "Attributable fresh product kg and independently verified separate used-oil transfer kg before normalization"
+      source_ids:
+        - stoll-machine-lubricating
+        - stoll-lubricant-product-list
+    - id: reconcile_electric_press_water
+      applies_to: "Electric press water and independent air release"
+      rule: "Close the measured fresh feed and opening to closing generator and return-loop inventory in consistent mass units using documented density where needed. Track steam and recovered condensate as internal flows, supported uptake or moisture changes in goods separately and verified blowdown by actual receiver. If accounted for, identify outdoor water vapour with a compatible outlet measurement or source model, such as integrating timed inlet and outlet water concentrations against the respective compatible measured air volumes and tracing the increment to the actual press. Keep unrelated humidity and whole-source overlap out of the attributed result. Disclose unexplained differences before applying the original normalization rule once."
+      inputs:
+        - "knit_stage_resources and knit_defects_and_fate"
+        - "recorded water and outlet evidence"
+      output: "Attributable fresh water, actual transferred water and independently supported atmospheric water in stated units"
+      source_ids:
+        - domus-electric-steam-press
+        - us-doe-steam-sourcebook
+    - id: normalize_to_service
+      applies_to: "All inventory rows"
+      rule: "Divide each appropriate cohort total by positive N while preserving the original numerator unit and declared boundary. Include site-supported setup, defects and pre-release rework. Report uncertainty and do not substitute a size mix or incomplete time period for the matched cohort."
+      inputs:
+        - N
+        - "measured or supported exchange totals"
+        - "site coverage"
+        - "allocation and disposition records"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - unsd-cpc-3-2025
+        - ilcd-lca-guide-2010
+  data_quality_requirements:
+    - id: quality_release_geometry
+      applies_to: "Acceptance and comparability"
+      requirement: "Confirm that approved sample, size chart and conditioned geometry are the records used by the factory and that the cohort has the same route, style and colorway. Report actual size-specific counts and observed size mix. Document how measured samples substantiate the disposition of the released quantity."
+      evidence: "Controlled sample, order version, size observations and checks, actual release and custody records"
+    - id: quality_complete_coverage
+      applies_to: "Materials, unit checks, utilities and fates"
+      requirement: "Require physically consistent wool and item balances and source-level meter reconciliation. Investigate unexplained differences beyond documented measurement uncertainty. Distinguish a documented absent exchange and an unmeasured or unresolved one. State actual methods, missing coverage and temporal and technical representativeness."
+      evidence: "Calibrations, uncertainty of weights or estimates, matched meter data, counted releases, reconciliations and destination evidence"
+    - id: quality_no_transfer_defaults
+      applies_to: "Evidence transfer"
+      requirement: "Require the site's measured or defensibly estimated inputs and agreed acceptance criteria. No transferable gauge, yield, size-weight factor, power, water, defect rate or acceptance tolerance is established by this PCR."
+      evidence: "Approved technical pack, site readings, weighing and sample or test evidence, source scope and limitations"
+validation_rules:
+  - rule_id: validate_service_and_style
+    applies_to: "Applicability"
+    rule: "Require documented separate fees, unchanged yarn and garment title, yarn composition, specified construction and plant route, and a verified onsite steam-only press log. Check declared style, accepted sizes and actual order quality evidence against the factory release."
+    source_ids:
+      - unsd-cpc-3-2025
+      - glenmuir-wilkie
+      - china-knits-faq
+      - lin-merino-pressing
+  - rule_id: validate_release_count
+    applies_to: "Reference flow and disposition"
+    rule: "Require one distinct service reference and positive N supported by first accepted release records. Reconcile split quantities, re-inspections, accepted rework, kept samples, holds and outright rejects with distinct physical dispositions and ensure repeat transfers do not inflate N."
+    source_ids:
+      - unsd-cpc-3-2025
+      - langfield-merino-order
+  - rule_id: validate_matched_balances
+    applies_to: "Stage and cohort completeness"
+    rule: "Check actual yarn receipt, issues, returns, panel genealogy, matched operating periods, stage meter boundaries, stock changes and residual or water fates. Require evidence for any observed discharge and disclosed support allocation. Refer unresolved excess over documented uncertainty and any missing or mismatched work to review."
+    source_ids:
+      - linknit-customer-yarn-2026
+      - domus-electric-steam-press
+      - ilcd-lca-guide-2010
+  - rule_id: validate_press_water_and_lubricant
+    applies_to: "Electric steam water and attributable flat-knitting lubricant"
+    rule: "Verify the actual electrically heated press configuration and water fates. Separate return, waste treatment and independently supported actual air release. Verify each lubricant grade, compatible equipment, net issue and confirmed separate or combined waste fate. Record unclosed balances as unresolved."
+    source_ids:
+      - stoll-machine-lubricating
+      - stoll-lubricant-product-list
+      - domus-electric-steam-press
+      - us-doe-steam-sourcebook
+  - rule_id: validate_native_and_use
+    applies_to: "Native evidence and downstream linkage"
+    rule: "Verify a dedicated service flow supporting the item count independently of the physical garment and confirm each exchange identity and unit. Identify incomplete checks and documented exclusions, including where the customer material and treatment burdens enter the wider garment model. Restrict claims to this service configuration and its verified evidence."
+    source_ids:
+      - unsd-cpc-3-2025
+      - unsd-cpc-pullover-goods-2025
+      - ilcd-lca-guide-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the declared factory conversion service after applicable review and qualification"
+  downstream_use: "Link once as the conversion activity in a matching garment product study, with verified customer material burdens at a separate declared node and conserved stock and losses."
+  allowed_use: "Documented comparable contract, facility, fully fashioned construction, actual size mix, steam pressing, metering coverage and acceptance gate."
+  excluded_use: "Own-account goods supply, other knitwear routes, full product footprint as a standalone service, use and care, and claims about protective performance or durability."
+  required_metadata: "Fee and both ownership states, style and approved sample and size revision, site period and matched lots, manufacturing stages and power sources, first acceptance and handoff, stock and fate."
+  required_quality_disclosure: "Acceptance completeness and denominator, size stratification, balances, coverage, representativeness, actual shared-load allocation and uncertainty, native exchange and unit compatibility, and site-specific gaps."
+  update_trigger: "Change in owner or fee structure, site, style, yarn or size mix, panel or linking process, finishing and steam supply, quality criteria, data period or fate."
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "PDF pp. 473 and 476 establish the fee and ownership rule and distinguish knitted and crocheted apparel manufacture from fabric manufacture, other apparel manufacture and textile finishing."
+  - id: "unsd-cpc-pullover-goods-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0, class 2822](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/2822)"
+    used_for: "Subclass 28226 locates pullovers among goods and supports separate accounting for garments and the paid service."
+  - id: "linknit-customer-yarn-2026"
+    type: "literature"
+    reference: "[Linknit, Guide to Customer-Supplied Yarn Knitwear Processing](https://linknit.com/blog/customer-supplied-yarn-processing-guide.html)"
+    used_for: "Supplier account of customer-supplied yarn, separate fees, yarn issue and documentation of quality and losses."
+  - id: "china-knits-faq"
+    type: "literature"
+    reference: "[China Knits, Production and Technical FAQs](https://www.chinaknits.com/faqs/)"
+    used_for: "Technical account of client-supplied yarn, commercial fully fashioned panels and stitch-by-stitch linking, separate from seamless manufacture."
+  - id: "langfield-merino-order"
+    type: "literature"
+    reference: "[Langfield, Merino Knitwear Terms](https://langfieldknit.com/en/merino-knitwear-manufacturer)"
+    used_for: "Commercial example of customer-provided merino yarn, production-representative sample, inspection and rework before shipment."
+  - id: "glenmuir-wilkie"
+    type: "literature"
+    reference: "[Glenmuir, g.WILKIE merino V-neck pullover](https://www.glenmuir.com/catalogue/glenmuir-wilkie-lightweight-merino-wool-v-neck-golf-sweater)"
+    used_for: "First-party example of a conventional V-neck, long-sleeve 100% merino pullover with linked seams and offered sizes."
+  - id: "woolmark-glenmuir-2022"
+    type: "literature"
+    reference: "[The Woolmark Company, Beyond the Bale, March 2022, p. 11](https://www.woolmark.com/globalassets/_06-new-woolmark/_about/06-our-story/media/beyond-the-bale-pdfs/beyond-the-bale-march-2022.pdf)"
+    used_for: "Woolmark account of Glenmuir's fully fashioned, manually linked merino pullover construction."
+  - id: "woolmark-worsted-finishing"
+    type: "handbook"
+    reference: "[The Woolmark Company, Finishing Worsted-Spun Products](https://www.woolmark.com/gb/industry/product-development/wool-processing/worsted-finishing/)"
+    used_for: "Technical distinction between steam-only finishing of knit garments and separate washing, additives and drying."
+  - id: "lin-merino-pressing"
+    type: "literature"
+    reference: "[Lin Sweater, Merino Wool Sweater Manufacturing](https://en.linsweater.com/pages/merino-wool-sweater.html)"
+    used_for: "Manufacturer documentation of final steam pressing on merino knitwear orders before packing."
+  - id: "domus-electric-steam-press"
+    type: "literature"
+    reference: "[Domus, Vacuum Ironing Table with Boiler](https://www.domuslaundry.com/en/machinery/vacuum-ironing-board-with-boiler/)"
+    used_for: "Equipment example with onsite electric steam boiler, water feed, steam iron and vacuum table."
+  - id: "ilcd-lca-guide-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook General Guide for LCA](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
+    used_for: "Sections 7.9.2–7.9.3 support subdivision and physical attribution of shared burdens."
+  - id: "stoll-machine-lubricating"
+    type: "literature"
+    reference: "[STOLL M1plus, Import or Export Machine Settings, Maintenance, Lubricating](https://software.stoll.com/m1plus/m1plusknowledgebase/en-US/10099743883.html)"
+    used_for: "Distinguishes actual manual or central lubrication modes and use-based records."
+  - id: "stoll-lubricant-product-list"
+    type: "literature"
+    reference: "[STOLL, Supplements: Cleaning and Lubricating the Knitting Machine, §1.3 p. 8](https://nfc.stoll.com/faq/rwp-supplements_en.pdf#page=8)"
+    used_for: "Documents Stolltex T46 and its equipment-dependent applicability. Supplier specification provides no representative quantity."
+  - id: "us-doe-steam-sourcebook"
+    type: "official_guidance"
+    reference: "[US DOE, Improving Steam System Performance, 2nd ed., Appendix B glossary](https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf#page=59)"
+    used_for: "Defines makeup relative to return, blowdown and evaporation. Actual electric-press water fates come from facility evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8402771c979060f4e961b6a7458af6029407bbe2327173c7a225165330e29eaa"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6723"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6723
+          line: 62
+          column: 1
+        end:
+          offset: 9712
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of identified customer-owned production yarn, linked to a separately priced order, owner-approved physical sample and ordered size specification. |\n| starting_condition_role | Yarn enters custody at the declared factory. Background production of the customer material is held in the integrated garment model. |\n| product_classification_scope | One style of paid knitted apparel manufacture on physical inputs owned by the customer, with continued customer ownership of the outputs. |\n| recursive_input_rule | Keep cone issues, knitted panels, garment bundles, rework and press steam internal to this service. Preserve lot genealogy and avoid links that would feed the service's own output back into its foreground. |\n| upstream_dataset_requirement | In a combined garment study attach customer-supplied wool yarn and any customer trims once at a declared material node, using reconciled consumption and losses. Include attributable operator-provided materials, utilities and managed treatment in the service inventory. |\n| disclosure | Report contract and title evidence, approved geometry and size mix, plant and meter footprints, technology and period, first release and handoff, residual destination, gaps and uncertainty. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_service_gate` | Fee, title and factory gate | Require the separately identifiable processing fee and records that the customer owns both the received yarn and resulting garment through release. Follow custody from identified yarn receipt to factory authorization for return to the same owner. Reconcile later pickup or transfer separately from the release event. | `unsd-cpc-3-2025`, `linknit-customer-yarn-2026`, `langfield-merino-order` |\n| `boundary_factory_steps` | Production, support and finishing | Include inspection and yarn staging, order-specific programming, test swatches and setup, knit-to-shape, panel identification, linking and trimming, onsite electrically generated steam pressing and conditioning, quality checks and release, along with attributable waiting loads, cleaning and authorized pre-release rework. Verify the steam-only route in actual job records. Document the point at which wet finishing or a separately supplied activity would fall outside this scope. | `china-knits-faq`, `woolmark-worsted-finishing`, `lin-merino-pressing`, `domus-electric-steam-press` |\n| `boundary_custody_once` | Material and residual paths | Resolve incompatible lot, owner or facility records before claiming scope. Disclose purchased supplies, stock, customer returns, waste responsibilities and any measured direct releases. Preserve custody and background links so that yarn, energy and downstream treatment each enter the integrated account once. | `unsd-cpc-3-2025`, `linknit-customer-yarn-2026`, `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 8
+              column: 1
+            end:
+              offset: 285
+              line: 8
+              column: 63
+          text: "# Contract fully fashioned knitting of merino V-neck pullovers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6723
+              line: 62
+              column: 1
+            end:
+              offset: 6744
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22348"
+      family: "allocation"
+      span:
+        start:
+          offset: 22348
+          line: 317
+          column: 1
+        end:
+          offset: 24094
+          line: 325
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_stage_utilities` | Shared lines, electric steam and site loads | Subdivide directly metered workloads and attribute order-specific setup, swatching, operating, waiting and rework events. Allocate shared heterogeneous machine loads by measured duty and observed event duration, with a stated calibration, reconciliation and uncertainty. Use elapsed time alone only when supported by comparable measured loads or the documented source of a fixed load. Add parent-meter residual and downstream meters without overlap. | `ilcd-lca-guide-2010`, `domus-electric-steam-press` |\n| `allocate_release_and_rework` | Matched service workload | Assign qualifying corrective reknitting, relinking, repressing and subsequent inspection to the original cohort when documented before first acceptance. Retain the burdens of failed pieces and samples charged to that cohort in its measured numerator. Count one accepted service per eligible distinct release. Model a separately commissioned post-release correction as separate work. | `langfield-merino-order`, `ilcd-lca-guide-2010` |\n| `allocate_owner_material` | Custody, coproduct and fate | Keep accepted garments and usable owner returns as custody transfers without allocating a coproduct share merely because material crosses the gate. Apply documented recovery or waste routing and link treatment under the declared responsibility once. If actual independently supplied co-products are observed, document and justify any allocation or boundary extension under the study method before applying the result. | `unsd-cpc-3-2025`, `linknit-customer-yarn-2026`, `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 8
+              column: 1
+            end:
+              offset: 285
+              line: 8
+              column: 63
+          text: "# Contract fully fashioned knitting of merino V-neck pullovers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22348
+              line: 317
+              column: 1
+            end:
+              offset: 22388
+              line: 317
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36804"
+      family: "validation"
+      span:
+        start:
+          offset: 36804
+          line: 356
+          column: 1
+        end:
+          offset: 39213
+          line: 366
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_and_style` | Applicability | Require documented separate fees, unchanged yarn and garment title, yarn composition, specified construction and plant route, and a verified onsite steam-only press log. Check declared style, accepted sizes and actual order quality evidence against the factory release. | `unsd-cpc-3-2025`, `glenmuir-wilkie`, `china-knits-faq`, `lin-merino-pressing` |\n| `validate_release_count` | Reference flow and disposition | Require one distinct service reference and positive N supported by first accepted release records. Reconcile split quantities, re-inspections, accepted rework, kept samples, holds and outright rejects with distinct physical dispositions and ensure repeat transfers do not inflate N. | `unsd-cpc-3-2025`, `langfield-merino-order` |\n| `validate_matched_balances` | Stage and cohort completeness | Check actual yarn receipt, issues, returns, panel genealogy, matched operating periods, stage meter boundaries, stock changes and residual or water fates. Require evidence for any observed discharge and disclosed support allocation. Refer unresolved excess over documented uncertainty and any missing or mismatched work to review. | `linknit-customer-yarn-2026`, `domus-electric-steam-press`, `ilcd-lca-guide-2010` |\n| `validate_press_water_and_lubricant` | Electric steam water and attributable flat-knitting lubricant | Verify the actual electrically heated press configuration and water fates. Separate return, waste treatment and independently supported actual air release. Verify each lubricant grade, compatible equipment, net issue and confirmed separate or combined waste fate. Record unclosed balances as unresolved. | `stoll-machine-lubricating`, `stoll-lubricant-product-list`, `domus-electric-steam-press`, `us-doe-steam-sourcebook` |\n| `validate_native_and_use` | Native evidence and downstream linkage | Verify a dedicated service flow supporting the item count independently of the physical garment and confirm each exchange identity and unit. Identify incomplete checks and documented exclusions, including where the customer material and treatment burdens enter the wider garment model. Restrict claims to this service configuration and its verified evidence. | `unsd-cpc-3-2025`, `unsd-cpc-pullover-goods-2025`, `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 8
+              column: 1
+            end:
+              offset: 285
+              line: 8
+              column: 63
+          text: "# Contract fully fashioned knitting of merino V-neck pullovers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36804
+              line: 356
+              column: 1
+            end:
+              offset: 36826
+              line: 356
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 8164
+          line: 79
+          column: 1
+        end:
+          offset: 8616
+          line: 79
+          column: 453
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_factory_steps"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 8617
+          line: 80
+          column: 1
+        end:
+          offset: 9267
+          line: 80
+          column: 651
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_custody_once"
+      identity_kind: "explicit"
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 9268
+          line: 81
+          column: 1
+        end:
+          offset: 9710
+          line: 81
+          column: 443
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_stage_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_22348"
+      source_span:
+        start:
+          offset: 22461
+          line: 321
+          column: 1
+        end:
+          offset: 23043
+          line: 321
+          column: 583
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_release_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_22348"
+      source_span:
+        start:
+          offset: 23044
+          line: 322
+          column: 1
+        end:
+          offset: 23539
+          line: 322
+          column: 496
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_owner_material"
+      identity_kind: "explicit"
+      unit_id: "normative_22348"
+      source_span:
+        start:
+          offset: 23540
+          line: 323
+          column: 1
+        end:
+          offset: 24092
+          line: 323
+          column: 553
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_and_style"
+      identity_kind: "explicit"
+      unit_id: "normative_36804"
+      source_span:
+        start:
+          offset: 36899
+          line: 360
+          column: 1
+        end:
+          offset: 37300
+          line: 360
+          column: 402
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_release_count"
+      identity_kind: "explicit"
+      unit_id: "normative_36804"
+      source_span:
+        start:
+          offset: 37301
+          line: 361
+          column: 1
+        end:
+          offset: 37693
+          line: 361
+          column: 393
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_matched_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_36804"
+      source_span:
+        start:
+          offset: 37694
+          line: 362
+          column: 1
+        end:
+          offset: 38174
+          line: 362
+          column: 481
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_press_water_and_lubricant"
+      identity_kind: "explicit"
+      unit_id: "normative_36804"
+      source_span:
+        start:
+          offset: 38175
+          line: 363
+          column: 1
+        end:
+          offset: 38704
+          line: 363
+          column: 530
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_native_and_use"
+      identity_kind: "explicit"
+      unit_id: "normative_36804"
+      source_span:
+        start:
+          offset: 38705
+          line: 364
+          column: 1
+        end:
+          offset: 39211
+          line: 364
+          column: 507
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 6723
+          line: 62
+          column: 1
+        end:
+          offset: 6744
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6723"
+      source_span:
+        start:
+          offset: 6772
+          line: 66
+          column: 1
+        end:
+          offset: 8071
+          line: 73
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22348"
+      source_span:
+        start:
+          offset: 22348
+          line: 317
+          column: 1
+        end:
+          offset: 22388
+          line: 317
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36804"
+      source_span:
+        start:
+          offset: 36804
+          line: 356
+          column: 1
+        end:
+          offset: 36826
+          line: 356
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8402771c979060f4e961b6a7458af6029407bbe2327173c7a225165330e29eaa"
+  generated_content_sha256: "sha256:933e073e8beff4906f682b8029217c7f43eeaed91116a104e074c62c633fb635"

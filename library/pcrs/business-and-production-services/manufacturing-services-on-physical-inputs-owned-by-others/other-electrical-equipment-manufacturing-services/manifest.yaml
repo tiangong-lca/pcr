@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-electrical-equipment-manufacturing-services
 title:
-  en-US: "Other electrical equipment manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract assembly of external AC/DC power adapters"
+  zh-CN: "外置交流转直流电源适配器委托装配"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,79 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88759"
     title: "Other electrical equipment manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  classification_scope: "Narrower external regulated AC/DC adapter manufacturing service. See classifications/mappings/cpc-3.0-to-pcr.yaml for the corresponding acceptance decision."
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "The exact native service flow with Number of items under the accepted toll assembly gate is unverified."
+  measurement_support:
+    status: verified_retained_native_records
+    source: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+    source_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    flow_property_pointer: "/flowproperties/3"
+    flow_property_uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    unit_group_pointer: "/unitgroups/3"
+    unit_group_uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+    verified_chain: "Number of items points to Units of items, whose reference slot 0 is Item(s) with factor 1. The PCR unit token is item."
+  unresolved_flow_identities:
+    - row_id: owner_mlcc
+      name: "Multilayer ceramic capacitor"
+      reason: "The native mass-based flow for the separately issued capacitor and construction remains unverified."
+    - row_id: solder_paste_sac305
+      name: "SAC305 solder paste"
+      reason: "The exact native flow for the observed solder paste alloy and formulation remains unverified."
+    - row_id: ethanol_soldering_flux
+      name: "Ethanol-based liquid soldering flux"
+      reason: "Verify native exchange material, measured receiving fate or environmental compartment and mass basis."
+    - row_id: spent_ethanol_flux
+      name: "Separately collected spent ethanol-based soldering flux"
+      reason: "Verify native exchange material, measured receiving fate or environmental compartment and mass basis."
+    - row_id: discarded_sac305_paste
+      name: "Separately collected discarded SAC305 paste"
+      reason: "Verify native exchange material, measured receiving fate or environmental compartment and mass basis."
+    - row_id: ethanol_to_air
+      name: "Ethanol released to outdoor air"
+      reason: "Verify native exchange material, measured receiving fate or environmental compartment and mass basis."
+    - row_id: owner_enclosure
+      name: "Empty moulded adapter enclosure"
+      reason: "The native mass-based flow for the actual moulded enclosure specification remains unverified."
+    - row_id: dc_output_cord
+      name: "DC output cord assembly"
+      reason: "The native mass-based flow for the actual cord construction and supply interface remains unverified."
+    - row_id: handback_carton
+      name: "Corrugated handback carton"
+      reason: "Native candidate cartons prescribe a specific fibre composition or simulated supply; applicability to the actual carton remains unverified."
+    - row_id: accepted_adapter_assembly
+      name: "Accepted contract assembly service for an external AC/DC power adapter"
+      reason: "A native product flow for this exact accepted contract assembly service with Number of items remains unverified."
+    - row_id: completed_adapter_return
+      name: "Completed external AC/DC power adapter"
+      reason: "The native mass-based goods flow for the exact finished external adapter configuration remains unverified."
+    - row_id: unused_board_return
+      name: "Unused populated adapter board returned to owner"
+      reason: "An exact flow for the board and its owner-return disposition on the declared mass basis remains unverified."
+    - row_id: rejected_adapter_return
+      name: "Rejected assembled adapter returned to owner"
+      reason: "A native mass-based flow for a rejected physical adapter on this custody route remains unverified."
+    - row_id: carton_handover
+      name: "Used corrugated carton transferred with adapter"
+      reason: "The actual corrugated packaging construction and mass-based flow at the custody output remain unverified."
+    - row_id: board_scrap
+      name: "Scrap populated adapter circuit board"
+      reason: "Available native board-waste candidates do not establish the exact route for separated populated boards from final adapter integration."
+    - row_id: rejected_adapter_waste
+      name: "Intact rejected external adapter sent to waste treatment"
+      reason: "The whole-article waste composition and receiving treatment route remain unverified."

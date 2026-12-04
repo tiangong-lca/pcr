@@ -1,10 +1,1062 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88120"
-  title: "Fish processing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fish-processing-services"
+  classification_refs: "CPC 3.0 Fish processing services, narrower scope. See the manifest and unsd-cpc3-2025."
+  covered_products: "Paid shop conversion of a commercial customer-owned chilled headed-and-gutted Pacific halibut lot to raw, vacuum-packed, unglazed frozen fillet portions."
+  excluded_products: "Fishing, landing, heading or gutting, already filleted inputs, other species, operator-owned production, sports-catch jobs, packaging alone, chilled or glazed output, smoking, cooking, independent storage and transport."
+  representative_product: "The first accepted lot of the customer's individually identifiable vacuum-packed unglazed frozen halibut fillet portions for the commercial market at the declared plant."
+  production_route: "Documented lot receipt, in-plant hold if needed, filleting, trimming and portioning, vacuum packing, freezing, documented inspection and first authorized release."
+  market_state: "Raw, frozen, unglazed, accepted at the plant and available for transfer to the customer's custody before separate storage or dispatch."
+functional_unit:
+  what: "Perform the complete contracted halibut filleting, portioning, vacuum packaging and freezing service."
+  how_much: "Service for 1 kg of accepted net fish in frozen portions from the customer's lot at its first conforming plant release."
+  how_well: "Meet the stated species and order specification, portion and skin/bone presentation, package integrity and documented unglazed frozen release state."
+  how_long_or_cycle: "From documented shop acceptance of the raw lot into custody to its first authorized conforming release, with attributable pre-release holding and rework."
+  reference_flow_link: "halibut_service"
+system_boundary:
+  rules:
+    - rule_id: b_custody
+      applies_to: "all in-scope lots"
+      rule: "Confirm that the customer's fish retains its identity and title to the processed fillets. Start at shop receipt after capture, landing, heading, gutting and inbound transfer. A titled purchase by the shop excludes the transaction from this route."
+      source_ids:
+        - unsd-cpc3-2025
+        - alaska-sea-grant-marketing
+        - adfg-coar-custom
+    - rule_id: b_operations_gate
+      applies_to: "halibut_conversion"
+      rule: "Include attributable intake and staging, pre-release chilled holding, setup, cutting, trimming, portioning, vacuum sealing, freezing, release inspection, sanitation, rework and necessary pre-release frozen holding. End on the first documented release satisfying the order at the plant, before independent storage, downstream packaging, freight or use."
+      source_ids:
+        - homer-custom-pricing
+        - codex-fish-practice
+        - unsd-cpc3-cold-storage
+    - rule_id: b_actual_flows
+      applies_to: "halibut_conversion and waste destinations"
+      rule: "Record each actual additional packaging component, ice, cleaning agent, fuel, purchased utility, fish residual or refrigerant species separately when present. For refrigerants use supported service and stock records to distinguish actual losses from charge or recovery. Trace water, waste and verified recovery at their actual site boundary and identify each direct emission by substance and receiving compartment."
+      source_ids:
+        - codex-fish-practice
+        - ak-dec-seafood-wastewater
+        - epa-seafood-effluent
+boundary_abstraction:
+  declared_starting_condition: "Identified commercial customer-owned chilled Pacific halibut already headed and gutted, received in documented custody at the named shop."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower scope within CPC 3.0 fish processing services on physical inputs owned by another party."
+  recursive_input_rule: "Use actual received fish, attributable operations and site records. Carry incoming fish as customer custody and trace each split, hold and rework to its physical and burden disposition."
+  upstream_dataset_requirement: "Assign capture, landing, heading and gutting and transport to the customer's fish product system. Link attributable electricity, water, primary packaging, actual process supplies and evidenced residual treatment to the conversion service. Combine physical quantities and service burdens once when integrating the two systems."
+  disclosure: "Document the facility, order, both title and custody, joined lot and operation records, inputs, as-released portion and pack state, first conforming release, any work in progress, utilities and waste handoff."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Halibut filleting, portioning, vacuum packaging and freezing service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Service order and fee basis"
+    - "customer title in input and output"
+    - "facility and interval"
+    - "commercial eligibility and provenance"
+    - "species and intake lot"
+    - "chilled headed-and-gutted condition"
+    - "portion and package specification"
+    - "actual unglazed frozen state and tare method"
+    - "first release ID and timestamp"
+    - "matched stock and rework"
+    - "residual ownership and receiving routes."
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_fish
+    applies_to: "halibut_service, accepted_fish_return"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "For each uniquely identified first conforming frozen release, use calibrated direct net weighing or measured frozen gross mass less measured constituent packaging tare and any separately measured removable external ice. Document both tare and ice basis. Exclude deliberately glazed output from this route, including after hypothetical deglazing. Keep only accepted portions in the denominator Q. [codex-fillet-standard]"
+  - id: intake_and_stock_mass
+    applies_to: "fish input, stock and dispositions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh the chilled input net of totes and removable ice. Record frozen or chilled state for every fish movement and distinguish free water from fish. Preserve original readings. For avoirdupois pounds multiply by 0.45359237 to convert to kg once. Reconcile with actual stock and losses."
+  - id: utility_measure
+    applies_to: "process electricity, supplied water and wastewater"
+    required_property_ref:
+      name: "Energy and volume"
+      uuid: ""
+    required_unit: "kWh, MJ, m3"
+    rule: "Use measured interval electricity and actual inlet and outlet volumes in their respective ledgers. Convert 1 kWh to 3.6 MJ once when needed. Convert litres to cubic metres by dividing by 1000 when needed. [codex-fish-practice; ak-dec-seafood-wastewater]"
+  - id: pouch_mass
+    applies_to: "vacuum_pouch, pouch_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured empty pouch mass or counted units times measured or verified empty unit mass for the actual pouch lot and specification. Exclude retained fish and moisture from the pouch measure."
+  - id: matched_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Native row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Divide the attributable native-unit total A_i for the same completed cohort by positive Q once. Track open work and zero-output attempts before normalization."
+process_map:
+  - id: halibut_conversion
+    name: "Contract halibut cutting, packing, freezing and first release"
+    inclusion: "required"
+    inclusion_condition: "One named shore-based shop and one matched release cohort under the declared order, input provenance and unglazed frozen portion specification."
+    role: "foreground"
+    quantitative_reference: "halibut_service"
+process_inventory:
+  - id: halibut_conversion
+    label: "Contract halibut cutting, packing, freezing and first release"
+    inputs:
+      product:
+        - row_id: halibut_in
+          role: "Chilled headed-and-gutted Pacific halibut received"
+          name: "Chilled headed-and-gutted Pacific halibut"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the customer's identified input lot net of totes and removable ice. Verify chilled state and record owner and source lot at the custody receipt."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sausage-custom-fish
+                - alaska-sea-grant-marketing
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter cutting and line support, vacuum packing, freezing, in-scope chilled or frozen holding, and sanitation. Assign shared load from measured demand and linked operation records."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - codex-fish-practice
+            ranges: []
+        - row_id: tap_water
+          role: "Supplied process water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure tap water supplied to the route for documented rinsing and cleaning. Meter any water used for making ice on site within this supply and keep purchased ice separate if used."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - codex-fish-practice
+                - ak-dec-seafood-wastewater
+            ranges: []
+        - row_id: vacuum_pouch
+          role: "Primary vacuum pouch issued"
+          name: "Food-contact vacuum pouch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net consumed pouches of the declared specification by issue, usable return and stock. Use measured net pouch mass or the actual lot's verified unit mass and include consumed replacements."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sausage-custom-fish
+                - homer-custom-pricing
+            ranges: []
+        - row_id: refrigerant_ammonia_makeup
+          role: "Anhydrous ammonia refrigeration makeup"
+          name: "Anhydrous ammonia refrigeration makeup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for documented new anhydrous ammonia (R717) actually charged as makeup to an existing on-site refrigeration circuit with attributable demand from the declared fillet processing and freezing. Verify grade, charge event and served loads. Retain usable stored purchases, recovered/reused charge and initial plant asset charge in their documented stock or asset records."
+          amount:
+            expression: "Attributable new charged kg for the matched release cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-fdm-bat-refrigeration
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: halibut_service
+          role: "Paid halibut filleting service"
+          name: "Halibut filleting, portioning, vacuum packaging and freezing service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The billed conversion is a service for one accepted net kg of the customer's frozen portions. Use the signed first-release register for the positive cohort denominator."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - adfg-coar-custom
+            ranges: []
+        - row_id: accepted_fish_return
+          role: "Accepted frozen fillet portions returned to customer custody"
+          name: "Customer-owned unglazed frozen Pacific halibut fillet portion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the verified first-release net fish mass as a physical movement of customer property. The pouch may leave attached to the consignment, but its mass stays outside the fish transfer and is tracked in the packaging ledger."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sea-grant-marketing
+                - codex-fillet-standard
+            ranges: []
+        - row_id: trim_return
+          role: "Edible halibut trim returned under customer instructions"
+          name: "Customer-owned edible Pacific halibut trim"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where returned separately as customer property, weigh the edible trim and document release and receiver. Exclude returned trim from the accepted fillet mass."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sea-grant-marketing
+                - codex-fish-practice
+            ranges: []
+        - row_id: unused_fish_return
+          role: "Unused headed-and-gutted halibut returned"
+          name: "Unprocessed headed-and-gutted Pacific halibut returned to customer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh eligible input fish returned without conversion and distinguish it from material remaining in storage or work in progress. Keep the receipt linked to the order."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sea-grant-marketing
+            ranges: []
+        - row_id: nonconforming_fish_return
+          role: "Nonconforming fillet portions returned"
+          name: "Customer-owned nonconforming Pacific halibut fillet portion"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where the applicable disposition permits a return, weigh and trace rejected portions transferred as customer property separately from accepted portions and separately from waste."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sea-grant-marketing
+                - codex-fish-practice
+            ranges: []
+      waste:
+        - row_id: frame_waste
+          role: "Discarded halibut skeletal frame"
+          name: "Pacific halibut skeletal frame waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual drained frame waste separately and record its measured disposition. Record a verified useful transfer with its actual identity instead if one occurs."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - codex-fish-practice
+                - ak-dec-seafood-wastewater
+            ranges: []
+        - row_id: trim_waste
+          role: "Discarded halibut flesh trim"
+          name: "Pacific halibut flesh trim waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded flesh trim after drainage and record its receiver or treatment. Keep trim returned to the customer in the separate custody row."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - codex-fish-practice
+                - ak-dec-seafood-wastewater
+            ranges: []
+        - row_id: rejected_fish_waste
+          role: "Discarded halibut fillet portions"
+          name: "Discarded Pacific halibut fillet portion"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh rejected portions actually discarded after holds, inspection or rework. Keep their fish mass separate from rejected pouches and from loose trim."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - codex-fish-practice
+            ranges: []
+        - row_id: pouch_waste
+          role: "Discarded vacuum pouch"
+          name: "Discarded food-contact vacuum pouch"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate failed and replacement pouch waste from fish and identify the actual waste route. Record a pouch only once even when the order is reopened for rework."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alaska-sausage-custom-fish
+                - codex-fish-practice
+            ranges: []
+        - row_id: process_wastewater
+          role: "Seafood process wastewater routed to offsite treatment"
+          name: "Seafood process wastewater for offsite treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Where the site sends the stream to treatment, report actual volume at the transfer point and verify the receiving treatment. For on-site treatment or direct discharge use the evidenced treatment and individual released substances at the correct boundary."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ak-dec-seafood-wastewater
+                - epa-seafood-effluent
+            ranges: []
+      elementary:
+        - row_id: refrigerant_ammonia_air
+          role: "Ammonia from refrigeration released to air"
+          name: "Ammonia from refrigeration released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only separately supported atmospheric ammonia from the identified R717 circuit. Use a compatible actual measured release or a closed equipment balance linked to evidence of the actual air receiving path. Keep recovered material, other verified fates and unknown missing charge distinct. New charge is independent from measured release."
+          amount:
+            expression: "Attributable supported kg of ammonia released to air divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-food-refrigerant-fates
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct_and_shared
+    applies_to: "halibut_conversion"
+    rule: "Assign metered loads, consumed supplies, packaging, setup, holds, sanitation, rejected work and rework to the causal order first. Use matched duty and measured loads for shared cutting and sealing and measured freezer demand with batch, occupancy, time and loading evidence for shared refrigeration. Reconcile to the supply boundary after excluding directly metered branches already counted. Document assumptions and test sensitivity where attribution is material."
+    source_ids:
+      - codex-fish-practice
+  - rule_id: a_stock_and_rework
+    applies_to: "cohort and rejects"
+    rule: "Track opening work and its attributed burden, new work, rework, closing stock and outgoing lots with unique identifiers. Attribute work on failed cuts or seals to the order that caused it. Carry forward burden once when the affected fish remains in stock or is cleared for later release. Keep a zero-accepted-output order separately if causal attribution to a positive cohort is unavailable."
+    source_ids:
+      - alaska-sea-grant-marketing
+      - codex-fish-practice
+  - rule_id: a_custody_and_fate
+    applies_to: "released fish, trim and waste"
+    rule: "Attribute the paid conversion to the service once and preserve the fish movements as custody, including useful trim actually returned to the customer. Record the actual trim or frame destination, recipient, terms and quantity. If a distinct genuine co-product exists, use subdivisions and a supported physical causal relationship for shared stages where feasible and disclose the basis and sensitivity. Apply no assumed credit for recovery, disposal or avoided goods."
+    source_ids:
+      - unsd-cpc3-2025
+      - alaska-sea-grant-marketing
+      - ak-dec-seafood-wastewater
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake_stock
+      process_id: "halibut_conversion"
+      flow_role: "fish custody and stock"
+      record_type: "Order, receipt and lot ledger"
+      raw_fields: "Customer and contractor, fee basis, title, commercial provenance and relevant eligibility evidence, intake lot, species, state, gross mass, tote tare, ice, net fish, lot splits, opening and closing work in progress and stock"
+      collection_method: "Match the order and source records to labeled totes and calibrated intake weights. Reconcile all split, rework, carry-in, carry-out and return movements by lot."
+      unit: "kg, date/time"
+      frequency: "Each receipt and movement, plus inventory close"
+      temporal_coverage: "Matched interval including relevant carry-in, carry-out and returned lots"
+      site_scope: "Receiving, internal holding and cutting at one shop"
+      aggregation_rule: "Total net fish by lot and state. Identify custody transfers independently of service and rework events."
+      quality_evidence: "Order, custody and source records, calibration and original scale and stock records"
+    - protocol_id: cp_first_release
+      process_id: "halibut_conversion"
+      flow_role: "first acceptance and frozen fish transfer"
+      record_type: "Inspection, scale and release register"
+      raw_fields: "Order, lot and sublot ID, portion and pouch specification, frozen state, glaze status, frozen gross mass, packaging tare and removable ice, hold/reject/rework history, approval and release time, downstream movement ID"
+      collection_method: "Verify declared frozen state and package integrity against the actual site release evidence. Weigh eligible frozen portions net of packaging and external ice, or subtract actual tare and evidenced removable ice, and join each unique first release to its sublot."
+      unit: "kg, date/time"
+      frequency: "Each sublot release and material disposition"
+      temporal_coverage: "All attempted and released lots in the cohort including linked work in progress"
+      site_scope: "Inspection and first release at the shop"
+      aggregation_rule: "Sum the first accepted net frozen fish mass Q. Exclude pending, rejected, glazed and duplicate releases, and track subsequent dispatch separately."
+      quality_evidence: "Signed release, scale calibration, tare verification, actual frozen state and exception log"
+    - protocol_id: cp_utilities
+      process_id: "halibut_conversion"
+      flow_role: "process electricity and supplied water"
+      record_type: "Meter, equipment and operations log"
+      raw_fields: "Supply and branch meter IDs, readings and times, equipment state, job, freezing time, loads and occupancy, sanitation cycle, water end use and any on-site ice production"
+      collection_method: "Read attributable electricity and water meters over synchronized intervals. Reconcile branches with main supply and document measured demand used to assign shared refrigeration and utilities."
+      unit: "kWh, m3, h"
+      frequency: "Each metered interval, operation and material setup or clean-down"
+      temporal_coverage: "Intervals that serve the release cohort and traceable stock"
+      site_scope: "Named shop, production line, freezer, water and auxiliary branches"
+      aggregation_rule: "Sum direct use and supported shared shares once by resource. Keep separate sources and end uses identifiable."
+      quality_evidence: "Meter checks, equipment and boundary logs, reconciled totals and allocation uncertainty"
+    - protocol_id: cp_pack
+      process_id: "halibut_conversion"
+      flow_role: "primary pouches and pouch waste"
+      record_type: "Packaging issue, stock and waste ledger"
+      raw_fields: "Pouch specification and lot, units issued and returned, opening and closing stock, verified unit tare, trial and failed seals, discarded units and destination"
+      collection_method: "Verify one pouch type per declared configuration, weigh actual empty pouches or verify lot unit mass, and match consumed, fitted and rejected stock to order and disposal records."
+      unit: "item, kg"
+      frequency: "Each issue, return, stock count and waste collection"
+      temporal_coverage: "Cohort work including relevant trials, rework and transfer"
+      site_scope: "Shop packaging and associated stores"
+      aggregation_rule: "Reconcile consumed and fitted mass with waste and documented stock changes. Measure other packaging components separately."
+      quality_evidence: "Supplier specification or verified unit mass, issue, stock and waste records"
+    - protocol_id: cp_residuals
+      process_id: "halibut_conversion"
+      flow_role: "fish residues and process wastewater"
+      record_type: "Scale, treatment and handover ledger"
+      raw_fields: "Lot, residue type and state, net mass and tare, opening/closing stock, return or discard, receiving treatment, monitored wastewater volume, boundary and any measured substance loads, actual discharge compartment"
+      collection_method: "Weigh drained material by category and trace owner, custody and verified destination. Meter discharged or transferred water separately and match actual treatment to receipts, sewer records or monitoring evidence as applicable."
+      unit: "kg, m3"
+      frequency: "Each residue movement and metered or representative wastewater interval"
+      temporal_coverage: "Matched cohort, including attributable stored residues and treatment transfers"
+      site_scope: "Line, segregated residue storage and treatment or handoff point"
+      aggregation_rule: "Sum each distinct residue by verified fate. Reconcile water transfers and keep captured solids distinct from any measured discharge loads."
+      quality_evidence: "Tare and scale slips, retained stock records, signed handover or treatment records and sampling coverage"
+    - protocol_id: cp_additional
+      process_id: "halibut_conversion"
+      flow_role: "additional supplies and attributable releases"
+      record_type: "Material issue, equipment service and release records"
+      raw_fields: "Material or substance identity, issue and return, net amount, lot, equipment, initial and final charge or stock, recovered or transferred quantity, monitor, event timing and receiving compartment"
+      collection_method: "Record each additional stream individually from site evidence. Calculate an attributable refrigerant loss only from a supported equipment balance or documented measured loss. Distinguish absent activity and missing evidence. For applicable refrigeration record actual circuit and grade, service intervals, unused stock, new makeup, previous internal recovery and reuse, opening and closing circuit charge, actual recovered or transferred stock, direct releases and receiving compartments. Match the freezing, pre-release cooling, other served loads and delivered cooling scope. Record known absence and measurement gaps separately."
+      unit: "kg, m3, kWh as applicable"
+      frequency: "Each issue, service or observed release"
+      temporal_coverage: "In-scope intervals and justified shares from shared equipment"
+      site_scope: "Shop and actual relevant meter, equipment or receiving boundary"
+      aggregation_rule: "Assign evidenced quantity to the matching cohort once by flow, process and destination. Preserve unverified amounts as gaps."
+      quality_evidence: "Meter, custody and purchase records, service reports, substance identification and balance uncertainty"
+  calculation_rules:
+    - id: first_release_net
+      applies_to: "halibut_service, accepted_fish_return"
+      rule: "Sum measured net frozen fish mass for unique conforming first-release portions to obtain Q. Where measured gross is used, subtract measured packaging tare and separately evidenced removable ice before summing. Require documented unglazed state and positive Q. Track nonpositive output and excluded material in the cohort ledger."
+      inputs:
+        - cp_intake_stock
+        - cp_first_release
+      output: "Q in kg accepted net fish"
+      source_ids:
+        - codex-fillet-standard
+        - unsd-cpc3-2025
+    - id: fish_reconciliation
+      applies_to: "fish inputs, returns, stock and residuals"
+      rule: "Reconcile net opening fish material and receipts against accepted net fish, other customer returns, weighed separate fish residuals, evidenced fish-derived losses and closing fish material including work in progress. Use comparable conditions or document measured state corrections and uncertainty. Record actual drip and captured solids once where measured. Account for unexplained differences without presuming a yield or estimating wastewater organics from the gap."
+      inputs:
+        - cp_intake_stock
+        - cp_first_release
+        - cp_residuals
+      output: "Net fish totals by state and fate, with unexplained difference in kg"
+      source_ids:
+        - codex-fish-practice
+        - ak-dec-seafood-wastewater
+    - id: utility_and_pack_totals
+      applies_to: "grid_electricity, tap_water, vacuum_pouch, pouch_waste, process_wastewater"
+      rule: "Sum direct and supported shared quantities at the same operation and release boundaries. Remove direct amounts before assigning the shared remainder. Reconcile delivered pouch mass, verified consumption, remaining stock and pouch waste in a separate material ledger. Retain independent metered or evidenced wastewater volume and its actual treatment."
+      inputs:
+        - cp_utilities
+        - cp_pack
+        - cp_residuals
+        - cp_additional
+      output: "Attributable totals in native numerator units and documented reconciliation"
+      source_ids:
+        - codex-fish-practice
+        - ak-dec-seafood-wastewater
+    - id: reconcile_actual_r717
+      applies_to: "refrigerant_ammonia_makeup, refrigerant_ammonia_air"
+      rule: "For each identified circuit and matched period, reconcile opening usable unused stock and acquisitions to closing usable stock, unused returns, new charge and distinct evidenced transfers or losses. Separately reconcile opening circuit charge and actual new and reused charge to closing charge, recovered mass and independently evidenced other fates. Quantify an air release only from compatible measurement or a closed species balance with evidence for the actual atmosphere pathway. Use measured air mass or balance-derived mass for a given release only once. Keep recovery, aqueous or other transfer, unapportioned stock and unexplained loss separate. Subdivide attributable circuits or use a documented share of all matched served cooling loads. Separate delivered cooling from on-site charge, electricity and releases and count overlapping supplier stages once. Pass the raw attributed cohort quantities to normalize_cohort once."
+      inputs:
+        - cp_additional
+        - cp_utilities
+        - "refrigeration circuit identity"
+        - "load joins"
+        - inventories
+        - "release evidence and supplier boundaries"
+      output: "Raw matched R717 makeup and emitted NH3 masses in kg, by fate and receiving compartment"
+      source_ids:
+        - eu-fdm-bat-refrigeration
+        - epa-food-refrigerant-fates
+    - id: normalize_cohort
+      applies_to: "all inventory rows"
+      rule: "For each attributable raw exchange quantity A_i from the matched cohort, divide A_i by positive Q once to report the amount per reference flow. Keep physical release and service identities separate and use 1 kg of service as quantitative reference."
+      inputs:
+        - first_release_net
+        - fish_reconciliation
+        - utility_and_pack_totals
+        - cp_additional
+        - reconcile_actual_r717
+      output: "Normalized exchange and supporting coverage in the declared row unit per reference flow"
+      source_ids:
+        - unsd-cpc3-2025
+        - codex-fillet-standard
+  data_quality_requirements:
+    - id: dq_ownership
+      applies_to: "Route and custody"
+      requirement: "Verify the commercial lot's provenance, applicable eligibility, fee agreement, facility and customer's continuing title. Join lot IDs through release and custody movement."
+      evidence: "Order, intake and release identifiers, provenance and applicable permits or declarations"
+    - id: dq_state
+      applies_to: "halibut_service, accepted_fish_return"
+      requirement: "Reproduce the positive denominator from first accepted portions with documented frozen, unglazed state, actual net weighing or verified tare. Confirm the actual portion and package specifications."
+      evidence: "Scale and calibration, observed state, pack and signed release records, tare and removable ice evidence"
+    - id: dq_stock_fate
+      applies_to: "Quantities and residuals"
+      requirement: "Reconcile stock, rework and rejects by lot. Report actual residual treatment and show numerator and denominator coverage for the same cohort. Record uncertainty and investigate gaps beyond the supported measurement uncertainty."
+      evidence: "Joined stock and movement records, meters, waste and receiver tickets, treatment evidence and uncertainty"
+    - id: dq_completeness
+      applies_to: "All exchanges and identities"
+      requirement: "Report measured and calculated amounts, any estimates, applicable omissions, missing values and unresolved native identity separately. Use no generic yields, limit values or credit factors as data."
+      evidence: "Source observations, calculation records, measurement coverage and explicit gap statement"
+validation_rules:
+  - rule_id: v_applicability
+    applies_to: "fee, source lot and boundary"
+    rule: "Verify a single eligible commercial customer-owned route with titled fish maintained from chilled headed-and-gutted receipt to unglazed frozen first release. Reject mixed ownership, packaging-only, untraceable commercial provenance or mixed release states for this route."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-packaging
+      - adfg-coar-custom
+      - alaska-sea-grant-marketing
+  - rule_id: v_reference
+    applies_to: "halibut_service, accepted_fish_return"
+    rule: "Verify a unique positive first-release Q in kg from actual net frozen fish, excluding all packaging and removable ice. Confirm service and physical return are separately identified and no duplicate service is counted at dispatch or repeated inspection."
+    source_ids:
+      - codex-fillet-standard
+      - unsd-cpc3-2025
+  - rule_id: v_cohort
+    applies_to: "material and operation ledgers"
+    rule: "Reproduce the fish, pouch, electricity, water and waste checks for the same time and lot scope, with direct and shared use, pre-release holding, rework, opening and closing stock and failed lots tracked explicitly. Treat unverified amounts and unsupported allocations as findings."
+    source_ids:
+      - codex-fish-practice
+      - alaska-sea-grant-marketing
+  - rule_id: v_refrigerant_and_cold_source
+    applies_to: "Refrigeration source, same release gate and provider coverage"
+    rule: "Verify the actual R717 supply and circuit, charge and recovery distinctions, air receiving compartment and basis of allocation across all served loads. Assess supply-stage overlap and carry unverified withdrawals and other fates as unresolved. Join the attributed cold activity to the accepted unglazed frozen release cohort."
+    source_ids:
+      - eu-fdm-bat-refrigeration
+      - epa-food-refrigerant-fates
+  - rule_id: v_residuals
+    applies_to: "documented waste and discharge"
+    rule: "Verify the residual identities, custody, actual receiving routes and volumes or masses. Distinguish waste to treatment from environmental releases and check for duplicates between gross waste, measured components and reported treatment burdens. Escalate material unmeasured gaps."
+    source_ids:
+      - ak-dec-seafood-wastewater
+      - epa-seafood-effluent
+published_dataset_profile:
+  dataset_role: "Site-specific conversion service dataset for a qualified, measured lot cohort after identity and methodological review."
+  downstream_use: "Link the service amount to accepted net frozen kg in the customer's fish product model with matching state and quality. Carry fish custodial quantities and upstream fish burdens once."
+  allowed_use: "A documented commercial owned-by-customer halibut order with the same input, route and frozen unglazed release gates."
+  excluded_use: "Fisheries or whole seafood product assessment, sale by an owning processor, a different preservation or release state, independent storage or shipping, operating parameters, and food-safety or permit certification."
+  required_metadata: "Customer title and fee, site, interval, input custody and state, portion and package specification, lot-linked first acceptance, net mass basis, stock and rework, utilities, residual destinations and quantity provenance."
+  required_quality_disclosure: "Scale and meter coverage, mass and utility reconciliation, exclusions, uncertainty, attribution methods, unsupported quantities and unresolved native references."
+  update_trigger: "Change in transaction title, fish species or incoming condition, release state, cut or pack specification, process equipment, plant, utility or waste route, or the supporting evidence."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 473](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473)"
+    used_for: "Subclass 88120 and Division 88 ownership and fee test."
+  - id: "unsd-cpc3-frozen-fillets"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 class 2122](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/2122)"
+    used_for: "Frozen fish fillets are separately classified physical goods."
+  - id: "unsd-cpc3-packaging"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 subclass 85400](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/85400)"
+    used_for: "Standalone packaging boundary and exclusion of customer-owned material conversion."
+  - id: "unsd-cpc3-cold-storage"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 subclass 67210](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/67210)"
+    used_for: "Independent refrigerated storage and associated freezing."
+  - id: "noaa-pacific-halibut"
+    type: "official_guidance"
+    reference: "[NOAA Fisheries species account, Pacific halibut](https://www.fisheries.noaa.gov/species/pacific-halibut)"
+    used_for: "Pacific halibut species identity."
+  - id: "alaska-sausage-custom-fish"
+    type: "handbook"
+    reference: "[Alaska Sausage and Seafood, custom fish processing](https://www.alaskasausage.com/custom-fish-processing/)"
+    used_for: "First-party paid sport-catch comparator for headed-and-gutted intake, custody, cutting and vacuum packaging."
+  - id: "homer-custom-faq"
+    type: "handbook"
+    reference: "[Homer Fish Processing, FAQ](https://www.homerfishprocessing.com/pages/f-a-q)"
+    used_for: "First-party separation of custom sport-catch processing and sale of commercially caught fish."
+  - id: "homer-custom-pricing"
+    type: "handbook"
+    reference: "[Homer Fish Processing, custom processing options](https://www.homerfishprocessing.com/pages/pricing)"
+    used_for: "First-party observations of cut, portion, vacuum pack and frozen service options."
+  - id: "adfg-coar-reporting"
+    type: "official_guidance"
+    reference: "[Alaska Department of Fish and Game, Commercial Operator's Annual Reports](https://www.adfg.alaska.gov/index.cfm?adfg=fishlicense.coar)"
+    used_for: "Applicable commercial reporting roles and currently linked forms."
+  - id: "adfg-coar-custom"
+    type: "official_guidance"
+    reference: "[Alaska Department of Fish and Game, Custom Production Done for You](https://www.adfg.alaska.gov/static/license/fishing/pdfs/coar_custom_production_for_you.pdf)"
+    used_for: "Customer-side reporting structure and eligibility of production intended for commercial markets, excluding freezing for later canning."
+  - id: "alaska-sea-grant-marketing"
+    type: "extension_guidance"
+    reference: "[Alaska Sea Grant MAB-71, Fishermen's Direct Marketing Manual, ch. 13](https://alaskaseagrant.org/wp-content/uploads/2022/03/MAB-71PDF-Fishermena-s-Direct-Mark0.pdf)"
+    used_for: "Commercial customer orders, ownership and batch tracking, contract boundaries, and possible portioning and freezing operations."
+  - id: "ak-dec-seafood-permitting"
+    type: "official_guidance"
+    reference: "[Alaska Department of Environmental Conservation, Seafood Permitting FAQ](https://dec.alaska.gov/eh/fss/seafood/seafood-faq/)"
+    used_for: "Commercial and sport-catch evidence have different scopes."
+  - id: "codex-fish-practice"
+    type: "standard"
+    reference: "[FAO and WHO Codex CXC 52-2003, sections 8 and 9](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+52-2003%2FCXC_052e.pdf)"
+    used_for: "Fish preparation, filleting, packing, freezing and distinct steps for glazing and storage."
+  - id: "codex-fillet-standard"
+    type: "standard"
+    reference: "[FAO and WHO Codex CXS 190-1995, amended through 2024, sections 2, 6 and 7](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ua/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B190-1995%252FCXS_190e.pdf)"
+    used_for: "Frozen fillet presentation and distinction between net fish, packaging and glazing. Basis context for environmental inventory."
+  - id: "ak-dec-seafood-wastewater"
+    type: "official_guidance"
+    reference: "[Alaska Department of Environmental Conservation, Seafood Processing and Hatchery Section](https://dec.alaska.gov/water/wastewater/seafood/)"
+    used_for: "Site-specific actual seafood wastewater discharge route and treatment evidence."
+  - id: "epa-seafood-effluent"
+    type: "official_guidance"
+    reference: "[US EPA Seafood Processing Effluent Guidelines overview](https://www.epa.gov/eg/seafood-processing-effluent-guidelines)"
+    used_for: "Wastewater arises at multiple processing steps. The applicable site records determine the actual route and quantities."
+  - id: "eu-fdm-bat-refrigeration"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2019/2031, Annex §1.5, BAT 9, official adopted-text copy](https://www.legislation.gov.uk/eudn/2019/2031/annex/division/1/division/1.5/division/1/adopted?view=extent)"
+    used_for: "Establishes ammonia as a suitable refrigeration option in cooling and freezing. Condition on actual installation and observed use."
+  - id: "epa-food-refrigerant-fates"
+    type: "official_guidance"
+    reference: "[US EPA, EPCRA Section 313 Reporting Guidance for Food Processors, §§4.1.4.2 and 4.2.2](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20001IWZ.TXT)"
+    used_for: "Supports distinguishing actual refrigerant inputs, air release and evidenced other receiving fates. The applicable site evidence, rather than any example or reporting threshold, determines quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:1e9d232b178564cbfe10002061455b3ed8a7c6db8f9ffd3fb98db42476321495"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7906"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7906
+          line: 62
+          column: 1
+        end:
+          offset: 10577
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified commercial customer-owned chilled Pacific halibut already headed and gutted, received in documented custody at the named shop. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower scope within CPC 3.0 fish processing services on physical inputs owned by another party. |\n| recursive_input_rule | Use actual received fish, attributable operations and site records. Carry incoming fish as customer custody and trace each split, hold and rework to its physical and burden disposition. |\n| upstream_dataset_requirement | Assign capture, landing, heading and gutting and transport to the customer's fish product system. Link attributable electricity, water, primary packaging, actual process supplies and evidenced residual treatment to the conversion service. Combine physical quantities and service burdens once when integrating the two systems. |\n| disclosure | Document the facility, order, both title and custody, joined lot and operation records, inputs, as-released portion and pack state, first conforming release, any work in progress, utilities and waste handoff. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_custody | all in-scope lots | Confirm that the customer's fish retains its identity and title to the processed fillets. Start at shop receipt after capture, landing, heading, gutting and inbound transfer. A titled purchase by the shop excludes the transaction from this route. | unsd-cpc3-2025; alaska-sea-grant-marketing; adfg-coar-custom |\n| b_operations_gate | halibut_conversion | Include attributable intake and staging, pre-release chilled holding, setup, cutting, trimming, portioning, vacuum sealing, freezing, release inspection, sanitation, rework and necessary pre-release frozen holding. End on the first documented release satisfying the order at the plant, before independent storage, downstream packaging, freight or use. | homer-custom-pricing; codex-fish-practice; unsd-cpc3-cold-storage |\n| b_actual_flows | halibut_conversion and waste destinations | Record each actual additional packaging component, ice, cleaning agent, fuel, purchased utility, fish residual or refrigerant species separately when present. For refrigerants use supported service and stock records to distinguish actual losses from charge or recovery. Trace water, waste and verified recovery at their actual site boundary and identify each direct emission by substance and receiving compartment. | codex-fish-practice; ak-dec-seafood-wastewater; epa-seafood-effluent |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 297
+              line: 9
+              column: 64
+          text: "# Contract processing of frozen Pacific halibut fillet portions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7906
+              line: 62
+              column: 1
+            end:
+              offset: 7927
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23723"
+      family: "allocation"
+      span:
+        start:
+          offset: 23723
+          line: 343
+          column: 1
+        end:
+          offset: 25456
+          line: 351
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_and_shared | halibut_conversion | Assign metered loads, consumed supplies, packaging, setup, holds, sanitation, rejected work and rework to the causal order first. Use matched duty and measured loads for shared cutting and sealing and measured freezer demand with batch, occupancy, time and loading evidence for shared refrigeration. Reconcile to the supply boundary after excluding directly metered branches already counted. Document assumptions and test sensitivity where attribution is material. | codex-fish-practice |\n| a_stock_and_rework | cohort and rejects | Track opening work and its attributed burden, new work, rework, closing stock and outgoing lots with unique identifiers. Attribute work on failed cuts or seals to the order that caused it. Carry forward burden once when the affected fish remains in stock or is cleared for later release. Keep a zero-accepted-output order separately if causal attribution to a positive cohort is unavailable. | alaska-sea-grant-marketing; codex-fish-practice |\n| a_custody_and_fate | released fish, trim and waste | Attribute the paid conversion to the service once and preserve the fish movements as custody, including useful trim actually returned to the customer. Record the actual trim or frame destination, recipient, terms and quantity. If a distinct genuine co-product exists, use subdivisions and a supported physical causal relationship for shared stages where feasible and disclose the basis and sensitivity. Apply no assumed credit for recovery, disposal or avoided goods. | unsd-cpc3-2025; alaska-sea-grant-marketing; ak-dec-seafood-wastewater |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 297
+              line: 9
+              column: 64
+          text: "# Contract processing of frozen Pacific halibut fillet portions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23723
+              line: 343
+              column: 1
+            end:
+              offset: 23763
+              line: 343
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37314"
+      family: "validation"
+      span:
+        start:
+          offset: 37314
+          line: 385
+          column: 1
+        end:
+          offset: 39411
+          line: 395
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | fee, source lot and boundary | Verify a single eligible commercial customer-owned route with titled fish maintained from chilled headed-and-gutted receipt to unglazed frozen first release. Reject mixed ownership, packaging-only, untraceable commercial provenance or mixed release states for this route. | unsd-cpc3-2025; unsd-cpc3-packaging; adfg-coar-custom; alaska-sea-grant-marketing |\n| v_reference | halibut_service, accepted_fish_return | Verify a unique positive first-release Q in kg from actual net frozen fish, excluding all packaging and removable ice. Confirm service and physical return are separately identified and no duplicate service is counted at dispatch or repeated inspection. | codex-fillet-standard; unsd-cpc3-2025 |\n| v_cohort | material and operation ledgers | Reproduce the fish, pouch, electricity, water and waste checks for the same time and lot scope, with direct and shared use, pre-release holding, rework, opening and closing stock and failed lots tracked explicitly. Treat unverified amounts and unsupported allocations as findings. | codex-fish-practice; alaska-sea-grant-marketing |\n| v_refrigerant_and_cold_source | Refrigeration source, same release gate and provider coverage | Verify the actual R717 supply and circuit, charge and recovery distinctions, air receiving compartment and basis of allocation across all served loads. Assess supply-stage overlap and carry unverified withdrawals and other fates as unresolved. Join the attributed cold activity to the accepted unglazed frozen release cohort. | eu-fdm-bat-refrigeration; epa-food-refrigerant-fates |\n| v_residuals | documented waste and discharge | Verify the residual identities, custody, actual receiving routes and volumes or masses. Distinguish waste to treatment from environmental releases and check for duplicates between gross waste, measured components and reported treatment burdens. Escalate material unmeasured gaps. | ak-dec-seafood-wastewater; epa-seafood-effluent |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 9
+              column: 1
+            end:
+              offset: 297
+              line: 9
+              column: 64
+          text: "# Contract processing of frozen Pacific halibut fillet portions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37314
+              line: 385
+              column: 1
+            end:
+              offset: 37336
+              line: 385
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7906"
+      source_span:
+        start:
+          offset: 9214
+          line: 77
+          column: 1
+        end:
+          offset: 9559
+          line: 77
+          column: 346
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_operations_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7906"
+      source_span:
+        start:
+          offset: 9560
+          line: 78
+          column: 1
+        end:
+          offset: 10024
+          line: 78
+          column: 465
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_actual_flows"
+      identity_kind: "explicit"
+      unit_id: "normative_7906"
+      source_span:
+        start:
+          offset: 10025
+          line: 79
+          column: 1
+        end:
+          offset: 10575
+          line: 79
+          column: 551
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_23723"
+      source_span:
+        start:
+          offset: 23836
+          line: 347
+          column: 1
+        end:
+          offset: 24369
+          line: 347
+          column: 534
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_stock_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_23723"
+      source_span:
+        start:
+          offset: 24370
+          line: 348
+          column: 1
+        end:
+          offset: 24857
+          line: 348
+          column: 488
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_23723"
+      source_span:
+        start:
+          offset: 24858
+          line: 349
+          column: 1
+        end:
+          offset: 25454
+          line: 349
+          column: 597
+    - pointer: "/validation_rules/0"
+      rule_id: "v_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 37409
+          line: 389
+          column: 1
+        end:
+          offset: 37817
+          line: 389
+          column: 409
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 37818
+          line: 390
+          column: 1
+        end:
+          offset: 38168
+          line: 390
+          column: 351
+    - pointer: "/validation_rules/2"
+      rule_id: "v_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 38169
+          line: 391
+          column: 1
+        end:
+          offset: 38547
+          line: 391
+          column: 379
+    - pointer: "/validation_rules/3"
+      rule_id: "v_refrigerant_and_cold_source"
+      identity_kind: "explicit"
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 38548
+          line: 392
+          column: 1
+        end:
+          offset: 39028
+          line: 392
+          column: 481
+    - pointer: "/validation_rules/4"
+      rule_id: "v_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 39029
+          line: 393
+          column: 1
+        end:
+          offset: 39409
+          line: 393
+          column: 381
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7906"
+      source_span:
+        start:
+          offset: 7906
+          line: 62
+          column: 1
+        end:
+          offset: 7927
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7906"
+      source_span:
+        start:
+          offset: 7955
+          line: 66
+          column: 1
+        end:
+          offset: 9141
+          line: 73
+          column: 226
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23723"
+      source_span:
+        start:
+          offset: 23723
+          line: 343
+          column: 1
+        end:
+          offset: 23763
+          line: 343
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 37314
+          line: 385
+          column: 1
+        end:
+          offset: 37336
+          line: 385
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:1e9d232b178564cbfe10002061455b3ed8a7c6db8f9ffd3fb98db42476321495"
+  generated_content_sha256: "sha256:8df252771f2a313b32616045bf2462157612b6570df0dc9e3c949dc6c5ba3495"

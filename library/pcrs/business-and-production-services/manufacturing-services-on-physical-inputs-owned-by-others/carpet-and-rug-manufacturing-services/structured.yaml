@@ -1,10 +1,1102 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88216"
-  title: "Carpet and rug manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.carpet-and-rug-manufacturing-services"
+  classification_refs: "Narrower service scope within CPC 3.0 Carpet and rug manufacturing services. The manifest carries the official coordinate and scope relation."
+  covered_products: "Workshop production of a new removable indoor rectangular rug from one previously unused customer-owned tufted broadloom remnant, with the original backing and a complete sewn cotton-tape perimeter."
+  excluded_products: "Own-stock manufacture or goods sales, used-rug repair and resizing, border-only work on a finished article, tufting, supplemental or replacement backing, non-tape whipping, fixed floor covering, glued installation, vehicle and marine mats."
+  representative_product: "First accepted rectangular area rug made to an order drawing from an identified unused tufted broadloom offcut, retaining its declared pile and backing."
+  production_route: "Verify owner, incoming lot, condition and backing, then cut one rectangular panel and sew its entire perimeter with the declared cotton tape. Check finished dimensions, shape, backing, seam continuity and corners before accepted release."
+  market_state: "Separately charged completed conversion at first documented conforming workshop release under the customer's title, ready for pickup or separate dispatch."
+functional_unit:
+  what: "Complete the contracted cut-and-bind manufacture of a new removable tufted area rug for the material owner."
+  how_much: "Service for one uniquely identified rectangular rug at first accepted release."
+  how_well: "Match the agreed length, width and rectangularity tolerances, declared pile, intact original backing, and continuous sewn cotton tape around all four sides with accepted corners and seam condition."
+  how_long_or_cycle: "One workshop conversion cycle from identified intake through first accepted release, with attributable setup, losses and pre-release rework. No use period applies."
+  reference_flow_link: "rug_manufacturing_service"
+system_boundary:
+  rules:
+    - rule_id: b_title_and_fee
+      applies_to: "eligibility and custody"
+      rule: "The identified remnant belongs to the customer at receipt and the new rug belongs to that customer throughout manufacture and at first acceptance. Verify a separately charged conversion service and match its scope to the physical order. Inventory physical intake and handback independently of the service output."
+      source_ids:
+        - unsd-cpc-88-2025
+        - american-steamers-rug-binding
+        - cdc-carpets-binding
+    - rule_id: b_operations
+      applies_to: "rug_conversion"
+      rule: "Include receipt and material check, in-shop handling, attributable setup, cutting the panel, sewing the full perimeter with cotton tape, trim and lint capture where present, measurement, inspection and pre-release rework. Include attributable workshop electricity and residual handling."
+      source_ids:
+        - american-steamers-rug-binding
+        - carpet-barn-rug-binding
+        - iso-14044-2006
+    - rule_id: b_gate
+      applies_to: "rug_manufacturing_service; accepted_rug_return"
+      rule: "End at the first documented conforming release available to the owner before external transport or installation. Retain owner acceptance or the order's designated delegate approval, release time and custody evidence. Exclude separately commissioned work and count held or nonconforming rugs only after eligible first acceptance."
+      source_ids:
+        - unsd-cpc-88-2025
+        - cdc-carpets-binding
+    - rule_id: b_outside
+      applies_to: "incoming material and downstream"
+      rule: "Separate upstream broadloom tufting and backing manufacture, shop-owned rug sales, new backing, refurbishment of finished rugs, field fitting, external transport, installation and use. Keep integral direct loads and treatment attributable to workshop conversion within the inventory. Add any evidenced relevant site exchange atomically with its own material, carrier or environmental compartment."
+      source_ids:
+        - unsd-isic-1393
+        - unsd-cpc-tufted-2025
+        - american-steamers-rug-binding
+        - cdc-carpets-binding
+        - iso-14044-2006
+boundary_abstraction:
+  declared_starting_condition: "The identified customer-owned, previously unused, pre-tufted and already backed broadloom remnant is received as non-waste material suitable for one-piece cutting."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Fee-based manufacture of a new removable rectangular tufted area rug from the customer's unused remnant, with complete sewn cotton-tape edges and no new backing. The customer owns the rug at first acceptance."
+  recursive_input_rule: "Treat the pre-existing tufted broadloom as an explicit physical input with its own production or stock provenance. Keep pre-release rework and any within-site reuse as linked operations of the same order or the identifiable recipient order. Transfer traceable burdens once."
+  upstream_dataset_requirement: "Keep physical broadloom supply and shop procurement distinguishable. Tie tape, thread, electricity and evidenced treatment to compatible background datasets. For a combined rug product model link the provenance-supported physical remnant and conversion once each. Record the treatment of upstream remnant burdens and justify it from the study rules and evidence."
+  disclosure: "Report fee and title evidence, lot condition, pile and backing, dimensional and perimeter specification, gate event, process coverage, utilization and allocation records, net material balance and WIP, residual ownership and actual destinations, and all unmeasured or proxy-dependent quantities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Cut-and-bind manufacturing service for an accepted tufted area rug"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "order and separately charged manufacturing fee"
+    - "customer title to the input lot and finished rug through first acceptance"
+    - "workshop and reporting period"
+    - "source remnant identifier and verified unused condition"
+    - "pile fibre and construction with backing materials and condition"
+    - "accepted finished length and width with rectangularity and tolerances"
+    - "cotton tape specification and seam acceptance"
+    - "unique rug identity with hold or rework history and first acceptance record"
+    - "matched release cohort with inventory basis and documented residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "rug_manufacturing_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count unique rug IDs from the approved first-release register. Count each eligible rug once after any successful pre-release rework. Exclude quarantined pieces, unsuccessful jobs, replacements for already counted service and inspection-only events from Q. Require a positive finite Q for the same site and release cohort used in the inventory."
+  - id: rectangular_geometry
+    applies_to: "accepted_rug_return"
+    required_property_ref:
+      name: "Length and area"
+      uuid: ""
+    required_unit: "m, m2"
+    rule: "Measure and record both opposite lengths, both opposite widths and both diagonals on a supported, flat finished rug, using the order's stated edge datum and measurement tolerance. Confirm that size, opposite sides and diagonal agreement establish conformance as a rectangle before using agreed representative measured length L and width W. Report L and W, accepted face area L × W within the defined outside edge, and nominal perimeter 2(L + W) as separate attributes."
+  - id: stitched_edge_activity
+    applies_to: "cotton_tape_in; sewing_thread_in; grid_electricity"
+    required_property_ref:
+      name: "Length and time"
+      uuid: ""
+    required_unit: "m, min"
+    rule: "Distinguish invoiced edge length, nominal finished perimeter, and actual cutting and stitched lengths, passes and machine time. Record additional overlap, trial seams and rework from the job record. A billing minimum or invoice length cannot replace measured output geometry, material use or actual machine demand. [american-steamers-rug-binding; cdc-carpets-binding]"
+  - id: net_mass_and_stock
+    applies_to: "material receipts, balances, physical return and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh net of reel, container and cover tare at a recorded consistent dry, as-handled condition. Record physical lot, backing and edge constituent evidence. A measured lot-specific mass-per-length conversion for tape or thread requires retained sample and scale records. Keep mass and length separate and use actual cut-panel, stock and residual measurements for the mass balance."
+  - id: metered_electricity
+    applies_to: "grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Record measured kWh or integrate measured power over the identified equipment and work intervals. Convert once when required, using 1 kWh = 3.6 MJ. Keep directly measured work and the allocation of common loads disjoint."
+  - id: matched_normalization
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Total attributable gross receipts, returns and disjoint process quantities for the same positive accepted cohort. Report each amount in its own unit per reference flow. Keep prior and closing work-in-progress linked to unique orders and normalize once."
+process_map:
+  - id: rug_conversion
+    name: "Cut-and-bind conversion and first workshop release"
+    inclusion: "required"
+    inclusion_condition: "Document intake, setup, cutting, binding, checks, rework, release and actual residual handling separately within the matched site and release cohort."
+    role: "foreground"
+    quantitative_reference: "rug_manufacturing_service"
+process_inventory:
+  - id: rug_conversion
+    label: "Cut-and-bind conversion and first workshop release"
+    inputs:
+      product:
+        - row_id: broadloom_remnant_in
+          role: "Previously unused customer-owned tufted broadloom remnant"
+          name: "Previously unused customer-owned tufted broadloom remnant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The customer material enters the process in documented non-waste custody before any cutting."
+          amount:
+            expression: "Record the net incoming mass of the identified offcut or roll end with existing backing, matched to owner, lot and unused condition."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-88-2025
+                - american-steamers-rug-binding
+            ranges: []
+        - row_id: cotton_tape_in
+          role: "Cotton rug-binding tape"
+          name: "Cotton rug-binding tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This workshop supply forms the separately identified full-perimeter binding layer."
+          amount:
+            expression: "Measure net tape issued less reusable tape returned to stock by specification and lot. Include amounts used for trials, perimeter sewing and rework."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-steamers-rug-binding
+                - carpet-barn-rug-binding
+            ranges: []
+        - row_id: sewing_thread_in
+          role: "Sewing thread for cotton rug-binding tape"
+          name: "Sewing thread for cotton rug-binding tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The thread secures the tape to the panel and stays a separate supply exchange."
+          amount:
+            expression: "Measure net thread used from spool issues and returns. Verify the declared thread composition and tare. Include trial seams and qualifying rework."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-steamers-rug-binding
+                - iso-14044-2006
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity at the workshop"
+          name: "Grid electricity at the workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Electricity supports the recorded operations within the workshop meter boundary."
+          amount:
+            expression: "Measure disjoint direct and allocated common electricity for the matched cohort, including in-scope setup, cutting, stitching, extraction and rework where present."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iso-14044-2006
+            ranges: []
+        - row_id: binding_machine_needles
+          role: "Replacement sewing-machine needles for cotton-tape binding"
+          name: "Replacement binding sewing-machine needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified needle installed and consumed in the covered machine. Verify the actual part and material, measured mass and life interval. Keep stock and reusable changes distinct."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+            ranges: []
+        - row_id: binding_machine_lubricating_oil
+          role: "Lubricating oil for the binding sewing machine"
+          name: "Binding sewing-machine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual lubricant drawdown and documented attributable losses for the covered sewing machine. Verify the supplied oil grade and form, and reconcile any unused or retained oil."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+                - nc-binding-machine-lubricating-oil
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rug_manufacturing_service
+          role: "Cut-and-bind manufacturing service for an accepted tufted area rug"
+          name: "Cut-and-bind manufacturing service for an accepted tufted area rug"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This is the quantitative reference for the conversion process. Count an item for each uniquely identified first accepted eligible rug. Report physical rug custody separately."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-88-2025
+                - american-steamers-rug-binding
+            ranges: []
+        - row_id: accepted_rug_return
+          role: "Accepted cotton-tape-bound tufted area rug"
+          name: "Accepted cotton-tape-bound tufted area rug"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This custody transfer describes the tangible new rug in the lot balance."
+          amount:
+            expression: "Record net mass made available at first accepted release under continued customer ownership, with backing, tape and thread included and covers excluded."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-88-2025
+                - cdc-carpets-binding
+            ranges: []
+        - row_id: unused_remnant_return
+          role: "Unused tufted broadloom remainder returned to its owner"
+          name: "Unused tufted broadloom remainder returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This stock was reserved for the order and never cut by the workshop."
+          amount:
+            expression: "Record net mass of unprocessed usable stock returned to the owner. Keep stock still held and newly generated trim in separate ledger entries."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-88-2025
+                - iso-14044-2006
+            ranges: []
+        - row_id: usable_cut_offcut_return
+          role: "Usable tufted broadloom cutting offcut transferred for use"
+          name: "Usable tufted broadloom cutting offcut transferred for use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A recoverable offcut is a physical output only when separated and verified at handoff."
+          amount:
+            expression: "Report an actually transferred, newly cut non-waste offcut only with its recipient, intended use and net mass. Record any in-shop reuse as an internal transfer tied to the receiving job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-88-2025
+                - iso-14044-2006
+            ranges: []
+        - row_id: nonconforming_rug_return
+          role: "Nonconforming cotton-tape-bound tufted rug returned as non-waste"
+          name: "Nonconforming cotton-tape-bound tufted rug returned as non-waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The owner takes custody of a complete sewn piece that did not meet acceptance."
+          amount:
+            expression: "Record the actual net mass, outgoing condition and owner receipt for a nonconforming sewn rug returned as non-waste. It cannot add a reference service item."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-88-2025
+                - iso-14044-2006
+            ranges: []
+      waste:
+        - row_id: discarded_broadloom_offcut
+          role: "Discarded tufted broadloom cutting offcut"
+          name: "Discarded tufted broadloom cutting offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This discarded textile keeps its original backing and has no sewn edge."
+          amount:
+            expression: "Record net mass of discarded unbound trim with backing and the actual treatment handoff. Distinguish trial cut or rejected unbound panel in the same specific stream by event code."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iso-14044-2006
+            ranges: []
+        - row_id: discarded_cotton_tape
+          role: "Discarded cotton rug-binding tape"
+          name: "Discarded cotton rug-binding tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Loose tape waste is segregated from composite rug waste when the site keeps it separate."
+          amount:
+            expression: "Record segregated discarded cotton tape from setup, trimming or rejected work when measured separately, and record its actual destination."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iso-14044-2006
+            ranges: []
+        - row_id: discarded_sewing_thread
+          role: "Discarded rug-binding sewing thread"
+          name: "Discarded rug-binding sewing thread"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Thread waste records apply to loose sewing thread separated from the bound article."
+          amount:
+            expression: "Record discarded sewing thread where separately evidenced, according to actual composition and destination. Keep thread still attached to a discarded finished rug in that mixed rug output."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iso-14044-2006
+            ranges: []
+        - row_id: discarded_nonconforming_rug
+          role: "Discarded nonconforming cotton-tape-bound tufted rug"
+          name: "Discarded nonconforming cotton-tape-bound tufted rug"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This composite waste covers a nonconforming bound panel released to waste custody."
+          amount:
+            expression: "Record net mass of bound pieces in the discarded state when authorized waste handoff occurs. Retain the original lot and trace the treatment and recipient."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iso-14044-2006
+            ranges: []
+        - row_id: captured_broadloom_lint
+          role: "Captured tufted broadloom cutting lint"
+          name: "Captured tufted broadloom cutting lint"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "The row describes collected solid material at the handling boundary."
+          amount:
+            expression: "If the workshop captures attributable cutting lint as a distinct stream, weigh it net of the container and verify the downstream waste receiver. Separately substantiate any direct emissions."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iso-14044-2006
+            ranges: []
+        - row_id: discarded_binding_needles
+          role: "Discarded binding sewing-machine needles"
+          name: "Discarded binding sewing-machine needle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual external waste dispatch of retired needles or identifiable recovered fragments weighed as a distinct material. Record returned or reused parts separately."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+            ranges: []
+        - row_id: spent_binding_machine_oil
+          role: "Spent binding sewing-machine oil sent for treatment"
+          name: "Spent binding sewing-machine oil sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when identifiable spent oil from this machine is separately collected and actually dispatched. Keep oil retained in the machine, recovered for reuse or in a mixed residue in its actual distinct fate."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+                - nc-binding-machine-lubricating-oil
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_work
+    applies_to: "measured materials and shared loads"
+    rule: "Assign net material issues, setup, trials, rework and disjoint submeter readings directly to orders. Split shared electricity by synchronized measured load and causal activity, such as machine time by operating state and measured extraction demand. Isolate idle and unrelated loads and justify any share left within scope. Reconcile allocated and direct inputs to the same supply meter and assess sensitivity for significant shared loads. Invoice length and fee are commercial fields."
+    source_ids:
+      - iso-14044-2006
+      - cdc-carpets-binding
+  - rule_id: a_wip
+    applies_to: "accepted cohort, outstanding work and failures"
+    rule: "Carry forward opening WIP burdens and move closing WIP with each job ID. Include failed attempts attributable to a first-accepted order. Attribute shared failures only to an evidenced causal cohort. Hold zero-output work separately when a positive eligible cohort cannot be justified and disclose the omitted quantity and effect."
+    source_ids:
+      - iso-14044-2006
+  - rule_id: a_custody_residuals
+    applies_to: "physical rug and residual transfers"
+    rule: "The accepted textile is a customer custody transfer, and the measured conversion service carries workshop burdens once. Verify separate states and actual use of usable returns, retained offcuts, discarded scraps and rejected rugs. Treat co-product status and any partition only with evidenced separate economic or functional output after subdivision where feasible. A remnant label, collection for recycling or unknown fate provides no default credit."
+    source_ids:
+      - unsd-cpc-88-2025
+      - iso-14044-2006
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_title_intake
+      process_id: "rug_conversion"
+      flow_role: "order, title, remnant and intake stock"
+      record_type: "Signed work order, invoice and custody ledger"
+      raw_fields: "Site, dates, fee line and billed perimeter, input and finished owner, remnant lot, unused condition, pile and backing construction, thickness, actual dimensions, gross and tare, receipts and net stock movements"
+      collection_method: "Join executed contract and separate fee documents to the labelled remnant and workshop intake readings. Confirm intake state by lot records and visual check."
+      unit: "m, mm, kg"
+      frequency: "Each order, lot, intake and stock movement, with cohort close reconciliation"
+      temporal_coverage: "Eligible accepted orders with matched opening and closing stock and WIP"
+      site_scope: "Order intake, storage and workshop receiving"
+      aggregation_rule: "Group by site, order, lot and recorded condition. Distinguish receipts, returns and internal transfers."
+      quality_evidence: "Signed title terms, itemized invoice, lot card, photos, scale records and stock ledger"
+    - protocol_id: cp_lot_material
+      process_id: "rug_conversion"
+      flow_role: "cut panel, cotton tape and thread"
+      record_type: "Lot issue and stock ledger, cutting and consumable records"
+      raw_fields: "Material lot, tape width and composition, thread polymer or fibre, roll and spool tare, measurements of original and cut panel, lengths, net mass, issues, actual use, unused returns, test pieces, scrap and WIP"
+      collection_method: "Identify remnants, cut panels and edge supply by lot. Weigh net issues and returned stock, and retain actual cut and stitched lengths. Verify any roll or spool conversion from representative lot samples."
+      unit: "kg, m, mm"
+      frequency: "Each job, material issue and movement, with validated lot sampling where a conversion is used"
+      temporal_coverage: "Same operations and orders as the release cohort, retaining dated carryovers"
+      site_scope: "Cut bench, sewing station and stores"
+      aggregation_rule: "Reconcile each constituent separately. Track trial and rework inputs and losses in the linked jobs."
+      quality_evidence: "Calibrated scales, tape and thread labels, dated sample records, reconciled stock and cut records"
+    - protocol_id: cp_first_release
+      process_id: "rug_conversion"
+      flow_role: "individual conformity and first acceptance"
+      record_type: "Inspection and release register"
+      raw_fields: "Unique rug and order IDs, specified tolerances, finished sides and diagonals, edge datum, pile and backing condition, corners, full seam continuity, net mass, hold and repair states, owner or designated delegate approval and timestamp"
+      collection_method: "Inspect each rug against the signed order, with a risk-based independent repeat measurement sample covering operators, materials and reported configuration. Retain original readings and approved exceptions or rejects."
+      unit: "item, m, m2, kg"
+      frequency: "Every attempted release, with documented repeat check at the sampled frequency"
+      temporal_coverage: "First acceptances and related attempts for the declared release cohort"
+      site_scope: "Workshop inspection and release point"
+      aggregation_rule: "One earliest eligible acceptance per unique rug, linked to all previous attempts. Tabulate failed and unresolved pieces separately."
+      quality_evidence: "Approved order and inspection register, instrument verification, sample coverage, handback or availability record"
+    - protocol_id: cp_shop_energy
+      process_id: "rug_conversion"
+      flow_role: "electricity and equipment activity"
+      record_type: "Meter log and operation records"
+      raw_fields: "Meter and circuit IDs, kWh or power traces and duration, machine and job IDs, equipment state, cutting and stitching passes, extraction where present, shared load users, idle and unrelated loads"
+      collection_method: "Join calibrated submeter and supply readings to job intervals and measured load states. Document attribution for shared services that the records show."
+      unit: "kWh, kW, min, m"
+      frequency: "Every measured interval or job, with period meter reconciliation"
+      temporal_coverage: "Dates contributing to the release cohort, with carried burdens traceable"
+      site_scope: "Cutting and sewing equipment and connected common loads"
+      aggregation_rule: "Sum mutually exclusive direct and shared energy by cohort and balance to the same control meter interval."
+      quality_evidence: "Meter calibration and interval records, time logs, boundary drawing and reconciliation"
+    - protocol_id: cp_residual_fate
+      process_id: "rug_conversion"
+      flow_role: "segregated offcuts, returns, rejects and lint"
+      record_type: "Weighing, stock and receipt ledger"
+      raw_fields: "Parent job and lot, cut or reject state, material composition where known, container tare, actual net mass, current owner, destination and fate date, receiver or waste transfer evidence"
+      collection_method: "Weigh each outgoing stream separately. Confirm unused owner return, verified reuse, retained stock or waste status and actual handoff. Record mixed material fractions only with measured or lot-specific support."
+      unit: "kg, item"
+      frequency: "Every return, transfer or treatment, with cohort close stock count"
+      temporal_coverage: "Same matched operations and actual transfer dates, tracing residual storage between periods"
+      site_scope: "Workshop and first responsible receiver where applicable"
+      aggregation_rule: "Keep unused returns, usable cutting offcuts, nonconforming owner returns, discarded residues and held material disjoint."
+      quality_evidence: "Scale and container records, signed owner receipts, manifest or receiver confirmation and closing stock"
+    - protocol_id: cp_binding_maintenance
+      process_id: "rug_conversion"
+      flow_role: "Needle and lubricant issue, lifetime and fate"
+      record_type: "Parts and lubricant specification, maintenance issue and waste receipts"
+      raw_fields: "machine, part and material, needle net mass, installation and removal interval, orders and activity served, oil grade and measurement basis, opening and closing stock and in-machine retention, issues and returns, waste net mass and receiver"
+      collection_method: "Match actual equipment and supply to use. Record needle service life and lubricant use and dispatch separately."
+      unit: "kg, plus recorded count, original oil and lifetime activity units"
+      frequency: "Each issue, service, replacement and dispatch"
+      temporal_coverage: "Service interval and matched accepted cohorts with carryover"
+      site_scope: "Actual cotton-binding sewing machine and waste interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Parts, lubricant and measurement records, runtime and actual receiving evidence"
+  calculation_rules:
+    - id: first_accept_count
+      applies_to: "eligible order cohort"
+      rule: "Set Q to the count of distinct rug IDs with an eligible first accepted release. Require a documented eligible order, material title, conformity and a positive finite Q."
+      inputs:
+        - cp_title_intake
+        - cp_first_release
+      output: "Q in item"
+      source_ids:
+        - unsd-cpc-88-2025
+        - american-steamers-rug-binding
+    - id: accepted_geometry
+      applies_to: "physical rug"
+      rule: "On an accepted rectangle compute face area = L × W and nominal perimeter = 2 × (L + W), using verified positive measured dimensions on the same finished rug. Keep measured working lengths, passes and invoiced length as separate fields."
+      inputs:
+        - cp_first_release
+        - cp_lot_material
+        - cp_shop_energy
+        - cp_title_intake
+      output: "L and W in m, accepted area in m2 and nominal perimeter in m"
+      source_ids:
+        - american-steamers-rug-binding
+        - cdc-carpets-binding
+    - id: remnant_balance
+      applies_to: "textile remnant"
+      rule: "For the broadloom component reconcile opening stock and WIP plus net receipts against broadloom in accepted rugs, unused returns, usable offcuts transferred, nonconforming returns, discards, closing stock and WIP, and evidenced other fates. Subtract tare on every measurement. Use net cut-panel records, loss records and verified component partition for assembled pieces. Internal transfers net out. Report signed unresolved mass and instrument uncertainty."
+      inputs:
+        - cp_title_intake
+        - cp_lot_material
+        - cp_first_release
+        - cp_residual_fate
+      output: "Textile balance by lot and unexplained difference in kg"
+      source_ids:
+        - iso-14044-2006
+    - id: edge_material_balance
+      applies_to: "cotton tape and sewing thread"
+      rule: "Reconcile each of tape and thread independently. Opening stock and WIP plus net external receipts must balance with material in accepted rugs, rejected pieces or other external transfers, separated tape or thread waste, and closing stock and WIP. Track net job use as measured issues less internal reusable returns and cross-check the totals against the physical stock balance. Internal returns cancel in the stock balance. Track trials and rework in the causal job. Show component masses in composite rugs or residues only where supported by lot-specific issue or sample evidence. Report unresolved differences rather than forcing closure."
+      inputs:
+        - cp_lot_material
+        - cp_first_release
+        - cp_residual_fate
+      output: "kg of net use and reconciled partitions for each edge material"
+      source_ids:
+        - american-steamers-rug-binding
+        - carpet-barn-rug-binding
+        - iso-14044-2006
+    - id: reconcile_electricity
+      applies_to: "workshop electricity"
+      rule: "Sum direct metered kWh and the job share of measured common loads. Subtract directly metered and out-of-scope loads from the common-meter balance before allocation. Include setup and rework once and retain the meter difference and its cause."
+      inputs:
+        - cp_shop_energy
+        - cp_first_release
+      output: "attributable kWh and reconciliation difference"
+      source_ids:
+        - iso-14044-2006
+    - id: normalize_at_release
+      applies_to: "inventory"
+      rule: "For each exchange sum the matched cohort numerator A_i in its declared unit and use A_i / Q once. Keep counts and gross physical transfers in the evidence. With no eligible positive Q keep a separate zero-output ledger and leave intensity unavailable."
+      inputs:
+        - first_accept_count
+        - remnant_balance
+        - edge_material_balance
+        - reconcile_electricity
+        - cp_residual_fate
+      output: "per accepted service item"
+      source_ids:
+        - unsd-cpc-88-2025
+        - iso-14044-2006
+    - id: binding_needles_lifetime
+      applies_to: "binding_machine_needles; discarded_binding_needles"
+      rule: "Reconcile actual needle issues with installed use, reusable returns, stock and verified retired net mass. For a shared needle, attribute measured use across jobs over its documented service interval using their measured stitching activity and reconcile to actual needle consumption. Record net discard transfers and receivers separately. Retain unresolved lifetime or fate shares. Normalize by positive Q under normalize_at_release."
+      inputs:
+        - cp_binding_maintenance
+        - cp_shop_energy
+        - first_accept_count
+      output: "Attributable needle supply and separate waste kg"
+      source_ids:
+        - nc-portable-carpet-binder-pbs
+        - iso-14044-2006
+    - id: binding_oil_fate
+      applies_to: "binding_machine_lubricating_oil; spent_binding_machine_oil"
+      rule: "Reconcile supply and in-machine balances with opening and closing amounts, actual issues, fill, returns, attributable losses and drained oil. Use documented density and temperature for volume-to-mass conversion. Distinguish fresh consumption from carried oil, verify separate dispatch of net spent oil, and count a mixed waste once at its actual receiver. Oil supply is insufficient evidence for air release. Attribute using evidenced machine use and normalize under normalize_at_release."
+      inputs:
+        - cp_binding_maintenance
+        - cp_residual_fate
+        - first_accept_count
+      output: "Attributable oil kg by supply grade and actual fate"
+      source_ids:
+        - nc-portable-carpet-binder-pbs
+        - nc-binding-machine-lubricating-oil
+        - iso-14044-2006
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "order, intake and first acceptance"
+      requirement: "Trace the fee, customer title to physical input and output, unused condition and new article status from lot intake through the first accepted gate."
+      evidence: "Signed order, separate charge, identified lot, evidence of first accepted release and any custody receipt"
+    - id: dq_geometry
+      applies_to: "every accepted rug and the independent sample"
+      requirement: "Verify the declared pile, existing backing, cotton tape, four complete seams and corners, length, width and shape against documented tolerances. Verify independent repeat check coverage for dimensional and seam observations."
+      evidence: "Order limits, original side and diagonal readings, calibrated equipment, documented sampling and release evidence"
+    - id: dq_cohort
+      applies_to: "material and energy reconciliation"
+      requirement: "Reproduce the count and key totals using the same site, material specification and order joins. Document dates, joins, meter reconciliation, differences, uncertainty, and the causal load or WIP allocations."
+      evidence: "Release ledger, net stock records, measured operation logs, documented shares and uncertainty"
+    - id: dq_fates_and_gaps
+      applies_to: "residuals, missing data and model scope"
+      requirement: "Verify residual custody, destination and waste or non-waste status. Disclose unconfirmed quantities, exchange identities or environmental releases, checks skipped, sample coverage and any proxies. A missing quantity or destination cannot be encoded as zero."
+      evidence: "Receiver documents, mass ledger, gap register and significance assessment"
+validation_rules:
+  - rule_id: v_order_eligibility
+    applies_to: "owner, charge, lot and cut-and-bind route"
+    rule: "Verify the executed charge and actual customer title for the same unused lot and finished article through first release. Reject a goods sale, previously used or completed rug, missing complete cotton-tape perimeter, non-rectangular result or a bundled installation where the eligible conversion cannot be isolated."
+    source_ids:
+      - unsd-cpc-88-2025
+      - unsd-isic-1393
+      - american-steamers-rug-binding
+      - cdc-carpets-binding
+  - rule_id: v_count_geometry
+    applies_to: "positive Q and measured conformance"
+    rule: "Reproduce the unique first-release count and accepted dimensional measurements. Verify side and diagonal agreement, edge and backing acceptance, and repeat-check coverage. Confirm that nominal geometry, billed perimeter and actual shop activity have distinct records and that no hold or duplicate event increases Q."
+    source_ids:
+      - american-steamers-rug-binding
+      - cdc-carpets-binding
+      - iso-14044-2006
+  - rule_id: v_material_and_custody
+    applies_to: "materials, WIP and residuals"
+    rule: "Reconcile remnant, tape and thread on net and documented condition bases. Check each physical output and destination is counted once, internal stock is carried by job, tare is excluded, and any asserted reuse or waste has party and evidence. Flag unexplained differences outside the documented uncertainty for review."
+    source_ids:
+      - unsd-cpc-88-2025
+      - iso-14044-2006
+  - rule_id: v_energy_and_links
+    applies_to: "electricity and dataset completeness"
+    rule: "Reproduce metered and allocated disjoint totals for the matched accepted cohort. Compare the resulting amounts, units, flow identities and affected evidence with the dataset. Mark required checks that cannot be completed and distinguish gaps from confirmed absence."
+    source_ids:
+      - iso-14044-2006
+published_dataset_profile:
+  dataset_role: "background_dataset"
+  downstream_use: "A completed, independently reviewed conversion dataset can link to a rug product system where remnant provenance and ownership are documented and each material and conversion burden enters once."
+  allowed_use: "Fee-based first manufacture by the same rectangular cotton-tape route when workshop, material construction, acceptance, site energy, reporting interval and residual conditions are representative."
+  excluded_use: "Standalone rug goods production, initial tufting, separate aftermarket border replacement, retrofit and repair, installation and transport, other edge construction, lifecycle equivalence, or generic avoided-waste claims."
+  required_metadata: "PCR identity and qualifiers, procedure and tolerances, Q and gate records, L and W and geometry convention, billed and worked lengths separately, asset and meter boundary, lot and cohort links, allocation, treatment routes, upstream links and review status."
+  required_quality_disclosure: "Measurement and sampling coverage, mass and energy reconciliation, observed residual fate, causal shared drivers, zero-output work, coverage limits, native flow identity gaps, proxies and checks performed and skipped."
+  update_trigger: "Changed fibre or backing, extra backing or different binding, ownership or fee basis, dimensional acceptance, altered workshop or equipment, changed residual management or new evidence affecting representativeness."
+data_sources:
+  - id: "unsd-cpc-88-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 476. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division 88 distinction for fee and ownership and the carpet and rug manufacturing service subclass."
+  - id: "unsd-isic-1393"
+    type: "official_guidance"
+    reference: "UN Statistics Division, ISIC Rev. 4 class 1393. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1393"
+    used_for: "Manufacture of textile floor coverings, including rugs and carpets."
+  - id: "unsd-cpc-tufted-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC 3.0 subclass 27230. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/27230"
+    used_for: "Identifies the contextual tufted floor-covering good separately from the outsourced service."
+  - id: "american-steamers-rug-binding"
+    type: "extension_guidance"
+    reference: "American Steamers, Rug Binding, provider description and frequently asked questions. https://www.american-steamers.com/services-pages/rug-binding"
+    used_for: "Customer's own remnant cut to size and bound as a new rug, sewn cotton-tape finish, edge-length charge, tufted compatibility and separate repair or pickup services."
+  - id: "carpet-barn-rug-binding"
+    type: "extension_guidance"
+    reference: "Carpet Barn, Bespoke Whipping & Binding Service. https://www.carpetsandbeds.com/bespoke-whipping-service"
+    used_for: "Customer remnant cut-to-size rug practice and stitched cotton-tape binding as a distinct finishing alternative."
+  - id: "nc-portable-carpet-binder-pbs"
+    type: "extension_guidance"
+    reference: "[N-C Carpet Binding, PBS portable carpet binder and supplies](https://www.n-ccarpet.com/index.php?product_id=324&route=product%2Fproduct)"
+    used_for: "Equipment supplier identifies needles and oil. Actual issue and consumption require job evidence."
+  - id: "nc-binding-machine-lubricating-oil"
+    type: "extension_guidance"
+    reference: "[N-C Carpet Binding, QO sewing-machine oil](https://www.n-ccarpet.com/index.php?product_id=478&route=product%2Fproduct)"
+    used_for: "Example lubricant product. Verify actual grade, use and fate."
+  - id: "cdc-carpets-binding"
+    type: "extension_guidance"
+    reference: "CDC Carpets, Professional Carpet Binding Services. https://www.cdccarpets.com/carpet-binding"
+    used_for: "Customer's remnant, sewn fabric binding charged by edge length, complete rug pickup and separate delivery or installation."
+  - id: "iso-14044-2006"
+    type: "standard"
+    reference: "ISO 14044:2006, Environmental management — Life cycle assessment — Requirements and guidelines. https://www.iso.org/standard/38498.html"
+    used_for: "Goal and scope definition, LCI, allocation, interpretation, reporting and data quality principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c398599a0a1c14b27ab7118362b197695313423929e366120b32db879b1f5d77"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7935"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7935
+          line: 58
+          column: 1
+        end:
+          offset: 11406
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The identified customer-owned, previously unused, pre-tufted and already backed broadloom remnant is received as non-waste material suitable for one-piece cutting. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee-based manufacture of a new removable rectangular tufted area rug from the customer's unused remnant, with complete sewn cotton-tape edges and no new backing. The customer owns the rug at first acceptance. |\n| recursive_input_rule | Treat the pre-existing tufted broadloom as an explicit physical input with its own production or stock provenance. Keep pre-release rework and any within-site reuse as linked operations of the same order or the identifiable recipient order. Transfer traceable burdens once. |\n| upstream_dataset_requirement | Keep physical broadloom supply and shop procurement distinguishable. Tie tape, thread, electricity and evidenced treatment to compatible background datasets. For a combined rug product model link the provenance-supported physical remnant and conversion once each. Record the treatment of upstream remnant burdens and justify it from the study rules and evidence. |\n| disclosure | Report fee and title evidence, lot condition, pile and backing, dimensional and perimeter specification, gate event, process coverage, utilization and allocation records, net material balance and WIP, residual ownership and actual destinations, and all unmeasured or proxy-dependent quantities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_title_and_fee | eligibility and custody | The identified remnant belongs to the customer at receipt and the new rug belongs to that customer throughout manufacture and at first acceptance. Verify a separately charged conversion service and match its scope to the physical order. Inventory physical intake and handback independently of the service output. | unsd-cpc-88-2025; american-steamers-rug-binding; cdc-carpets-binding |\n| b_operations | rug_conversion | Include receipt and material check, in-shop handling, attributable setup, cutting the panel, sewing the full perimeter with cotton tape, trim and lint capture where present, measurement, inspection and pre-release rework. Include attributable workshop electricity and residual handling. | american-steamers-rug-binding; carpet-barn-rug-binding; iso-14044-2006 |\n| b_gate | rug_manufacturing_service; accepted_rug_return | End at the first documented conforming release available to the owner before external transport or installation. Retain owner acceptance or the order's designated delegate approval, release time and custody evidence. Exclude separately commissioned work and count held or nonconforming rugs only after eligible first acceptance. | unsd-cpc-88-2025; cdc-carpets-binding |\n| b_outside | incoming material and downstream | Separate upstream broadloom tufting and backing manufacture, shop-owned rug sales, new backing, refurbishment of finished rugs, field fitting, external transport, installation and use. Keep integral direct loads and treatment attributable to workshop conversion within the inventory. Add any evidenced relevant site exchange atomically with its own material, carrier or environmental compartment. | unsd-isic-1393; unsd-cpc-tufted-2025; american-steamers-rug-binding; cdc-carpets-binding; iso-14044-2006 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 87
+          text: "# Cut-and-bind manufacturing service for tufted area rugs from customer-owned remnants"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7935
+              line: 58
+              column: 1
+            end:
+              offset: 7956
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25508"
+      family: "allocation"
+      span:
+        start:
+          offset: 25508
+          line: 354
+          column: 1
+        end:
+          offset: 27162
+          line: 362
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_work | measured materials and shared loads | Assign net material issues, setup, trials, rework and disjoint submeter readings directly to orders. Split shared electricity by synchronized measured load and causal activity, such as machine time by operating state and measured extraction demand. Isolate idle and unrelated loads and justify any share left within scope. Reconcile allocated and direct inputs to the same supply meter and assess sensitivity for significant shared loads. Invoice length and fee are commercial fields. | iso-14044-2006; cdc-carpets-binding |\n| a_wip | accepted cohort, outstanding work and failures | Carry forward opening WIP burdens and move closing WIP with each job ID. Include failed attempts attributable to a first-accepted order. Attribute shared failures only to an evidenced causal cohort. Hold zero-output work separately when a positive eligible cohort cannot be justified and disclose the omitted quantity and effect. | iso-14044-2006 |\n| a_custody_residuals | physical rug and residual transfers | The accepted textile is a customer custody transfer, and the measured conversion service carries workshop burdens once. Verify separate states and actual use of usable returns, retained offcuts, discarded scraps and rejected rugs. Treat co-product status and any partition only with evidenced separate economic or functional output after subdivision where feasible. A remnant label, collection for recycling or unknown fate provides no default credit. | unsd-cpc-88-2025; iso-14044-2006 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 87
+          text: "# Cut-and-bind manufacturing service for tufted area rugs from customer-owned remnants"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25508
+              line: 354
+              column: 1
+            end:
+              offset: 25548
+              line: 354
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39813"
+      family: "validation"
+      span:
+        start:
+          offset: 39813
+          line: 399
+          column: 1
+        end:
+          offset: 41587
+          line: 408
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_order_eligibility | owner, charge, lot and cut-and-bind route | Verify the executed charge and actual customer title for the same unused lot and finished article through first release. Reject a goods sale, previously used or completed rug, missing complete cotton-tape perimeter, non-rectangular result or a bundled installation where the eligible conversion cannot be isolated. | unsd-cpc-88-2025; unsd-isic-1393; american-steamers-rug-binding; cdc-carpets-binding |\n| v_count_geometry | positive Q and measured conformance | Reproduce the unique first-release count and accepted dimensional measurements. Verify side and diagonal agreement, edge and backing acceptance, and repeat-check coverage. Confirm that nominal geometry, billed perimeter and actual shop activity have distinct records and that no hold or duplicate event increases Q. | american-steamers-rug-binding; cdc-carpets-binding; iso-14044-2006 |\n| v_material_and_custody | materials, WIP and residuals | Reconcile remnant, tape and thread on net and documented condition bases. Check each physical output and destination is counted once, internal stock is carried by job, tare is excluded, and any asserted reuse or waste has party and evidence. Flag unexplained differences outside the documented uncertainty for review. | unsd-cpc-88-2025; iso-14044-2006 |\n| v_energy_and_links | electricity and dataset completeness | Reproduce metered and allocated disjoint totals for the matched accepted cohort. Compare the resulting amounts, units, flow identities and affected evidence with the dataset. Mark required checks that cannot be completed and distinguish gaps from confirmed absence. | iso-14044-2006 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 294
+              line: 8
+              column: 87
+          text: "# Cut-and-bind manufacturing service for tufted area rugs from customer-owned remnants"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39813
+              line: 399
+              column: 1
+            end:
+              offset: 39835
+              line: 399
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_title_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_7935"
+      source_span:
+        start:
+          offset: 9591
+          line: 73
+          column: 1
+        end:
+          offset: 10022
+          line: 73
+          column: 432
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_7935"
+      source_span:
+        start:
+          offset: 10023
+          line: 74
+          column: 1
+        end:
+          offset: 10418
+          line: 74
+          column: 396
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7935"
+      source_span:
+        start:
+          offset: 10419
+          line: 75
+          column: 1
+        end:
+          offset: 10849
+          line: 75
+          column: 431
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_outside"
+      identity_kind: "explicit"
+      unit_id: "normative_7935"
+      source_span:
+        start:
+          offset: 10850
+          line: 76
+          column: 1
+        end:
+          offset: 11404
+          line: 76
+          column: 555
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_work"
+      identity_kind: "explicit"
+      unit_id: "normative_25508"
+      source_span:
+        start:
+          offset: 25621
+          line: 358
+          column: 1
+        end:
+          offset: 26201
+          line: 358
+          column: 581
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_wip"
+      identity_kind: "explicit"
+      unit_id: "normative_25508"
+      source_span:
+        start:
+          offset: 26202
+          line: 359
+          column: 1
+        end:
+          offset: 26609
+          line: 359
+          column: 408
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_25508"
+      source_span:
+        start:
+          offset: 26610
+          line: 360
+          column: 1
+        end:
+          offset: 27160
+          line: 360
+          column: 551
+    - pointer: "/validation_rules/0"
+      rule_id: "v_order_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_39813"
+      source_span:
+        start:
+          offset: 39908
+          line: 403
+          column: 1
+        end:
+          offset: 40379
+          line: 403
+          column: 472
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count_geometry"
+      identity_kind: "explicit"
+      unit_id: "normative_39813"
+      source_span:
+        start:
+          offset: 40380
+          line: 404
+          column: 1
+        end:
+          offset: 40825
+          line: 404
+          column: 446
+    - pointer: "/validation_rules/2"
+      rule_id: "v_material_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_39813"
+      source_span:
+        start:
+          offset: 40826
+          line: 405
+          column: 1
+        end:
+          offset: 41238
+          line: 405
+          column: 413
+    - pointer: "/validation_rules/3"
+      rule_id: "v_energy_and_links"
+      identity_kind: "explicit"
+      unit_id: "normative_39813"
+      source_span:
+        start:
+          offset: 41239
+          line: 406
+          column: 1
+        end:
+          offset: 41585
+          line: 406
+          column: 347
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7935"
+      source_span:
+        start:
+          offset: 7935
+          line: 58
+          column: 1
+        end:
+          offset: 7956
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7935"
+      source_span:
+        start:
+          offset: 7984
+          line: 62
+          column: 1
+        end:
+          offset: 9518
+          line: 69
+          column: 312
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25508"
+      source_span:
+        start:
+          offset: 25508
+          line: 354
+          column: 1
+        end:
+          offset: 25548
+          line: 354
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39813"
+      source_span:
+        start:
+          offset: 39813
+          line: 399
+          column: 1
+        end:
+          offset: 39835
+          line: 399
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c398599a0a1c14b27ab7118362b197695313423929e366120b32db879b1f5d77"
+  generated_content_sha256: "sha256:a2347a12bfb8d2a9b62aa3c13cc89b6b5362bbabf76726864adfb670755c36b9"

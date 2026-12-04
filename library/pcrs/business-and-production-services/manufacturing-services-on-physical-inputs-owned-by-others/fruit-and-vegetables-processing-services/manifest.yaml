@@ -1,37 +1,114 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fruit-and-vegetables-processing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fruit-and-vegetables-processing-services"
 title:
-  en-US: "Fruit and vegetables processing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll manufacture of frozen diced carrots"
+  zh-CN: "冷冻胡萝卜丁代加工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88130"
     title: "Fruit and vegetables processing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  classification_scope: "Fee-based plant conversion of customer-owned fresh carrots through first accepted release as plain frozen diced carrots, retaining customer title. Consult classifications/mappings/cpc-3.0-to-pcr.yaml for any acceptance decision."
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Native kg mass and unit-group support are verified independently. A distinct paid conversion flow and its native compatibility with kg of net accepted frozen carrots still require direct verification."
+  unresolved_quantity_evidence:
+    - "Contract grade, release frozen state and temperature, net kg, yield, residuals and utility and wastewater figures require matched records for the actual plant route and cohort. Published evidence describes processes and cannot supply transferable intensities for this service."
+    - "Any co-function, common-load allocation, wastewater composition and treatment, and refrigerant charge changes and actual releases require site evidence."
+    - "Actual sanitation formulation, strength, use and reuse, measured fate and compatible supply exchange require matched facility and supplier records. The general cleaning reference supplies no representative quantity for this route."
+  unresolved_inventory_flow_candidates:
+    - row_id: "raw_customer_carrots"
+      candidate: "Fresh raw carrots"
+      rejection_reason: "Confirm fresh raw carrot grade and compatible net mass, distinct from a downstream frozen product."
+    - row_id: "wash_water"
+      candidate: "Potable water for carrot washing"
+      rejection_reason: "Confirm the actual potable water supplier and volumetric reference support."
+    - row_id: "unused_raw_carrots_returned"
+      candidate: "Unused fresh raw carrots"
+      rejection_reason: "Confirm the raw carrot custody transfer on the measured net mass basis."
+    - row_id: "released_carrot_peels"
+      candidate: "Wet carrot peels released as a usable material"
+      rejection_reason: "Confirm separately accepted usable wet carrot peel and its documented use and custody."
+    - row_id: "discarded_carrot_peels"
+      candidate: "Waste wet carrot peels"
+      rejection_reason: "Confirm the wet peel waste flow and compatible treatment route and net mass."
+    - row_id: "discarded_carrot_trim"
+      candidate: "Waste raw carrot trim"
+      rejection_reason: "Confirm actual raw trim waste identity and treatment route."
+    - row_id: "discarded_raw_dice"
+      candidate: "Waste raw carrot dice"
+      rejection_reason: "Confirm distinct raw carrot dice reject, its measured basis and waste-treatment route."
+    - row_id: "wash_screenings"
+      candidate: "Sediment screened from carrot washing"
+      rejection_reason: "Confirm screened mineral sediment from wash water and its actual treatment route."
+    - row_id: "blanch_water"
+      candidate: "Potable make-up water for hot-water blanching"
+      rejection_reason: "Confirm potable make-up water at the site supply boundary and compatible volume basis."
+    - row_id: "cooling_water"
+      candidate: "Potable make-up water for contact cooling"
+      rejection_reason: "Confirm potable contact cooling water supply at the plant and compatible volume basis."
+    - row_id: "ammonia_makeup"
+      candidate: "Anhydrous ammonia refrigerant"
+      rejection_reason: "Verify anhydrous ammonia product flow and the site's measured charge and addition basis."
+    - row_id: "carrot_toll_service"
+      candidate: "Toll manufacturing service for frozen diced carrots"
+      rejection_reason: "Confirm a specific fee-based conversion flow that supports kg of accepted frozen diced carrot as its service quantity."
+    - row_id: "frozen_diced_carrots_transfer"
+      candidate: "Accepted frozen diced carrots"
+      rejection_reason: "Confirm the actual diced blanched frozen state and the net mass basis for the physical transfer."
+    - row_id: "discarded_frozen_dice"
+      candidate: "Waste frozen diced carrots"
+      rejection_reason: "Confirm segregated waste frozen carrot dice and its actual treatment route."
+    - row_id: "ammonia_to_air"
+      candidate: "Ammonia to air"
+      rejection_reason: "Confirm the ammonia elementary flow for the actual receiving air compartment and report only evidenced release."
+    - row_id: "grid_electricity"
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm delivery voltage, region, and energy unit at the metered supply point."
+    - row_id: "purchased_steam_heat"
+      candidate: "Purchased steam heat"
+      rejection_reason: "Confirm local purchased steam heat supply, delivery/return basis and compatible energy unit."
+    - row_id: "sanitation_water"
+      candidate: "Potable water for sanitation"
+      rejection_reason: "Confirm the potable supply and volume reference for measured sanitation water."
+    - row_id: "vegetable_wastewater_to_treatment"
+      candidate: "Carrot processing wastewater to treatment"
+      rejection_reason: "Confirm site wastewater-to-treatment identity, measured volume and receiving treatment boundary."
+    - row_id: "sanitation_sodium_hydroxide_solution"
+      candidate: "Aqueous sodium hydroxide cleaning solution"
+      rejection_reason: "Verify the site\u2019s actual as-supplied solution and matched native product exchange with kg mass. No verified exchange UUID is retained."
+updated_at_utc: "2026-11-29T09:31:39.643Z"

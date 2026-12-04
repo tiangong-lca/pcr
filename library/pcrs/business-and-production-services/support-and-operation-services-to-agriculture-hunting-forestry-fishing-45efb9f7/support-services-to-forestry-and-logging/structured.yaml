@@ -1,10 +1,964 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86142"
-  title: "Support services to forestry and logging"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-forestry-and-logging"
+  classification_refs: "See the manifest and canonical classification mapping."
+  covered_products: "Contracted non-destructive fixed-area plot inventory of an identified forest stand with accepted field data and quality evidence"
+  excluded_products: "Forestry-unit operation, landscaping, forestry nurseries, planting, thinning, harvest and extraction, standalone timber valuation, fire protection, remote sensing-only surveys, destructive sampling, management plans and carbon credit services"
+  representative_product: "One accepted set of field observations and quality records for one declared fixed-area plot or plot cluster"
+  production_route: "Authorize and design the survey, mobilize, locate and observe plots, validate and reconcile records, deliver the accepted data and close out the job"
+  market_state: "Plot inventory accepted by the named client or delegate at the documented digital data handoff"
+functional_unit:
+  what: "Contracted non-destructive, fixed-area field inventory service for one plot or cluster in a declared forest stand"
+  how_much: "One accepted inventory deliverable for one unique design unit in one contract survey cycle"
+  how_well: "Identified location and footprint, contract-required observations such as tree identity and diameter, documented checks against the versioned protocol, any permitted deviations and signed or logged acceptance"
+  how_long_or_cycle: "One defined survey cycle including mobilization, essential repeat visits, processing and service closeout"
+  reference_flow_link: "accepted_plot_inventory"
+system_boundary:
+  rules:
+    - rule_id: define_inventory_scope
+      applies_to: "field_inventory"
+      rule: "Require the authorized contract, identified stand and fixed-area design before assigning the activity to this profile. Separate forestry-unit operation and other support routes from the inventory service."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - usfs-fia-national-field-guide-2025
+    - rule_id: match_start_and_handoff
+      applies_to: "field_inventory"
+      rule: "Include project preparation, field travel from dispatch through return, plot location and non-destructive measurements, checks and required retries, digital delivery and closeout linked to the accepted job. End the service output gate at documented acceptance. Any subsequent interpretation or management prescription is outside this process."
+      source_ids:
+        - usfs-fia-national-field-guide-2025
+        - fao-forest-inventory-qa-qc
+    - rule_id: record_actual_fates
+      applies_to: "field_inventory"
+      rule: "Record recovered and unused kit, documented in-place retained survey markers, actual discarded items and measured or defensibly estimated direct releases. Distinguish intentional marker retention from waste transfer. Record any observed material site disturbance and investigate separately before claiming a complete inventory."
+      source_ids:
+        - usfs-fia-national-field-guide-2025
+boundary_abstraction:
+  declared_starting_condition: "Identified standing forest and a survey instruction authorizing an in-person fixed-area job, before project-specific planning and mobilization"
+  starting_condition_role: "Existing land and trees provide the site and observations and stay in the client's ownership. Keep them in the scope and observations ledger without including forest growth, land occupation by the forest or biological stocks as service input exchanges."
+  product_classification_scope: "Non-destructive fixed-area field inventory through client acceptance, within forestry and logging support services"
+  recursive_input_rule: "Prefer matching, verified subcontracted travel or survey/processing datasets where acquired. Check their gates, resource coverage and actual service supplied, and substitute their covered scope once."
+  upstream_dataset_requirement: "Match fuels, transport, electricity geography and voltage, devices and materials to actual provision. Match waste treatment to documented receiver and state. Declare overlap with vehicle use, energy supply, equipment manufacture and retirement as applicable."
+  disclosure: "Record locations, field and office providers, data handoff, included mobilization and return, durable equipment and indirect service coverage, cutoffs, incomplete observations, unallocated loads and material residual or emission gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted fixed-area forest plot inventory service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "contract and service cycle"
+    - "stand and site and survey stratum"
+    - "sampling frame and protocol version"
+    - "single-plot or cluster design with subplot layout and size"
+    - "nominal and actually observed horizontal footprint by variable group"
+    - "represented stand area and coverage"
+    - "specifications and exception policy and actual acceptance record"
+    - "on-site access and geography"
+    - "resource attribution and provider and receiver boundaries"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_plot_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one accepted case per contract, cycle and unique design plot or cluster ID. Combine its subplots and all check or correction visits within that case. Count a new campaign separately only when new contracted observations and acceptance are evidenced."
+  - id: horizontal_plot_footprint
+    applies_to: "nominal and observed footprints by variable group"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "State the designed horizontal geometry and calculate the nominal footprint by variable group. Record observed horizontal area from mapped or otherwise documented sampled portions. Declare units, method, omissions and their cause. Keep nested observation domains separate and avoid duplicated area within each group."
+  - id: represented_stand_area
+    applies_to: "target or represented forest area"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "ha"
+    rule: "Record the eligible stand or stratum area and the design or estimator that relates sampled plots to it. An area expansion factor can describe the forest estimate. The LCI reference count stays tied to the accepted case ledger."
+  - id: logged_field_travel
+    applies_to: "vehicle distance and purchased transport service"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "km"
+    rule: "Record matched route-leg distance in vehicle-km, including relevant return legs and empty travel. Fuel uses separately reconciled L quantities. Preserve the native property of the actual purchased transport dataset and document any measured conversion before linking it."
+  - id: electrical_energy
+    applies_to: "charging and office loads"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use traceable metered or validated interval energy. Rating and elapsed time alone do not establish measured consumption. If converting for a compatible dataset, 1 kWh = 3.6 MJ."
+process_map:
+  - id: field_inventory
+    name: "Fixed-area field survey, digital checking and delivery"
+    inclusion: "required"
+    inclusion_condition: "Identified stand, declared design and matched cohort of accepted plot records for a contracted field inventory"
+    role: "One foreground service process with separately traced preparation and travel, field measurement, digital processing and closeout stages"
+    quantitative_reference: "accepted_plot_inventory"
+process_inventory:
+  - id: field_inventory
+    label: "Fixed-area field survey, digital checking and delivery"
+    inputs:
+      product:
+        - row_id: field_diesel
+          role: "Diesel for survey vehicles"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "This row covers fuel for dedicated or causally attributed diesel vehicle operation."
+          amount:
+            expression: "Attributed diesel actually burned plus independently evidenced attributable unburned losses in L, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_motor_gasoline
+          role: "Motor gasoline for survey vehicles"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use this row only on applicable journeys controlled by the survey provider."
+          amount:
+            expression: "Attributed motor gasoline actually burned plus independently evidenced attributable unburned losses in L, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: purchased_field_road_transport
+          role: "Purchased light-vehicle travel"
+          name: "Light-duty road vehicle transport service"
+          flow_type: "product"
+          property_unit: "Length / km"
+          description: "Include the actual vehicle service supplied by a separate carrier."
+          amount:
+            expression: "Use invoiced vehicle-km with vehicle, leg and occupancy evidence. Confirm native basis and include covered fuel and use only through the purchased transport inventory."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: field_charging_electricity
+          role: "Grid electricity for field-device charging"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Match charging to field equipment and the actual electricity supply."
+          amount:
+            expression: "Use metered plug-load kWh or an evidenced share of a charging circuit. Separate this share from office processing even if charged at the office."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: office_grid_electricity
+          role: "Grid electricity for data processing"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Track power for digital preparation, checking and delivery."
+          amount:
+            expression: "Use attributable kWh for project data preparation, checking, reprocessing and handoff. Separate non-project loads and field-device charging."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: field_gnss_receiver
+          role: "Durable GNSS receiver provision"
+          name: "GNSS receiver"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Distinguish a separate receiver from a device with integrated positioning."
+          amount:
+            expression: "Where used, assign a documented fraction of each actual durable receiver using its evidenced lifetime and job use on the same time basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: field_tablet
+          role: "Durable field tablet provision"
+          name: "Field data-collection tablet"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the tablet actually used for non-destructive observations."
+          amount:
+            expression: "Where used, charge the evidenced job share of actual tablet provision. If the tablet is the positioning device, account for that same asset once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: office_workstation
+          role: "Durable workstation provision"
+          name: "Computer workstation"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the asset and run ledgers for the office processing device."
+          amount:
+            expression: "Where used, assign only the evidenced lifetime share for preparation, validation and release for this job."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: alkaline_aa_cell
+          role: "Single-use alkaline AA cell"
+          name: "Primary alkaline AA battery cell"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Apply this card only to observed provision of this disposable cell chemistry."
+          amount:
+            expression: "Use issues less verified unused returns and closing stock on the same basis. Apply only to the actual chemistry. Track cells still in service for later disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: aluminum_plot_tag
+          role: "Aluminum plot identification tag"
+          name: "Aluminum plot identification tag"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Installation follows the authorized site design and access conditions."
+          amount:
+            expression: "Count newly issued tags retained in place or consumed by this job, distinguishing unused returns and recovered reusable tags."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_plot_inventory
+          role: "Accepted plot inventory deliverable"
+          name: "Accepted fixed-area forest plot inventory service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The exchange occurs when the named client or delegate accepts the data and quality records. Count one unique accepted plot or cluster per survey cycle. Quality-check files and revisions support the same deliverable."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: spent_alkaline_aa_cell
+          role: "Discarded alkaline AA cell"
+          name: "Spent alkaline AA battery cell"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Use the actual segregated waste route for this spent battery chemistry."
+          amount:
+            expression: "Count actual cells assigned to this survey that reach the segregated waste stream. Match the receiver record and use verified net mass if its dataset requires it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: discarded_aluminum_plot_tag
+          role: "Discarded aluminum plot marker"
+          name: "Discarded aluminum plot identification tag"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "A discarded tag is distinct from authorized retention and later reuse."
+          amount:
+            expression: "Record the discarded count and receiving route. Retained or reusable markers stay in their own ledger status. Verify net mass if the treatment dataset requires it."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: field_fossil_co2_air
+          role: "Fossil carbon dioxide to air from vehicle use"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This row accounts for a direct combustion emission from actual field travel."
+          amount:
+            expression: "Attributed direct fossil fuel CO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_biogenic_co2_air
+          role: "Biogenic carbon dioxide from survey vehicle combustion"
+          name: "Biogenic carbon dioxide from survey vehicle combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use origin-resolved measurements or the verified biogenic component of the blend actually burned with matching CO2 factors. Keep fossil fuel CO2 separate, and use disjoint component masses or a combined total for the common coverage. Leave unverified origin unresolved."
+          amount:
+            expression: "Attributed direct biogenic fuel CO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_ch4_air
+          role: "Methane from survey vehicle combustion"
+          name: "Methane from survey vehicle combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a result matched to the actual vehicle or engine, temperature, fuel, controls and duty. Preserve measured or factor carbon-origin coverage and bind a native fossil or biogenic flow only with appropriate evidence. Do not apportion CH4 based on blend volume alone."
+          amount:
+            expression: "Attributed direct combustion CH4 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_n2o_air
+          role: "Nitrous oxide from survey vehicle combustion"
+          name: "Nitrous oxide from survey vehicle combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible measured emission or a vehicle or engine, fuel, controls and duty-matched N2O factor. Account for applicable starts and other operational effects without overlapping a cycle that already covers them."
+          amount:
+            expression: "Attributed direct combustion N2O kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+allocation_rules:
+  - rule_id: assign_before_allocating
+    applies_to: "field_inventory"
+    rule: "Assign directly measured resources to the actual job, including its rejected, aborted and repeated work. Subdivide mixed jobs and trips by observed task and leg before apportioning genuinely common burdens. Use logged distance for comparable shared motoring legs where direct fuel is unavailable. For shared kit and computer or circuit loads use compatible attributable duty or metered load. Record driver, totals and remaining unresolved share."
+    source_ids: []
+  - rule_id: share_durable_provision
+    applies_to: "durable equipment provision"
+    rule: "For each actual durable asset, apply a fraction equal to the job's attributable device-use time divided by evidence-backed lifetime usable time on the same basis. Keep procurement and service use distinct. Check whether linked equipment inventories already include maintenance or end of life. Publish any material provision gap separately."
+    source_ids: []
+  - rule_id: one_service_no_credit
+    applies_to: "accepted_plot_inventory"
+    rule: "Stand data, quality files and contractual handoff together form a single service. Retained trees, estimated biomass and any derived stocks or credits are outside the service exchange inventory. Separate optional services and independently traded outputs by physical subdivision or causal attribution first. Report incomplete coverage where their material shared burdens cannot be separated."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - usfs-fia-national-field-guide-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_plot_delivery
+      process_id: "field_inventory"
+      flow_role: "Survey design footprint, acceptance and exception evidence"
+      record_type: "Design register, field cases and digital delivery log"
+      raw_fields: "contract ID; cycle; site; stratum; design-unit and subplot IDs; design version; visit and parent IDs; nominal and measured area by variable group; accepted file version; disposition; approver and time"
+      collection_method: "Freeze the design frame and retain its amendments. Link field forms, spatial records, failed attempts, repeat visits, corrections and accepted files to the unique case. Validate sampling and acceptance independently of billing."
+      unit: "Item(s); m2; ha"
+      frequency: "Each scheduled unit, visit, disposition and release"
+      temporal_coverage: "Design authorization through cohort acceptance and closeout"
+      site_scope: "Stand, strata and named receiving party"
+      aggregation_rule: "One accepted count per unique contract-cycle-design unit. Measure horizontal footprint by group and retain represented stand area separately."
+      quality_evidence: "Contract, versioned design, spatial records, field forms, exception ledger, QA check results and authorized receipt"
+    - protocol_id: cp_field_travel
+      process_id: "field_inventory"
+      flow_role: "Attributable survey travel and direct combustion"
+      record_type: "Dispatch, vehicle, fuel, factor and provider records"
+      raw_fields: "Job, case and leg, vehicle or engine ID and verified road class, model year, local fuel grade or blend and carbon origin, controls, distance, starts, time and load, stocks, receipts, actual burn, unused losses and covered provider legs and exchanges"
+      collection_method: "Link travel records and meters, direct measurement or match documented factor source, version, unit and covered duty, and verify provider coverage by leg. Record actual fuel transactions and vehicle return legs for the matched survey."
+      unit: "km, time, starts, L and kg by species"
+      frequency: "By leg, engine interval and fuel event"
+      temporal_coverage: "Preparation through last attributable return"
+      site_scope: "Dispatch base, authorized access and survey travel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Confirm coverage of closed failed and repeat visits, shared resources and separate provider duties. Keep unresolved measurements and activity explicit."
+    - protocol_id: cp_devices_and_data
+      process_id: "field_inventory"
+      flow_role: "Field equipment, charging and processing loads"
+      record_type: "Asset, meter and run log"
+      raw_fields: "device and circuit IDs; meter dates and kWh; meter multiplier; dispatch and return; workflow revision; equipment time and lifetime basis; allocation driver; excluded load; supplier"
+      collection_method: "Read meters or traceable monitored loads by interval and match them to charging and data-processing tasks. Reconcile shared circuit and equipment time."
+      unit: "kWh; h; Item(s)"
+      frequency: "Each meter interval, device issue and processing run"
+      temporal_coverage: "Preparation through rechecks, handoff and closeout"
+      site_scope: "Field charging points and actual data-processing locations or suppliers"
+      aggregation_rule: "Reconcile dedicated and allocated quantities with overlapping intervals removed. Use independently evidenced device life for provisioning fractions."
+      quality_evidence: "Meter verification, raw task logs, processing history, asset inventory and service records"
+    - protocol_id: cp_material_fates
+      process_id: "field_inventory"
+      flow_role: "Consumable and residual closure"
+      record_type: "Issue, recovery, stock and destination ledger"
+      raw_fields: "item, material and job ID; opening balance; receipts; issues; unused returns; reused or retained items; measured net quantity; closing stock; documented receiver; emission substance, compartment and factor basis if used"
+      collection_method: "Inventory field use and recovered items by material. Reconcile retained markers with the authorized design and match outgoing waste to recipient records. Verify direct release measurements or compatible factors when used."
+      unit: "Item(s); kg where measured"
+      frequency: "Each issue, return, retention, waste transfer or recorded release"
+      temporal_coverage: "Setup through closeout with a traceable stock bridge to later transfer"
+      site_scope: "Actual job, staging point and first receiver"
+      aggregation_rule: "Keep each material and its fate on a consistent unit basis and track observed loss separately from unresolved discrepancy."
+      quality_evidence: "Issue log, survey marker record, count or scale records, treatment receipt and release evidence"
+  calculation_rules:
+    - id: close_plot_cohort
+      applies_to: "accepted inventory service"
+      rule: "U = N + R + I + W + P. U is the unique roster, including authorized replacement IDs. N is accepted; R is closed as rejected or failed for a reason other than access; I is closed inaccessible; W is withdrawn before field attempt; P is pending. Each ID has one disposition. Retries amend the same case. Link an authorized replacement to its original case and prevent counting both for one design slot. Use a closed cohort with P = 0 and N greater than zero for a final normalized dataset."
+      inputs:
+        - cp_plot_delivery
+      output: "Accepted count N and reconciled cohort outcomes"
+      source_ids:
+        - usfs-fia-national-field-guide-2025
+        - fao-forest-inventory-qa-qc
+    - id: determine_observed_area
+      applies_to: "horizontal sampling footprint"
+      rule: "For each case and variable group, derive nominal horizontal area from the union of designed sampling geometry and actual horizontal area from the union of protocol-qualified observed portions. Check actual area against nominal coverage for that design. Exclude inaccessible portions from actual area and never add nested domains across variable groups."
+      inputs:
+        - cp_plot_delivery
+      output: "Nominal and observed area by variable group, with coverage difference"
+      source_ids:
+        - usfs-fia-national-field-guide-2025
+        - fao-field-inventory-design
+    - id: reconcile_resource_loads
+      applies_to: "service resource and waste ledgers"
+      rule: "Sum direct activities and non-overlapping shared interval fractions. For a measured shared interval, multiply its total by the job's measured driver divided by the full corresponding driver; keep other jobs, excluded loads and unknown shares explicit. Reconcile physical stocks as opening plus receipts equals closing plus verified returns, use or outgoing fates, with any difference made explicit and each amount counted once."
+      inputs:
+        - cp_field_travel
+        - cp_devices_and_data
+        - cp_material_fates
+      output: "Site-specific attributable exchange totals, allocation and closure record"
+      source_ids: []
+    - id: reconcile_field_fuel
+      applies_to: "field_diesel, field_motor_gasoline"
+      rule: "By actual grade and metered boundary, reconcile opening stock plus receipts to closing stock, unused returns or transfers, actual burn and evidenced unburned losses on compatible volume bases. For upstream supply count attributed burn plus independently evidenced attributable unburned loss once. Document loss fate separately and leave unexplained differences unresolved. Exclude unrelated duties and unused carryover. Link verified grade supply or mutually exclusive constituent supplies with blending coverage."
+      inputs:
+        - cp_field_travel
+        - "fuel supply and stock records"
+        - "actual burn"
+        - "documented losses and purchased coverage"
+      output: "Attributed litres supplied and burned before normalization by N"
+      source_ids:
+        - epa-field-mobile-ghg
+    - id: calculate_field_exhaust
+      applies_to: "field_fossil_co2_air, field_biogenic_co2_air, field_ch4_air, field_n2o_air"
+      rule: "Sum attributable measured species mass or disjoint activity × matched rate. For carbon dioxide use actual fuel burned and verified fossil or biogenic component and carbon basis. For CH4 and N2O match the documented factor basis to vehicle or engine class, age, fuel, controls and actual mode. For road-class vehicles use matched vehicle-km or other supported process activity. An unsealed access route does not by itself change the vehicle's class. For eligible, separately verified non-road-class survey travel use equipment-specific actual fuel at the factor basis or supported engine time and load. Match starts, idle and running distinctly or use one validated cycle. Include attributable closed failures, repeat visits and returns, and avoid duplicating purchased full-service coverage by leg and exchange. Leave unsupported coverage unresolved and pass raw attributable species mass to normalization by N."
+      inputs:
+        - cp_field_travel
+        - "actual burn"
+        - "carbon origin"
+        - "measurements or applicable source factors"
+        - "and provider scope"
+      output: "Attributable direct species kg before normalization by N"
+      source_ids:
+        - epa-field-mobile-ghg
+        - ipcc-field-mobile-combustion
+    - id: normalize_accepted_plot
+      applies_to: "material exchanges other than the reference"
+      rule: "Divide each attributable exchange total by N once, including preparation, completed work, closed failures, necessary repeat work and closeout in the same service cohort. Combine comparable non-overlapping cohorts using summed exchange quantities divided by summed unique accepted counts; retain design strata and report materially different service profiles separately."
+      inputs:
+        - cp_plot_delivery
+        - cp_field_travel
+        - cp_devices_and_data
+        - cp_material_fates
+      output: "Inventory per accepted plot or cluster service"
+      source_ids: []
+  data_quality_requirements:
+    - id: document_design_and_coverage
+      applies_to: "field_inventory"
+      requirement: "Preserve the design version, plot type, strata, accessibility, population inclusion criteria, measurement tolerances, and protocol-based acceptance for each sampled case. Record how much of the plan was actually observed, why gaps occurred and whether deviations were allowed."
+      evidence: "Versioned design, field and spatial records, independent or documented QA check and signed or logged client acceptance"
+    - id: reconcile_resource_records
+      applies_to: "field and processing burdens"
+      requirement: "Show measured fuel, energy, devices and material coverage by source and period, including return legs, checks, rework and attributable failed visits. Report unknown, omitted, shared and directly measured portions distinctly."
+      evidence: "Fuel and route reconciliation, meter calibration and logs, actual electrical provision, asset use, invoices and allocation worksheets"
+    - id: verify_receivers_and_releases
+      applies_to: "material fate and direct emissions"
+      requirement: "Verify the receiver and material state for each material waste transfer. Include observed material direct emissions individually using the named substance, compartment, quantities and method. Report fuel CO2 by verified carbon origin and CH4 and N2O on source-matched bases. Assess other evidenced material species and document unsupported coverage. Mark unsupported quantities or fates as missing."
+      evidence: "Receipts, material ledger, direct measurement or applicable factor, and transport dataset coverage"
+    - id: establish_claim_limits
+      applies_to: "external sources and site ranges"
+      requirement: "Use technical sources for procedure and quality evidence only. Report any resource ranges, uncertainty or coverage based on actual qualifying sites and surveys. Inaccessible plots or a failed QA check cannot be inferred to have consumed zero resources."
+      evidence: "Source versions, site observation summaries and documented uncertainty and exclusions"
+validation_rules:
+  - rule_id: check_route
+    applies_to: "field_inventory"
+    rule: "Require a documented authorized survey with a named stand, declared fixed-area design and archived acceptance evidence. Flag mixed services or absent actual geometry and observation coverage."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - usfs-fia-national-field-guide-2025
+  - rule_id: check_unique_count_and_area
+    applies_to: "accepted_plot_inventory"
+    rule: "Reconcile case dispositions against the full roster, test one accepted record per design unit or linked replacement slot, and check N is positive for a closed cohort. Confirm the declared reference is exactly one service item. Confirm plot footprint by variable group and represented area are separate, with differential coverage explained."
+    source_ids:
+      - usfs-fia-national-field-guide-2025
+      - fao-forest-inventory-qa-qc
+  - rule_id: check_match_and_overlap
+    applies_to: "field resources and releases"
+    rule: "Check matched site, process and time coverage, including failed and repeated work, causal shares, provider coverage and no overlapping fuel, energy, asset, treatment or emission totals. Report unresolved material loads or denominator uncertainty as incomplete."
+    source_ids: []
+  - rule_id: check_linked_flows_and_fates
+    applies_to: "all material exchanges"
+    rule: "Require actual native flow and compatible property and unit evidence for each linked exchange, and a source-bounded coverage or gap statement. Distinguish material lost at a site, authorized markers remaining in place, returned stock and receiver-documented waste. Flag unsupported zero values and any unsubstantiated carbon-credit, timber product or broader stand footprint claims."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Stand- and campaign-specific foreground inventory service unit process through accepted delivery and matched resource closeout"
+  downstream_use: "An inventory service input for a forest study where the defined work, data quality and gates match; comparisons require comparable design, field access, actual coverage, quality and system boundaries"
+  allowed_use: "Environmental accounting of the observed fixed-area survey route and documented field and processing arrangements"
+  excluded_use: "Whole forest management or forestry product LCA, standing carbon stock footprint, carbon validation or credits, remote sensing-only survey and other forestry activities"
+  required_metadata: "Contract, site, dates, design/strata, field protocol, tree scope, nominal and observed footprint, represented area, cohort and handoff, transport and utility coverage, provider and residual details, verified native links"
+  required_quality_disclosure: "Method and observation completeness, excluded operations and unknown values, durability or allocation assumptions, matched numerator coverage, fate and direct-release evidence, and comparable-use limits"
+  update_trigger: "Change to sampling design, acceptance criteria, access geography, supply or equipment, inclusion or routing, or evidence materially affecting the declared service or inventory"
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 464](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=464)"
+    used_for: "Inclusion of forestry inventories and distinction from whole-unit operation and landscaping"
+  - id: "usfs-fia-national-field-guide-2025"
+    type: "official_guidance"
+    reference: "[USDA Forest Service National Core Field Guide for the Nationwide Forest Inventory, v9.5, September 2025, §§ 0.0–0.1, 1.17, 1.19 and 2.0](https://research.fs.usda.gov/sites/default/files/2026-04/v9-5_sep2025_fg_nfi_natl.pdf)"
+    used_for: "Fixed-area plot and subplot geometry, inaccessible portions, field and positioning records, and quality statuses"
+  - id: "fao-field-inventory-design"
+    type: "handbook"
+    reference: "[FAO National Forest Inventory Field Manual, template, §§ 2 and 4](https://www.fao.org/4/ae578e/AE578E00.htm)"
+    used_for: "Documented sampling design, plot forms and separated observations within a field survey"
+  - id: "fao-forest-inventory-qa-qc"
+    type: "official_guidance"
+    reference: "[FAO quality assurance and quality control in a national forest inventory](https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/1661587/)"
+    used_for: "Quality procedures and documented independent checks in field collection and data management"
+  - id: "epa-field-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, Biofuels and §§2–4, Eqs. 1–5](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Distinguishes fuel actually burned, carbon origin, applicable road distance or other source-specific activity and upstream fuel from direct combustion."
+  - id: "ipcc-field-mobile-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 3, §§3.2.1.1–3.2.1.2 and 3.3.1.1–3.3.1.4](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Provides separate road and non-road combustion activity methods. National factors do not establish actual survey duty or unit ranges."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0cce572a9b21e17f7b8cf9bec078e428dd779a708d1358b036ac793ece23afa8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7116"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7116
+          line: 59
+          column: 1
+        end:
+          offset: 9880
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified standing forest and a survey instruction authorizing an in-person fixed-area job, before project-specific planning and mobilization |\n| starting_condition_role | Existing land and trees provide the site and observations and stay in the client's ownership. Keep them in the scope and observations ledger without including forest growth, land occupation by the forest or biological stocks as service input exchanges. |\n| product_classification_scope | Non-destructive fixed-area field inventory through client acceptance, within forestry and logging support services |\n| recursive_input_rule | Prefer matching, verified subcontracted travel or survey/processing datasets where acquired. Check their gates, resource coverage and actual service supplied, and substitute their covered scope once. |\n| upstream_dataset_requirement | Match fuels, transport, electricity geography and voltage, devices and materials to actual provision. Match waste treatment to documented receiver and state. Declare overlap with vehicle use, energy supply, equipment manufacture and retirement as applicable. |\n| disclosure | Record locations, field and office providers, data handoff, included mobilization and return, durable equipment and indirect service coverage, cutoffs, incomplete observations, unallocated loads and material residual or emission gaps. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| define_inventory_scope | `field_inventory` | Require the authorized contract, identified stand and fixed-area design before assigning the activity to this profile. Separate forestry-unit operation and other support routes from the inventory service. | `unsd-cpc-3-0-explanatory-notes-2025`; `usfs-fia-national-field-guide-2025` |\n| match_start_and_handoff | `field_inventory` | Include project preparation, field travel from dispatch through return, plot location and non-destructive measurements, checks and required retries, digital delivery and closeout linked to the accepted job. End the service output gate at documented acceptance. Any subsequent interpretation or management prescription is outside this process. | `usfs-fia-national-field-guide-2025`; `fao-forest-inventory-qa-qc` |\n| record_actual_fates | `field_inventory` | Record recovered and unused kit, documented in-place retained survey markers, actual discarded items and measured or defensibly estimated direct releases. Distinguish intentional marker retention from waste transfer. Record any observed material site disturbance and investigate separately before claiming a complete inventory. | `usfs-fia-national-field-guide-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 287
+              line: 8
+              column: 55
+          text: "# Contract fixed-area field inventory of forest stands"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7116
+              line: 59
+              column: 1
+            end:
+              offset: 7137
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21653"
+      family: "allocation"
+      span:
+        start:
+          offset: 21653
+          line: 337
+          column: 1
+        end:
+          offset: 23195
+          line: 345
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| assign_before_allocating | `field_inventory` | Assign directly measured resources to the actual job, including its rejected, aborted and repeated work. Subdivide mixed jobs and trips by observed task and leg before apportioning genuinely common burdens. Use logged distance for comparable shared motoring legs where direct fuel is unavailable. For shared kit and computer or circuit loads use compatible attributable duty or metered load. Record driver, totals and remaining unresolved share. |  |\n| share_durable_provision | durable equipment provision | For each actual durable asset, apply a fraction equal to the job's attributable device-use time divided by evidence-backed lifetime usable time on the same basis. Keep procurement and service use distinct. Check whether linked equipment inventories already include maintenance or end of life. Publish any material provision gap separately. |  |\n| one_service_no_credit | `accepted_plot_inventory` | Stand data, quality files and contractual handoff together form a single service. Retained trees, estimated biomass and any derived stocks or credits are outside the service exchange inventory. Separate optional services and independently traded outputs by physical subdivision or causal attribution first. Report incomplete coverage where their material shared burdens cannot be separated. | `unsd-cpc-3-0-explanatory-notes-2025`; `usfs-fia-national-field-guide-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 287
+              line: 8
+              column: 55
+          text: "# Contract fixed-area field inventory of forest stands"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21653
+              line: 337
+              column: 1
+            end:
+              offset: 21693
+              line: 337
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34053"
+      family: "validation"
+      span:
+        start:
+          offset: 34053
+          line: 377
+          column: 1
+        end:
+          offset: 35700
+          line: 386
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_route | `field_inventory` | Require a documented authorized survey with a named stand, declared fixed-area design and archived acceptance evidence. Flag mixed services or absent actual geometry and observation coverage. | `unsd-cpc-3-0-explanatory-notes-2025`; `usfs-fia-national-field-guide-2025` |\n| check_unique_count_and_area | `accepted_plot_inventory` | Reconcile case dispositions against the full roster, test one accepted record per design unit or linked replacement slot, and check N is positive for a closed cohort. Confirm the declared reference is exactly one service item. Confirm plot footprint by variable group and represented area are separate, with differential coverage explained. | `usfs-fia-national-field-guide-2025`; `fao-forest-inventory-qa-qc` |\n| check_match_and_overlap | field resources and releases | Check matched site, process and time coverage, including failed and repeated work, causal shares, provider coverage and no overlapping fuel, energy, asset, treatment or emission totals. Report unresolved material loads or denominator uncertainty as incomplete. |  |\n| check_linked_flows_and_fates | all material exchanges | Require actual native flow and compatible property and unit evidence for each linked exchange, and a source-bounded coverage or gap statement. Distinguish material lost at a site, authorized markers remaining in place, returned stock and receiver-documented waste. Flag unsupported zero values and any unsubstantiated carbon-credit, timber product or broader stand footprint claims. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 287
+              line: 8
+              column: 55
+          text: "# Contract fixed-area field inventory of forest stands"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34053
+              line: 377
+              column: 1
+            end:
+              offset: 34075
+              line: 377
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "define_inventory_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7116"
+      source_span:
+        start:
+          offset: 8672
+          line: 76
+          column: 1
+        end:
+          offset: 9003
+          line: 76
+          column: 332
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "match_start_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7116"
+      source_span:
+        start:
+          offset: 9004
+          line: 77
+          column: 1
+        end:
+          offset: 9465
+          line: 77
+          column: 462
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "record_actual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7116"
+      source_span:
+        start:
+          offset: 9466
+          line: 78
+          column: 1
+        end:
+          offset: 9878
+          line: 78
+          column: 413
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_before_allocating"
+      identity_kind: "explicit"
+      unit_id: "normative_21653"
+      source_span:
+        start:
+          offset: 21766
+          line: 341
+          column: 1
+        end:
+          offset: 22265
+          line: 341
+          column: 500
+    - pointer: "/allocation_rules/1"
+      rule_id: "share_durable_provision"
+      identity_kind: "explicit"
+      unit_id: "normative_21653"
+      source_span:
+        start:
+          offset: 22266
+          line: 342
+          column: 1
+        end:
+          offset: 22668
+          line: 342
+          column: 403
+    - pointer: "/allocation_rules/2"
+      rule_id: "one_service_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_21653"
+      source_span:
+        start:
+          offset: 22669
+          line: 343
+          column: 1
+        end:
+          offset: 23193
+          line: 343
+          column: 525
+    - pointer: "/validation_rules/0"
+      rule_id: "check_route"
+      identity_kind: "explicit"
+      unit_id: "normative_34053"
+      source_span:
+        start:
+          offset: 34148
+          line: 381
+          column: 1
+        end:
+          offset: 34455
+          line: 381
+          column: 308
+    - pointer: "/validation_rules/1"
+      rule_id: "check_unique_count_and_area"
+      identity_kind: "explicit"
+      unit_id: "normative_34053"
+      source_span:
+        start:
+          offset: 34456
+          line: 382
+          column: 1
+        end:
+          offset: 34927
+          line: 382
+          column: 472
+    - pointer: "/validation_rules/2"
+      rule_id: "check_match_and_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_34053"
+      source_span:
+        start:
+          offset: 34928
+          line: 383
+          column: 1
+        end:
+          offset: 35252
+          line: 383
+          column: 325
+    - pointer: "/validation_rules/3"
+      rule_id: "check_linked_flows_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_34053"
+      source_span:
+        start:
+          offset: 35253
+          line: 384
+          column: 1
+        end:
+          offset: 35698
+          line: 384
+          column: 446
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7116"
+      source_span:
+        start:
+          offset: 7116
+          line: 59
+          column: 1
+        end:
+          offset: 7137
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7116"
+      source_span:
+        start:
+          offset: 7165
+          line: 63
+          column: 1
+        end:
+          offset: 8579
+          line: 70
+          column: 252
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21653"
+      source_span:
+        start:
+          offset: 21653
+          line: 337
+          column: 1
+        end:
+          offset: 21693
+          line: 337
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34053"
+      source_span:
+        start:
+          offset: 34053
+          line: 377
+          column: 1
+        end:
+          offset: 34075
+          line: 377
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0cce572a9b21e17f7b8cf9bec078e428dd779a708d1358b036ac793ece23afa8"
+  generated_content_sha256: "sha256:3ff3f5582cc7ff3336d6850e337ff86b8adb8608b88b06da2e8271b3b82ee8c5"

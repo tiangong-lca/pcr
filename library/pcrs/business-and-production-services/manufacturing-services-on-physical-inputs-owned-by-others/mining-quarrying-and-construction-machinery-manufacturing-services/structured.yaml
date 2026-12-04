@@ -1,10 +1,1015 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88774"
-  title: "Mining, quarrying and construction machinery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.mining-quarrying-and-construction-machinery-manufacturing-services"
+  classification_refs: "See the manifest and canonical CPC 3.0 mapping for the classification relation and its acceptance evidence."
+  covered_products: "Separately paid single-site machining of one specification of customer-owned new steel support-beam blank into an accepted support beam for a segment erector on a civil shield tunnel-boring machine."
+  excluded_products: "Provider-owned goods, generic steel beams, blank manufacture, repairs, refurbishment, coating-only service, whole-machine manufacture, installation, tunnel operation and earthworks."
+  representative_product: "Customer-owned newly machined segment-erector support beam returned and accepted at the shop gate."
+  production_route: "Identified receipt, retrospective accounting for shop machining and inspection, work on the same order as needed, and signed handback at the shop gate."
+  market_state: "Completed and settled contract machining service with the accepted beam returned in customer custody."
+functional_unit:
+  what: "Completed fee-based machining of a customer-owned steel support-beam blank into a dedicated new civil tunnel-boring machine support beam."
+  how_much: "Service for one distinct accepted and handed-back support beam of the declared specification."
+  how_well: "Actual customer acceptance against the declared opaque specification revision and condition, with full part or lot identity and lawful custody return."
+  how_long_or_cycle: "One closed matched order cohort from shop receipt through first conforming handback and accounting reconciliation."
+  reference_flow_link: "beam_machining_service"
+system_boundary:
+  rules:
+    - rule_id: scope_job_chain
+      applies_to: "Each service cohort"
+      rule: "Match the new dedicated blank to the accepted beam by customer issue, opaque part and order identifiers, title terms, separately paid machining charge and gate handback. Hold eligibility if title during conversion or identity across records is unresolved."
+      source_ids:
+        - unsd-cpc30-2025
+        - crchi-sse-outsourcing-2020
+    - rule_id: scope_shop_gate
+      applies_to: "Included shop activities"
+      rule: "Include receipt, handling, attributable preparation and standby, machining, inspection, same-order rework, rejection and residue handling and handback preparation through the signed gate transfer. Exclude earlier blank manufacture and offsite transport, downstream coating, assembly, field use and end of life. Link external waste treatment at its own boundary as applicable."
+      source_ids:
+        - crchi-sse-outsourcing-2020
+        - nist-machining-inventory-2013
+        - eu-pef-2021
+    - rule_id: scope_custody
+      applies_to: "Customer material"
+      rule: "Reconcile receipts, final handed-back beams, unused returns, residues, rejection and stocks. Show the blank’s upstream requirement separately. In a cradle-to-gate beam result link the appropriate blank burden, including attributable losses, once. A custodial material return does not establish a second product."
+      source_ids:
+        - crchi-sse-outsourcing-2020
+        - eu-pef-2021
+    - rule_id: scope_screen
+      applies_to: "Conditional site flows"
+      rule: "Screen material use, packaging, direct releases and outsourced activity against site records. Split each evidenced additional physical flow by exact identity and receiving destination or elementary compartment. Record coverage gaps as unresolved and document evidence for absence."
+      source_ids:
+        - nist-machining-inventory-2013
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Traceable new steel support-beam blank received at the processor’s workshop under a separate machining order with continuous customer title."
+  starting_condition_role: "The customer issues work in progress into custody at the processor’s gate. The machining service account opens at receipt."
+  product_classification_scope: "A contracted manufacturing step that yields one dedicated component for civil tunnelling machinery. The physical beam travels in the custody ledger, and the fee-based completed machining is the service."
+  recursive_input_rule: "Keep receipt, in-shop transfers and same-order rework within the single foreground. Record independent work by another supplier against its own boundary once, and hold unknown overlapping or circular service links."
+  upstream_dataset_requirement: "Keep actual owner-supplied blank supply and any inbound freight visible as separate background requirements. Bind compatible background burdens once in any linked part system. Link actual processor consumables, electricity and external treatment once."
+  disclosure: "State the issuance, title, acceptance and handback evidence, treatment routes, cohort period, exclusions, and whether the linked study already carries the blank or another foreground burden."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract machining service for a civil tunnel-boring machine support beam"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "shop site and country"
+    - "order and cohort dates"
+    - "opaque part identifier and acceptance revision"
+    - "civil shield tunnelling and segment-erector support role"
+    - "new blank and finished state"
+    - "continuous title from blank through work in progress to finished output"
+    - "separate paid fee evidence"
+    - "first acceptance and signed handback IDs and dates"
+    - "count and tare-corrected mass evidence"
+    - "unresolved inventory and allocation coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct accepted and handed-back support beam once. Match the accepted part and handback before including it. Keep pending, rejected and unused evidence separately."
+  - id: material_mass
+    applies_to: "Steel custody mass"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Retain separately measured net mass for the blank, finished beam, segregated steel fractions and stock changes, with scale and tare evidence. Keep masses as inventory or audit evidence for the count-based service."
+  - id: electricity_unit
+    applies_to: "Electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Retain the source readings in kWh and convert once at 1 kWh = 3.6 MJ when reporting MJ."
+  - id: finite_basis
+    applies_to: "Allocation and normalization"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Require a finite positive accepted count N and a closed matched cohort before dividing by N. A missing total or zero denominator leaves the normalized value unresolved."
+process_map:
+  - id: beam_order
+    name: "Civil tunnel-boring machine support-beam machining"
+    inclusion: "required"
+    inclusion_condition: "Same qualifying order from receipt to first accepted handback, with matched shop activity and residual closeout"
+    role: "Fee-paid environmental service foreground, with physical steel custody ledger"
+    quantitative_reference: "1 item of completed service per accepted handed-back support beam"
+process_inventory:
+  - id: beam_order
+    label: "Civil tunnel-boring machine support-beam machining"
+    inputs:
+      product:
+        - row_id: blank_issued
+          role: "Owner-issued blank"
+          name: "New steel tunnel-boring machine support-beam blank"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the actual shop receipt in customer custody, with matched new-state evidence and net measured mass."
+          amount:
+            expression: "Net steel mass received in the matched cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - crchi-sse-outsourcing-2020
+            ranges: []
+        - row_id: grid_electricity
+          role: "Imported grid electricity"
+          name: "Grid electricity delivered to the workshop"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record operation, setup, attributable idle and ancillary draw. Reconcile included auxiliaries and site supply without overlapping meters."
+          amount:
+            expression: "Net attributable metered electricity divided by N, converted once when needed."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - nist-machining-inventory-2013
+            ranges: []
+        - row_id: tap_water
+          role: "Municipal water drawn"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only measured municipal tap water entering the activity, such as attributable makeup water. Exclude internally recirculating liquid. Verify actual supply identity."
+          amount:
+            expression: "Net attributable supplied mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids:
+                - nist-machining-inventory-2013
+            ranges: []
+        - row_id: fresh_fluid
+          role: "Fresh water-miscible metalworking concentrate"
+          name: "Water-miscible metalworking fluid concentrate"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this card if the actual identifiable formulation was issued as concentrate. Account separately for water added at the site. Treat premixed or neat fluid as its own exchange if present."
+          amount:
+            expression: "Attributable net concentrate mass from issues and stock change divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - nist-machining-inventory-2013
+            ranges: []
+        - row_id: carbide_insert
+          role: "Consumed carbide cutting insert"
+          name: "Carbide cutting insert"
+          flow_type: "product"
+          flow_ref:
+            uuid: "57aaa55c-4dd6-405c-a16d-3b280b55b9c0"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only for carbide inserts actually consumed and attributed to the order. If the same insert serves several jobs, require a measured, physically representative consumption share. Keep the spent article separate."
+          amount:
+            expression: "Measured or documented attributed insert mass divided by N, with auditable mass conversion if source records use counts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_consumables
+              source_ids:
+                - nist-machining-inventory-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: beam_machining_service
+          role: "Quantitative reference service"
+          name: "Contract machining service for a civil tunnel-boring machine support beam"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count the first conforming, paid and handed-back result for each distinct beam ID."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-2025
+                - crchi-sse-outsourcing-2020
+            ranges: []
+        - row_id: beam_handed_back
+          role: "Accepted beam custody handback"
+          name: "Customer-owned finished steel tunnel-boring machine support beam"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Post independently measured net bare beam mass to the custody ledger. This is one physical memorandum for the service and creates no supplied coproduct."
+          amount:
+            expression: "Sum of verified accepted handed-back beam net steel mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - crchi-sse-outsourcing-2020
+            ranges: []
+        - row_id: blank_returned
+          role: "Unused blank custody return"
+          name: "Unused steel tunnel-boring machine support-beam blank"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record material returned unused to the customer. Carry remaining work in progress in stock instead of posting it as an accepted item."
+          amount:
+            expression: "Verified unused return mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - crchi-sse-outsourcing-2020
+            ranges: []
+      waste:
+        - row_id: steel_chips
+          role: "Segregated steel chips"
+          name: "Steel chips"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "7b085ff2-e543-40e3-b293-1322740eabcb"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the segregated chip stream at waste handoff. Keep attached fluid status and evidenced steel fraction for the steel balance. This identity applies only to independently verified steel chips."
+          amount:
+            expression: "Separately weighed steel-chip waste mass attributable to the cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - nist-machining-inventory-2013
+                - eu-pef-2021
+            ranges: []
+        - row_id: spent_fluid
+          role: "Untreated spent metalworking fluid"
+          name: "Waste metalworking fluid"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "bf97f4ae-2c9f-4d3e-be86-911597e353aa"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this row for the separately recorded untreated waste formulation transferred out. Distinguish spent fluid from fresh concentrate, wastewater, contaminated sorbent and internal working stock."
+          amount:
+            expression: "Independently measured attributable untreated fluid mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - nist-machining-inventory-2013
+                - eu-pef-2021
+            ranges: []
+        - row_id: spent_carbide
+          role: "Retired tungsten carbide tooling"
+          name: "Retired cemented carbide tooling, tungsten carbide and cobalt binder"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "0982eada-4396-4f8d-b32c-e6346c298155"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Apply only to verified whole retired inserts of this material type crossing the waste boundary. Record the actual receiver. Include only the attributable mass supported by tool-use records."
+          amount:
+            expression: "Independently weighed attributable retired tooling mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - nist-machining-inventory-2013
+                - eu-pef-2021
+            ranges: []
+        - row_id: rejected_beam_scrap
+          role: "Final rejected beam sent as waste"
+          name: "Rejected steel tunnel-boring machine support-beam scrap"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use when the final rejected article leaves as a distinct waste stream. Track customer-retained rejected articles separately as a custody disposition and keep pending rework in stock."
+          amount:
+            expression: "Measured final discarded steel beam mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - crchi-sse-outsourcing-2020
+                - eu-pef-2021
+            ranges: []
+        - row_id: mist_collector_condensate_waste
+          role: "Separately transferred water-miscible metalworking fluid mist condensate"
+          name: "Discarded water-miscible metalworking fluid mist condensate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only when the covered collector removes a separately identified condensate from the actual water-miscible cutting fluid and the workshop separately dispatches it as waste. Return to a sump is internal circulation. If the residue leaves mixed in a measured spent-fluid shipment, report that mass once in the actual shipment rather than as this separate transfer."
+          amount:
+            expression: "Measured separate condensate waste mass assigned to the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mist
+              source_ids:
+                - niosh-metalworking-aerosol
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        - row_id: metalworking_mineral_oil_aerosol_air
+          role: "Mineral oil in cutting-fluid aerosol released to ambient air"
+          name: "Mineral oil aerosol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual cutting fluid contains a documented mineral-oil fraction and independent constituent-specific measurements establish that fraction's aerosol mass at the workshop's actual outdoor outlet. Match the sampled fraction and device state. Keep captured and recirculated mist separate, and do not assign worker breathing-zone samples, gross aerosol mass or fluid loss to this environmental flow."
+          amount:
+            expression: "Verified emitted mineral oil aerosol mass attributed to the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mist
+              source_ids:
+                - niosh-metalworking-aerosol
+                - eu-pef-2021
+            ranges: []
+allocation_rules:
+  - rule_id: assign_direct
+    applies_to: "Order inputs, activities and loss"
+    rule: "Use measured job-specific resources first. Retain same-order setup, failed work and rework resources in the cohort. Close rejected profiles and stock separately. Never count a retry, rejected beam or stock item as an additional unit."
+    source_ids:
+      - nist-machining-inventory-2013
+      - eu-pef-2021
+  - rule_id: allocate_shared
+    applies_to: "Resources shared across qualifying and other jobs"
+    rule: "Subdivide metered loads first. For a remaining defined pool use a measured physical driver linked to that pool, such as logged occupied equipment time within a verified comparable load stratum for shop standby. Include every served job in the driver denominator. Reconcile all assigned amounts to the pool and retain uncertainty. Leave unsupported portions unresolved. Service fee and full machine price serve no allocation function."
+    source_ids:
+      - nist-machining-inventory-2013
+      - eu-pef-2021
+  - rule_id: residual_disposition
+    applies_to: "Blanks, returned beams, rejected steel and chips"
+    rule: "Treat material held or returned for the owner as custody transfer. Attribute production losses and treatment to the conversion cohort. Track metal value and settlement separately. Where recovery is documented, apply the chosen study method to the stated recycler boundary once. The machining-service result carries no automatic avoided-steel credit or coproduct share."
+    source_ids:
+      - crchi-sse-outsourcing-2020
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job
+      process_id: "beam_order"
+      flow_role: "Eligibility and accepted count"
+      record_type: "Order and gate ledger"
+      raw_fields: "order ID, customer and processor roles, opaque beam and revision IDs, unique issued and accepted member IDs, issue and handback dates, vintage, title terms, separate conversion line and verified settlement, acceptance outcome and signature"
+      collection_method: "Match commercial, issue, inspection and gate records before closing the cohort. Retain secure source IDs with the unit records."
+      unit: "item"
+      frequency: "Every issue, disposition and handback"
+      temporal_coverage: "Closed matched order cohort including acceptance and rework"
+      site_scope: "Named processing site’s receipt and dispatch gates"
+      aggregation_rule: "Deduplicate accepted handed-back IDs, joined to the same eligible order and scope"
+      quality_evidence: "Signed gate records and inspectable title, vintage, acceptance and payment evidence"
+    - protocol_id: cp_steel
+      process_id: "beam_order"
+      flow_role: "Customer steel custody and net mass"
+      record_type: "Material ledger"
+      raw_fields: "beam or lot, gate receipts, measured gross and tare, clean steel fraction, rejection and return IDs, opening and closing stock, destination and transfer owner"
+      collection_method: "Compare calibrated weighing and dispatch records, and document independently evidenced steel fraction when weighed material carries liquid."
+      unit: "kg"
+      frequency: "Each custody movement, waste transfer and stock close"
+      temporal_coverage: "Same order through reconciliation"
+      site_scope: "Workshop and gate, with evidence of explicit receiver"
+      aggregation_rule: "Reconcile movements and stocks by order and material lineage, keeping residual and scale uncertainty visible"
+      quality_evidence: "Scale history, tare, custody IDs, residue weights and receiving or return records"
+    - protocol_id: cp_electricity
+      process_id: "beam_order"
+      flow_role: "Imported electricity"
+      record_type: "Meter and event ledger"
+      raw_fields: "meter boundary, start and end values and times, event-to-job keys, auxiliary inclusion, grid and voltage, shared pool, complete driver totals"
+      collection_method: "Join existing meter readings to completed shop jobs, reconcile to the supply meter and flag included auxiliaries."
+      unit: "kWh"
+      frequency: "Continuous record or each measurable job or pool interval"
+      temporal_coverage: "Matched production periods including rework, attributable idle intervals and setup"
+      site_scope: "Actual shop feeder or metered pool and reconciled site supply"
+      aggregation_rule: "Direct measurements plus reconciled attributable shared share, with disjoint meter coverage"
+      quality_evidence: "Calibrated meter records, job clock reconciliation and documented non-overlap"
+    - protocol_id: cp_water
+      process_id: "beam_order"
+      flow_role: "Municipal tap-water input"
+      record_type: "Water issue or meter ledger"
+      raw_fields: "supply, meter interval, makeup volume, existing loop boundary, attributable use and measured mass or density basis when needed"
+      collection_method: "Reconcile documented municipal makeup against site meter and issue records. Keep internal recirculation separate and attribute measured supplied quantity once."
+      unit: "kg"
+      frequency: "Each attributable fill or accounting period"
+      temporal_coverage: "Matched cohort and reconciled allocation period"
+      site_scope: "Actual workshop water inlet or documented supply pool"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Supply record, verified units, conversion basis and pool reconciliation"
+    - protocol_id: cp_consumables
+      process_id: "beam_order"
+      flow_role: "Fresh fluid and attributable tooling"
+      record_type: "Supply and tool-use ledgers"
+      raw_fields: "exact product or formulation identifier, issued and returned amounts, reused quantities, wear or replacement history, period, stock change and job or pool"
+      collection_method: "Match actual records for each material and distinguish job use from purchased, reused, retired or stored quantity. Use direct issues or validated physical records. Keep input and residue accounting distinct."
+      unit: "kg by exchange identity"
+      frequency: "Each issue, return, material change or tool retirement"
+      temporal_coverage: "Actual consumption period reconciled to cohort"
+      site_scope: "Shop stores and work area"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Inventory record, formulation or procurement evidence, allocation evidence and job key"
+    - protocol_id: cp_residues
+      process_id: "beam_order"
+      flow_role: "Chips, fluid and final rejected beam"
+      record_type: "Weighing and disposition ledger"
+      raw_fields: "exact stream, separate mass, contamination status, accumulation period, custody title, waste receiver and treatment flag"
+      collection_method: "Join collection and transfer notes and verify branch-specific mass through calibrated weighing or recorded receiver measurement. Separate each material, destination and steel fraction before matching mass to the job."
+      unit: "kg per stream"
+      frequency: "Each collection transfer and stock close"
+      temporal_coverage: "Same order or validated shared collection interval"
+      site_scope: "Actual workshop release or treatment handover"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Mass and composition evidence, job attribution and receiving documentation"
+    - protocol_id: cp_mist
+      process_id: "beam_order"
+      flow_role: "Collected cutting-fluid condensate and measured outdoor residual aerosol"
+      record_type: "Collector, fluid issue, waste and sampling records"
+      raw_fields: "Order, matched fluid product, sump source, collector and exhaust IDs, active interval, capture and recirculation state, actual separately shipped liquid net mass and receiver, identified mineral-oil aerosol mass or concentration and matching released air volume, size or sampling basis and detection limits"
+      collection_method: "Match cutting operation and verified disposition to the same cohort. Specify actual constituent identity, verified environmental outlet and disjoint waste shipment."
+      unit: "kg or mg/m3 and m3"
+      frequency: "Each eligible shipment or matched sampling interval"
+      temporal_coverage: "Declared eligible closed orders"
+      site_scope: "Machining and documented collector, receiver or outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated mass, material identity, actual treatment and outlet evidence"
+    - protocol_id: cp_coverage
+      process_id: "beam_order"
+      flow_role: "Conditional activities and releases"
+      record_type: "Completeness log"
+      raw_fields: "checked activity, release source, named pollutant or flow, compartment, measurement period, detection limit, reason for absence or coverage gap"
+      collection_method: "Compare completed-job logs and environmental records to the declared gate and document gaps."
+      unit: "Exchange-specific source unit"
+      frequency: "Each cohort and changed route"
+      temporal_coverage: "Same closed cohort or justified monitoring interval"
+      site_scope: "Declared workshop, actual release point and receiving compartment"
+      aggregation_rule: "Keep measured, absent and unquantified exchanges distinct. Reconcile endpoints and log remnant gaps."
+      quality_evidence: "Record reference, detection basis, boundary and quality review"
+  calculation_rules:
+    - id: count_handed_back
+      applies_to: "Service reference"
+      rule: "N equals the number of distinct IDs meeting new state, customer title, independently accepted status, actual shop handback and matching paid conversion evidence at cohort close."
+      inputs:
+        - Issue
+        - disposition
+        - acceptance
+        - transfer
+        - "title and settlement records"
+      output: "Unique accepted cohort count N in item"
+      source_ids:
+        - crchi-sse-outsourcing-2020
+        - unsd-cpc30-2025
+    - id: share_by_driver
+      applies_to: "One shared resource pool"
+      rule: "For job j and one pool p, A_j,p = pool quantity multiplied by the job driver divided by the sum of the same measured driver for every job served by the pool. Require a positive finite denominator, nonoverlapping direct readings and a reconciled pool."
+      inputs:
+        - "Meter or stock pool total"
+        - "all covered jobs and measured physical driver values"
+      output: "Job-specific amount in the original resource unit"
+      source_ids:
+        - nist-machining-inventory-2013
+        - eu-pef-2021
+    - id: normalize_quantity
+      applies_to: "One atomic exchange"
+      rule: "q = attributable cohort exchange total / N on the same finite, closed cohort. Compute each unit basis once. Electricity in MJ equals metered kWh times 3.6."
+      inputs:
+        - "Direct and eligible reconciled allocated amounts"
+        - "original units and N"
+      output: "Site quantity per 1 item reference"
+      source_ids:
+        - nist-machining-inventory-2013
+        - eu-pef-2021
+    - id: close_steel
+      applies_to: "Steel custody"
+      rule: "Steel closure residual = opening stock + net issue in − closing stock − accepted beam net steel − unused returns − final rejected steel disposition − separately evidenced steel in chips or other releases. Record significant imbalance and uncertainty. Do not back-calculate an absent exchange from the residual."
+      inputs:
+        - "Measured net kg"
+        - stock
+        - "consistent contamination fractions and outward branch evidence"
+      output: "Independent kg closure and unresolved discrepancy"
+      source_ids:
+        - crchi-sse-outsourcing-2020
+        - eu-pef-2021
+    - id: mist_mass
+      applies_to: "mist_collector_condensate_waste and metalworking_mineral_oil_aerosol_air"
+      rule: "Determine the weighed net condensate actually sent separately and the measured emitted mineral-oil aerosol mass, each where applicable. When mass comes from concentration, multiply the verified fraction concentration by discharged air volume on the same measurement basis and interval, and convert mg to kg. Pass the two distinct cohort masses to ordinary normalization. Retain capture, re-use, mixed shipping, unknown composition and non-detects separately. Never infer ambient mass from a fluid balance residual."
+      inputs:
+        - cp_mist
+        - cp_consumables
+        - cp_residues
+      output: "Two possible distinct cohort quantities in kg before normalization"
+      source_ids:
+        - niosh-metalworking-aerosol
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: job_eligibility
+      applies_to: "Every counted item"
+      requirement: "Link new physical condition, dedicated functional part, specification revision, continuous title, exact separate machining fee, acceptance and signed shop handback to the same job. Evidence for the accepted product and confidential records may be represented through verifiable opaque identifiers."
+      evidence: "Order, accepted beam IDs, material ledger, signed acceptance and return, invoice or settlement and proof of payment"
+    - id: cohort_consistency
+      applies_to: "All normalized quantities"
+      requirement: "Match reporting period, location, order scope and complete acceptance count. Resolve opening or closing stock and rework boundaries before using the data as a closed cohort."
+      evidence: "Gate and meter intervals, order close signature, unique ID reconciliation and sample checks"
+    - id: measurements_traceable
+      applies_to: "Energy, mass and materials"
+      requirement: "Retain measured units, scale and meter ranges, tare, allocation lineage, uncertainty and waste disposition. Resolve duplicate reads and missing periods."
+      evidence: "Calibration or reconciliation records, custody and receiver documentation, replacement and records of withdrawals"
+    - id: gaps_and_limits
+      applies_to: "Model use"
+      requirement: "Identify absent versus unmeasured flows and unresolved native identities individually. The commercial evidence supplies no default environmental quantities or ranges."
+      evidence: "Scope coverage list, evidence links and open findings"
+validation_rules:
+  - rule_id: validate_job
+    applies_to: "Scope and count"
+    rule: "Require the same customer issue, new dedicated beam role, continuous title, processing-only paid fee, inspection acceptance and signed shop handback. Reject a component sale, repair, field assembly or generic structural beam. Report unresolved when the transaction chain is missing."
+    source_ids:
+      - unsd-cpc30-2025
+      - unsd-isic4-2824
+      - crchi-sse-outsourcing-2020
+  - rule_id: validate_basis
+    applies_to: "Reference and exchanges"
+    rule: "Require one service reference in item and a finite positive matched N. Keep the accepted beam transfer on the separate custody ledger. Verify each normalized value with its original unit and denominator. Reject count, mass or reused burdens counted twice."
+    source_ids:
+      - crchi-sse-outsourcing-2020
+      - eu-pef-2021
+  - rule_id: validate_closeout
+    applies_to: "Losses and shared resources"
+    rule: "Verify independently measured material and pool residuals against documented measurement uncertainty. Retain failed and reworked resources, and trace steel, fluid and final rejection destinations. Report unresolved missing records rather than entering zeros."
+    source_ids:
+      - nist-machining-inventory-2013
+      - eu-pef-2021
+  - rule_id: validate_native
+    applies_to: "Dataset binding and review"
+    rule: "Require a compatible directly verified native service identity before native binding. Report checks performed and skipped, data gaps and findings. Part classification, opaque identifiers and schema checks do not establish job eligibility on their own."
+    source_ids:
+      - unsd-cpc30-2025
+      - crchi-sse-outsourcing-2020
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Workshop machining module in a compatible civil shield tunnel-boring-machine support-beam study, with verified customer blank burden linked separately."
+  allowed_use: "Completed, paid service within equivalent site, part function, acceptance, custody and inventory coverage boundaries."
+  excluded_use: "Whole machine, goods sale, used-part repair, general metalwork, tunnel construction, equipment installation or use, and engineering conclusions."
+  required_metadata: "Service order and location, vintage, part identifier and revision, accept/handback and title lineage, fee evidence, count, direct measurement and pool bases, foreground gate and declared background."
+  required_quality_disclosure: "Date and cohort coverage, meter and custody uncertainty, data coverage and unverified identities, residue routes and duplicate burden checks."
+  update_trigger: "Change of part function or accepted state, conversion scope, title, fee basis, shop site, shared resources, or receipt and handback gate."
+data_sources:
+  - id: "unsd-cpc30-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 payment and ownership and the service subclass."
+  - id: "unsd-isic4-2824"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, ISIC Rev. 4 class 2824](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2824)"
+    used_for: "Civil tunnelling machinery manufacture."
+  - id: "unsd-cpc30-44461"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 subclass 44461](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/44461)"
+    used_for: "Dedicated boring machinery parts on the goods side of the service boundary."
+  - id: "crchi-sse-outsourcing-2020"
+    type: "literature"
+    reference: "[China Railway Construction Heavy Industry, Shanghai Stock Exchange inquiry response, question 8.2, pp. 8-1-92–93 and 8-1-109–113](https://static.sse.com.cn/stock/disclosure/announcement/c/202011/000560_20201116_SFTI.pdf)"
+    used_for: "Named tunnelling-machine beam machining contracts and rates, retained customer stock, returned material, separate fee and independent review of settlements."
+  - id: "crchi-support-beam-2017"
+    type: "literature"
+    reference: "[China Railway Construction Heavy Industry, published utility model CN206035509U](https://patents.google.com/patent/CN206035509U/zh)"
+    used_for: "Dedicated support part function for a segment erector in a shield tunnel-boring machine."
+  - id: "cheng-erector-2018"
+    type: "literature"
+    reference: "[Cheng et al., mechanical properties analysis of the segment erector of a slurry shield, Journal of Harbin Engineering University, 2018](https://html.rhhz.net/HEBGCDXXB/html/201705080.htm)"
+    used_for: "Research and civil metro application evidence of a distinct segment-erector support beam."
+  - id: "jia-erector-2020"
+    type: "literature"
+    reference: "[Jia and Li, Key technologies of segment erector for super-large shield machine, Journal of Zhejiang University (Engineering Science), 2020, §2](https://www.zjujournals.com/eng/article/2020/1008-973X/202004022.shtml)"
+    used_for: "Independent China Railway Engineering Equipment civil tunnel project evidence identifying a dedicated support beam within the segment erector."
+  - id: "nist-machining-inventory-2013"
+    type: "literature"
+    reference: "[NIST Interagency Report 7975, 2013](https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7975.pdf)"
+    used_for: "Retrospective energy, water, tooling, auxiliary and consumable measurement boundaries."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Environmental Footprint methods](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Physical allocation, foreground data quality and cut-off or treatment boundary discipline."
+  - id: "niosh-metalworking-aerosol"
+    type: "official_guidance"
+    reference: "[NIOSH Criteria for a Recommended Standard, Occupational Exposure to Metalworking Fluids](https://www.cdc.gov/niosh/media/pdfs/2026/06/98-102_1.pdf), §1.2 and ventilation/control discussion."
+    used_for: "Supports liquid aerosol formation, constituent distinction, capture and return or recirculation assessment. Worker-exposure quantities are not emission factors or actual outdoor measurements."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:343ae7237bcbdf545ba782fd18ef25daf93c91181284be677744957f5682aedd"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7168"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7168
+          line: 60
+          column: 1
+        end:
+          offset: 10259
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable new steel support-beam blank received at the processor’s workshop under a separate machining order with continuous customer title. |\n| starting_condition_role | The customer issues work in progress into custody at the processor’s gate. The machining service account opens at receipt. |\n| product_classification_scope | A contracted manufacturing step that yields one dedicated component for civil tunnelling machinery. The physical beam travels in the custody ledger, and the fee-based completed machining is the service. |\n| recursive_input_rule | Keep receipt, in-shop transfers and same-order rework within the single foreground. Record independent work by another supplier against its own boundary once, and hold unknown overlapping or circular service links. |\n| upstream_dataset_requirement | Keep actual owner-supplied blank supply and any inbound freight visible as separate background requirements. Bind compatible background burdens once in any linked part system. Link actual processor consumables, electricity and external treatment once. |\n| disclosure | State the issuance, title, acceptance and handback evidence, treatment routes, cohort period, exclusions, and whether the linked study already carries the blank or another foreground burden. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_job_chain` | Each service cohort | Match the new dedicated blank to the accepted beam by customer issue, opaque part and order identifiers, title terms, separately paid machining charge and gate handback. Hold eligibility if title during conversion or identity across records is unresolved. | `unsd-cpc30-2025`, `crchi-sse-outsourcing-2020` |\n| `scope_shop_gate` | Included shop activities | Include receipt, handling, attributable preparation and standby, machining, inspection, same-order rework, rejection and residue handling and handback preparation through the signed gate transfer. Exclude earlier blank manufacture and offsite transport, downstream coating, assembly, field use and end of life. Link external waste treatment at its own boundary as applicable. | `crchi-sse-outsourcing-2020`, `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `scope_custody` | Customer material | Reconcile receipts, final handed-back beams, unused returns, residues, rejection and stocks. Show the blank’s upstream requirement separately. In a cradle-to-gate beam result link the appropriate blank burden, including attributable losses, once. A custodial material return does not establish a second product. | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |\n| `scope_screen` | Conditional site flows | Screen material use, packaging, direct releases and outsourced activity against site records. Split each evidenced additional physical flow by exact identity and receiving destination or elementary compartment. Record coverage gaps as unresolved and document evidence for absence. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 71
+          text: "# Contract machining of support beams for civil tunnel-boring machines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7168
+              line: 60
+              column: 1
+            end:
+              offset: 7189
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21448"
+      family: "allocation"
+      span:
+        start:
+          offset: 21448
+          line: 305
+          column: 1
+        end:
+          offset: 22957
+          line: 313
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_direct` | Order inputs, activities and loss | Use measured job-specific resources first. Retain same-order setup, failed work and rework resources in the cohort. Close rejected profiles and stock separately. Never count a retry, rejected beam or stock item as an additional unit. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `allocate_shared` | Resources shared across qualifying and other jobs | Subdivide metered loads first. For a remaining defined pool use a measured physical driver linked to that pool, such as logged occupied equipment time within a verified comparable load stratum for shop standby. Include every served job in the driver denominator. Reconcile all assigned amounts to the pool and retain uncertainty. Leave unsupported portions unresolved. Service fee and full machine price serve no allocation function. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `residual_disposition` | Blanks, returned beams, rejected steel and chips | Treat material held or returned for the owner as custody transfer. Attribute production losses and treatment to the conversion cohort. Track metal value and settlement separately. Where recovery is documented, apply the chosen study method to the stated recycler boundary once. The machining-service result carries no automatic avoided-steel credit or coproduct share. | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 71
+          text: "# Contract machining of support beams for civil tunnel-boring machines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21448
+              line: 305
+              column: 1
+            end:
+              offset: 21488
+              line: 305
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33410"
+      family: "validation"
+      span:
+        start:
+          offset: 33410
+          line: 347
+          column: 1
+        end:
+          offset: 34967
+          line: 356
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_job` | Scope and count | Require the same customer issue, new dedicated beam role, continuous title, processing-only paid fee, inspection acceptance and signed shop handback. Reject a component sale, repair, field assembly or generic structural beam. Report unresolved when the transaction chain is missing. | `unsd-cpc30-2025`, `unsd-isic4-2824`, `crchi-sse-outsourcing-2020` |\n| `validate_basis` | Reference and exchanges | Require one service reference in item and a finite positive matched N. Keep the accepted beam transfer on the separate custody ledger. Verify each normalized value with its original unit and denominator. Reject count, mass or reused burdens counted twice. | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |\n| `validate_closeout` | Losses and shared resources | Verify independently measured material and pool residuals against documented measurement uncertainty. Retain failed and reworked resources, and trace steel, fluid and final rejection destinations. Report unresolved missing records rather than entering zeros. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `validate_native` | Dataset binding and review | Require a compatible directly verified native service identity before native binding. Report checks performed and skipped, data gaps and findings. Part classification, opaque identifiers and schema checks do not establish job eligibility on their own. | `unsd-cpc30-2025`, `crchi-sse-outsourcing-2020` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 8
+              column: 1
+            end:
+              offset: 307
+              line: 8
+              column: 71
+          text: "# Contract machining of support beams for civil tunnel-boring machines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33410
+              line: 347
+              column: 1
+            end:
+              offset: 33432
+              line: 347
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_job_chain"
+      identity_kind: "explicit"
+      unit_id: "normative_7168"
+      source_span:
+        start:
+          offset: 8624
+          line: 75
+          column: 1
+        end:
+          offset: 8975
+          line: 75
+          column: 352
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "scope_shop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7168"
+      source_span:
+        start:
+          offset: 8976
+          line: 76
+          column: 1
+        end:
+          offset: 9481
+          line: 76
+          column: 506
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "scope_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7168"
+      source_span:
+        start:
+          offset: 9482
+          line: 77
+          column: 1
+        end:
+          offset: 9881
+          line: 77
+          column: 400
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "scope_screen"
+      identity_kind: "explicit"
+      unit_id: "normative_7168"
+      source_span:
+        start:
+          offset: 9882
+          line: 78
+          column: 1
+        end:
+          offset: 10257
+          line: 78
+          column: 376
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21448"
+      source_span:
+        start:
+          offset: 21561
+          line: 309
+          column: 1
+        end:
+          offset: 21901
+          line: 309
+          column: 341
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_21448"
+      source_span:
+        start:
+          offset: 21902
+          line: 310
+          column: 1
+        end:
+          offset: 22460
+          line: 310
+          column: 559
+    - pointer: "/allocation_rules/2"
+      rule_id: "residual_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_21448"
+      source_span:
+        start:
+          offset: 22461
+          line: 311
+          column: 1
+        end:
+          offset: 22955
+          line: 311
+          column: 495
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_job"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 33505
+          line: 351
+          column: 1
+        end:
+          offset: 33895
+          line: 351
+          column: 391
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 33896
+          line: 352
+          column: 1
+        end:
+          offset: 34246
+          line: 352
+          column: 351
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_closeout"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 34247
+          line: 353
+          column: 1
+        end:
+          offset: 34610
+          line: 353
+          column: 364
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_native"
+      identity_kind: "explicit"
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 34611
+          line: 354
+          column: 1
+        end:
+          offset: 34965
+          line: 354
+          column: 355
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7168"
+      source_span:
+        start:
+          offset: 7168
+          line: 60
+          column: 1
+        end:
+          offset: 7189
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7168"
+      source_span:
+        start:
+          offset: 7217
+          line: 64
+          column: 1
+        end:
+          offset: 8551
+          line: 71
+          column: 208
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21448"
+      source_span:
+        start:
+          offset: 21448
+          line: 305
+          column: 1
+        end:
+          offset: 21488
+          line: 305
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33410"
+      source_span:
+        start:
+          offset: 33410
+          line: 347
+          column: 1
+        end:
+          offset: 33432
+          line: 347
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:343ae7237bcbdf545ba782fd18ef25daf93c91181284be677744957f5682aedd"
+  generated_content_sha256: "sha256:8208eef8a876bfb1d60a30f1787a80c4e8c48225f08da0454b4123d150d4c6d6"

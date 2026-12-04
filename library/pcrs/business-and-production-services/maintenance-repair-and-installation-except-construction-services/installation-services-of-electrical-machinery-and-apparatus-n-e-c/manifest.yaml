@@ -1,37 +1,146 @@
 schema_version: 1
-id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-electrical-machinery-and-apparatus-n-e-c
+id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-electrical-machinery-and-apparatus-n-e-c"
 title:
-  en-US: "Installation services of electrical machinery and apparatus n.e.c."
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Physical installation of an owner-furnished electric motor for an existing stationary pump"
+  zh-CN: "现有固定式泵用客户自备电动机的实体安装服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "87360"
     title: "Installation services of electrical machinery and apparatus n.e.c."
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Verify a dedicated service product flow with the retained Number of items property and Units of items group. The owner-furnished electric motor is a custody asset."
+  unresolved_quantity_evidence:
+    - "The paid district invoice is bundled. The separate provider offering and the completed broader supplier-sourced case support the service role and handoff, without a public job file matching all narrow eligibility conditions or a separable district charge and measured foreground quantities."
+    - "Obtain a matched site cohort with independently evidenced scope and fee, retained title and first same-asset acceptance, plus allocated travel, energy, materials, waste and factor coverage. Public sources provide no representative site exchange amounts or ranges."
+    - "Actual fuel source, blend, equipment, activity and supply loss fate and emitted amount for both power routes require job-specific observations or compatible evidence. No route-level quantitative range is available."
+  unresolved_inventory_flow_candidates:
+    - row_id: "road_gasoline"
+      candidate: "Motor gasoline"
+      rejection_reason: "Verify actual road fuel grade, supply-only boundary and native volume basis."
+    - row_id: "road_diesel"
+      candidate: "Road diesel"
+      rejection_reason: "Verify the observed road diesel grade, geography, supply-only boundary and native volume basis."
+    - row_id: "road_charge"
+      candidate: "Grid electricity at an electric service vehicle charging point"
+      rejection_reason: "Verify charging point supply geography, meter perimeter and compatible energy identity."
+    - row_id: "purchased_van_trip"
+      candidate: "Purchased road transport by a service van"
+      rejection_reason: "Verify a dedicated, compatible purchased van transport flow and the provider's included fuel and tailpipe coverage."
+    - row_id: "road_co2"
+      candidate: "Fossil carbon dioxide to air from road travel"
+      rejection_reason: "Verify fossil carbon dioxide elementary identity, air compartment and relevant road factor basis."
+    - row_id: "road_ch4"
+      candidate: "Methane to air from road travel"
+      rejection_reason: "Verify methane elementary identity, air compartment and relevant road factor basis."
+    - row_id: "road_n2o"
+      candidate: "Nitrous oxide to air from road travel"
+      rejection_reason: "Verify nitrous oxide elementary identity, air compartment and relevant road factor basis."
+    - row_id: "site_handling_grid"
+      candidate: "Grid electricity for onsite powered handling and fit-up"
+      rejection_reason: "Verify geography, voltage and actual onsite electricity supply identity."
+    - row_id: "site_check_grid"
+      candidate: "Grid electricity for the integral physical acceptance check"
+      rejection_reason: "Verify actual grid supply identity and independently attributable local check interval."
+    - row_id: "site_lift_diesel"
+      candidate: "Diesel for mobile onsite handling equipment"
+      rejection_reason: "Verify actual off-road diesel grade and supply-only boundary, distinct from supplier-covered combustion."
+    - row_id: "site_lift_service"
+      candidate: "Purchased mobile material lift rental service"
+      rejection_reason: "Verify a rental service identity and hour basis matching included equipment, energy and operator coverage."
+    - row_id: "site_steel_bolt"
+      candidate: "Steel mounting bolt"
+      rejection_reason: "Verify actual concrete fastening material and native mass support."
+    - row_id: "site_steel_shim"
+      candidate: "Steel mounting shim"
+      rejection_reason: "Verify the actual shim type and material and native mass support."
+    - row_id: "accepted_motor_installation"
+      candidate: "Physical installation service for an owner-furnished stationary pump motor"
+      rejection_reason: "Verify a dedicated service flow compatible with the retained count property and unit group."
+    - row_id: "site_co2"
+      candidate: "Fossil carbon dioxide to air from mobile handling equipment"
+      rejection_reason: "Verify fossil carbon dioxide elementary identity, air compartment and off-road scope."
+    - row_id: "site_ch4"
+      candidate: "Methane to air from mobile handling equipment"
+      rejection_reason: "Verify methane elementary identity, air compartment and off-road scope."
+    - row_id: "site_n2o"
+      candidate: "Nitrous oxide to air from mobile handling equipment"
+      rejection_reason: "Verify nitrous oxide elementary identity, air compartment and off-road scope."
+    - row_id: "waste_corrugated"
+      candidate: "Waste corrugated cardboard packaging"
+      rejection_reason: "Verify corrugated cardboard waste identity, mass support and applicable treatment route."
+    - row_id: "waste_ldpe"
+      candidate: "Waste low-density polyethylene packaging film"
+      rejection_reason: "Verify actual polymer, waste identity, mass support and applicable treatment route."
+    - row_id: "waste_steel_bolt"
+      candidate: "Waste steel mounting bolt"
+      rejection_reason: "Verify actual scrap bolt waste flow, mass support and treatment route."
+    - row_id: "waste_steel_shim"
+      candidate: "Waste steel mounting shim"
+      rejection_reason: "Verify actual scrap shim waste flow, mass support and treatment route."
+    - row_id: "road_biogenic_co2"
+      candidate: "Biogenic carbon dioxide from road tailpipe to air"
+      rejection_reason: "Verify actual road species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "road_carbon_monoxide"
+      candidate: "Carbon monoxide from road tailpipe to air"
+      rejection_reason: "Verify actual road species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "road_nox"
+      candidate: "Nitrogen oxides from road tailpipe to air"
+      rejection_reason: "Verify actual road species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "road_exhaust_pm25"
+      candidate: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+      rejection_reason: "Verify actual road species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "road_sulfur_dioxide"
+      candidate: "Sulfur dioxide from road tailpipe to air"
+      rejection_reason: "Verify actual road species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "site_diesel_co_air"
+      candidate: "Carbon monoxide from diesel combustion to air"
+      rejection_reason: "Verify actual non-road handler species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "site_diesel_nox_air"
+      candidate: "Nitrogen oxides from diesel combustion to air"
+      rejection_reason: "Verify actual non-road handler species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "site_diesel_exhaust_pm25_air"
+      candidate: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+      rejection_reason: "Verify actual non-road handler species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "site_diesel_so2_air"
+      candidate: "Sulfur dioxide from diesel combustion to air"
+      rejection_reason: "Verify actual non-road handler species or size convention, compatible Mass / kg, and receiving air compartment."
+    - row_id: "site_diesel_biogenic_co2_air"
+      candidate: "Biogenic carbon dioxide from blended diesel combustion to air"
+      rejection_reason: "Verify actual non-road handler species or size convention, compatible Mass / kg, and receiving air compartment."
+updated_at_utc: "2026-11-30T06:47:14.549Z"

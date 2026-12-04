@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fibre-optic-cable-manufacturing-services
 title:
-  en-US: "Fibre optic cable manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Contract jacketing of customer-owned optical fibre cable cores
+  zh-CN: 客户自有光缆缆芯外护套委托加工服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,106 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88753"
-    title: "Fibre optic cable manufacturing services"
-    mapping_type: exact
+    title: Fibre optic cable manufacturing services
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: >
+      Final LDPE outer jacketing of a customer-owned prepared core of individually
+      sheathed fibres for a separate conversion fee, through first measured
+      acceptance of one conventional optical communications cable grade under
+      continuous customer ownership. The durable classification acceptance
+      record belongs in the canonical mapping.
+  scientific_review: pending
+  evidence_limits:
+    - Public sources show the contract route and product state but no executed qualifying transaction with separately evidenced fee, continuous title and first acceptance.
+    - Collection ledgers are defined; the exchange identities, formal exchange-level collection links and measured site quantities remain unverified.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved:
+    reference_flow_uuid: >
+      A Tiangong product flow for this specific fee-based final jacketing service
+      with a compatible length reference remains unverified.
+    inventory_flow_uuids:
+      - row_id: issued_optical_core
+        reason_code: tiangong_cli_unavailable
+        explanation: A flow for the issued prepared core of individually sheathed optical fibres has not been verified.
+      - row_id: issued_ldpe_compound
+        reason_code: tiangong_cli_unavailable
+        explanation: A flow for the specific LDPE cable jacket compound has not been verified.
+      - row_id: purchased_electricity
+        reason_code: tiangong_cli_unavailable
+        explanation: A compatible purchased electricity flow has not been independently verified.
+      - row_id: cooling_freshwater
+        reason_code: tiangong_cli_unavailable
+        explanation: A flow for utility-supplied freshwater on the declared basis has not been verified.
+      - row_id: accepted_jacketing_service
+        reason_code: tiangong_cli_unavailable
+        explanation: A product flow for the separately charged final jacketing service has not been verified.
+      - row_id: accepted_cable_transfer
+        reason_code: tiangong_cli_unavailable
+        explanation: A distinct, mass-compatible flow for customer-owned accepted LDPE-jacketed optical cable has not been verified.
+      - row_id: returned_optical_core
+        reason_code: tiangong_cli_unavailable
+        explanation: A compatible prepared optical core material flow for the unused custody return has not been verified.
+      - row_id: returned_ldpe_compound
+        reason_code: tiangong_cli_unavailable
+        explanation: A compatible cable jacket compound flow for usable returned material has not been verified.
+      - row_id: returned_rejected_cable
+        reason_code: tiangong_cli_unavailable
+        explanation: A compatible flow for off-specification LDPE-jacketed optical cable separately retained as customer material has not been verified.
+      - row_id: optical_core_scrap
+        reason_code: tiangong_cli_unavailable
+        explanation: A waste flow for the discarded unjacketed optical core has not been verified.
+      - row_id: ldpe_jacket_scrap
+        reason_code: tiangong_cli_unavailable
+        explanation: A waste flow for segregated core-free LDPE jacket compound has not been verified.
+      - row_id: jacketed_cable_scrap
+        reason_code: tiangong_cli_unavailable
+        explanation: A waste flow for discarded composite LDPE-jacketed optical cable has not been verified.
+      - row_id: spent_cooling_water
+        reason_code: tiangong_cli_unavailable
+        explanation: A flow for spent jacketing cooling water transferred to treatment has not been verified.
+      - row_id: issued_wooden_takeup_reel
+        reason_code: tiangong_cli_unavailable
+        explanation: "Verify the constructed wooden reel article, actual gate use or handoff, source and kg-compatible native product identity. A raw wood flow alone does not identify this article."
+      - row_id: accepted_wooden_reel_transfer
+        reason_code: tiangong_cli_unavailable
+        explanation: "Verify actual accepted gate transfer of the empty-equivalent wooden reel article, title and native mass identity."
+      - row_id: returned_empty_wooden_takeup_reel
+        reason_code: tiangong_cli_unavailable
+        explanation: "Verify separate reusable return, identity, recipient and native product mass support."
+      - row_id: discarded_wooden_takeup_reel
+        reason_code: tiangong_cli_unavailable
+        explanation: "Verify the separate discarded reel, actual receiving route and kg-compatible native waste identity."
+    range_evidence_needs:
+      - range_id: final_jacketing_foreground_per_accepted_metre
+        affected_row_ids:
+          - issued_optical_core
+          - issued_ldpe_compound
+          - purchased_electricity
+          - cooling_freshwater
+          - accepted_cable_transfer
+          - returned_optical_core
+          - returned_ldpe_compound
+          - returned_rejected_cable
+          - optical_core_scrap
+          - ldpe_jacket_scrap
+          - jacketed_cable_scrap
+          - spent_cooling_water
+        explanation: >
+          Public route and product examples do not provide representative
+          observations on the same fee-service, one-grade, first-acceptance
+          basis. Collect matched site-specific quantities and uncertainty.
+      - range_id: wooden_takeup_reel_per_first_accepted_metre
+        affected_row_ids:
+          - issued_wooden_takeup_reel
+          - accepted_wooden_reel_transfer
+          - returned_empty_wooden_takeup_reel
+          - discarded_wooden_takeup_reel
+        explanation: "The manufacturer documents wooden take-up reels but gives no representative eligible cohort range. Confirm the actual reel, empty mass, title and timing of issue, in-gate use, verified reuse and separate fates before deriving a range."

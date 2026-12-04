@@ -1,37 +1,86 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.motor-vehicle-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.motor-vehicle-manufacturing-services"
 title:
-  en-US: "Motor vehicle manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Final assembly service for new passenger minivans from customer-owned assemblies"
+  zh-CN: "使用客户自有总成的新制小型多用途乘用车总装服务"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88811"
     title: "Motor vehicle manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "Separately paid factory final assembly of a new ordinary conventional combustion passenger minivan from customer-owned principal prepared assemblies including an already painted body, under continuous customer title through first accepted handback. The canonical relation and acceptance decision are governed by classifications/mappings/cpc-3.0-to-pcr.yaml."
+  evidence_limits: "Supplier and OEM filings establish an actual Voyager contract assembly program, principal components held on consignment under the value-added fee model, and historical program assembly volumes. Public sources do not identify one authenticated order binding finished-vehicle title, exact incoming assembly condition, paid fee, individual acceptance and measured inventory. No transferable environmental intensity was established."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "The native count and unit support are verified. No compatible native product flow for the exact paid first-accepted minivan assembly service was verified."
+  unresolved_quantity_evidence:
+    - Verify actual factory fuel addition, retained and drained amounts, covered engine-event duty and controls, and representative species-specific masses or ranges. No rated fuel economy, default road cycle or generic quantity range is adopted.
+  unresolved_flow_uuids:
+    - row_id: "gasoline_engine_in"
+      reason: "Verify a compatible gasoline passenger-minivan engine and mass-based native flow rather than a flow limited to small engines."
+    - row_id: "transmission_in"
+      reason: "Verify the exact separately received passenger-minivan transmission assembly and mass support."
+    - row_id: "gasoline_in"
+      reason: "Verify a native product-flow identity for actual site gasoline grade and mass basis. Elementary gasoline releases are different exchanges."
+    - row_id: "diesel_in"
+      reason: "Verify a native product-flow identity for actual site diesel grade and mass basis."
+    - row_id: "assembly_service"
+      reason: "Verify the specific native product flow for paid first accepted assembly and its count support."
+    - row_id: "minivan_custody_out"
+      reason: "Verify a finished conventional combustion passenger-minivan goods flow with compatible native mass support. Generic item-based vehicle identity does not establish this binding."
+    - row_id: "corrugated_board_waste"
+      reason: "Verify the native waste flow for actual corrugated board and the documented receiver and material state."
+    - row_id: "steel_fastener_waste"
+      reason: "Verify the specific discarded steel fastener stream and receiving route without substituting a scrap product flow or machining offcuts."
+    - row_id: "factory_fossil_co2"
+      reason: "epa-mobile-combustion-2023"
+    - row_id: "factory_biogenic_co2"
+      reason: "epa-mobile-combustion-2023"
+    - row_id: "factory_tailpipe_methane"
+      reason: "epa-mobile-combustion-2023,epa-moves-light-duty-2026"
+    - row_id: "factory_tailpipe_nitrous_oxide"
+      reason: "epa-mobile-combustion-2023,epa-moves-light-duty-2026"
+    - row_id: "factory_tailpipe_carbon_monoxide"
+      reason: "epa-moves-light-duty-2026"
+    - row_id: "factory_tailpipe_nitric_oxide"
+      reason: "epa-moves-light-duty-2026"
+    - row_id: "factory_tailpipe_nitrogen_dioxide"
+      reason: "epa-moves-light-duty-2026"
+    - row_id: "factory_tailpipe_pm25"
+      reason: "epa-moves-light-duty-2026"
+updated_at_utc: "2026-11-30T15:57:07.888Z"

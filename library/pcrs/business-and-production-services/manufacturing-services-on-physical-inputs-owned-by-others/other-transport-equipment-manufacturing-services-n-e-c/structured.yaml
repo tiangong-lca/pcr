@@ -1,10 +1,915 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88829"
-  title: "Other transport equipment manufacturing services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-transport-equipment-manufacturing-services-n-e-c"
+  classification_refs: "Other transport equipment manufacturing services n.e.c., narrower service scope. The manifest records the classification reference."
+  covered_products: "A separate fee for making one new four-wheel hand-pull-only nontowable steel-mesh garden utility cart from its complete set of separate customer-owned new principal parts."
+  excluded_products: "Own-account sales, parts manufacture, incidental setup of an already complete cart, used-cart work, factory works trucks, furniture carts, towing or powered equipment, passenger equipment and trailers."
+  representative_product: "First assembly of a new standalone steel-mesh yard cargo cart with four wheels and a hand-pull-only handle."
+  production_route: "Match parts to the order at intake, perform substantive mechanical joining, document the agreed completeness and basic function checks, close any qualifying pre-release correction and record the first authorized acceptance and handover."
+  market_state: "One accepted new cart in the owner's custody with a separately identifiable assembly charge and unchanged ownership."
+functional_unit:
+  what: "The paid first mechanical assembly service for one qualifying customer-owned garden cart."
+  how_much: "One service for one uniquely identified new cart accepted complete for the first time."
+  how_well: "Match the received specification and actual component identities to the completed configuration. Record completeness, attachment and retention of the required parts, a basic unloaded rolling and steering check under the applicable manufacturer or agreed specification, closure of exceptions and acceptance by the owner or authorized recipient."
+  how_long_or_cycle: "From documented intake at the place of work through first accepted handover, including attributable pre-release correction. Verify fee settlement when constructing the retrospective cohort."
+  reference_flow_link: "assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake
+      applies_to: "cart_assembly"
+      rule: "Verify continuing title against the order and receipt. Match the new customer kit, actual principal component state and required compatibility to manufacturer parts information or equivalent evidence. A complete cart at intake, a kit missing a principal part at intake or a principal part owned at any point from intake to handover by the provider disqualifies the job. If a received principal part is found defective and exchanged during eligible pre-release correction, require a compatible new customer-owned replacement and reconcile both parts and their disposition."
+      source_ids:
+        - unsd-cpc3-2025
+        - gorilla-gor410-manual
+        - angi-cart-assembly
+    - rule_id: b_first_handover
+      applies_to: "assembly_service"
+      rule: "Include receiving checks, staging, substantive joining of the bed or frame, axle and wheel units and handle into a functional cart, applicable cleanup and attributable correction before release. Require an authorized complete-cart check and the customer's or authorized recipient's dated acceptance and handover of the same cart. Keep a held or disputed job open. Basic checks establish the declared gate without certifying load capacity or in-use performance."
+      source_ids:
+        - gorilla-gor410-manual
+        - angi-cart-assembly
+        - redhawk-utility-assembly
+    - rule_id: b_logistics
+      applies_to: "cart_assembly"
+      rule: "Use the place of work as the service gate, including at a customer site. Include the energy attributable to assembly even if a tool battery is charged at another location. Keep separately arranged kit or cart transport, worker travel to and from the site and the cart's use and end of life outside this gate. Identify service-specific call-out travel and separately report its attribution, or disclose its absence or the data gap, so a wider service model can include it once."
+      source_ids:
+        - redhawk-utility-assembly
+        - ghg-protocol-product-2011
+    - rule_id: b_fates
+      applies_to: "cart_assembly"
+      rule: "Distinguish actual customer return, retained usable stock, unclosed storage, and waste assigned to the provider or customer. Include handling during the work and link verified assigned treatment once even if it occurs after handover. Keep until documented disposition any residual booked to storage."
+      source_ids:
+        - angi-cart-assembly
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "A complete, identifiable set of separate new customer-owned bed or bed-and-frame subassembly, axle and wheel units, hand-pull handle and required mounting pieces is received at the declared place of work."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "First assembly on customer-owned physical inputs through accepted handover of one ordinary four-wheel hand-pull-only nontowable garden cargo cart."
+  recursive_input_rule: "Trace every reissue, repeated check and supported correction to its source and recipient job. Reconcile stock and work in progress across periods without repeating either inputs or service output."
+  upstream_dataset_requirement: "Keep customer parts and the finished cart as custody exchanges. Link upstream production and delivery of the customer kit once in the combined cart model. In the fee-service inventory include the direct assembly resources, applicable upstream burdens of provider inputs and the treatment assigned to the service."
+  disclosure: "Identify the assembly site and first handover, ownership and fee evidence, manual or powered assembly tools, excluded travel and transport, resource attribution, residual destinations and unverified data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First assembly service for an accepted new hand-pull steel-mesh garden cart"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "order ID"
+    - "unique kit or cart ID"
+    - "owner and continuity of title"
+    - "separate settled assembly charge"
+    - "site and reporting period"
+    - "received new discrete parts and matched configuration"
+    - "four-wheel hand-pull-only nontowable garden cargo design"
+    - "assembly and signed or equivalent first acceptance and handover"
+    - "handling of held and failed jobs and disposition of residuals"
+    - "inventory coverage and allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "assembly_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one service per distinct cart ID first accepted and handed over under a qualified order. When settlement is confirmed later, keep the original qualified handover date."
+  - id: physical_count
+    applies_to: "Owner components and cart custody"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count as-received component units and physical cart handovers from the matched records. A received assembly includes its already fitted pieces. Do not count those pieces again as separate intake."
+  - id: weighed_residual
+    applies_to: "Residuals recorded by mass"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record net mass by specific material and fate using an appropriate verified scale and tare. When a small amount requires grouped weighing, preserve the cohort and material identity and use only its measured total. Do not use a catalogue weight, payload rating or a count-to-mass default."
+  - id: energy_units
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Collect attributable electricity with its measured supply and interval. If conversion is required, 1 kWh equals 3.6 MJ. Record and convert the original amount once."
+  - id: common_basis
+    applies_to: "All inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Use the same site, configuration stratum and matched job cohort for the resource and loss numerators and the positive accepted service count. Keep item, mass, energy and activity records distinct."
+process_map:
+  - id: cart_assembly
+    name: "Customer-owned garden-cart assembly and first accepted handover"
+    inclusion: "required"
+    inclusion_condition: "Declared place of work with matched intake, joining, checks, corrections, handover and disposition records."
+    role: "foreground"
+    quantitative_reference: "assembly_service"
+process_inventory:
+  - id: cart_assembly
+    label: "Customer-owned garden-cart assembly and first accepted handover"
+    inputs:
+      product:
+        - row_id: mesh_bed_in
+          role: "New steel-mesh cart load bed"
+          name: "New steel-mesh cart load bed"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the separately received bed by matching the job and kit records. A bed already attached to its supporting frame is recorded as the actual combined subassembly instead."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410
+                - gorilla-gor410-manual
+            ranges: []
+        - row_id: frame_in
+          role: "New garden cart support frame"
+          name: "New garden cart support frame"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only a separately received frame matched to this bed and job. Check whether the frame is already included in the bed assembly record."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410
+                - gorilla-gor410-manual
+            ranges: []
+        - row_id: front_axle_in
+          role: "New garden cart front axle assembly"
+          name: "New garden cart front axle assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the matched front axle in its recorded received condition. Count a steering part separately only when received separately."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410
+                - gorilla-gor410-manual
+            ranges: []
+        - row_id: rear_axle_in
+          role: "New garden cart rear axle assembly"
+          name: "New garden cart rear axle assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the separately received rear axle matched to the same cart and record its installed or other verified disposition."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410
+                - gorilla-gor410-manual
+            ranges: []
+        - row_id: wheel_in
+          role: "New garden cart wheel unit"
+          name: "New garden cart wheel unit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the received wheel units by actual specification. Four wheels must be present in the completed cart. Record the actual input count including any linked failed or returned wheel and do not automatically assume four inputs per accepted service."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410
+                - gorilla-gor410-manual
+            ranges: []
+        - row_id: pull_handle_in
+          role: "New straight hand-pull handle"
+          name: "New straight hand-pull handle"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the matched separate hand-pull-only handle and verify that the as-built cart has no towing interface."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410
+                - gorilla-gor410-manual
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include measured attributable grid electricity for direct equipment and for charging power allocated to the work. Keep distinct supplies in separate exchanges. Report zero only from documented absence of attributable use. A missing reading is a gap."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: assembly_service
+          role: "First assembly service for an accepted new hand-pull steel-mesh garden cart"
+          name: "First assembly service for an accepted new hand-pull steel-mesh garden cart"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the first accepted service only when title, assembly, matched handover and the separate settled fee are evidenced. This row is the sole quantitative reference."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - angi-cart-assembly
+                - redhawk-utility-assembly
+            ranges: []
+        - row_id: cart_custody_out
+          role: "Assembled new hand-pull steel-mesh garden cart"
+          name: "Assembled new hand-pull steel-mesh garden cart"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the accepted cart handover to the same owner or its authorized recipient under the original ID. This physical output carries continuous customer title and is distinct from the service."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - unsd-cpc3-cart-goods
+            ranges: []
+      waste:
+        - row_id: corrugated_board_waste
+          role: "Discarded corrugated fibreboard"
+          name: "Discarded corrugated fibreboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure actual discarded corrugated board where cleanup is assigned to the service. Keep any intact carton returned to the customer or retained for reuse in the custody records. Track waste transfers by actual recipient and route."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - angi-cart-assembly
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: steel_fastener_waste
+          role: "Discarded steel fastener"
+          name: "Discarded steel fastener"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When a segregated steel fastener is discarded during an attributable attempt, record its measured net mass and documented fate. Keep usable or rejected articles returned to the owner separate from waste."
+          amount:
+            expression: "Attributable quantity A_i / N for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gorilla-gor410-manual
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_shared
+    applies_to: "Assembly resources"
+    rule: "Measure or directly trace job resources first and subdivide shared processes. Allocate any measured shared remainder using a verified causal driver, such as measured power by tool state and each job's corresponding operating time. Subtract embedded or already metered use before allocating. Reconcile measurement totals to the attributed, unrelated and unresolved shares. Treat labour minutes as an activity record and use them only where this relation is demonstrated. Fees and cart weight do not drive physical allocation."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: a_owner
+    applies_to: "Cart, returns and waste"
+    rule: "Assign the assembly burden to the service. Accompany the owner parts and cart with their custody ledger and give them no share of the conversion burden or default credit as co-products. Assign each material loss, waste handoff and treatment once at its actual responsibility and outlet. Keep usable returns and reuse separate, with no automatic salvage or displacement credit. Subdivide any independently demonstrated commercial co-output and document the accounting before using a combined result."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+  - rule_id: a_failures
+    applies_to: "Rework and cohort"
+    rule: "Retain matched pre-release correction within the original job until its first acceptance. Show open orders and their linked resources as carried work in progress. Include closed unsuccessful attempts in the numerator only through a traceable causal assignment or a documented loss pool for the same eligible configuration, site and cohort. Exclude them from the accepted count. Report abandoned, unrelated and unassigned work and unresolved quantities separately. Do not issue a result where material burden remains unassigned."
+    source_ids:
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "cart_assembly"
+      flow_role: "Route, title and fee"
+      record_type: "Order, receipt and fee records"
+      raw_fields: "order and cart or kit identifiers; owner; receipt state; title terms; assembly scope; distinct fee line and settlement reference"
+      collection_method: "Match platform order or work order and payment evidence to the actual kit. Verify customer title through the accepted handover and retain proof of actually paid assembly separately from goods, delivery and refunds."
+      unit: "item and recorded currency"
+      frequency: "Each order, scope change, fee adjustment and settlement"
+      temporal_coverage: "From contract and intake to acceptance and settlement verification"
+      site_scope: "Declared workstation or actual customer site"
+      aggregation_rule: "Admit only the documented route and preserve fee and title evidence separately from amounts used in inventory."
+      quality_evidence: "Itemized order and proof of settlement, title evidence, dated receipt and work log"
+    - protocol_id: cp_custody
+      process_id: "cart_assembly"
+      flow_role: "New parts, assembled cart, returns and stock"
+      record_type: "Component and custody ledger"
+      raw_fields: "kit and part identities; quantities and unit boundaries; new condition, fit and compatibility; opening and closing work; transfers; actual disposition and responsibility"
+      collection_method: "Match the received parts to the parts list and cart ID. Record component receipts, assembled state, additional issues, reissues and verified exits by lot or article. Flag substituted, missing or incompatible principal parts."
+      unit: "item and kg where measured independently"
+      frequency: "Each intake, issue, return, reassignment and close"
+      temporal_coverage: "Matched incoming, outgoing and carry-over movements"
+      site_scope: "Declared physical custody and work points"
+      aggregation_rule: "Reconcile each part identity and preserve one cart custody transfer per accepted handover. Count parent assemblies without also counting their included parts as incoming exchanges."
+      quality_evidence: "Dated receipts, observed configuration, joined stock and custody logs and signed recipient evidence"
+    - protocol_id: cp_release
+      process_id: "cart_assembly"
+      flow_role: "First completion and accepted handover"
+      record_type: "Inspection, correction and handover register"
+      raw_fields: "work order, kit and unique cart IDs; actual joining operations; configuration; guide revision; signed checks; corrections, holds and first handover; recipient authority"
+      collection_method: "Join the actual assembly record to the agreed configuration and results of completeness, retention, unloaded rolling and steering checks. Record the first qualifying release and customer or authorized recipient acceptance and handover as linked events."
+      unit: "item"
+      frequency: "Each completion, failure, correction, acceptance and handover"
+      temporal_coverage: "Matched release cohort with earlier attempts and subsequent fee confirmation"
+      site_scope: "Declared place of work and handover point"
+      aggregation_rule: "Deduplicate by cart and order, include only the first qualifying acceptance and handover, and retain unresolved events as holds."
+      quality_evidence: "Work evidence, inspection record, exception closure, signed or equivalent first acceptance and custody acknowledgment"
+    - protocol_id: cp_resources
+      process_id: "cart_assembly"
+      flow_role: "Attributable energy and supplies"
+      record_type: "Job activity, meter, charging and supply logs"
+      raw_fields: "job and site; grid supply and metered interval; tool, charger and state; readings; occupancy; actual consumable issues, returns and losses; exclusion evidence"
+      collection_method: "Collect the smallest reliable direct readings or reconcile a shared meter with measured causal demand. Attribute actual charger input once across jobs, including charged energy consumed away from the charging point. Trace and reconcile individual supplies from purchase or inventory records."
+      unit: "kWh, h and actual supply unit"
+      frequency: "Each material event and metered work or charge interval"
+      temporal_coverage: "Matched jobs and their attributed earlier or off-site charge events"
+      site_scope: "Declared worksite and separately identified charging supply"
+      aggregation_rule: "Total the verified direct and shared parts by supply and exchange, excluding duplicate charging or embedded quantities and preserving unassigned use."
+      quality_evidence: "Meter verification, matching job or battery logs, energy reconciliation, actual stock ledger and evidence of absence"
+    - protocol_id: cp_fates
+      process_id: "cart_assembly"
+      flow_role: "Return, reuse, disposal and treatment"
+      record_type: "Material and first-disposition register"
+      raw_fields: "job, material, owner, physical state, net and tare readings, count, generation, storage, recipient, transfer date and treatment responsibility"
+      collection_method: "Record unused or rejected parts and packaging under their actual custodian. Weigh actual waste by material, record contamination where relevant and match quantities to signed transfer and receiver or treatment evidence."
+      unit: "item and kg as applicable"
+      frequency: "Each generation, custody transfer and period close"
+      temporal_coverage: "Matched generation and later disposition evidence including open storage"
+      site_scope: "Site, named temporary storage and first documented recipient"
+      aggregation_rule: "Reconcile opening and closing stocks, return and waste separately, and preserve unknown treatment as unknown."
+      quality_evidence: "Verified scale, material evidence, owner return receipt, documented destination and storage reconciliation"
+    - protocol_id: cp_travel
+      process_id: "cart_assembly"
+      flow_role: "Separately reported service call-out travel"
+      record_type: "Trip or service dispatch ledger"
+      raw_fields: "job, trip ID, travel mode, distance or consumption, other stops, service purpose and share"
+      collection_method: "Link actual trip or dispatch evidence to the assembly job. Establish the dedicated or shared share from documented trip scope, and mark separate cart transport or unrelated travel separately."
+      unit: "km or actual measured consumption unit"
+      frequency: "Each applicable trip"
+      temporal_coverage: "Linked visits for the declared cohort"
+      site_scope: "Declared assembly site and identified journeys"
+      aggregation_rule: "Report only service-specific travel and its basis separately for wider modelling and avoid counting shared journeys twice."
+      quality_evidence: "Trip and job links, documented measurement and assignment, or evidence of absence"
+  calculation_rules:
+    - id: first_services
+      applies_to: "assembly_service"
+      rule: "N is the distinct count of cart IDs first accepted and handed over in the matched cohort with a qualifying order, complete assembly, continuous title and verified settlement of the separate fee. Later settlement confirms eligibility at the original gate. Duplicate checks, unaccepted jobs and deposits add no units. If N is zero, report cohort balances and no normalized result."
+      inputs:
+        - cp_order
+        - cp_custody
+        - cp_release
+      output: "N in item"
+      source_ids:
+        - unsd-cpc3-2025
+        - gorilla-gor410-manual
+        - angi-cart-assembly
+    - id: custody_reconcile
+      applies_to: "Owner component and cart movements"
+      rule: "For each component identity, reconcile opening stock plus receipts against components included in handed-over carts, verified returns, loss or waste, and closing stock and work in progress. Use the matched parts list for embedded counts. Log internal reissues once and keep measured mass separate from item counts."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_fates
+      output: "Reconciled custody balances and exceptions by identity"
+      source_ids:
+        - gorilla-gor410-manual
+        - ghg-protocol-product-2011
+    - id: attributable_energy
+      applies_to: "grid_electricity_in"
+      rule: "Sum directly traced amounts and verified fractions of the shared remainder over the same job and meter intervals. Reconcile supply, direct and indirect attribution to the declared meter boundary. Report charging once at its supply and retain all unrelated and unresolved amounts separately."
+      inputs:
+        - cp_resources
+        - cp_custody
+        - cp_release
+      output: "Attributable electricity in kWh by supply and unresolved amounts"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: normalize_exchanges
+      applies_to: "All non-reference inventory rows"
+      rule: "For each atomic exchange sum the attributable quantity A_i in its own numerator unit and divide by positive N once. Use the same cohort and include supported rework and qualifying losses. Keep unclosed work and unmatched amounts separate. Pool comparable non-overlapping cohorts using their summed attributable quantities divided by their summed N."
+      inputs:
+        - first_services
+        - custody_reconcile
+        - attributable_energy
+        - cp_resources
+        - cp_fates
+      output: "Quantity per accepted assembly service item in the actual exchange unit"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "Jobs and configuration"
+      requirement: "Verify actual first assembly from discrete new matching parts, four-wheel hand-pull-only nontowable garden specification, ongoing title, separately settled fee and gated acceptance for each included service."
+      evidence: "Matched order, purchase or title evidence, kit identification and records of actual work and acceptance"
+    - id: dq_quantities
+      applies_to: "Energy, supplies and waste"
+      requirement: "Declare data coverage by site, period and configuration. Separate observed zero from unobserved or unresolved amounts. Reconcile actual supplies and residuals by material, and document measurement, uncertainty and any significance-based omission including shared loads and tool capital where relevant."
+      evidence: "Verification, tare and calibration records where applicable, supply and waste logs, attribution reconciliation and cut-off assessment"
+    - id: dq_cohort
+      applies_to: "Release, failure and residuals"
+      requirement: "Close or flag every accepted, failed or held job and link any earlier work or waste to a justified cohort without duplicate use. Retain proof of first custody handover, verified waste fate and treatment assignment, and keep unresolved stock and losses visible."
+      evidence: "Dated release, WIP and disposition records and reproducible cohort reconciliation"
+    - id: dq_native
+      applies_to: "Exchange and reference identity"
+      requirement: "Verify a compatible native service product flow and the actual physical, resource and waste exchange identities and unit support before issuing definitive exchange-based results. Report open identities, missing quantities and separately reported travel coverage."
+      evidence: "Native identity and property records, site and supplier evidence and the residual receiver documents"
+validation_rules:
+  - rule_id: v_actual_assembly
+    applies_to: "Scope and ownership"
+    rule: "Verify the same cart from new discrete customer-owned kit through substantive joining. Reject merely unfolding, unpacking, tightening or commissioning a formed cart, ineligible models and used-cart work, provider ownership of any principal input or the finished cart during the service or an inseparable goods-sale charge."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-3099
+      - gorilla-gor410-manual
+      - redhawk-utility-assembly
+  - rule_id: v_first_gate
+    applies_to: "assembly_service"
+    rule: "Reproduce N from actual first acceptance, handover and separately settled fee evidence. Require 1 item as the quantitative reference. Fail unverified title, scope, fee or acceptance. Keep the physical return separate and reject duplicate output from follow-up checks, repeat handover or a retroactive settlement posting."
+    source_ids:
+      - unsd-cpc3-2025
+      - angi-cart-assembly
+      - gorilla-gor410-manual
+  - rule_id: v_balance_and_basis
+    applies_to: "Inventory and custody"
+    rule: "Reproduce row amounts from matching cohorts and native numerator units. Check for double-counted assemblies, missing observations reported as zero, duplicated electricity or waste treatment, unexplained custody differences, unsupported masses and unverified residual credits. Keep a dataset with material gaps incomplete."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: v_claim
+    applies_to: "Dataset interpretation"
+    rule: "Verify that labour, prices, payload capacity, mass and travel were not substituted for first accepted service items. Check separate reporting of travel, actual allocation and linked product boundaries before comparing or combining results."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Gate-to-gate foreground assembly inventory per one eligible new garden-cart service with first accepted handover."
+  downstream_use: "Link the service once to the matched physical cart in the owner's model. Add owner kit production, logistics, and other life-cycle stages separately with aligned custody and waste treatment."
+  allowed_use: "Customer-owned first assembly with the same intake condition, eligible configuration and accepted handover, with declared site and measured resource coverage."
+  excluded_use: "Full cart product footprint, own-account goods sales, factory handling equipment, transport, product safety certification, and after-use work."
+  required_metadata: "Job and kit identities, continuing title, fee and settlement, assembly and acceptance evidence, site and reporting window, denominator, allocation, custody, exclusions, travel, waste and data coverage."
+  required_quality_disclosure: "State measured, allocated, estimated, not applicable and unresolved portions. Disclose open native flow identities, shared supply coverage, unresolved losses and waste fates and separately reported call-out travel."
+  update_trigger: "Changes to ownership or fee structure, kit state or cart configuration, supply or site, gate, material or waste route, or evidence affecting measurement and attribution."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 485](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and service fee distinction and the residual transport equipment subclass."
+  - id: "unsd-isic4-3099"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, ISIC Rev. 4 class 3099](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3099)"
+    used_for: "Manufacture of hand-propelled vehicles and activity exclusions for factory-type works trucks and decorative restaurant carts."
+  - id: "unsd-cpc3-cart-goods"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 goods subclass 49930](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/49930)"
+    used_for: "Separate goods context for non-mechanically propelled vehicles."
+  - id: "angi-cart-assembly"
+    type: "literature"
+    reference: "[Walmart Business, Angi Utility Cart Assembly, item 772692788](https://business.walmart.com/ip/Utility-Cart-Assembly/772692788)"
+    used_for: "Separately priced assembly listing for a customer-supplied utility cart and packaging cleanup. A listing does not establish qualifying job records or a transferable fee."
+  - id: "redhawk-utility-assembly"
+    type: "literature"
+    reference: "[Redhawk Handyman Services, Garage Storage and Utility Equipment Assembly](https://redhawkhandyman.com/garage-storage-assembly-okc)"
+    used_for: "Independent provider's published customer-supplied boxed garden cart and wagon assembly and product-specific quote."
+  - id: "gorilla-gor410"
+    type: "literature"
+    reference: "[Gorilla, GOR410 Steel Utility Cart](https://gorillamade.com/product/gor410/)"
+    used_for: "Representative four-wheel steel-mesh garden cargo cart with hand-pull-only handle, nontowable declaration and parts diagram."
+  - id: "gorilla-gor410-manual"
+    type: "handbook"
+    reference: "[Gorilla, GOR410 assembly and operating manual](https://gorillamade.com/wp-content/uploads/2019/01/GOR410-Manual_2020.pdf)"
+    used_for: "Physical separation and joining of actual cart elements and limits on product use. Establishes the physical route independently of the service listings."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Boundary, attributable inputs, subdivision, physical allocation and primary data quality adapted to the declared assembly service."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:51e48bf418bff06a079081ffde1fd7174d1a55524c4cce5a7e52e94bfcffcf31"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7384"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7384
+          line: 62
+          column: 1
+        end:
+          offset: 10982
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A complete, identifiable set of separate new customer-owned bed or bed-and-frame subassembly, axle and wheel units, hand-pull handle and required mounting pieces is received at the declared place of work. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | First assembly on customer-owned physical inputs through accepted handover of one ordinary four-wheel hand-pull-only nontowable garden cargo cart. |\n| recursive_input_rule | Trace every reissue, repeated check and supported correction to its source and recipient job. Reconcile stock and work in progress across periods without repeating either inputs or service output. |\n| upstream_dataset_requirement | Keep customer parts and the finished cart as custody exchanges. Link upstream production and delivery of the customer kit once in the combined cart model. In the fee-service inventory include the direct assembly resources, applicable upstream burdens of provider inputs and the treatment assigned to the service. |\n| disclosure | Identify the assembly site and first handover, ownership and fee evidence, manual or powered assembly tools, excluded travel and transport, resource attribution, residual destinations and unverified data. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake | cart_assembly | Verify continuing title against the order and receipt. Match the new customer kit, actual principal component state and required compatibility to manufacturer parts information or equivalent evidence. A complete cart at intake, a kit missing a principal part at intake or a principal part owned at any point from intake to handover by the provider disqualifies the job. If a received principal part is found defective and exchanged during eligible pre-release correction, require a compatible new customer-owned replacement and reconcile both parts and their disposition. | unsd-cpc3-2025, gorilla-gor410-manual, angi-cart-assembly |\n| b_first_handover | assembly_service | Include receiving checks, staging, substantive joining of the bed or frame, axle and wheel units and handle into a functional cart, applicable cleanup and attributable correction before release. Require an authorized complete-cart check and the customer's or authorized recipient's dated acceptance and handover of the same cart. Keep a held or disputed job open. Basic checks establish the declared gate without certifying load capacity or in-use performance. | gorilla-gor410-manual, angi-cart-assembly, redhawk-utility-assembly |\n| b_logistics | cart_assembly | Use the place of work as the service gate, including at a customer site. Include the energy attributable to assembly even if a tool battery is charged at another location. Keep separately arranged kit or cart transport, worker travel to and from the site and the cart's use and end of life outside this gate. Identify service-specific call-out travel and separately report its attribution, or disclose its absence or the data gap, so a wider service model can include it once. | redhawk-utility-assembly, ghg-protocol-product-2011 |\n| b_fates | cart_assembly | Distinguish actual customer return, retained usable stock, unclosed storage, and waste assigned to the provider or customer. Include handling during the work and link verified assigned treatment once even if it occurs after handover. Keep until documented disposition any residual booked to storage. | angi-cart-assembly, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 347
+              line: 9
+              column: 84
+          text: "# First assembly of new hand-pull steel-mesh garden carts from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7384
+              line: 62
+              column: 1
+            end:
+              offset: 7405
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20173"
+      family: "allocation"
+      span:
+        start:
+          offset: 20173
+          line: 258
+          column: 1
+        end:
+          offset: 22059
+          line: 266
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Assembly resources | Measure or directly trace job resources first and subdivide shared processes. Allocate any measured shared remainder using a verified causal driver, such as measured power by tool state and each job's corresponding operating time. Subtract embedded or already metered use before allocating. Reconcile measurement totals to the attributed, unrelated and unresolved shares. Treat labour minutes as an activity record and use them only where this relation is demonstrated. Fees and cart weight do not drive physical allocation. | ghg-protocol-product-2011 |\n| a_owner | Cart, returns and waste | Assign the assembly burden to the service. Accompany the owner parts and cart with their custody ledger and give them no share of the conversion burden or default credit as co-products. Assign each material loss, waste handoff and treatment once at its actual responsibility and outlet. Keep usable returns and reuse separate, with no automatic salvage or displacement credit. Subdivide any independently demonstrated commercial co-output and document the accounting before using a combined result. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_failures | Rework and cohort | Retain matched pre-release correction within the original job until its first acceptance. Show open orders and their linked resources as carried work in progress. Include closed unsuccessful attempts in the numerator only through a traceable causal assignment or a documented loss pool for the same eligible configuration, site and cohort. Exclude them from the accepted count. Report abandoned, unrelated and unassigned work and unresolved quantities separately. Do not issue a result where material burden remains unassigned. | ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 347
+              line: 9
+              column: 84
+          text: "# First assembly of new hand-pull steel-mesh garden carts from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20173
+              line: 258
+              column: 1
+            end:
+              offset: 20213
+              line: 258
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31990"
+      family: "validation"
+      span:
+        start:
+          offset: 31990
+          line: 297
+          column: 1
+        end:
+          offset: 33680
+          line: 306
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_actual_assembly | Scope and ownership | Verify the same cart from new discrete customer-owned kit through substantive joining. Reject merely unfolding, unpacking, tightening or commissioning a formed cart, ineligible models and used-cart work, provider ownership of any principal input or the finished cart during the service or an inseparable goods-sale charge. | unsd-cpc3-2025, unsd-isic4-3099, gorilla-gor410-manual, redhawk-utility-assembly |\n| v_first_gate | assembly_service | Reproduce N from actual first acceptance, handover and separately settled fee evidence. Require 1 item as the quantitative reference. Fail unverified title, scope, fee or acceptance. Keep the physical return separate and reject duplicate output from follow-up checks, repeat handover or a retroactive settlement posting. | unsd-cpc3-2025, angi-cart-assembly, gorilla-gor410-manual |\n| v_balance_and_basis | Inventory and custody | Reproduce row amounts from matching cohorts and native numerator units. Check for double-counted assemblies, missing observations reported as zero, duplicated electricity or waste treatment, unexplained custody differences, unsupported masses and unverified residual credits. Keep a dataset with material gaps incomplete. | ghg-protocol-product-2011 |\n| v_claim | Dataset interpretation | Verify that labour, prices, payload capacity, mass and travel were not substituted for first accepted service items. Check separate reporting of travel, actual allocation and linked product boundaries before comparing or combining results. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 347
+              line: 9
+              column: 84
+          text: "# First assembly of new hand-pull steel-mesh garden carts from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31990
+              line: 297
+              column: 1
+            end:
+              offset: 32012
+              line: 297
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7384"
+      source_span:
+        start:
+          offset: 8802
+          line: 77
+          column: 1
+        end:
+          offset: 9464
+          line: 77
+          column: 663
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_first_handover"
+      identity_kind: "explicit"
+      unit_id: "normative_7384"
+      source_span:
+        start:
+          offset: 9465
+          line: 78
+          column: 1
+        end:
+          offset: 10037
+          line: 78
+          column: 573
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_logistics"
+      identity_kind: "explicit"
+      unit_id: "normative_7384"
+      source_span:
+        start:
+          offset: 10038
+          line: 79
+          column: 1
+        end:
+          offset: 10602
+          line: 79
+          column: 565
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7384"
+      source_span:
+        start:
+          offset: 10603
+          line: 80
+          column: 1
+        end:
+          offset: 10980
+          line: 80
+          column: 378
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_20173"
+      source_span:
+        start:
+          offset: 20286
+          line: 262
+          column: 1
+        end:
+          offset: 20881
+          line: 262
+          column: 596
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_owner"
+      identity_kind: "explicit"
+      unit_id: "normative_20173"
+      source_span:
+        start:
+          offset: 20882
+          line: 263
+          column: 1
+        end:
+          offset: 21464
+          line: 263
+          column: 583
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_failures"
+      identity_kind: "explicit"
+      unit_id: "normative_20173"
+      source_span:
+        start:
+          offset: 21465
+          line: 264
+          column: 1
+        end:
+          offset: 22057
+          line: 264
+          column: 593
+    - pointer: "/validation_rules/0"
+      rule_id: "v_actual_assembly"
+      identity_kind: "explicit"
+      unit_id: "normative_31990"
+      source_span:
+        start:
+          offset: 32085
+          line: 301
+          column: 1
+        end:
+          offset: 32536
+          line: 301
+          column: 452
+    - pointer: "/validation_rules/1"
+      rule_id: "v_first_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_31990"
+      source_span:
+        start:
+          offset: 32537
+          line: 302
+          column: 1
+        end:
+          offset: 32955
+          line: 302
+          column: 419
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balance_and_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_31990"
+      source_span:
+        start:
+          offset: 32956
+          line: 303
+          column: 1
+        end:
+          offset: 33355
+          line: 303
+          column: 400
+    - pointer: "/validation_rules/3"
+      rule_id: "v_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_31990"
+      source_span:
+        start:
+          offset: 33356
+          line: 304
+          column: 1
+        end:
+          offset: 33678
+          line: 304
+          column: 323
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7384"
+      source_span:
+        start:
+          offset: 7384
+          line: 62
+          column: 1
+        end:
+          offset: 7405
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7384"
+      source_span:
+        start:
+          offset: 7433
+          line: 66
+          column: 1
+        end:
+          offset: 8729
+          line: 73
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20173"
+      source_span:
+        start:
+          offset: 20173
+          line: 258
+          column: 1
+        end:
+          offset: 20213
+          line: 258
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31990"
+      source_span:
+        start:
+          offset: 31990
+          line: 297
+          column: 1
+        end:
+          offset: 32012
+          line: 297
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:51e48bf418bff06a079081ffde1fd7174d1a55524c4cce5a7e52e94bfcffcf31"
+  generated_content_sha256: "sha256:cef3f70aef81dea01da312d1973d4b9163d12d200f6ba8fd213dc2ab4bf69b5a"

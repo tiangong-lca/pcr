@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-food-product-manufacturing-services-n-e-c
 title:
-  en-US: "Other food product manufacturing services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Bulk oil-and-vinegar dressing toll blending"
+  zh-CN: "散装油醋调味汁委托混配服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,51 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88169"
     title: "Other food product manufacturing services n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_inventory_flows:
+    - row_id: olive_oil
+      candidate: "Edible olive oil"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: red_wine_vinegar
+      candidate: "Red wine vinegar"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: dressing_blending_service
+      candidate: "Bulk oil-and-vinegar dressing toll blending service"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: bulk_dressing_return
+      candidate: "Bulk olive oil and red wine vinegar dressing"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: discarded_dressing
+      candidate: "Discarded oil-and-vinegar dressing"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: cleaning_supply_water
+      candidate: "Treated municipal supply water"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: dressing_first_rinse
+      candidate: "Oil-and-vinegar dressing first-rinse wastewater"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."
+    - row_id: cleaning_wastewater
+      candidate: "Dressing line cleaning wastewater"
+      rejection_reason: "No exact Tiangong flow UUID verified for this exchange."

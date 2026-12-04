@@ -1,10 +1,967 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86122"
-  title: "Support services to farm animal husbandry"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-farm-animal-husbandry"
+  classification_refs: "See the corresponding manifest entry and canonical classification mapping."
+  covered_products: "Fee-based full-fleece electric shearing of grower-owned adult sheep with a documented shed handback"
+  excluded_products: "Whole livestock-unit operation, veterinary work, standalone crutching or shed cleaning, live sheep or wool production and sale, supply or bare hire of equipment, downstream wool preparation and processing"
+  representative_product: "Full-fleece shearing of one eligible adult sheep on a grid-powered electric stand with accepted handback at the same shed"
+  production_route: "Identify run and receive grower sheep, set up stands, perform contracted electric shearing, record outlet tally and acceptance, transfer greasy fleece at the named handoff, close out and clean the work area"
+  market_state: "Shearing service accepted at the specified shed outlet for the same animal received at hand-in"
+functional_unit:
+  what: "Completed full-fleece electric shearing service on one eligible grower-owned adult sheep"
+  how_much: "One accepted sheep shearing event"
+  how_well: "Contracted full-fleece work completed and reconciled between the observed outlet tally and documented grower or delegate acceptance. Repeated passes belong to the same event."
+  how_long_or_cycle: "One eligible sheep event within the declared run, with the run's attributable setup, rework and cleanup included in the inventory"
+  reference_flow_link: "accepted_shearing_service"
+system_boundary:
+  rules:
+    - rule_id: identify_job
+      applies_to: "shed_shearing"
+      rule: "Confirm a fee-based adult-sheep shearing job at one fixed shed, the actor allocating the run and the person authorized to accept the same animals at the outlet. Include the agreed site work regardless of who pays the power bill or supplies gear."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - australia-ahcwol408-2025
+        - awi-shearing-shed-design-2021
+    - rule_id: set_endpoints
+      applies_to: "shed_shearing"
+      rule: "Include run-specific shed preparation, intake tally, electric stands, attributable on-site tool operation, fleece removal from the board up to documented custody transfer, outlet tally and handback, and run-specific closeout/cleanup. The sheep acceptance gate fixes service output. Closeout time may follow that gate and still belongs to the same job."
+      source_ids:
+        - australia-ahcwol408-2025
+        - awi-shearing-shed-design-2021
+        - australia-ahcwol308-2024
+    - rule_id: separate_operations
+      applies_to: "shed_shearing"
+      rule: "Keep rearing, feed, farm grazing and veterinary services, off-shed animal movements and crew mobilization outside the shed operating inventory. Distinguish fleece handoff at the board or named receiving point from skirting, classing, pressing, storage, transport, scouring and further processing. Separate these loads and quantities even when the same worker, meter, shed or invoice covers them. If separation cannot be evidenced, mark scope incomplete."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - australia-ahcwol408-2025
+        - awi-shearing-shed-design-2021
+    - rule_id: observe_fates
+      applies_to: "shed_shearing"
+      rule: "Document each actual material transfer from the job as fleece custody, usable return, retained stock, treatment or release. Record residual generation and external transfer separately if storage crosses the observation period. A drain or bin is an intermediate collection point unless a receiving route is documented. Characterize material direct releases by substance, receiving compartment and measured quantity or documented compatible factor before creating elementary exchanges."
+      source_ids:
+        - australia-ahcwol308-2024
+        - awi-shearing-shed-design-2021
+boundary_abstraction:
+  declared_starting_condition: "Grower-owned adult sheep offered at the declared fixed-shed intake under an agreed shearing job. The shed and its grid connection already exist."
+  starting_condition_role: "Custody and condition at hand-in define eligible work. Record the animal intake and exit on the job ledger without bringing the upstream animal-production burden through this service gate."
+  product_classification_scope: "Fixed-shed fee-based electric shearing with accepted adult sheep handback, as a narrow farm animal husbandry support service"
+  recursive_input_rule: "If a subcontract dataset supplies an equivalent part of the shearing service, use its verified inventory instead of counting its work and resources again. Match the actual cohort, tasks and gates."
+  upstream_dataset_requirement: "Link supplied electricity to the site's actual supply geography, voltage and reporting period. Match operational materials to actual suppliers and residuals to evidenced receiving routes. Record whether the upstream data already include transport or treatment."
+  disclosure: "Declare contractor and grower responsibilities, separately accounted linked processes, any material exclusions, evidence gaps, and combined shed loads that cannot be separated. Report travel and existing shed and durable-equipment capital coverage separately from the operating service."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted adult sheep shearing service at fixed-shed handback"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "shed location and declared run dates/stand roster"
+    - "grower ownership and fee-service agreement"
+    - "adult sheep group and applicable completion criterion"
+    - "electric stand configuration and power supply"
+    - "intake/outlet gates"
+    - "observed tally and acceptance evidence"
+    - "exception and rework states"
+    - "fleece custody gate and recipient"
+    - "treatment destinations and shared-load coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one completed, accepted event per eligible animal per service cycle. Use the observed outlet tally reconciled with intake, exceptions and authorized acceptance. Headcount is evidence for a service event, and fleece mass and elapsed hours are separate measurements."
+  - id: electrical_energy
+    applies_to: "grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use traceable electrical consumption over matched intervals. Keep kW ratings and stand time as supporting data. If converting the reported energy, 1 kWh = 3.6 MJ. Store one exchange quantity only."
+  - id: custody_mass
+    applies_to: "fleece and named solids"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Retain actual as-handled net mass and tare where weighed, plus material state and destination. A bin or lot can be identified without weight, but missing weight remains missing. Do not derive a fleece or waste mass from headcount."
+process_map:
+  - id: shed_shearing
+    name: "Fixed-shed electric shearing, handback and closeout"
+    inclusion: "required"
+    inclusion_condition: "Declared fee job, adult sheep, identifiable fixed shed and run, attributable purchased grid power and documented handback"
+    role: "One operating service process, with job stages and separately recorded burdens, exceptions and fates"
+    quantitative_reference: "accepted_shearing_service"
+process_inventory:
+  - id: shed_shearing
+    label: "Fixed-shed electric shearing, handback and closeout"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Retain attributable stand electricity and evidenced shares of in-scope grinding, lighting, ventilation and cleanup loads. Separate downstream wool-room and unrelated farm loads before normalization."
+          amount:
+            expression: "Attributable metered kWh for the matched run divided by the accepted event count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: handpiece_oil
+          role: "Shearing handpiece lubricating oil"
+          name: "Shearing handpiece lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual oil used for in-scope equipment regardless of who provides it. Separate any stock held for another job."
+          amount:
+            expression: "Measured mass used for the run after reconciliation of issues and unused stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: shearing_gear_grease
+          role: "Shearing equipment lubricating grease"
+          name: "Shearing equipment lubricating grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record grease if used within the actual run or attributable in-scope gear maintenance."
+          amount:
+            expression: "Measured or traceable issued-and-used mass of grease."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: comb_abrasive
+          role: "Emery paper for shearing-comb grinding"
+          name: "Emery paper for shearing-comb grinding"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual abrasive grade used on the combs when on-site grinding is attributable to the run. Retain issue and use evidence."
+          amount:
+            expression: "Actual attributable mass, using traceable sheet mass if counted."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: cutter_abrasive
+          role: "Emery paper for shearing-cutter grinding"
+          name: "Emery paper for shearing-cutter grinding"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual abrasive grade used on the cutters. If comb and cutter grinding share one grade and stock issue, reconcile and book the same physical issue once."
+          amount:
+            expression: "Actual attributable mass, using traceable sheet mass if counted."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: shearing_comb
+          role: "Replacement steel shearing comb"
+          name: "Replacement steel shearing comb"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual allocated consumption of replacement combs. A comb remaining in stock or continuing across jobs requires attribution evidence before charging its whole upstream burden."
+          amount:
+            expression: "Measured or supplier-verified part mass times the evidenced quantity consumed by the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: shearing_cutter
+          role: "Replacement steel shearing cutter"
+          name: "Replacement steel shearing cutter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual allocated consumption of replacement cutters independently of combs."
+          amount:
+            expression: "Measured or supplier-verified part mass times the evidenced quantity consumed by the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: piped_cleaning_water
+          role: "Piped drinking water for shed cleanup"
+          name: "Piped drinking water for shed cleanup"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use this row only when supplied drinking water is used for in-scope wet cleanup. Record another water origin as its own evidenced exchange when actually used."
+          amount:
+            expression: "Metered volume or checked container records for the cleanup stage."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+            ranges: []
+        - row_id: board_detergent
+          role: "Shearing board cleaning detergent"
+          name: "Shearing board cleaning detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When the job uses detergent, identify one actual supplied formulation at a time. Record each different product independently."
+          amount:
+            expression: "Measure as supplied, using documented density at the recorded condition if converting a measured volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_shearing_service
+          role: "Accepted adult sheep shearing service at fixed-shed handback"
+          name: "Accepted adult sheep shearing service at fixed-shed handback"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One completed and accepted service event for one eligible animal; the outlet tally must be reconciled with the grower acceptance ledger."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - australia-ahcwol408-2025
+                - awi-shearing-shed-design-2021
+            ranges: []
+      waste:
+        - row_id: waste_floor_wool
+          role: "Discarded swept shearing-board wool"
+          name: "Discarded swept shearing-board wool"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately identified swept wool actually consigned for treatment. Keep grower-owned fleece and wool recovered for the grower in the custody ledger."
+          amount:
+            expression: "Net as-collected mass matched with the actual treatment receiver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: waste_shed_manure
+          role: "Collected sheep manure from shearing shed"
+          name: "Collected sheep manure from shearing shed"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this row for manure collected during the declared run and actually sent to a treatment receiver. Record retained or returned material, untreated release and pre-existing deposits separately according to observed origin and fate."
+          amount:
+            expression: "Net mass as collected, with observation and receiver records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: waste_steel_comb
+          role: "Discarded steel shearing comb"
+          name: "Discarded steel shearing comb"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record a retired comb that actually leaves for documented waste handling. Track held or reusable tools separately. If the receiver takes a combined stream, model only the documented joint stream once."
+          amount:
+            expression: "Actual separately observed net mass and documented destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: waste_steel_cutter
+          role: "Discarded steel shearing cutter"
+          name: "Discarded steel shearing cutter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record a retired cutter that actually leaves for documented waste handling, independently of a separately observed comb stream. A joint shipment must not duplicate mass."
+          amount:
+            expression: "Actual separately observed net mass and documented destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+                - awi-shearing-shed-design-2021
+            ranges: []
+        - row_id: wastewater_to_sewer
+          role: "Shearing-board cleanup wastewater sent to sewer"
+          name: "Shearing-board cleanup wastewater sent to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use only when actual wet cleanup wastewater enters a verified sewer receiving treatment. Separate nonsewer routes, stored liquid and measured direct releases."
+          amount:
+            expression: "Actual metered or defensibly reconciled discharged volume, with endpoint documented."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - australia-ahcwol308-2024
+                - awi-shearing-shed-design-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assign
+    applies_to: "shed_shearing"
+    rule: "First assign directly observed electricity, supplies, cleanup and residuals to the run and actual work package. Include resources provisioned by the grower for contracted work if they are within this boundary. Keep dedicated classing, pressing, warehouse and unrelated farm loads separate."
+    source_ids:
+      - australia-ahcwol408-2025
+      - awi-shearing-shed-design-2021
+  - rule_id: share_measured_load
+    applies_to: "shared on-site loads"
+    rule: "Allocate only a measured common load that cannot be further subdivided. Use contemporaneous task logs and a causal driver such as measured energy by stand or energized minutes verified at comparable measured loads. Separate differing loads with measured powers or submeter evidence. Retain the entire measured pool, driver for each user and any unapportioned remainder. Fee, sheep price and fleece weight are unsuitable physical proxies. Missing attribution evidence leaves the declared inventory incomplete."
+    source_ids:
+      - awi-shearing-shed-design-2021
+  - rule_id: service_and_fleece
+    applies_to: "accepted_shearing_service"
+    rule: "Attribute the defined operating inventory to the shearing service. Track retained-title sheep and greasy fleece with custody ledgers. Apply no co-product allocation by fleece sales or mass and no avoided burden for grower return or a claimed recovery route. A grower linking the service into a broader sheep or wool study accounts for it once and applies that study's separate product allocation."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - australia-ahcwol408-2025
+  - rule_id: failed_work
+    applies_to: "shed_shearing"
+    rule: "Retain the in-scope cohort's resource and residual totals including attributable failures, aborted attempts, rework and idle setup. One accepted rework completion counts once. Hold open work and its burdens together until closed, or keep a traceable bridge across reporting cutoffs. Exclude unresolved or other unaccepted events from the accepted count."
+    source_ids:
+      - australia-ahcwol408-2025
+      - awi-shearing-shed-design-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job_tally
+      process_id: "shed_shearing"
+      flow_role: "Fee job and sheep acceptance"
+      record_type: "Intake, outlet and exceptions ledger"
+      raw_fields: "site_id; fee_job_id; run_id; adult_group; tag or controlled pen roster; in_time; out_time; stand_id; completion_status; decision; decision_time; authorized_receiver; rework_link"
+      collection_method: "Observe and reconcile intake, stand or pen tallies and independent outlet count. Retain acceptance of the reconciled count by the grower or authorized receiver. Individual identifiers or controlled non-overlapping pens and exception links must demonstrate that no animal can be counted twice."
+      unit: "Item(s)"
+      frequency: "Each run, exception, rework and handback"
+      temporal_coverage: "Setup through authorized handback and any late reconciliation"
+      site_scope: "Same named shed, job and adult sheep cohort as other ledgers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed count sheets, cohort reconciliation, contract and signed or otherwise traceable handback. Invoice is a cross-check."
+    - protocol_id: cp_meter_loads
+      process_id: "shed_shearing"
+      flow_role: "Shed electricity and shared-load evidence"
+      record_type: "Interval meter and activity log"
+      raw_fields: "meter_id; meter_location; reading_start; reading_end; timestamp; multiplier; supply geography; voltage; stand_id; task; consumed_kWh; user_group; excluded_load; measured_load; energized_minutes; attribution; uncertainty"
+      collection_method: "Read dedicated meters before and after matching intervals. For shared circuits use synchronized task logs and metered or checked load-specific energy attribution. Record unrelated loads and missing intervals."
+      unit: "kWh; min"
+      frequency: "Each shift or meter interval, including setup and closeout"
+      temporal_coverage: "All included runs and attributable reruns or closeout in the reported cohort"
+      site_scope: "Service equipment and any actual common shed circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration or verification, raw readings, meter map, task records and reconciliation against common meter total"
+    - protocol_id: cp_materials_cleaning
+      process_id: "shed_shearing"
+      flow_role: "Operations and cleaning inputs"
+      record_type: "Issue, use, return and stock ledger"
+      raw_fields: "run_id; operation; supply_party; supplier; item_or_formulation; lot; issued_quantity; unused_quantity; retained_quantity; unit; meter_or_container_id; actual_cleaning_method; cleaning_area"
+      collection_method: "Use metered or checked volume, scale records, traceable parts data or stock reconciliation matched to each actual task. Observe whether cleanup is dry or wet and identify each material used."
+      unit: "kg; m3; Item(s) auxiliary"
+      frequency: "Each issue/return, cleanup and documented shared task"
+      temporal_coverage: "Setup, run, correction and cleanup"
+      site_scope: "Supplies and equipment actually used in the declared shed job"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Issue records from both parties, meter or scale evidence, task log and stock reconciliation"
+    - protocol_id: cp_custody_fleece
+      process_id: "shed_shearing"
+      flow_role: "Grower fleece handoff"
+      record_type: "Lot custody ledger"
+      raw_fields: "run_id; mob_id; wool_lot_id; owner; board_handoff_time; receiver; as_handled_state; gross_mass; tare; retained_lot; exception; evidence_id"
+      collection_method: "Match handoff containers or lots to the observed run. Where weighed, retain as-handled weight and net mass. Record retained, segregated and pending material and keep a named receiver record."
+      unit: "kg where weighed; lot identifiers auxiliary"
+      frequency: "Each handoff, retained lot and exception"
+      temporal_coverage: "Same run and any subsequently evidenced custody closure"
+      site_scope: "Board to declared grower or delegate receiving point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed or traceable lot receipt, run ledger and scale check for measured weights"
+    - protocol_id: cp_residual_fate
+      process_id: "shed_shearing"
+      flow_role: "Actual residuals and direct releases"
+      record_type: "Residual generation, stock and destination ledger"
+      raw_fields: "run_id; event_id; material_or_species; state; generation_time; net_quantity; quantity_unit; stock_change; receiver; destination; medium; release_method; receipt_id"
+      collection_method: "Measure residuals separately when distinguishable, check residues left in storage, and match outward transfers to receipt or treatment record. For a material direct emission identify substance and compartment and record measurement or a compatible documented factor with activity basis."
+      unit: "kg or m3 by flow"
+      frequency: "Each generated stream and observed transfer or release"
+      temporal_coverage: "Setup to closeout, with traceable stock bridge to actual receipt"
+      site_scope: "Actual shed, intermediate store and first receiving point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scale or drainage measurement, receiving record, stock reconciliation and direct-release evidence"
+  calculation_rules:
+    - id: reconcile_accepted_tally
+      applies_to: "accepted_shearing_service"
+      rule: "T = N + U + P. T is the unique live sheep received for the declared job. N is the unique completed, accepted handbacks. U is the unique other closed outcomes with recorded disposition, including not shorn, incomplete or completed but unaccepted. P is the unique cases still pending at cutoff. Repeated handling and rework update the original event. Resolve mismatches, use N > 0 for the reported cohort and match the resource window to it, including traceable bridges for open cases when needed."
+      inputs:
+        - cp_job_tally
+      output: "Matched accepted event count N"
+      source_ids:
+        - australia-ahcwol408-2025
+        - awi-shearing-shed-design-2021
+    - id: reconcile_meter
+      applies_to: "grid_electricity"
+      rule: "Compute each interval as final minus initial reading times verified meter multiplier. Run electricity is the sum of dedicated intervals and attributable nonoverlapping shares of measured common intervals. Compute a common share as interval energy times the run's causal driver divided by the total driver for that interval. Reconcile all in-scope, excluded and unattributed shares to the measured total. Record meter overlap, resets, missing intervals and attribution uncertainty."
+      inputs:
+        - cp_meter_loads
+      output: "Attributable run electricity in kWh"
+      source_ids:
+        - awi-shearing-shed-design-2021
+    - id: normalize_event
+      applies_to: "all measured inputs and outputs"
+      rule: "Divide each single attributable exchange total for the declared cohort by N once. For a multi-run result, sum compatible run totals and divide by the sum of their distinct accepted events. Keep full run totals and the reconciliation. Use the same population, shed and supported period for numerator and denominator, including attributable corrections and burdens of closed failures."
+      inputs:
+        - cp_job_tally
+        - cp_meter_loads
+        - cp_materials_cleaning
+        - cp_residual_fate
+      output: "Site-specific quantities per accepted shearing event"
+      source_ids: []
+    - id: close_fate_records
+      applies_to: "custody and residual ledgers"
+      rule: "Reconcile transfers against observations and any opening and closing stock in the same measured unit and material state. When weighed, net mass equals gross mass minus recorded tare. Report unweighed lots separately. Keep grower handoff out of waste totals. Do not impose a balance between live headcount and fleece or residual mass."
+      inputs:
+        - cp_custody_fleece
+        - cp_residual_fate
+      output: "Lot and residual ledger reconciliation in native observed units"
+      source_ids:
+        - australia-ahcwol408-2025
+        - australia-ahcwol308-2024
+  data_quality_requirements:
+    - id: cohort_integrity
+      applies_to: "shed_shearing"
+      requirement: "Keep unique event and cohort lineage through remobilization or rework. Describe how records cover date, season, flock and actual stand configuration. Consolidate only comparable, nonoverlapping runs."
+      evidence: "Observed intake/stand/outlet tally, exceptions register, authorization and timestamped acceptance"
+    - id: measured_coverage
+      applies_to: "grid_electricity and site supplies"
+      requirement: "Confirm coverage of concurrent loads and included intervals, traceable units, meter boundaries and attributable consumption. Record data gaps and uncertainty for each amount or allocation. Mark absence only with operational evidence."
+      evidence: "Meter readings/intervals, allocation worksheets, supplies records, scope map and quality notes"
+    - id: atomic_and_fate
+      applies_to: "all material exchanges"
+      requirement: "For any actual route or material outside the named inventory cards, identify the exact exchanged product, waste or elementary substance, its property and unit, receiver or compartment, measured amount and treatment responsibility. Split incompatible exchanges and never duplicate a measured stream. Distinguish zero supported by observations from unknown mass, identity or fate."
+      evidence: "Material and supplier details, measured amounts, stock and recipient records, Tiangong identity and unit/property evidence"
+    - id: disclose_no_default
+      applies_to: "shed_shearing"
+      requirement: "The technical sources establish observable operations, roles and records. They provide no transferable default kWh, input or residual ranges per accepted service, fleece yield, failure rate, disposal share or direct emission factor. Use site evidence and preserve representative ranges only for the measured site and cohort."
+      evidence: "Actual quantities, observation window, method, data coverage, uncertainty and any factor pedigree"
+validation_rules:
+  - rule_id: check_eligibility
+    applies_to: "shed_shearing"
+    rule: "Require a grower-owned eligible adult sheep group, fee service, declared fixed electric shed, exact gate, completion criterion and receiving role. Flag inseparable mixed job or power scopes."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - awi-shearing-shed-design-2021
+  - rule_id: check_acceptance
+    applies_to: "accepted_shearing_service"
+    rule: "Validate reconciled observed intake, outlet and accepted counts, unique animal coverage and traceable grower or delegate signoff. Require a positive accepted count and exactly 1 Item(s) for the service reference. Keep any pending, declined, failed and reworked events visible. Billing alone is insufficient."
+    source_ids:
+      - australia-ahcwol408-2025
+      - awi-shearing-shed-design-2021
+  - rule_id: check_numerator
+    applies_to: "all inventory amounts"
+    rule: "Test period and cohort consistency, coverage of in-gate cleanup and unsuccessful work, one normalization and no overlapping meter or stock totals. If measured shared loads do not reconcile or a site extent is materially missing, report coverage as incomplete instead of assuming an amount."
+    source_ids:
+      - awi-shearing-shed-design-2021
+      - australia-ahcwol308-2024
+  - rule_id: check_custody
+    applies_to: "custody and residual ledgers"
+    rule: "Require an independently traceable fleece recipient and lot or a documented pending status. Separate fleece custody from service output and residual fates. Check measured masses against tare and route-specific evidence. Unknown fate or material uncategorized direct release remains an inventory gap."
+    source_ids:
+      - australia-ahcwol408-2025
+      - australia-ahcwol308-2024
+  - rule_id: check_claim_and_identity
+    applies_to: "all exchanges and dataset claims"
+    rule: "Inspect actual data sources, site-specific exchange identities and compatible native properties and units before releasing a concrete dataset. A definition or mechanical count check does not establish scientific approval, meat or wool product system coverage, or regulatory or animal-welfare conformity."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Site- and cohort-specific foreground unit process for operating a fixed-shed electric shearing service through accepted handback"
+  downstream_use: "One service input to a grower study, or comparisons among services with equivalent task, cohort, gate and capital/logistics coverage"
+  allowed_use: "Application to the documented service and matched electricity, material supply and waste conditions"
+  excluded_use: "Complete livestock husbandry, live sheep or wool product footprint, wool washed/scoured or further processed, emissions from a different flock or shed, or animal treatment or outcome certification"
+  required_metadata: "Actual scope, shed, fee basis and ownership, site dates, flock and stand configuration, supply geography, measured and accepted counts with exception handling, fates and responsible parties, unresolved identities and linked upstream data coverage"
+  required_quality_disclosure: "Meter and stock reconciliation, missing periods, denominator closure, omitted or separately modelled travel and existing capital, measured coverage and uncertainty, treatment and direct-release gaps"
+  update_trigger: "New shed, material change in flock, gate, scope or power mix, new allocation/residual evidence or verified exchange identities"
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 463](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=463)"
+    used_for: "Subclass inclusion of sheep shearing and distinction from whole-unit operation and veterinary service"
+  - id: "australia-ahcwol408-2025"
+    type: "official_guidance"
+    reference: "[Australian National Training Register, AHCWOL408 Release 1, 2025, Elements 1–4](https://training.gov.au/assets/AHC/AHCWOL408_R1.pdf)"
+    used_for: "Work planning and roles, sheep count, clearing the board, distinct clip handling and grower documentation"
+  - id: "awi-shearing-shed-design-2021"
+    type: "handbook"
+    reference: "[Australian Wool Innovation, Shearing Shed Design Considerations Guide, December 2021, pp. 10, 17–19, 23, 25–30](https://www.wool.com/globalassets/wool/people/shearing-sheds-and-sheep-yard-design/gd4394-shearing-shed-design-considerations-manual_6_hr_final.pdf)"
+    used_for: "Count-out and independent reconciliations, work-area separation, electric stands, site loads, and contractor or grower-provided items"
+  - id: "australia-ahcwol308-2024"
+    type: "official_guidance"
+    reference: "[Australian National Training Register, Assessment Requirements for AHCWOL308 Release 1, 2024, p. 2](https://training.gov.au/TrainingComponentFiles/AHC/AHCWOL308_AssessmentRequirements_R1.pdf)"
+    used_for: "Shed hygiene, maintenance, contamination and observed waste-handling responsibilities"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f8c2b64cad3a1071f0eb9f4199714c89c7290ed4676df8d3300f858263ff0c86"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5550"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5550
+          line: 55
+          column: 1
+        end:
+          offset: 9145
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Grower-owned adult sheep offered at the declared fixed-shed intake under an agreed shearing job. The shed and its grid connection already exist. |\n| starting_condition_role | Custody and condition at hand-in define eligible work. Record the animal intake and exit on the job ledger without bringing the upstream animal-production burden through this service gate. |\n| product_classification_scope | Fixed-shed fee-based electric shearing with accepted adult sheep handback, as a narrow farm animal husbandry support service |\n| recursive_input_rule | If a subcontract dataset supplies an equivalent part of the shearing service, use its verified inventory instead of counting its work and resources again. Match the actual cohort, tasks and gates. |\n| upstream_dataset_requirement | Link supplied electricity to the site's actual supply geography, voltage and reporting period. Match operational materials to actual suppliers and residuals to evidenced receiving routes. Record whether the upstream data already include transport or treatment. |\n| disclosure | Declare contractor and grower responsibilities, separately accounted linked processes, any material exclusions, evidence gaps, and combined shed loads that cannot be separated. Report travel and existing shed and durable-equipment capital coverage separately from the operating service. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| identify_job | shed_shearing | Confirm a fee-based adult-sheep shearing job at one fixed shed, the actor allocating the run and the person authorized to accept the same animals at the outlet. Include the agreed site work regardless of who pays the power bill or supplies gear. | `unsd-cpc-3-0-explanatory-notes-2025`; `australia-ahcwol408-2025`; `awi-shearing-shed-design-2021` |\n| set_endpoints | shed_shearing | Include run-specific shed preparation, intake tally, electric stands, attributable on-site tool operation, fleece removal from the board up to documented custody transfer, outlet tally and handback, and run-specific closeout/cleanup. The sheep acceptance gate fixes service output. Closeout time may follow that gate and still belongs to the same job. | `australia-ahcwol408-2025`; `awi-shearing-shed-design-2021`; `australia-ahcwol308-2024` |\n| separate_operations | shed_shearing | Keep rearing, feed, farm grazing and veterinary services, off-shed animal movements and crew mobilization outside the shed operating inventory. Distinguish fleece handoff at the board or named receiving point from skirting, classing, pressing, storage, transport, scouring and further processing. Separate these loads and quantities even when the same worker, meter, shed or invoice covers them. If separation cannot be evidenced, mark scope incomplete. | `unsd-cpc-3-0-explanatory-notes-2025`; `australia-ahcwol408-2025`; `awi-shearing-shed-design-2021` |\n| observe_fates | shed_shearing | Document each actual material transfer from the job as fleece custody, usable return, retained stock, treatment or release. Record residual generation and external transfer separately if storage crosses the observation period. A drain or bin is an intermediate collection point unless a receiving route is documented. Characterize material direct releases by substance, receiving compartment and measured quantity or documented compatible factor before creating elementary exchanges. | `australia-ahcwol308-2024`; `awi-shearing-shed-design-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 60
+          text: "# Contract electric shearing of adult sheep at a fixed shed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5550
+              line: 55
+              column: 1
+            end:
+              offset: 5571
+              line: 55
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19657"
+      family: "allocation"
+      span:
+        start:
+          offset: 19657
+          line: 309
+          column: 1
+        end:
+          offset: 21719
+          line: 318
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assign | shed_shearing | First assign directly observed electricity, supplies, cleanup and residuals to the run and actual work package. Include resources provisioned by the grower for contracted work if they are within this boundary. Keep dedicated classing, pressing, warehouse and unrelated farm loads separate. | `australia-ahcwol408-2025`; `awi-shearing-shed-design-2021` |\n| share_measured_load | shared on-site loads | Allocate only a measured common load that cannot be further subdivided. Use contemporaneous task logs and a causal driver such as measured energy by stand or energized minutes verified at comparable measured loads. Separate differing loads with measured powers or submeter evidence. Retain the entire measured pool, driver for each user and any unapportioned remainder. Fee, sheep price and fleece weight are unsuitable physical proxies. Missing attribution evidence leaves the declared inventory incomplete. | `awi-shearing-shed-design-2021` |\n| service_and_fleece | accepted_shearing_service | Attribute the defined operating inventory to the shearing service. Track retained-title sheep and greasy fleece with custody ledgers. Apply no co-product allocation by fleece sales or mass and no avoided burden for grower return or a claimed recovery route. A grower linking the service into a broader sheep or wool study accounts for it once and applies that study's separate product allocation. | `unsd-cpc-3-0-explanatory-notes-2025`; `australia-ahcwol408-2025` |\n| failed_work | shed_shearing | Retain the in-scope cohort's resource and residual totals including attributable failures, aborted attempts, rework and idle setup. One accepted rework completion counts once. Hold open work and its burdens together until closed, or keep a traceable bridge across reporting cutoffs. Exclude unresolved or other unaccepted events from the accepted count. | `australia-ahcwol408-2025`; `awi-shearing-shed-design-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 60
+          text: "# Contract electric shearing of adult sheep at a fixed shed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19657
+              line: 309
+              column: 1
+            end:
+              offset: 19697
+              line: 309
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30940"
+      family: "validation"
+      span:
+        start:
+          offset: 30940
+          line: 350
+          column: 1
+        end:
+          offset: 32940
+          line: 360
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_eligibility | shed_shearing | Require a grower-owned eligible adult sheep group, fee service, declared fixed electric shed, exact gate, completion criterion and receiving role. Flag inseparable mixed job or power scopes. | `unsd-cpc-3-0-explanatory-notes-2025`; `awi-shearing-shed-design-2021` |\n| check_acceptance | accepted_shearing_service | Validate reconciled observed intake, outlet and accepted counts, unique animal coverage and traceable grower or delegate signoff. Require a positive accepted count and exactly 1 Item(s) for the service reference. Keep any pending, declined, failed and reworked events visible. Billing alone is insufficient. | `australia-ahcwol408-2025`; `awi-shearing-shed-design-2021` |\n| check_numerator | all inventory amounts | Test period and cohort consistency, coverage of in-gate cleanup and unsuccessful work, one normalization and no overlapping meter or stock totals. If measured shared loads do not reconcile or a site extent is materially missing, report coverage as incomplete instead of assuming an amount. | `awi-shearing-shed-design-2021`; `australia-ahcwol308-2024` |\n| check_custody | custody and residual ledgers | Require an independently traceable fleece recipient and lot or a documented pending status. Separate fleece custody from service output and residual fates. Check measured masses against tare and route-specific evidence. Unknown fate or material uncategorized direct release remains an inventory gap. | `australia-ahcwol408-2025`; `australia-ahcwol308-2024` |\n| check_claim_and_identity | all exchanges and dataset claims | Inspect actual data sources, site-specific exchange identities and compatible native properties and units before releasing a concrete dataset. A definition or mechanical count check does not establish scientific approval, meat or wool product system coverage, or regulatory or animal-welfare conformity. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 293
+              line: 8
+              column: 60
+          text: "# Contract electric shearing of adult sheep at a fixed shed"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30940
+              line: 350
+              column: 1
+            end:
+              offset: 30962
+              line: 350
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "identify_job"
+      identity_kind: "explicit"
+      unit_id: "normative_5550"
+      source_span:
+        start:
+          offset: 7105
+          line: 72
+          column: 1
+        end:
+          offset: 7486
+          line: 72
+          column: 382
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "set_endpoints"
+      identity_kind: "explicit"
+      unit_id: "normative_5550"
+      source_span:
+        start:
+          offset: 7487
+          line: 73
+          column: 1
+        end:
+          offset: 7964
+          line: 73
+          column: 478
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_5550"
+      source_span:
+        start:
+          offset: 7965
+          line: 74
+          column: 1
+        end:
+          offset: 8561
+          line: 74
+          column: 597
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "observe_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_5550"
+      source_span:
+        start:
+          offset: 8562
+          line: 75
+          column: 1
+        end:
+          offset: 9143
+          line: 75
+          column: 582
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assign"
+      identity_kind: "explicit"
+      unit_id: "normative_19657"
+      source_span:
+        start:
+          offset: 19770
+          line: 313
+          column: 1
+        end:
+          offset: 20157
+          line: 313
+          column: 388
+    - pointer: "/allocation_rules/1"
+      rule_id: "share_measured_load"
+      identity_kind: "explicit"
+      unit_id: "normative_19657"
+      source_span:
+        start:
+          offset: 20158
+          line: 314
+          column: 1
+        end:
+          offset: 20749
+          line: 314
+          column: 592
+    - pointer: "/allocation_rules/2"
+      rule_id: "service_and_fleece"
+      identity_kind: "explicit"
+      unit_id: "normative_19657"
+      source_span:
+        start:
+          offset: 20750
+          line: 315
+          column: 1
+        end:
+          offset: 21267
+          line: 315
+          column: 518
+    - pointer: "/allocation_rules/3"
+      rule_id: "failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_19657"
+      source_span:
+        start:
+          offset: 21268
+          line: 316
+          column: 1
+        end:
+          offset: 21717
+          line: 316
+          column: 450
+    - pointer: "/validation_rules/0"
+      rule_id: "check_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_30940"
+      source_span:
+        start:
+          offset: 31035
+          line: 354
+          column: 1
+        end:
+          offset: 31338
+          line: 354
+          column: 304
+    - pointer: "/validation_rules/1"
+      rule_id: "check_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_30940"
+      source_span:
+        start:
+          offset: 31339
+          line: 355
+          column: 1
+        end:
+          offset: 31759
+          line: 355
+          column: 421
+    - pointer: "/validation_rules/2"
+      rule_id: "check_numerator"
+      identity_kind: "explicit"
+      unit_id: "normative_30940"
+      source_span:
+        start:
+          offset: 31760
+          line: 356
+          column: 1
+        end:
+          offset: 32157
+          line: 356
+          column: 398
+    - pointer: "/validation_rules/3"
+      rule_id: "check_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_30940"
+      source_span:
+        start:
+          offset: 32158
+          line: 357
+          column: 1
+        end:
+          offset: 32565
+          line: 357
+          column: 408
+    - pointer: "/validation_rules/4"
+      rule_id: "check_claim_and_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_30940"
+      source_span:
+        start:
+          offset: 32566
+          line: 358
+          column: 1
+        end:
+          offset: 32938
+          line: 358
+          column: 373
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5550"
+      source_span:
+        start:
+          offset: 5550
+          line: 55
+          column: 1
+        end:
+          offset: 5571
+          line: 55
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5550"
+      source_span:
+        start:
+          offset: 5599
+          line: 59
+          column: 1
+        end:
+          offset: 7012
+          line: 66
+          column: 304
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19657"
+      source_span:
+        start:
+          offset: 19657
+          line: 309
+          column: 1
+        end:
+          offset: 19697
+          line: 309
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30940"
+      source_span:
+        start:
+          offset: 30940
+          line: 350
+          column: 1
+        end:
+          offset: 30962
+          line: 350
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f8c2b64cad3a1071f0eb9f4199714c89c7290ed4676df8d3300f858263ff0c86"
+  generated_content_sha256: "sha256:d5a3b762bef655d5b4fc6d05e3aff721822bfa7971defec67ca42f9ee17c73fe"

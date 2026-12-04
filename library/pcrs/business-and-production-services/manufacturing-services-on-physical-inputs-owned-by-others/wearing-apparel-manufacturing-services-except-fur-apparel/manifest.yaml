@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wearing-apparel-manufacturing-services-except-fur-apparel
 title:
-  en-US: "Wearing apparel manufacturing services, except fur apparel"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract manufacture of woven cotton button-front shirts"
+  zh-CN: "机织棉布前开扣衬衫来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -22,16 +22,111 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88221"
     title: "Wearing apparel manufacturing services, except fur apparel"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Limited to contract cut, make and trim of one declared nonprotective long-sleeve button-front shirt style made from customer-owned finished 100% cotton woven poplin, through its first accepted factory release. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify that a dedicated service output supports the retained native Number of items property and Item(s) unit group. The customer-owned physical shirt and the service are distinct flows."
+  unresolved_quantity_evidence:
+    - "Requires matched site records for fabric stock and cutting losses, actual trim consumption, energy and steam supply, distinct first releases, rework, rejected shirts and other waste fates. No transferable ranges were established."
+    - "Actual on-site steam generation, fuel, released/outlet quantities and each maintenance grade or separated disposal require matched site records. Equipment documentation does not provide representative amounts."
+  unresolved_inventory_flows:
+    - row_id: cotton_poplin_input
+      candidate: "Finished 100% cotton woven poplin"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: polyester_sewing_thread
+      candidate: "Polyester sewing thread"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: polyester_resin_button
+      candidate: "Polyester resin garment button"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its Item(s) basis."
+    - row_id: fusible_polyester_interlining
+      candidate: "Polyester woven fusible interlining"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: woven_polyester_label
+      candidate: "Woven polyester brand label"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its Item(s) basis."
+    - row_id: low_voltage_electricity
+      candidate: "Low-voltage electricity"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kWh basis."
+    - row_id: purchased_pressing_steam
+      candidate: "Purchased process steam for garment pressing"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: woven_shirt_cmt_service
+      candidate: "Contract manufacture service for a woven cotton button-front shirt"
+      rejection_reason: "Verify a dedicated manufacturing service output and Item(s) compatibility; the custody shirt is a separate physical flow."
+    - row_id: accepted_shirt_custody
+      candidate: "Accepted woven cotton button-front shirt in customer custody"
+      rejection_reason: "Confirm the compatible physical shirt flow and Item(s) basis while keeping the custody disposition distinct from the service release."
+    - row_id: unused_poplin_custody
+      candidate: "Reusable woven cotton poplin returned in customer custody"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: rejected_shirt_custody
+      candidate: "Rejected woven cotton button-front shirt returned for customer evaluation"
+      rejection_reason: "Confirm the compatible physical shirt flow and Item(s) basis while keeping the custody disposition distinct from the service release."
+    - row_id: discarded_poplin_offcut
+      candidate: "Discarded cotton poplin cutting offcut"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: discarded_shirt
+      candidate: "Discarded assembled woven cotton button-front shirt"
+      rejection_reason: "Confirm a native exchange specific to this material, utility or disposition and verify its kg basis."
+    - row_id: "site_pressing_boiler_gas"
+      candidate: "Pipeline natural gas"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "site_pressing_steam_makeup"
+      candidate: "Fresh supplied water for on-site pressing steam"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "defrix_no1_sewing_oil"
+      candidate: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "dbx1_sewing_needle"
+      candidate: "DB × 1 industrial sewing needle"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "site_pressing_steam_blowdown"
+      candidate: "On-site pressing-steam blowdown sent to treatment"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "retired_dbx1_sewing_needle"
+      candidate: "Separately discarded DB × 1 sewing needle material"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_combustion_fossil_co2_air"
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_combustion_biogenic_co2_air"
+      candidate: "Biogenic combustion carbon dioxide to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_combustion_ch4_air"
+      candidate: "Combustion methane to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_combustion_n2o_air"
+      candidate: "Combustion nitrous oxide to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_combustion_co_air"
+      candidate: "Combustion carbon monoxide to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_combustion_nox_air"
+      candidate: "Combustion nitrogen oxides as NO₂ to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."
+    - row_id: "gas_unburned_ch4_air"
+      candidate: "Unburned gas methane to air"
+      rejection_reason: "Confirm actual process, material, measurement basis and compatible native identity. No matching exchange UUID has been verified."

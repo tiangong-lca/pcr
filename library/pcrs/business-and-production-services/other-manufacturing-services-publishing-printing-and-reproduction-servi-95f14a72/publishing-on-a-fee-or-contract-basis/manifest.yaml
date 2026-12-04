@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.publishing-on-a-fee-or-contract-basis
 title:
-  en-US: "Publishing, on a fee or contract basis"
-  zh-CN: null
-status: scaffold
+  en-US: Contract publishing of reflowable EPUB books
+  zh-CN: 按合同出版可重排版 EPUB 电子书
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
+version: 0.1.0
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,47 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "89110"
-    title: "Publishing, on a fee or contract basis"
-    mapping_type: exact
+    title: Publishing, on a fee or contract basis
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: >-
+    Fee-based contract publishing of a single-language, reflowable EPUB book through first documented
+    public release on one declared channel, followed by job acceptance. The commissioning author or
+    rightsholder retains rights in the manuscript and assets, and the service provider receives solely
+    project-specific permission to carry out publication on the customer's behalf. Consult
+    classifications/mappings/cpc-3.0-to-pcr.yaml for the associated acceptance decision.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: manuscript_input
+      reason: A verified matching flow for the versioned customer-approved digital book manuscript is unavailable.
+    - row_id: cover_input
+      reason: A verified matching flow for the versioned customer-approved digital ebook cover is unavailable.
+    - row_id: publishing_electricity
+      reason: A matching supply UUID requires the actual facility, grid geography, voltage and compatible electricity property.
+    - row_id: cloud_epub_build
+      reason: A verified matching flow for an attributable outsourced cloud EPUB package build is unavailable.
+    - row_id: external_epub_qa
+      reason: A verified matching flow for the purchased EPUB conformance validation job is unavailable.
+    - row_id: accepted_epub_release
+      reason: A verified service flow for the first accepted contract EPUB release with the native item basis is unavailable.
+  evidence_limitations:
+    - The UNSD notes support a narrower contract publishing boundary. W3C specifies EPUB conformance and Apple Books illustrates an actual release and how to observe it.
+    - Public Tiangong flow identities and the provider-specific inventory need verification. Native count and energy property or unit evidence does not resolve exchange identities.
+    - Actual short-term storage, submission network, third-party operations and hardware scope require matched site or supplier evidence. Missing values remain incomplete.
+  unresolved_range_evidence:
+    - No transferable quantitative range is supported for electricity, job duration, cloud/network workload, rework, device life or waste per accepted edition.

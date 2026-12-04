@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -104,7 +104,7 @@ test("alias registry rejects duplicate leaf-derived identities", () => {
   );
 });
 
-test("build and check keep the checked-in alias registry deterministic", (t) => {
+test("build and check preserve unmapped material identities while retaining legacy locators", (t) => {
   const root = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-alias-build-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const sourceLeaf = leaf("100", "unmapped");
@@ -143,6 +143,33 @@ test("build and check keep the checked-in alias registry deterministic", (t) => 
     built.content,
   );
   assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
+
+  const manifestPath = path.join(root, sourceLeaf.pcr_dir, "manifest.yaml");
+  mkdirSync(path.dirname(manifestPath), { recursive: true });
+  const candidate = {
+    schema_version: 1, id: sourceLeaf.pcr_id,
+    title: { "en-US": "Retained method", "zh-CN": null },
+    pcr_kind: "product_category_rule", status: "candidate", content_maturity: "authored_methodology",
+  };
+  writeFileSync(manifestPath, renderYaml(candidate));
+  const retained = buildOrCheckPcrIdAliases(root);
+  assert.equal(retained.registry.aliases.length, 0);
+  assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
+  const retainedBytes = readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8");
+  for (const invalid of [{ ...candidate, id: "pcr.domain.subdomain.other" }, { ...candidate, status: "scaffold" }]) {
+    writeFileSync(manifestPath, renderYaml(invalid));
+    assert.throws(() => buildOrCheckPcrIdAliases(root));
+    assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), retainedBytes);
+  }
+  rmSync(manifestPath);
+  const outsideManifest = path.join(root, "outside-manifest.yaml");
+  writeFileSync(outsideManifest, renderYaml(candidate));
+  symlinkSync(outsideManifest, manifestPath);
+  assert.throws(() => buildOrCheckPcrIdAliases(root), /symbolic link/);
+  assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), retainedBytes);
+  rmSync(manifestPath);
+  writeFileSync(manifestPath, renderYaml({ ...candidate, status: "scaffold", content_maturity: "empty_scaffold" }));
+  assert.equal(buildOrCheckPcrIdAliases(root).registry.aliases.length, 1);
 
   writeFileSync(path.join(root, PCR_ID_ALIASES_PATH), "schema_version: 1\n");
   assert.throws(

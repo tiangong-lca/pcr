@@ -1,10 +1,1270 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94420"
-  title: "Containment, control and monitoring services and other site remediation services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.containment-control-and-monitoring-services-and-other-site-remediation-services-n-e-c"
+  classification_refs: "CPC 3.0 94420, narrower"
+  covered_products: "Paid implementation of groundwater remedy-effectiveness monitoring at existing designated wells on one contaminated site, through acceptance of quality-assured well-event evidence"
+  excluded_products: "Active groundwater remediation, drilling or network design, characterization without the declared remedy objective, general water surveillance, access control alone and independent laboratory testing"
+  representative_product: "Groundwater monitoring for site remediation effectiveness"
+  production_route: "Authorized monitoring assignment → well-event field records and samples → documented custody, analysis and data quality review → accepted well-event evidence"
+  market_state: "Completed monitoring service with traceable acceptance for each counted well-event. Samples and residuals have their own physical custody and fate records."
+functional_unit:
+  what: "Groundwater monitoring for site remediation effectiveness at one existing designated well"
+  how_much: "1 item, representing one unique qualifying well-event in a declared project and planned monitoring window"
+  how_well: "The authorized recipient accepts the event as usable for the declared monitoring purpose under the effective plan, evidenced by direct event sign-off or a site report that establishes acceptance, planned sample and analyte coverage and quality status for the event."
+  how_long_or_cycle: "From the site-authorized assignment through documented acceptance of the well-event, with all attributable attempts, field and laboratory work, and known or unresolved residual fates accounted for at the declared inventory cut-off"
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: monitoring_assignment
+      applies_to: "entry to the foreground"
+      rule: "Match the authorized work order to the effective site's monitoring plan, stated remedy objective and phase, designated well and planned event window. Include attributable preparation, travel, field equipment operation, sampling, field quality work, custody and reporting. Separate active remedy operation and field activities serving other work orders by documented attribution."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - epa-groundwater-completion-2013
+        - occ-white-lake-plan-2004
+        - epa-monitoring-footprint-2016
+    - rule_id: custody_and_analysis
+      applies_to: "specimen, courier and laboratory"
+      rule: "Match collection records to specimen IDs, custody transfers, laboratory receipt, assigned analyses and result status. Include provider-operated or subcontracted analysis to the extent required by the monitoring contract. Represent an independently ordered analytical function separately and disclose its verified results link if needed for acceptance. Record sample custody and any retained title or duties explicitly."
+      source_ids:
+        - occ-white-lake-plan-2004
+        - taylor-monitoring-report-2011
+        - epa-monitoring-report-content-2016
+    - rule_id: acceptance_gate
+      applies_to: "service output"
+      rule: "Require an authorized decision for the identified well-event or a quality-assured site report with an acceptance decision and traceable well-event evidence. Verify required interval, matrix, analyte and quality coverage against the effective plan, including authorized permissible exceptions. Keep missing, disqualified or merely submitted results out of the accepted count until their eligibility is resolved."
+      source_ids:
+        - epa-groundwater-completion-2013
+        - taylor-monitoring-report-2011
+        - epa-monitoring-report-content-2016
+    - rule_id: residual_fate
+      applies_to: "purge liquid, washwater and other monitoring residuals"
+      rule: "Record actual measured generation, storage, transfer and destination by identified stream and lot. Separate retained stock, documented off-site treatment or disposal, documented authorized on-site transfer or release, and unknown fate. A carrier receipt alone does not verify treatment or disposal. Treat handled purge liquid as a residual, with a separate receiving-compartment entry only for a verified service-caused release."
+      source_ids:
+        - taylor-monitoring-report-2011
+        - epa-monitoring-footprint-2016
+    - rule_id: monitoring_asset_and_preservation_scope
+      applies_to: "field travel, monitoring-only equipment and sample logistics"
+      rule: "Track duties through first accepted well-event evidence, including implicated repeated work. Record direct contractor-operated work, purchased courier work and laboratory or kit conditioning according to their true coverage. Separately record attribution and avoid adding fuel, energy, preservatives or cooling already represented by an included service. Preserve distinct installed remedy operation and unrelated programs."
+      source_ids:
+        - epa-monitoring-footprint-2016
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-moves6-overview-2026
+        - epa-nonroad-si-reports
+        - epa-ap42-monitoring-stationary
+        - epa-groundwater-sampling-2025
+        - epa-clp-field-samplers-2020
+boundary_abstraction:
+  declared_starting_condition: "One delineated contaminated site under an effective monitoring plan, with a named remedy or objective, assigned well and window, and an existing accessible monitoring well"
+  starting_condition_role: "The remedy state, well and pre-existing contamination define the service context. Record the actual physical sample and purge-liquid movements attributable to monitoring."
+  product_classification_scope: "From assigned in-scope implementation using existing wells through first qualifying acceptance, with attributable field, custody, analytical and reporting work and actual residual handling"
+  recursive_input_rule: "Carry one planned-event key through every attempt, reanalysis and report revision. Use distinct attempt, sample, batch and transfer IDs for physical activities, and count the accepted event only once."
+  upstream_dataset_requirement: "Link actual energy, material, courier and laboratory purchases to compatible supply datasets. Check the included scope of each provider. Map each separately modeled downstream residual outlet at its documented gate and avoid duplicating linked activities."
+  disclosure: "Declare the actual site and work dates, remedy and wells, purchaser and providers, analytical responsibilities, custody changes and retained legal duties, acceptance evidence, excluded functions, resource coverage and verified or unresolved outlets."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Groundwater monitoring for site remediation effectiveness"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and project or work order ID"
+    - "remedy and monitoring objective and phase"
+    - "effective plan and applicable requirements"
+    - "existing well ID and required screen or discrete interval coverage"
+    - "planned event ID and window plus actual dates"
+    - "groundwater matrix and planned analytes or analyte panels"
+    - "sampling and analytical route"
+    - "data quality criteria and qualifications"
+    - "accepting recipient and acceptance reference"
+    - "contractor and laboratory scope"
+    - "sample custody and residual responsibilities and fate"
+    - "denominator cohort and effort coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: well_event_count
+    applies_to: "reference service and accepted cohort"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "A qualifying item is one existing well's planned event, uniquely keyed by site, project, well and planned event ID with its stated window. Required discrete screen or depth results remain individually identifiable and form part of that event's coverage. Count at most one item for the key, including when multiple documents evidence acceptance."
+  - id: monitoring_quantity_bases
+    applies_to: "resources, specimens and residuals"
+    required_property_ref:
+      name: "Original measured property"
+      uuid: ""
+    required_unit: "As recorded, with declared conversion"
+    rule: "Keep water, samples and collected purge fluid on measured volume or net mass bases. Use 1 m3 = 1,000 L when converting volume. Convert between mass and volume only with a documented density appropriate to the actual liquid, conditions and intended data link. Retain energy meter readings and convert kWh to MJ by multiplying by 3.6 where needed by a verified dataset."
+  - id: analytical_result_basis
+    applies_to: "groundwater results and modeled releases"
+    required_property_ref:
+      name: "Concentration for results, mass for quantified releases"
+      uuid: ""
+    required_unit: "Measured concentration unit or kg as applicable"
+    rule: "Keep reported analyte values, units, analytical limits, qualifiers and nondetects in the evidence register. A groundwater concentration alone cannot establish a mass released or removed. Model a service-caused release only with an actual pathway, receiving compartment and documented measured mass or a defensible mass calculation."
+process_map:
+  - id: groundwater_monitoring
+    name: "Groundwater remedy-effectiveness monitoring"
+    inclusion: "required"
+    inclusion_condition: "Track field work, specimen custody and logistics, analytical work, quality review and reporting, and residual handling for the same declared event or matched cohort"
+    role: "foreground"
+    quantitative_reference: "reference_product"
+process_inventory:
+  - id: groundwater_monitoring
+    label: "Groundwater remedy-effectiveness monitoring"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute separately metered equipment, charging, sample conditioning or reporting electricity actually supplied to the service. Reconcile common meter intervals and exclude electricity already covered by a linked laboratory or equipment service."
+          amount:
+            expression: "Attributed metered grid electricity in kWh / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: field_gasoline
+          role: "Gasoline for monitoring transport"
+          name: "Motor gasoline used in field transport"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Reconcile actual upstream gasoline supplied to in-scope contractor-operated field vehicles. Include attributable unsuccessful and shared trip portions and actual documented noncombustion losses once. Keep onsite equipment and purchased complete transport separately scoped."
+          amount:
+            expression: "Attributed upstream-only field vehicle gasoline supplied in L / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-monitoring-footprint-2016
+                - epa-mobile-ghg
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: polyethylene_tubing
+          role: "New polyethylene sample tubing"
+          name: "Polyethylene sample tubing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record issued and consumed polyethylene tubing when actually used on this route. Reconcile opening and closing stock, returns and any reuse. Use the actual material and separately weigh or substantiate net mass if the stock ledger uses length."
+          amount:
+            expression: "Net attributed tubing consumption in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - occ-white-lake-plan-2004
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: glass_sample_bottle
+          role: "Purchased glass specimen bottle"
+          name: "Glass groundwater sample bottle"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use confirmed net issues of glass bottles when this container type is used, including bottles consumed by attributable quality-control samples and retries. Record other actual container materials or preservatives as separate exchanges with their own evidence."
+          amount:
+            expression: "Net attributed glass bottle count / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - occ-white-lake-plan-2004
+                - taylor-monitoring-report-2011
+                - epa-groundwater-field-1986
+            ranges: []
+        - row_id: deionized_water
+          role: "Purchased deionized water"
+          name: "Supplied deionized water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "When used, record actual volumes issued and consumed for attributable field quality control or equipment decontamination. Record captured spent washwater separately."
+          amount:
+            expression: "Attributed deionized water consumed in L / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-groundwater-field-1986
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: sample_courier
+          role: "Purchased specimen courier service"
+          name: "Groundwater sample courier transport service"
+          flow_type: "product"
+          property_unit: "Freight transport performance / tkm"
+          description: "For attributable purchased courier transport, trace consignments to provider, mode, shipment mass and actual covered legs. When the compatible provider dataset uses tonne-kilometres, sum attributed payload tonnes times each separately documented leg's kilometres. Disclose missing leg data and any alternative verified provider activity basis."
+          amount:
+            expression: "Attributed courier tonne-kilometres / Q on a matched freight-work basis"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - taylor-monitoring-report-2011
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: laboratory_determination
+          role: "Purchased groundwater laboratory determination"
+          name: "Subcontracted groundwater laboratory determination service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use 1 item for a documented subcontracted sample-by-method determination on the provider's verified activity basis. Separate distinct methods and include attributable laboratory quality-control activity and reruns to the extent covered by the linked dataset and supported provider records. If the provider covers a panel or a batch, reconcile its scope and linked unit explicitly before scaling. For own laboratory work, collect actual process inputs and wastes instead of purchasing this service."
+          amount:
+            expression: "Attributed sample-by-method determinations / Q, with provider-specific batch coverage documented"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - occ-white-lake-plan-2004
+                - taylor-monitoring-report-2011
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: gasoline_for_monitoring_equipment
+          role: "Gasoline supplied to onsite monitoring equipment"
+          name: "Gasoline supplied to onsite monitoring equipment"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use for actual gasoline-powered pumps, portable generators or other recorded equipment supplying the assigned monitoring event, after separating vehicle fuel and any active remedy duty. Record the actual grade, where and how it was used, and coverage by the equipment provider. Account for combustion and documented noncombustion loss on separate bases. Power generated within this equipment boundary is internal."
+          amount:
+            expression: "Attributed upstream-only gasoline supplied in L divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-monitoring-footprint-2016
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+        - row_id: hydrochloric_acid_sample_preservative
+          role: "Hydrochloric acid solution supplied for sample preservation"
+          name: "Hydrochloric acid solution at the documented concentration for groundwater samples"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for independently recorded hydrochloric acid solution supplied and used to preserve in-scope groundwater or associated QA specimens under the applicable method. Confirm the supplied grade and concentration and use measured or verified net solution mass. Include preparation or sample kit supply only once. A pre-preserved vial or contracted analysis may already cover the acid, and finished sample pH does not determine how much was supplied."
+          amount:
+            expression: "Attributed independently supplied hydrochloric acid solution kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_preservation
+              source_ids:
+                - epa-groundwater-sampling-2025
+                - epa-clp-field-samplers-2020
+            ranges: []
+        - row_id: purchased_water_ice_for_sample_cooling
+          role: "Purchased water ice for groundwater sample cooling"
+          name: "Purchased water ice used in groundwater sampling and shipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when water ice is actually bought and applied to attributable coolers, including documented replenishment. Use actual weighed or verified issued mass and return or remaining stock. Verify laboratory, container-kit and courier coverage. If ice is made within the foreground, use actual water and electricity inputs rather than an additional purchased ice input. Model other cold-pack media separately by the actual product and usage cycle."
+          amount:
+            expression: "Attributed purchased water ice kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_preservation
+              source_ids:
+                - epa-groundwater-sampling-2025
+                - epa-clp-field-samplers-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Accepted monitoring service"
+          name: "Groundwater monitoring for site remediation effectiveness"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Deliver documented acceptance for the declared well-event as the only quantitative reference. Do not count the report, its revisions or individual sample containers as additional service output."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - epa-groundwater-completion-2013
+                - epa-monitoring-report-content-2016
+            ranges: []
+        - row_id: groundwater_specimen
+          role: "Groundwater specimen transferred for analysis"
+          name: "Groundwater specimen transferred for laboratory analysis"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record the actual specimen crossing to an external laboratory, identified by sample and custody IDs. Record distinct physical shipments and returns where applicable. The sample is a physical intermediate transferred for testing, and remaining sample fate is tracked under the actual custodian."
+          amount:
+            expression: "Attributed specimen volume handed to the external laboratory in L / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - occ-white-lake-plan-2004
+                - taylor-monitoring-report-2011
+            ranges: []
+      waste:
+        - row_id: purge_water
+          role: "Monitoring purge water transferred to waste management"
+          name: "Groundwater monitoring purge water transferred to waste management"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Record actual monitored-well purge water collected and physically transferred to the documented waste-management provider or on-site treatment unit. Verify class, boundary crossing, recipient and treatment or disposal evidence. Track retained quantities and unknown disposition in the residual ledger."
+          amount:
+            expression: "Attributed purge water transferred for waste management in L / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - taylor-monitoring-report-2011
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: decon_washwater
+          role: "Equipment decontamination washwater transferred to waste management"
+          name: "Monitoring equipment decontamination washwater transferred to waste management"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Record collected washwater when it actually transfers to a documented waste-management provider or on-site treatment unit. If compatible streams are combined for shipment, preserve their measured source quantities and link each portion to the single manifest."
+          amount:
+            expression: "Attributed decontamination washwater transferred for waste management in L / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - taylor-monitoring-report-2011
+                - epa-monitoring-footprint-2016
+            ranges: []
+        - row_id: spent_tubing
+          role: "Discarded polyethylene sample tubing"
+          name: "Discarded polyethylene sample tubing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual discarded tubing transferred to a documented outlet, with its condition and applicable waste class. Use measured mass or stock evidence verified against the actual tubing grade and dimensions."
+          amount:
+            expression: "Attributed discarded tubing transferred in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - occ-white-lake-plan-2004
+                - epa-monitoring-footprint-2016
+            ranges: []
+      elementary:
+        - row_id: fossil_co2
+          role: "Fossil carbon dioxide from monitoring gasoline combustion"
+          name: "Fossil carbon dioxide released to air from monitoring gasoline combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual attributable field vehicle and onsite monitoring gasoline combustion where uncovered by a linked provider. Use measured fossil CO2 or an applicable factor and measured actual burn, with a documented grade and fossil carbon basis. Balance fossil and biogenic fractions to the same total without overlap."
+          amount:
+            expression: "Attributed fossil carbon dioxide emitted to air in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-monitoring-footprint-2016
+                - epa-mobile-ghg
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: monitoring_gasoline_biogenic_co2
+          role: "Biogenic carbon dioxide from monitoring gasoline combustion"
+          name: "Biogenic carbon dioxide from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only where records show a compatible gasoline ethanol or other biogenic component and its actual carbon basis. Reconcile the fossil and biogenic fractions to the same total using disjoint carbon quantities and supported actual burn. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust biogenic carbon dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: monitoring_gasoline_ch4
+          role: "Methane from monitoring gasoline combustion"
+          name: "Methane from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust methane kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: monitoring_gasoline_n2o
+          role: "Nitrous oxide from monitoring gasoline combustion"
+          name: "Nitrous oxide from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust nitrous oxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: monitoring_gasoline_co
+          role: "Carbon monoxide from monitoring gasoline combustion"
+          name: "Carbon monoxide from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust carbon monoxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+        - row_id: monitoring_gasoline_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from monitoring gasoline combustion"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+        - row_id: monitoring_gasoline_so2
+          role: "Sulfur dioxide from monitoring gasoline combustion"
+          name: "Sulfur dioxide from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust sulfur dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+        - row_id: monitoring_gasoline_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from monitoring gasoline combustion"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres from monitoring gasoline combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the documented compatible exhaust PM2.5 basis, including method-specific filterable or condensable coverage. Separate road brake and tire wear, resuspension and other particulate sources. Do not sum nested fractions or overlapping constituents. Apply only to matching road or onsite equipment and actual eligible duty."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+        - row_id: monitoring_gasoline_evaporative_nmvoc
+          role: "Non-methane volatile organic compounds from gasoline evaporation"
+          name: "Non-methane volatile organic compounds from gasoline evaporation to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where actual stage-assigned gasoline evaporation is quantified with a compatible NMVOC definition. Match the documented source, fuel and vent or tank controls and relevant refueling, parking or operating periods. Keep mass spilled or still captured separate from volatilized mass. An unexplained fuel stock loss is not a vapor release."
+          amount:
+            expression: "Attributed gasoline evaporation NMVOC kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+        - row_id: monitoring_gasoline_exhaust_nmvoc
+          role: "Non-methane volatile organic compounds from gasoline exhaust"
+          name: "Non-methane volatile organic compounds from gasoline exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where supported measurements or a source- and mode-matched model reports exhaust on a compatible NMVOC mass basis. Do not relabel THC or TOG as NMVOC. Treat a substantiated named individual constituent and the matching aggregate as potentially overlapping."
+          amount:
+            expression: "Attributed gasoline exhaust NMVOC kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_monitoring_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-si-reports
+            ranges: []
+allocation_rules:
+  - rule_id: attribute_direct_and_shared
+    applies_to: "visits, equipment, courier and laboratory activity"
+    rule: "Directly assign identifiable work first. Attribute shared resources to the events and other jobs that drove them using measured equipment demand, logged device or staff time suited to the activity, shipment payload and legs, or verified analytical run effort. Allocate common reporting by supported effort. Show numerator shares and reconcile them to metered, shipment or provider totals."
+    source_ids:
+      - taylor-monitoring-report-2011
+      - epa-monitoring-footprint-2016
+  - rule_id: retain_unsuccessful_effort
+    applies_to: "retries, invalid work and cancelled events"
+    rule: "Keep all attempts needed to fulfill an accepted event with that event. For the declared closed cohort include failed or cancelled work that belongs to the same contracted scope in the numerator even when it yields no accepted event. Assign separable unrelated work using documented attribution. If a single rejected event is deferred, retain its costs and status in the project reconciliation and identify where they will be reported."
+    source_ids:
+      - taylor-monitoring-report-2011
+      - epa-monitoring-report-content-2016
+  - rule_id: sole_service_output
+    applies_to: "service, data, specimens and residues"
+    rule: "Attribute the work to the monitoring service. Its report and results evidence acceptance. Keep physical specimen custody and residual transfers independently traceable. Do not award avoided pollution, avoided remediation or site-restoration credits for monitoring."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - epa-groundwater-completion-2013
+      - epa-monitoring-footprint-2016
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_event_acceptance
+      process_id: "groundwater_monitoring"
+      flow_role: "qualifying event register and delivered output"
+      record_type: "authorized work order, effective plan and acceptance register"
+      raw_fields: "site, project, well, discrete intervals, phase, monitoring objective, planned event ID and window, actual attempt dates and IDs, groundwater matrix, required analytes and QA, status, acceptance signer and reference"
+      collection_method: "Link the authorization and scheduled event to the report or event acceptance. Verify required result coverage and approved deviations using source records."
+      unit: "item"
+      frequency: "Each planned event, attempt and status change"
+      temporal_coverage: "Authorization through acceptance or declared closure, with pending work flagged at cut-off"
+      site_scope: "Declared monitoring wells at the identified site"
+      aggregation_rule: "Apply an event key once and retain all dispositions, including unaccepted or deferred events."
+      quality_evidence: "Effective plan versions, complete attempt history, reviewed results and authorized acceptance"
+    - protocol_id: cp_sample_custody
+      process_id: "groundwater_monitoring"
+      flow_role: "custody, logistics and laboratory activity"
+      record_type: "field sheets, chain of custody, shipment records and laboratory package"
+      raw_fields: "well, interval, attempt and sample IDs, field and QA role, collection dates and times, matrix, container and volume, documented preservation, custodians and transfer times, shipment mass and mode and legs, lab receipt, method, analyte, reporting limit, qualifiers, QC status and retries"
+      collection_method: "Match field and laboratory IDs through custody and specimen transfers. Record provider scope, analytical effort, analytical and field QA, and restrictions on use."
+      unit: "L, kg, km, item and original result units"
+      frequency: "Each specimen, custody transfer, shipment and laboratory run or resend"
+      temporal_coverage: "All associated field visits and lab runs through event decision, including repeat work"
+      site_scope: "Assigned wells, off-site custody legs and named laboratory"
+      aggregation_rule: "Attribute each actual transfer and covered analysis once by original specimen, provider and attempt. Use explicit weights for shared shipments or batches."
+      quality_evidence: "Field sheets, chain-of-custody records, courier and receipt proofs, laboratory package and QA review"
+    - protocol_id: cp_monitoring_resources
+      process_id: "groundwater_monitoring"
+      flow_role: "field and reporting resources"
+      record_type: "equipment meter, travel record, stock ledger and provider evidence"
+      raw_fields: "work order, attempt, equipment ID and duration, meter readings, fuel consumed, trip distances, packaging and tubing issued and returned, water issues, other actual single inputs, shared effort and time"
+      collection_method: "Reconcile actual fuel, electricity and supply issues with equipment records, trips and invoices. Compare and reconcile shared activity to covered totals."
+      unit: "kWh, L, km, kg, item or measured activity unit"
+      frequency: "Each visit, shipment, meter interval, stock movement or invoice"
+      temporal_coverage: "From mobilization through data review, reporting and associated rework"
+      site_scope: "Contractor field activities, contracted support and attributable reporting"
+      aggregation_rule: "Assign direct records first. Allocate documented shared records with reconciled activity shares and keep unrelated work separate."
+      quality_evidence: "Meter and calibration or utility records, trip and activity logs, stock takes and supplier scope"
+    - protocol_id: cp_monitoring_residuals
+      process_id: "groundwater_monitoring"
+      flow_role: "residual stock, transfer, outlet and any documented releases"
+      record_type: "movement ledger, waste record, recipient receipt and release evidence"
+      raw_fields: "origin attempt, stream and lot, volume or measured mass and unit, opening and closing stock, container and interim storage, legal class, transfer time, recipient and responsibilities, fate evidence or gap, linked release and receiving compartment"
+      collection_method: "Trace generation and each custody change to the current stock or documented destination. Obtain receiving or discharge evidence and preserve unidentified or unquantified portions."
+      unit: "L, kg or recorded basis"
+      frequency: "Each generation, stock check, custody movement, receipt or release event"
+      temporal_coverage: "Field work and waste handling through declared cut-off, with later confirmations linked to original lots"
+      site_scope: "Designated wells, contractor handling and verified receiving site or compartment"
+      aggregation_rule: "Reconcile material once by stream and lot, using compatible units and recording physical intermediate transfers separately from final fate."
+      quality_evidence: "Measured volumes or masses, stock records, manifests, receipt and outlet evidence, permit or release record where relevant"
+    - protocol_id: cp_monitoring_engine_activity
+      process_id: "groundwater_monitoring"
+      flow_role: "Field gasoline and onsite engine duty, combustion and noncombustion release"
+      record_type: "Vehicle and appliance logs, fuel deliveries, stock and engine records, measurement or model and provider scope"
+      raw_fields: "event and attempt, trip distance and duty and starts or parking, field equipment ID, road vehicle or engine class, power model year and controls, actual fuel grade blend and sulfur where applicable, ambient conditions and operating mode, stock and unused return and transfers, actual burn and loss with fate, actual exhaust, refueling or vapor activity and direct versus full-use segments"
+      collection_method: "Match actual assets and trips to recorded event duties, partitions and custody. Separate road, portable nonroad and actually stationary equipment, fuel supply and direct release. Match the fuel, controls and source condition to method coverage."
+      unit: "L, kg, km, h, kWh and actual model or test units"
+      frequency: "each trip or shift, operating window and stock cut"
+      temporal_coverage: "attributable field activity and sample custody duties, through accepted event with retries linked"
+      site_scope: "documented event trips and equipment only"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "meter and receipt reconciliation, model-year and supplier records, method and custody documentation and non-overlapping operational coverage"
+    - protocol_id: cp_monitoring_preservation
+      process_id: "groundwater_monitoring"
+      flow_role: "Documented sample preservatives, cooling inputs and residual fate"
+      record_type: "Method and quality plan, procurement stock records, packing and custody records, provider scopes"
+      raw_fields: "event and sample ID including QA and repeat work, matrix and method scope, supplied material and concentration or physical form, issued and used quantities, return and opening/closing stock, local water/electricity for ice generation, cooler or shipment and attributable share, disposable and reusable packaging, melt or separately known contamination fate, bundled services"
+      collection_method: "Use actual supplier or issue data and compatible physical quantities. Trace preservation and actual cooling and packaging separately. Assign supplies to samples and documented common cooler/shipment duties. Reconcile cage, stock and returns and verify courier, lab and kit coverage and actual material fate."
+      unit: "kg, L, kWh or actual documented reused-package unit"
+      frequency: "each supply or issue and custody handoff, monitoring shift or shipment as appropriate"
+      temporal_coverage: "through first accepted event, including repeat analysis and deferred work attribution"
+      site_scope: "actual assigned field sample, holding and sample-logistics provider scopes"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "material specs and chain of custody, matched shelf and shipment records, documented scope and quantity and actual fates"
+  calculation_rules:
+    - id: accepted_well_event_count
+      applies_to: "reference_product"
+      rule: "Q equals the number of distinct qualifying well-event keys with first evidenced acceptance in the matched scope. Count each well-event once, including when a revised report later repeats it. A site report is evidence for its individually substantiated events. Exclude pending or failed events, duplicates, split samples, QC specimens, incomplete coverage without authorized exceptions, and repeat attempts from Q. Require Q greater than zero."
+      inputs:
+        - "Authorized event register"
+        - "sampling and result coverage"
+        - "QA and acceptance authority records"
+      output: "Positive integer Q in item"
+      source_ids:
+        - epa-groundwater-completion-2013
+        - taylor-monitoring-report-2011
+        - epa-monitoring-report-content-2016
+    - id: monitoring_fuel_and_direct_emissions
+      applies_to: "road and equipment fuel, source modes and direct emissions"
+      rule: "Reconcile actual grade opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, documented burn and independently supported attributable unburned losses. A measured issue represents burn only if equivalent after accounting for unused returns, drainage, bypass and recirculation and other noncombustion fates. Use grade-matched units and any evidenced volume or heating-value conversion. Upstream-only fuel supply equals attributable burn plus attributable unburned loss once, with each verified containment, managed waste or environmental fate recorded separately. Keep other activity, remaining stocks and unexplained losses outside quantified emissions. Use measured substance mass or applicable source- and mode-specific factor times matching actual activity. Road factors must match actual class, model year, trip or use conditions, starts and idle, fuel and controls as applicable. For portable spark-ignition and fixed equipment use independently compatible engine duty and source methods. Fuel-based exhaust factors use actual burn, while distance or work/time factors use documented covered units. Reconcile fossil and biogenic CO2 on the same carbon basis. Treat gasoline vapor processes, including attributable refueling or parking, as disjoint from exhaust and use measured or method-specific actual activity, not a presumed share of gas burned. An aggregate and the corresponding named constituents can represent the same mass once. Include upstream supply and direct releases only outside separately included full-use vehicle, equipment or courier coverage."
+      inputs:
+        - "Fuel stock and duty data"
+        - "actual vehicle and equipment source and controls"
+        - grade
+        - "method and verified attributable scope"
+        - "source-specific sampled quantities or compatible factor/activity pairs"
+      output: "Unnormalized attributable supplied litres, separate actual burn or compatible activity, and released mass by compound or method-specific aggregate and nonoverlapping pathway"
+      source_ids:
+        - epa-monitoring-footprint-2016
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-moves6-overview-2026
+        - epa-nonroad-si-reports
+        - epa-ap42-monitoring-stationary
+    - id: monitoring_preservation_and_cooling
+      applies_to: "actual preservation and conditioning"
+      rule: "Reconcile net supply, actually deployed stock, unused returns and internal reuse by documented material and provider. Use the verified concentration and solution mass for a separately supplied preservative, or convert measured volume at compatible density only. For cooling, attribute weighed or verified supplied ice to actual event use and replenishment. Use distinct stock and documented service life for reusable packs or packaging. Retain meltwater or used container fate in actual receiving or retained inventories and separately record contamination incidents by actual route. Shared cooler loads use documented comparable demand, such as occupied capacity across the actual cooling interval, only if causal. Apply the shared fraction to the measured quantity once. Where the linked kit, laboratory or courier includes preservation or cooling, exclude duplicate component material and activity. Separately purchased ice is distinct from ice produced from the foreground's actual water and metered electricity."
+      inputs:
+        - "Actual method"
+        - "sample and transport assignments"
+        - "supplier grade and verified measured material quantities"
+        - "stock/returns"
+        - "ice production and energy records if applicable"
+        - "scope of included services"
+      output: "Unnormalized attributable supplies by actual material and measured unit, plus a separate material fate record"
+      source_ids:
+        - epa-groundwater-sampling-2025
+        - epa-clp-field-samplers-2020
+        - epa-monitoring-footprint-2016
+    - id: normalize_monitoring_inventory
+      applies_to: "every non-reference exchange"
+      rule: "Divide the attributable quantity of each actual exchange across the same event or matched cohort by Q once. Include rework, resampling and attributable rejected activity. Use the recorded compatible cohort and account for all open or deferred effort. A scope with zero accepted events has no per-item result."
+      inputs:
+        - Q
+        - "scoped activity totals"
+        - custody
+        - "allocation and disposition ledgers"
+      output: "Each exchange quantity per 1 item reference flow and disclosed coverage gaps"
+      source_ids:
+        - taylor-monitoring-report-2011
+        - epa-monitoring-footprint-2016
+    - id: reconcile_purge_fate
+      applies_to: "purge_water, decon_washwater and other material residuals"
+      rule: "On a compatible measurement basis reconcile opening stock plus generation and documented returns to physical transfers, verified on-site outlets and closing stock. Identify any measurement difference or unknown route explicitly. Link intermediate transfers to original or documented split lots and the actual verified endpoint without counting a repeated crossing twice as final fate."
+      inputs:
+        - "Measured generation"
+        - "stock and movement records"
+        - "receiving and outlet decisions"
+        - "discrepancy log"
+      output: "Residual balance and confirmed transfers, stock and unknown disposition by distinct stream"
+      source_ids:
+        - taylor-monitoring-report-2011
+        - epa-monitoring-footprint-2016
+    - id: quantify_direct_releases
+      applies_to: "independently evidenced service-caused emissions"
+      rule: "Use source-specific raw exhaust or vapor results from the engine rule once. For independently evidenced aqueous or other service releases, confirm the actual pathway and receiving compartment and use measured released mass or multiply the matched actual carrier quantity by representative constituent concentration, on compatible units. For a liquid concentration in mg/L and actual discharge in L, divide the product by 1,000,000 to obtain kg. Match samples, intervals, analytical coverage and uncertainty. Well concentrations or withdrawn/purge volume alone do not establish environmental releases. Distinguish captured or transferred liquids, retained stock and legacy contamination from actual event-caused release."
+      inputs:
+        - Activity
+        - "actual release pathway and measured mass or compatible factor evidence"
+      output: "Mass by substance and receiving compartment with coverage disclosure"
+      source_ids:
+        - epa-monitoring-footprint-2016
+  data_quality_requirements:
+    - id: dq_event_coverage
+      applies_to: "scope, acceptance and count"
+      requirement: "Verify plan version, site, well, phase and event identities, planned intervals and analytes, field and laboratory QC, and authorized disposition. Maintain separate accepted, rejected, pending and duplicate statuses."
+      evidence: "Plan, well and event registers, well-specific report evidence and acceptance decision"
+    - id: dq_custody_and_results
+      applies_to: "field, courier and analytical records"
+      requirement: "Trace every required result to its corresponding sample, interval, matrix and accepted analytical package. Check custody integrity, applicable holding times and method criteria, blanks and duplicates, reporting limits and nondetect qualifiers at the level needed for the decision. Preserve authorized deviations and restrictions on use."
+      evidence: "Custody forms, lab receipt, instrument and analytical QA records, corrective actions and data review"
+    - id: dq_resource_and_residual_coverage
+      applies_to: "inventory and downstream links"
+      requirement: "Match covered effort and physical outlets to the same event or cohort. Distinguish confirmed absence, unobserved activity, held stock, unverified fate and estimated quantities. Verify native service and exchange identity, compatible quantity basis and provider scope before interoperable release."
+      evidence: "Field equipment, travel, provider and stock records, transfer and receiving evidence, native identities and coverage log"
+validation_rules:
+  - rule_id: validate_existing_well_route
+    applies_to: "applicability and service boundary"
+    rule: "Verify one identified contaminated site, existing designated monitoring wells, an effective remedy-effectiveness assignment and legitimate authorization. Verify conformity of recorded service scope and phase. Where active cleanup, drilling or an independently purchased test appears in a shared contract, check that its activity is separately identified and any evidence dependencies are declared."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - epa-groundwater-completion-2013
+      - occ-white-lake-plan-2004
+  - rule_id: validate_qualifying_event
+    applies_to: "reference service and quality"
+    rule: "Reconcile planned event, required intervals, groundwater matrix, analytes and QA requirements to custody, lab and decision records. Check result usability and approved exceptions. Reject an unsupported acceptance claim, including substitution of report submission, a missing well result, or an unapproved quality exception for accepted event evidence. Preserve valid qualified results under the plan."
+    source_ids:
+      - epa-groundwater-completion-2013
+      - taylor-monitoring-report-2011
+      - epa-monitoring-report-content-2016
+  - rule_id: validate_cohort_effort
+    applies_to: "denominator and inventory coverage"
+    rule: "Verify positive integer Q using unique accepted keys, and matched resource, test, shipment and reporting time coverage. Reconcile retries and failed work against the job ledger and verify shared physical allocation. Check for duplicate laboratory and courier burdens and direct emissions already covered in a linked dataset."
+    source_ids:
+      - taylor-monitoring-report-2011
+      - epa-monitoring-footprint-2016
+  - rule_id: validate_residual_fates
+    applies_to: "specimen and waste custody or release"
+    rule: "Verify the physical movement and attributable quantity of samples and residuals, the actual recipient and known or unknown fate. Check documentary support before representing treatment, final disposal or direct release. Report incomplete fate and quantities as gaps. Keep sample analytical results and existing site contamination out of quantified direct emissions unless evidence independently supports a service-caused release."
+    source_ids:
+      - occ-white-lake-plan-2004
+      - taylor-monitoring-report-2011
+      - epa-monitoring-footprint-2016
+published_dataset_profile:
+  dataset_role: "Foreground unit-process inventory per 1 item of accepted remedy-effectiveness monitoring, suitable as a qualified external input for matching studies when native and evidence checks are complete"
+  downstream_use: "Link actual outsourced laboratory or freight scope and verified residual outlets to compatible provider datasets using custody and activity evidence. Preserve the operational and acceptance context."
+  allowed_use: "Represent or compare existing-well groundwater remedy-effectiveness monitoring where site work scope, well and interval coverage, phase, analyte and QA requirements, acceptance gate and inventory coverage match."
+  excluded_use: "Dividing a campaign by bottles, tests or litres, claiming remedy success or pollution removal, estimating site risk or contamination stock, substituting for cleanup, generic water surveillance or a separately delivered testing service"
+  required_metadata: "Section 3 qualifiers, applicable plan and acceptance records, cohort and failed work, sample and logistics routes, outsourced activity and actual residual outlet or unknown status"
+  required_quality_disclosure: "Resource, provider, method, sample and QA coverage, exceptions and limits on data use, measurement uncertainty, allocation drivers, unverified identities and gaps in residual or emission evidence"
+  update_trigger: "Material change to monitoring assignment, remedy phase or objective, well or interval coverage, network or analytical route, required analytes or quality criteria, acceptance gate, inventory coverage or residual destination"
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 516](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=516)"
+    used_for: "Classification evidence for monitoring remediation effectiveness and the adjacent active cleanup category"
+  - id: "epa-groundwater-completion-2013"
+    type: "official_guidance"
+    reference: "[US EPA, Guidance for Evaluating Completion of Groundwater Restoration Remedial Actions, OSWER 9355.0-129, November 2013, pp. 2–4](https://semspub.epa.gov/work/HQ/168974.pdf)"
+    used_for: "Well-level and interval-specific evidence, monitoring phases and the distinct remedy completion decision"
+  - id: "occ-white-lake-plan-2004"
+    type: "literature"
+    reference: "[Earth Tech, Groundwater Monitoring Plan for the Occidental Chemical Corporation Site, January 2004 revision, sections 1.1, 3.2.2, 5.1.6–5.2 and 6, EPA record](https://www.epa.gov/sites/default/files/2018-07/documents/2004_01_gw_monitoring_plan_for_occ.pdf)"
+    used_for: "Actual site plan with remedy objective, field records, purge-water volumes, tubing and container information, custody, analytical methods and reporting"
+  - id: "taylor-monitoring-report-2011"
+    type: "literature"
+    reference: "[Ash Creek Associates, Revised 2011 Annual Groundwater Monitoring Report, Taylor Lumber and Treating Superfund Site, September 2011, sections 2–3 and appendices A–C, EPA record](https://semspub.epa.gov/work/10/665480.pdf)"
+    used_for: "Actual site monitoring, deviations, laboratory package and QA, sample and courier records, purge and equipment washwater disposition"
+  - id: "epa-monitoring-report-content-2016"
+    type: "official_guidance"
+    reference: "[US EPA, Best Practices for Environmental Site Management: Recommended Contents of a Groundwater Monitoring Report, EPA-542-F-16-005, September 2016, outline sections 2–8 and 10](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101C0HU.TXT)"
+    used_for: "Report requirements for documented site, methods, data presentation and quality, evaluation and underlying evidence"
+  - id: "epa-groundwater-field-1986"
+    type: "official_guidance"
+    reference: "[US EPA, RCRA Ground-Water Monitoring Technical Enforcement Guidance Document, OSWER-9950.1, sections 4.3.1 and 4.6.1](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100ETFG.TXT)"
+    used_for: "Examples of sample container materials and deionized water for quality control, with actual selection and use determined by the site plan and records"
+  - id: "epa-monitoring-footprint-2016"
+    type: "official_guidance"
+    reference: "[US EPA, Green Remediation Best Management Practices: Site Investigation and Environmental Monitoring, EPA 542-F-16-002, September 2016, pp. 1–4](https://www.epa.gov/system/files/documents/2022-04/gr_fact_sheet_si_and_em_2016.pdf)"
+    used_for: "Monitoring energy, materials, transport, analytical effort and residual coverage, with no use of site case values as defaults"
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+  - id: "epa-nonroad-si-reports"
+    type: "method_factor"
+    reference: "[US EPA MOVES Nonroad Technical Reports, NR-010f, NR-012d, NR-013b](https://www.epa.gov/moves/moves-nonroad-technical-reports)"
+    used_for: "Supports screening actual spark-ignition engine exhaust, evaporation and refueling separately. Verify applicable engine classes, factors and organic compound definitions; use no fleet defaults."
+  - id: "epa-groundwater-sampling-2025"
+    type: "official_guidance"
+    reference: "[US EPA Region 4 Groundwater Sampling, LSASDPROC-301-R7, §§3.8–3.12](https://www.epa.gov/sites/default/files/2017-07/documents/groundwater_sampling301_af.r4.pdf)"
+    used_for: "Distinguishes selected pre-preserved bottles, hydrochloric acid in that documented context, ice cooling, quality controls and investigation-derived waste. Use actual project supply and method records."
+  - id: "epa-clp-field-samplers-2020"
+    type: "official_guidance"
+    reference: "[US EPA CLP Guidance for Field Samplers, Packing Samples for Shipment, p. 45](https://www.epa.gov/sites/default/files/2021-03/documents/samplers_guide_clp_guidance_for_field_samplers_november_2020.pdf)"
+    used_for: "Describes documented sample shipment conditions and bagged water ice as applicable. Preserves distinct courier and analytical service boundaries and does not establish project quantities."
+  - id: "epa-ap42-monitoring-stationary"
+    type: "method_factor"
+    reference: "[US EPA AP-42, §3.3, Gasoline and Diesel Industrial Engines](https://www.epa.gov/system/files/documents/2025-04/c03s03_april2025.pdf)"
+    used_for: "Identifies distinct industrial gasoline engine applications including pumps and generators. Use only with actual stationary or otherwise explicitly compatible duty and documented factor coverage."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:408dc2b0f4912de9889300752b3880cc43d0e59e2c98b4f4f073d02ffa644d26"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6978"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6978
+          line: 58
+          column: 1
+        end:
+          offset: 11592
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One delineated contaminated site under an effective monitoring plan, with a named remedy or objective, assigned well and window, and an existing accessible monitoring well |\n| starting_condition_role | The remedy state, well and pre-existing contamination define the service context. Record the actual physical sample and purge-liquid movements attributable to monitoring. |\n| product_classification_scope | From assigned in-scope implementation using existing wells through first qualifying acceptance, with attributable field, custody, analytical and reporting work and actual residual handling |\n| recursive_input_rule | Carry one planned-event key through every attempt, reanalysis and report revision. Use distinct attempt, sample, batch and transfer IDs for physical activities, and count the accepted event only once. |\n| upstream_dataset_requirement | Link actual energy, material, courier and laboratory purchases to compatible supply datasets. Check the included scope of each provider. Map each separately modeled downstream residual outlet at its documented gate and avoid duplicating linked activities. |\n| disclosure | Declare the actual site and work dates, remedy and wells, purchaser and providers, analytical responsibilities, custody changes and retained legal duties, acceptance evidence, excluded functions, resource coverage and verified or unresolved outlets. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `monitoring_assignment` | entry to the foreground | Match the authorized work order to the effective site's monitoring plan, stated remedy objective and phase, designated well and planned event window. Include attributable preparation, travel, field equipment operation, sampling, field quality work, custody and reporting. Separate active remedy operation and field activities serving other work orders by documented attribution. | `unsd-cpc3-notes-2025`, `epa-groundwater-completion-2013`, `occ-white-lake-plan-2004`, `epa-monitoring-footprint-2016` |\n| `custody_and_analysis` | specimen, courier and laboratory | Match collection records to specimen IDs, custody transfers, laboratory receipt, assigned analyses and result status. Include provider-operated or subcontracted analysis to the extent required by the monitoring contract. Represent an independently ordered analytical function separately and disclose its verified results link if needed for acceptance. Record sample custody and any retained title or duties explicitly. | `occ-white-lake-plan-2004`, `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |\n| `acceptance_gate` | service output | Require an authorized decision for the identified well-event or a quality-assured site report with an acceptance decision and traceable well-event evidence. Verify required interval, matrix, analyte and quality coverage against the effective plan, including authorized permissible exceptions. Keep missing, disqualified or merely submitted results out of the accepted count until their eligibility is resolved. | `epa-groundwater-completion-2013`, `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |\n| `residual_fate` | purge liquid, washwater and other monitoring residuals | Record actual measured generation, storage, transfer and destination by identified stream and lot. Separate retained stock, documented off-site treatment or disposal, documented authorized on-site transfer or release, and unknown fate. A carrier receipt alone does not verify treatment or disposal. Treat handled purge liquid as a residual, with a separate receiving-compartment entry only for a verified service-caused release. | `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |\n| `monitoring_asset_and_preservation_scope` | field travel, monitoring-only equipment and sample logistics | Track duties through first accepted well-event evidence, including implicated repeated work. Record direct contractor-operated work, purchased courier work and laboratory or kit conditioning according to their true coverage. Separately record attribution and avoid adding fuel, energy, preservatives or cooling already represented by an included service. Preserve distinct installed remedy operation and unrelated programs. | `epa-monitoring-footprint-2016`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-nonroad-si-reports`, `epa-ap42-monitoring-stationary`, `epa-groundwater-sampling-2025`, `epa-clp-field-samplers-2020` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 324
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 60
+          text: "# Groundwater monitoring for site remediation effectiveness"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6978
+              line: 58
+              column: 1
+            end:
+              offset: 6999
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36429"
+      family: "allocation"
+      span:
+        start:
+          offset: 36429
+          line: 469
+          column: 1
+        end:
+          offset: 38101
+          line: 477
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attribute_direct_and_shared` | visits, equipment, courier and laboratory activity | Directly assign identifiable work first. Attribute shared resources to the events and other jobs that drove them using measured equipment demand, logged device or staff time suited to the activity, shipment payload and legs, or verified analytical run effort. Allocate common reporting by supported effort. Show numerator shares and reconcile them to metered, shipment or provider totals. | `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |\n| `retain_unsuccessful_effort` | retries, invalid work and cancelled events | Keep all attempts needed to fulfill an accepted event with that event. For the declared closed cohort include failed or cancelled work that belongs to the same contracted scope in the numerator even when it yields no accepted event. Assign separable unrelated work using documented attribution. If a single rejected event is deferred, retain its costs and status in the project reconciliation and identify where they will be reported. | `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |\n| `sole_service_output` | service, data, specimens and residues | Attribute the work to the monitoring service. Its report and results evidence acceptance. Keep physical specimen custody and residual transfers independently traceable. Do not award avoided pollution, avoided remediation or site-restoration credits for monitoring. | `unsd-cpc3-notes-2025`, `epa-groundwater-completion-2013`, `epa-monitoring-footprint-2016` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 324
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 60
+          text: "# Groundwater monitoring for site remediation effectiveness"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36429
+              line: 469
+              column: 1
+            end:
+              offset: 36469
+              line: 469
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_53846"
+      family: "validation"
+      span:
+        start:
+          offset: 53846
+          line: 509
+          column: 1
+        end:
+          offset: 56133
+          line: 518
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_existing_well_route` | applicability and service boundary | Verify one identified contaminated site, existing designated monitoring wells, an effective remedy-effectiveness assignment and legitimate authorization. Verify conformity of recorded service scope and phase. Where active cleanup, drilling or an independently purchased test appears in a shared contract, check that its activity is separately identified and any evidence dependencies are declared. | `unsd-cpc3-notes-2025`, `epa-groundwater-completion-2013`, `occ-white-lake-plan-2004` |\n| `validate_qualifying_event` | reference service and quality | Reconcile planned event, required intervals, groundwater matrix, analytes and QA requirements to custody, lab and decision records. Check result usability and approved exceptions. Reject an unsupported acceptance claim, including substitution of report submission, a missing well result, or an unapproved quality exception for accepted event evidence. Preserve valid qualified results under the plan. | `epa-groundwater-completion-2013`, `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |\n| `validate_cohort_effort` | denominator and inventory coverage | Verify positive integer Q using unique accepted keys, and matched resource, test, shipment and reporting time coverage. Reconcile retries and failed work against the job ledger and verify shared physical allocation. Check for duplicate laboratory and courier burdens and direct emissions already covered in a linked dataset. | `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |\n| `validate_residual_fates` | specimen and waste custody or release | Verify the physical movement and attributable quantity of samples and residuals, the actual recipient and known or unknown fate. Check documentary support before representing treatment, final disposal or direct release. Report incomplete fate and quantities as gaps. Keep sample analytical results and existing site contamination out of quantified direct emissions unless evidence independently supports a service-caused release. | `occ-white-lake-plan-2004`, `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 324
+              line: 9
+              column: 1
+            end:
+              offset: 383
+              line: 9
+              column: 60
+          text: "# Groundwater monitoring for site remediation effectiveness"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 53846
+              line: 509
+              column: 1
+            end:
+              offset: 53868
+              line: 509
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "monitoring_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 8548
+          line: 73
+          column: 1
+        end:
+          offset: 9103
+          line: 73
+          column: 556
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "custody_and_analysis"
+      identity_kind: "explicit"
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 9104
+          line: 74
+          column: 1
+        end:
+          offset: 9686
+          line: 74
+          column: 583
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "acceptance_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 9687
+          line: 75
+          column: 1
+        end:
+          offset: 10245
+          line: 75
+          column: 559
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 10246
+          line: 76
+          column: 1
+        end:
+          offset: 10820
+          line: 76
+          column: 575
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "monitoring_asset_and_preservation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 10821
+          line: 77
+          column: 1
+        end:
+          offset: 11590
+          line: 77
+          column: 770
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_36429"
+      source_span:
+        start:
+          offset: 36542
+          line: 473
+          column: 1
+        end:
+          offset: 37086
+          line: 473
+          column: 545
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_unsuccessful_effort"
+      identity_kind: "explicit"
+      unit_id: "normative_36429"
+      source_span:
+        start:
+          offset: 37087
+          line: 474
+          column: 1
+        end:
+          offset: 37673
+          line: 474
+          column: 587
+    - pointer: "/allocation_rules/2"
+      rule_id: "sole_service_output"
+      identity_kind: "explicit"
+      unit_id: "normative_36429"
+      source_span:
+        start:
+          offset: 37674
+          line: 475
+          column: 1
+        end:
+          offset: 38099
+          line: 475
+          column: 426
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_existing_well_route"
+      identity_kind: "explicit"
+      unit_id: "normative_53846"
+      source_span:
+        start:
+          offset: 53941
+          line: 513
+          column: 1
+        end:
+          offset: 54500
+          line: 513
+          column: 560
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_qualifying_event"
+      identity_kind: "explicit"
+      unit_id: "normative_53846"
+      source_span:
+        start:
+          offset: 54501
+          line: 514
+          column: 1
+        end:
+          offset: 55074
+          line: 514
+          column: 574
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_cohort_effort"
+      identity_kind: "explicit"
+      unit_id: "normative_53846"
+      source_span:
+        start:
+          offset: 55075
+          line: 515
+          column: 1
+        end:
+          offset: 55534
+          line: 515
+          column: 460
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_residual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_53846"
+      source_span:
+        start:
+          offset: 55535
+          line: 516
+          column: 1
+        end:
+          offset: 56131
+          line: 516
+          column: 597
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 6978
+          line: 58
+          column: 1
+        end:
+          offset: 6999
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6978"
+      source_span:
+        start:
+          offset: 7027
+          line: 62
+          column: 1
+        end:
+          offset: 8475
+          line: 69
+          column: 267
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36429"
+      source_span:
+        start:
+          offset: 36429
+          line: 469
+          column: 1
+        end:
+          offset: 36469
+          line: 469
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_53846"
+      source_span:
+        start:
+          offset: 53846
+          line: 509
+          column: 1
+        end:
+          offset: 53868
+          line: 509
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:408dc2b0f4912de9889300752b3880cc43d0e59e2c98b4f4f073d02ffa644d26"
+  generated_content_sha256: "sha256:40dde4f7d89a22c51333bf24e426eee2f9230782eb2f3befad6f53a45c4d7d1e"

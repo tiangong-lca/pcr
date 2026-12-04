@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.trailers-and-semi-trailer-manufacturing-services
 title:
-  en-US: "Trailers and semi-trailer manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract manufacture of new fixed-deck tractor-drawn cargo trailers"
+  zh-CN: "新制固定载台拖拉机牵引货运挂车受托制造服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,54 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88812"
     title: "Trailers and semi-trailer manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "Narrower subset of CPC 3.0 88812 for separately paid first manufacture and accepted handback of new complete fixed-deck tractor-drawn dry-cargo trailers with a retained-title principal-owned chassis frame or its prepared structural stock. Accepted relationships and decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify the dedicated service product flow and compatibility with the retained native Number of items property and item unit group. The trailer is a separate custody transfer."
+  unresolved_quantity_evidence:
+    - "Public sources establish actual tractor-drawn trailer job-work and an independent fixed-deck product distinction. They leave a matching individual order's principal structural input, continuing output title, accepted handback and site quantities unverified."
+  unresolved_inventory_flow_candidates:
+    - row_id: trailer_frame_in
+      candidate: "Unused steel trailer chassis frame"
+      rejection_reason: "Verify the frame subtype, incoming condition and item basis in the native record."
+    - row_id: frame_steel_section_in
+      candidate: "Carbon steel section for the trailer chassis frame"
+      rejection_reason: "Verify the actual structural steel section, grade and mass basis."
+    - row_id: unused_frame_return
+      candidate: "Unused steel trailer chassis frame returned to principal"
+      rejection_reason: "Verify the exact unused frame identity and item-count compatibility for physical return."
+    - row_id: deck_steel_sheet_in
+      candidate: "Carbon steel sheet for the cargo deck"
+      rejection_reason: "Verify the purchased or issued sheet grade and native mass basis."
+    - row_id: trailer_axle_in
+      candidate: "Unpowered trailer axle assembly"
+      rejection_reason: "Verify the actual unpowered axle assembly and compatible item basis."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify site voltage, market geography and compatible energy property."
+    - row_id: trailer_manufacturing_service_out
+      candidate: "Contract manufacturing service for a new fixed-deck tractor-drawn cargo trailer"
+      rejection_reason: "Verify a distinct native service with compatible item property and unit group."
+    - row_id: accepted_trailer_custody_out
+      candidate: "Accepted new fixed-deck tractor-drawn cargo trailer"
+      rejection_reason: "Verify the physical complete trailer separately from the service and confirm item support."
+    - row_id: steel_offcut_waste
+      candidate: "Discarded carbon steel offcut"
+      rejection_reason: "Verify the segregated steel waste and actual treatment exchange."
+    - row_id: rejected_intact_trailer_waste
+      candidate: "Discarded intact fixed-deck trailer"
+      rejection_reason: "Verify the actual intact mixed-material waste and treatment path before linking."

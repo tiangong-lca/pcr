@@ -1,10 +1,1142 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88213"
-  title: "Textile finishing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.textile-finishing-services"
+  classification_refs: "See manifest; narrower contract desizing route supported by un-cpc3-notes and jrc-textiles-bref."
+  covered_products: "Outsourced aqueous amylase desizing of declared starch-sized customer-owned woven cotton greige rolls."
+  excluded_products: "Fabric sales, upstream sizing and weaving, laundry, other textiles and desizing mechanisms, other finishing stages and inseparable combined pretreatment."
+  representative_product: "Service for one kilogram of accepted moisture-free-equivalent desized woven cotton cloth at a declared service gate."
+  production_route: "Intake and lot segregation; amylase treatment; wash and rinse; dewater; dry and condition only for the conditioning gate; acceptance test and release."
+  market_state: "Separately specified wet or conditioned desizing service at the finisher gate, with customer-owned cloth returned under the same work order."
+functional_unit:
+  what: "Contract enzymatic starch desizing on customer-owned woven cotton greige fabric."
+  how_much: "1 kg of accepted desized cloth on a moisture-free-equivalent mass basis."
+  how_well: "Pass the agreed residual-starch test and fabric-integrity release criteria. Declare test method, sampling plan and acceptance thresholds or ratings. A desized roll can retain an allowed starch residue and remains a prepared intermediate."
+  how_long_or_cycle: "One completed treatment-and-release cycle from receipt, including attributable repeat passes. The recorded handoff marks completion."
+  reference_flow_link: "desizing_output"
+system_boundary:
+  rules:
+    - rule_id: bound_service
+      applies_to: "Intake to dispatch"
+      rule: "Include lot handling, amylase treatment, rinses, associated startup, changes, cleans and rework, dewatering, testing, staging and service packaging. Include drying and conditioning only if needed for the separately declared conditioned gate. Outbound logistics and later textile stages are downstream."
+      source_ids:
+        - un-cpc3-notes
+        - jrc-textiles-bref
+    - rule_id: bound_material
+      applies_to: "Custody and downstream fabric systems"
+      rule: "Track receipt and return on one order-level material ledger with contract owner, roll identity and state. Keep customer greige production outside the service calculation. When modeling the fabric chain, link its upstream production once and add the compatible desizing service once."
+      source_ids:
+        - un-cpc3-notes
+        - jrc-ilcd-guide
+    - rule_id: bound_wastewater
+      applies_to: "Process drain and receiving treatment"
+      rule: "Identify desizing drains, makeup and reused water, pre-treatment and final outlet, bypass events, and any sewer or off-site transfer point. Capture the service share of on-site treatment inputs, residues and verified direct releases. For external treatment, record the wastewater transfer at the handoff and link the treatment provider and route. Do not report the inlet load as a direct receiving-water emission or count a linked treatment discharge a second time."
+      source_ids:
+        - eu-textiles-bat
+        - jrc-textiles-bref
+    - rule_id: bound_inseparable
+      applies_to: "Co-located or outsourced finishing"
+      rule: "Disaggregate through dedicated runs or defensible step-level measurements with linked submeter records. If an overlapping bath or untraceable treatment route prevents isolation and reconciliation, report the gap and withhold this stand-alone service result."
+      source_ids:
+        - jrc-textiles-bref
+        - jrc-ilcd-guide
+boundary_abstraction:
+  declared_starting_condition: "Identified roll of woven cotton greige material with declared starch-based warp size and measured initial condition at the finisher intake."
+  starting_condition_role: "Customer-owned custody input and pre-existing textile intermediate."
+  product_classification_scope: "Outsourced wet textile finishing limited to stand-alone enzymatic starch desizing; the referenced service classification is wider than this PCR."
+  recursive_input_rule: "Retain order and process scope for any subcontracted in-scope work. Link the measured contracted activity or disaggregate it. Count its utilities, consumables and treatment only once."
+  upstream_dataset_requirement: "Link actual water, power, heat, chemicals, packaging and contracted treatment at appropriate supply gates. Carry greige fabric and inbound logistics as separate links in a complete fabric system."
+  disclosure: "Site, line and period; custody and declared size; release gate and moisture basis; wastewater measurement and treatment interfaces; conditioning and other exclusions; any material data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract enzymatic starch desizing of woven cotton greige fabric"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "customer ownership and contract scope"
+    - "woven cotton construction and starch-size declaration"
+    - "aqueous amylase route and equipment mode"
+    - "wet or conditioned dispatch gate and moisture measurement method"
+    - "residual-starch method and release criterion"
+    - "fabric-integrity method and release criterion"
+    - "site and line"
+    - "reporting period"
+    - "wastewater treatment route and boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Report per 1 kg reference flow. Use final accepted desized net fabric mass corrected to a moisture-free equivalent. Remove wrappers, cores and pallets from the weighed mass. A customer shipment may remain wet or conditioned."
+  - id: moisture_basis
+    applies_to: "Received, accepted and rejected cloth"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh net cloth and measure representative moisture at each gate and state. Distinguish water fraction on a wet basis from regain on a dry basis. Retain sampling time and lab drying method. Never use receipt moisture to correct wet dispatch."
+  - id: heat_basis
+    applies_to: "Electricity and purchased steam"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh; MJ"
+    rule: "Keep electrical demand and purchased heat separate. Convert electricity from kWh to MJ with 1 kWh = 3.6 MJ only where the energy dataset requires it. Net steam heat uses metered supply and documented outlet or condensate return enthalpy at the declared delivery boundary."
+  - id: effluent_basis
+    applies_to: "Wastewater loads"
+    required_property_ref:
+      name: "Volume and mass"
+      uuid: ""
+    required_unit: "m3; kg"
+    rule: "Align metered volume with flow-proportional concentration measurements and sampling points. Multiply concentration by matching volume to report load. Record pH and temperature as operating evidence, and keep chemical oxygen demand as an oxygen-equivalent load indicator."
+process_map:
+  - id: desizing_service
+    name: "Contract enzymatic desizing and release"
+    inclusion: "required"
+    inclusion_condition: "One matched site, line, route and dispatch-gate cohort; include attributable service utilities and on-site effluent treatment."
+    role: "foreground"
+    quantitative_reference: "desizing_output"
+process_inventory:
+  - id: desizing_service
+    label: "Contract enzymatic desizing and release"
+    inputs:
+      product:
+        - row_id: owned_greige_roll
+          role: "Customer greige fabric intake"
+          name: "Starch-sized woven cotton greige fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record each received roll on the custody ledger, net of packaging. Retain its moisture-corrected net mass and input state for downstream linkage."
+          amount:
+            expression: "Use moisture-corrected net kg of received and processed lots from matched order records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc3-notes
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: mains_water
+          role: "Purchased water"
+          name: "Purchased mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Meter purchased mains supply used by processing, rinsing, cleaning or attributed support. Keep recirculated water on the plant water ledger as an internal transfer."
+          amount:
+            expression: "Use purchased supply meter increments and attributable shared volumes."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity delivered to textile site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include verified loads for line drives, pumping, dewatering, testing, drying or conditioning as applicable and allocated treatment. Match the supply to region and voltage."
+          amount:
+            expression: "Use the submeter or reconciled causal share of same-period electrical demand."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: purchased_steam
+          role: "Bought steam"
+          name: "Purchased process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include when delivered steam serves the declared site boundary. Keep condensate state and return evidence to reconcile the net transferred heat."
+          amount:
+            expression: "Use evidenced net delivered heat associated with desizing, rinsing and any declared conditioning."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: boiler_natural_gas
+          role: "Boiler gas"
+          name: "Natural gas supplied to an on-site boiler"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Include only when the actual on-site boiler serves the covered desizing or supporting operations. Internally delivered steam indicates the matched duty and adds no purchased exchange."
+          amount:
+            expression: "Matched attributable gas supply in MJ on a stated heating-value basis, divided by the matched accepted moisture-free cloth mass in kg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: amylase_preparation
+          role: "Desizing enzyme preparation"
+          name: "Amylase desizing preparation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the particular formulated product and lot from the safety or technical sheet and dosing records. State activity or formulation basis if available to assess comparability; keep kilograms of product as issued."
+          amount:
+            expression: "Use net kg of the recorded amylase formulation issued to the included batches."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref
+                - eu-textiles-bat
+            ranges: []
+        - row_id: ethoxylate_wetting_agent
+          role: "Wetting agent if dosed"
+          name: "Fatty alcohol ethoxylate wetting agent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only if the actual batch has a separate dose of this wetting agent confirmed by product documentation. An ingredient of the already modeled enzyme preparation is counted through that preparation."
+          amount:
+            expression: "Use net issued kg of the confirmed wetting product."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref
+                - eu-textiles-bat
+            ranges: []
+        - row_id: polyethylene_dispatch_wrap
+          role: "Service dispatch wrap if used"
+          name: "Polyethylene roll wrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include polyethylene film supplied by the finisher for the declared desizing handoff where used. Confirm film identity and account for inventory returns. Exclude it from fabric weight."
+          amount:
+            expression: "Use net film mass issued to the declared service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc3-notes
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: desizing_output
+          role: "Quantitative reference service"
+          name: "Contract enzymatic starch desizing of woven cotton greige fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the service reference basis defined in Section 3. Count the accepted roll once when the release criteria and specified dispatch-gate state have been recorded."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc3-notes
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: owned_desized_roll
+          role: "Accepted cloth custody return"
+          name: "Desized woven cotton fabric returned to customer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the accepted cloth as the same customer's material at the stated dispatch moisture condition. A clothing-chain modeller connects the cloth's prior history separately and counts the service only once."
+          amount:
+            expression: "Report net return kg on the moisture-free basis, with a linked dispatch state and as-returned weight."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc3-notes
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: owned_rejected_roll
+          role: "Off-spec cloth returned under custody"
+          name: "Off-spec treated woven cotton fabric returned to customer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track separately if rejected rolls are returned under customer title. Confirm return or other final status through a receipt or disposition record."
+          amount:
+            expression: "Report net dry-equivalent return kg of rejected rolls; omit them from the accepted denominator."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc3-notes
+            ranges: []
+      waste:
+        - row_id: outsourced_desizing_wastewater
+          role: "Wastewater dispatched for external treatment"
+          name: "Desizing wastewater transferred to external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use at the external treatment interface if applicable. Identify transfer point, on-site pre-treatment and receiver. Keep matched wastewater characteristics for selecting the actual treatment link."
+          amount:
+            expression: "Use confirmed transferred wastewater volume and its evidenced attributable share where mixed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+                - jrc-textiles-bref
+            ranges: []
+        - row_id: cotton_screenings
+          role: "Discarded cotton screenings"
+          name: "Cotton fibre screenings from desizing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If cotton lint is separately screened and transferred as waste, identify water or solids content and confirm actual treatment. Keep separately discharged screenings out of combined sludge totals."
+          amount:
+            expression: "Report documented transferred kg on the stated weigh basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+            ranges: []
+        - row_id: sludge_cake
+          role: "Dewatered treatment sludge"
+          name: "Dewatered textile wastewater treatment sludge cake"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record if included on-site treatment generates a dewatered cake dispatched as waste. Retain measured solids fraction, custody transfer, classification and verified final fate."
+          amount:
+            expression: "Report custody transfer kg, state moisture basis and assign the relevant shared-treatment fraction."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+            ranges: []
+        - row_id: discarded_reject_cotton
+          role: "Discarded rejected cloth"
+          name: "Discarded woven cotton fabric from failed desizing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use where final disposal or recycling is documented as waste. Keep material returned to the owner and material still awaiting a decision on the custody ledger."
+          amount:
+            expression: "Use documented transferred kg net of container, with measured moisture disclosed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc3-notes
+                - eu-textiles-bat
+            ranges: []
+      elementary:
+        - row_id: direct_cod_to_surface_water
+          role: "Final direct-discharge COD indicator"
+          name: "Chemical oxygen demand to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For verified direct discharge to surface water, retain COD as an independently measured oxygen-equivalent load. Use an elementary exchange only with a compatible native identity and assessment convention. Avoid counting overlapping bulk indicators and specific substances as the same characterised impact."
+          amount:
+            expression: "Use calculated kg oxygen equivalent from the matched final outlet and actual bypass records with service attribution."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-textiles-bat
+            ranges: []
+        - row_id: fossil_co2_on_site
+          role: "On-site fossil combustion carbon dioxide"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately. The purchased steam provider’s stack belongs within its supplier inventory."
+          amount:
+            expression: "Attributable fossil combustion CO₂ (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_biogenic_co2_air
+          role: "Biogenic combustion carbon dioxide to air"
+          name: "Biogenic combustion carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_ch4_air
+          role: "Combustion methane to air"
+          name: "Combustion methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Combustion nitrous oxide to air"
+          name: "Combustion nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Combustion carbon monoxide to air"
+          name: "Combustion carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Combustion nitrogen oxides as NO₂ to air"
+          name: "Combustion nitrogen oxides as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_unburned_ch4_air
+          role: "Unburned gas methane to air"
+          name: "Unburned gas methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+allocation_rules:
+  - rule_id: alloc_direct
+    applies_to: "Shared premises and finishing stages"
+    rule: "Trace dedicated meters, dosing and run records by order first. For unresolved shared loads use measured causal drivers such as line kWh, delivered heat, metered water volume, or verified machine-time and power estimates. Allocate cleaning and idle loads against the operations that required them. Document the split, check it reconciles to the same-period facility total and test sensitivity to plausible alternatives."
+    source_ids:
+      - jrc-ilcd-guide
+      - eu-textiles-bat
+  - rule_id: alloc_treatment
+    applies_to: "Shared wastewater treatment"
+    rule: "Separate hydraulic drivers such as metered volume for pumping from load-sensitive drivers such as matched COD load for aeration only where operating evidence supports the relationship. Use unit-specific records for consumables, verified releases and residuals. Close the split across every contributing stream, account for any untreated bypass separately and disclose unresolved shares."
+    source_ids:
+      - jrc-ilcd-guide
+      - eu-textiles-bat
+  - rule_id: alloc_custody
+    applies_to: "Returned cloth and residuals"
+    rule: "Assign service burdens to the accepted service, including rejected work and repeat treatment. Keep returned cloth as a custody transfer. A reject that is returned to the customer is material under custody rather than proven waste treatment. Assume no co-product credit for spent liquor, removed starch, rejects or sludge. Document recipient, acceptance specification, legal status and actual transfer and use before considering a separate recovery route under the study's explicit multifunctionality rules."
+    source_ids:
+      - un-cpc3-notes
+      - jrc-ilcd-guide
+      - jrc-textiles-bref
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody_release
+      process_id: "desizing_service"
+      flow_role: "Cohort custody and release ledger"
+      record_type: "Work orders, scale and test records"
+      raw_fields: "order and roll IDs; ownership; construction and size; receipts; tare; net mass and moisture method at each state; repeat passes; acceptance tests and status; dispatch gate"
+      collection_method: "Reconcile weighbridge or calibrated scale records to lot IDs and representative moisture samples. Join the release decision and returned or rejected quantities to the work order."
+      unit: "kg; moisture fraction or regain; test result"
+      frequency: "Each order and release lot"
+      temporal_coverage: "Same cohort, from receipt through recorded disposition"
+      site_scope: "Contract site and line"
+      aggregation_rule: "Sum moisture-free accepted mass once per completed lot for the reference flow. Keep conditioned and wet gates separate."
+      quality_evidence: "Ownership record, scale check, moisture results, rejection disposition and signed release"
+    - protocol_id: cp_line_records
+      process_id: "desizing_service"
+      flow_role: "Line and utility ledger"
+      record_type: "Batch, meter, dosing and stock records"
+      raw_fields: "water in, reuse and cleaning; electricity, steam supply/return and fuel; each formulation SKU, lot and actual net issue; dates, intervals, line and control basis; liquor temperature, pH and contact time by run; bath and rinse steps; packaging issue and returns"
+      collection_method: "Join submeters, batch sheets and periodic supply totals to work orders. Verify formulation with technical sheet. Include cleans and attributable failures."
+      unit: "m3; kWh; kg; MJ; temperature and pressure as recorded"
+      frequency: "Each run and changeover; match utility billing intervals"
+      temporal_coverage: "Same accepted service and failed-work cohort"
+      site_scope: "Intake, processing, support utilities and dispatch at the plant"
+      aggregation_rule: "Reconcile attributable totals and divide by the accepted kg of reference flow."
+      quality_evidence: "Calibrations, utility balances, equipment state and chemical issue reconciliation"
+    - protocol_id: cp_stationary_gas
+      process_id: "desizing_service"
+      flow_role: "Stationary gas supply, firing and distinct outlet or loss"
+      record_type: "Meter and burner log, supplier and stack or incident records"
+      raw_fields: "Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage"
+      collection_method: "Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence."
+      unit: "MJ on declared basis or standard m3, kg emitted"
+      frequency: "Per firing, meter interval, test or incident"
+      temporal_coverage: "Covered lot and all loads sharing the same period"
+      site_scope: "Installed boiler and steam distribution actually serving this desizing route. Identify purchased steam at its separate delivery boundary."
+      aggregation_rule: "Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply."
+      quality_evidence: "Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence"
+    - protocol_id: cp_effluent
+      process_id: "desizing_service"
+      flow_role: "Wastewater and emissions ledger"
+      record_type: "Flow logs, lab certificates and handoff records"
+      raw_fields: "metered volumes by outlet and interval; COD; TSS and other relevant analytes; pH; temperature; detections; bypass; treatment operation and receiver"
+      collection_method: "Meter drains and interfaces, take flow-proportional composites or justify an equivalent method, and align samples to the meter interval. Retain final outlet point and receiver separately."
+      unit: "m3; mg/L; pH; °C; kg"
+      frequency: "Each reported discharge interval, including documented intermittent and bypass events"
+      temporal_coverage: "Coverage matched to operation and treatment, including lag or tank stock change"
+      site_scope: "Line drains, shared treatment, export or final outlet as applicable"
+      aggregation_rule: "Sum volume-matched loads and apply evidenced service splits per accepted kg of reference flow."
+      quality_evidence: "Sample chain of custody, detection limits, meter coverage and receiver/treatment proof"
+    - protocol_id: cp_residuals
+      process_id: "desizing_service"
+      flow_role: "Residual disposition ledger"
+      record_type: "Weights, manifests and transfer records"
+      raw_fields: "residual stream; batch or period; mass basis; moisture or solids; origin; storage change; classification; receiver and actual fate"
+      collection_method: "Weigh or reconcile collection and final handover; verify disposal or recovery with traceable manifests and receiving records."
+      unit: "kg; solids or moisture fraction"
+      frequency: "Each transfer, with periodic storage reconciliation"
+      temporal_coverage: "Same cohort plus explained lag"
+      site_scope: "Site and contracted receiver to documented interface"
+      aggregation_rule: "Sum actual residuals per accepted kg of reference flow, with moisture basis and stock changes."
+      quality_evidence: "Receiver acknowledgement, weigh slips and destination documentation"
+  calculation_rules:
+    - id: calc_dry_mass
+      applies_to: "Fabric mass for each gate and disposition"
+      rule: "For wet-basis water fraction f, multiply net mass by (1 − f). For dry-basis regain r, divide net mass by (1 + r). Convert percentages to fractions first. Sum corrected final accepted masses once per released roll for the declared gate."
+      inputs:
+        - "net scale mass"
+        - "gate-specific representative moisture"
+        - acceptance
+      output: "accepted reference mass and dry-mass custody ledger"
+      source_ids: []
+    - id: calc_inventory
+      applies_to: "Service cohort"
+      rule: "Divide each reconciled, attributable exchange total by the accepted moisture-free mass from the same cohort. Carry all attributable rejected and repeat-pass demand in the numerator. For a cohort with no accepted release, retain the burdens and disposition records and leave the normalized result undefined. Reconcile opening and closing in-process, water and residual stocks where a balance spans periods."
+      inputs:
+        - "order-level totals"
+        - "recorded allocation"
+        - "accepted mass"
+        - "stock changes"
+      output: "exchange totals per 1 kg reference flow"
+      source_ids:
+        - jrc-ilcd-guide
+        - eu-textiles-bat
+    - id: calc_load
+      applies_to: "Wastewater sampling interval"
+      rule: "A matched concentration in mg/L multiplied by the interval volume in m3 and divided by 1,000 gives kg of the measured indicator. Sum interval loads at each location separately. Use disclosed, justified treatment of below-detection samples and quantify uncovered intervals as gaps."
+      inputs:
+        - "paired concentration and flow"
+        - location
+        - "test method and detection limit"
+      output: "total and attributed load by sampling point"
+      source_ids:
+        - eu-textiles-bat
+    - id: calc_stationary_gas
+      applies_to: "Metered supply, actual stationary firing and gas-side loss"
+      rule: "Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals. Internal steam, logged as a duty, helps allocate the actual boiler burden. Report purchased steam at the supplier delivery boundary with its own net heat calculation."
+      inputs:
+        - cp_stationary_gas
+        - "applicable outlet"
+        - "custody and activity evidence"
+      output: "Attributed MJ of supply and kg of independently identified species by source and fate before normalization"
+      source_ids:
+        - epa-ap42-natural-gas-2026
+        - ipcc-gas-stationary-carbon
+    - id: calc_net_heat
+      applies_to: "Purchased steam"
+      rule: "Multiply delivered steam mass by the documented specific enthalpy difference across the stated boundary and convert to MJ. Use direct billed or metered net heat instead if it matches that boundary. Include the evidenced losses between common supply and service where attributable."
+      inputs:
+        - mass
+        - "inlet and outlet or return enthalpy"
+        - "metering boundary"
+      output: "net purchased heat in MJ"
+      source_ids:
+        - eu-textiles-bat
+  data_quality_requirements:
+    - id: dq_custody
+      applies_to: "Representativeness"
+      requirement: "Use the same owner/contract scope, size chemistry, processing route, gate and reporting cohort for mass, utilities, release and losses. Close the lot lineage including pending orders and the recorded return, rejection or disposition."
+      evidence: "Intake and dispatch ledger, batch tickets, specification and scale or moisture checks"
+    - id: dq_balance
+      applies_to: "Water and dry mass"
+      requirement: "Explain incoming fresh water and retained moisture, wastewater, water reused inside the boundary, evaporated or otherwise lost water, and storage change. Reconcile dry cloth and removed solids using evidence and uncertainty, including starch and fibre loss where measured. COD is not a direct starch-mass measurement."
+      evidence: "Reconciled mass/water records, observed losses, sampling and uncertainty"
+    - id: dq_no_defaults
+      applies_to: "Data gaps and precision"
+      requirement: "Collect formulation dose, heat, water and pollution measurements at the site. BREF water/energy observations, recipe examples and size recovery observations lack a jointly matched formulation, equipment, gate and accepted-output basis for this profile. Use no generic quantitative range, recovery rate, release threshold or treatment efficiency."
+      evidence: "Meter coverage, native records, lab methods, treatment boundaries and disclosed gaps"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "Dataset scope and ownership"
+    rule: "Verify that all represented lots are customer-owned woven cotton greige, carry declared starch-based size and use separately measured aqueous amylase desizing. Require the contract and custody evidence, as well as the explicit handoff gate."
+    source_ids:
+      - un-cpc3-notes
+      - jrc-textiles-bref
+  - rule_id: val_release
+    applies_to: "Reference and cohort"
+    rule: "Require one reference output and a strictly positive accepted mass. Confirm representative moisture measurements, a documented conversion and a test-backed release per counted lot. Reconcile the same-period inventory and treatment loads with accepted and failed work, and prevent duplicate counts from repeat passes and delayed dispatch."
+    source_ids:
+      - jrc-ilcd-guide
+      - jrc-textiles-bref
+  - rule_id: val_water
+    applies_to: "Routes and quantities"
+    rule: "Require wastewater boundary points, actual treatment and receiver evidence, paired sampled loads and an independently reconciled water balance. Reject duplicate treatment or an unexplained conversion of sewered load to direct releases. Flag missing readings and below-detection treatment in the coverage record."
+    source_ids:
+      - eu-textiles-bat
+  - rule_id: val_stationary_gas
+    applies_to: "Stationary gas supplies, outlets and results"
+    rule: "Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass."
+    source_ids:
+      - epa-ap42-natural-gas-2026
+      - ipcc-gas-stationary-carbon
+  - rule_id: val_transfers
+    applies_to: "Residuals and supply links"
+    rule: "Verify custody transfers, treatment manifests and links. Require an audited upstream link before a supply is treated as resolved. Require affirmative evidence for inapplicable exchanges and a basis, operator, time coverage and uncertainty for allocated quantities."
+    source_ids:
+      - un-cpc3-notes
+      - jrc-ilcd-guide
+      - eu-textiles-bat
+  - rule_id: val_completeness
+    applies_to: "Dataset qualification"
+    rule: "Report material omissions, assumptions and evidence status separately from structural checks. Withhold qualification when missing scope, quantities, identities or release evidence prevent reliable use. A method or format check does not validate an actual plant or establish compliance."
+    source_ids:
+      - jrc-ilcd-guide
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Insert once between a compatible customer greige-fabric dataset and downstream stages, with matching gate and mass basis."
+  allowed_use: "Outsourced aqueous amylase treatment of declared starch-size woven cotton with the same acceptance specification and verified gate."
+  excluded_use: "Full fabric production, inseparable pretreatment, representative averages across all textile finishing, a different gate or a different size chemistry without independent evidence."
+  required_metadata: "Site, line, period and cohort; fibre construction and size; route, ownership, gate, release and moisture methods; collection and treatment interfaces; material and utility supply links."
+  required_quality_disclosure: "Sampling and meter coverage, balance uncertainty, allocations and tested alternative drivers, rejects, treatment coverage, limits and unresolved exchanges."
+  update_trigger: "Change in declared size, route, line, gate, release test, heat source, wastewater path, site or representative reference period."
+data_sources:
+  - id: "un-cpc3-notes"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 476](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division ownership boundary and textile finishing leaf; narrower service rationale."
+  - id: "jrc-textiles-bref"
+    type: "official_guidance"
+    reference: "[European Commission JRC Textiles Industry BREF, January 2023, DOI 10.2760/355887](https://doi.org/10.2760/355887), §§2.5.1.2, 2.6.1.1.2, 3.6.2.4, 3.7.2, 4.4.2 and Table 8.23"
+    used_for: "Warp sizing, wet-finishing stage, amylase mechanism and route limits; water and energy observations and recipe examples considered for applicability."
+  - id: "eu-textiles-bat"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2022/2508, Textile BAT conclusions](https://eur-lex.europa.eu/eli/dec_impl/2022/2508/oj/eng), definitions and BAT 2, 4, 6, 10, 18–20 and 36"
+    used_for: "Unit-specific water, energy and chemical inventory, effluent monitoring and treatment interface, distinction from combined pretreatment."
+  - id: "jrc-ilcd-guide"
+    type: "handbook"
+    reference: "[European Commission JRC ILCD Handbook, General Guide for Life Cycle Assessment, 2010](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), §§7.4, 7.9.2 and 7.9.3"
+    used_for: "Boundary, primary data and allocation hierarchy for multifunctional processes."
+  - id: "epa-ap42-natural-gas-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis."
+  - id: "ipcc-gas-stationary-carbon"
+    type: "official_guidance"
+    reference: "[IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4)"
+    used_for: "Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:da038814d992ce03539fd1334ea02cfd15e42c60c21fc1c8f266648b283360b3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6294"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6294
+          line: 60
+          column: 1
+        end:
+          offset: 9249
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified roll of woven cotton greige material with declared starch-based warp size and measured initial condition at the finisher intake. |\n| starting_condition_role | Customer-owned custody input and pre-existing textile intermediate. |\n| product_classification_scope | Outsourced wet textile finishing limited to stand-alone enzymatic starch desizing; the referenced service classification is wider than this PCR. |\n| recursive_input_rule | Retain order and process scope for any subcontracted in-scope work. Link the measured contracted activity or disaggregate it. Count its utilities, consumables and treatment only once. |\n| upstream_dataset_requirement | Link actual water, power, heat, chemicals, packaging and contracted treatment at appropriate supply gates. Carry greige fabric and inbound logistics as separate links in a complete fabric system. |\n| disclosure | Site, line and period; custody and declared size; release gate and moisture basis; wastewater measurement and treatment interfaces; conditioning and other exclusions; any material data gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_service` | Intake to dispatch | Include lot handling, amylase treatment, rinses, associated startup, changes, cleans and rework, dewatering, testing, staging and service packaging. Include drying and conditioning only if needed for the separately declared conditioned gate. Outbound logistics and later textile stages are downstream. | `un-cpc3-notes`, `jrc-textiles-bref` |\n| `bound_material` | Custody and downstream fabric systems | Track receipt and return on one order-level material ledger with contract owner, roll identity and state. Keep customer greige production outside the service calculation. When modeling the fabric chain, link its upstream production once and add the compatible desizing service once. | `un-cpc3-notes`, `jrc-ilcd-guide` |\n| `bound_wastewater` | Process drain and receiving treatment | Identify desizing drains, makeup and reused water, pre-treatment and final outlet, bypass events, and any sewer or off-site transfer point. Capture the service share of on-site treatment inputs, residues and verified direct releases. For external treatment, record the wastewater transfer at the handoff and link the treatment provider and route. Do not report the inlet load as a direct receiving-water emission or count a linked treatment discharge a second time. | `eu-textiles-bat`, `jrc-textiles-bref` |\n| `bound_inseparable` | Co-located or outsourced finishing | Disaggregate through dedicated runs or defensible step-level measurements with linked submeter records. If an overlapping bath or untraceable treatment route prevents isolation and reconciliation, report the gap and withhold this stand-alone service result. | `jrc-textiles-bref`, `jrc-ilcd-guide` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 10
+              column: 1
+            end:
+              offset: 338
+              line: 10
+              column: 73
+          text: "# Contract enzymatic desizing of starch-sized woven cotton greige fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6294
+              line: 60
+              column: 1
+            end:
+              offset: 6315
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28327"
+      family: "allocation"
+      span:
+        start:
+          offset: 28327
+          line: 426
+          column: 1
+        end:
+          offset: 30054
+          line: 434
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct` | Shared premises and finishing stages | Trace dedicated meters, dosing and run records by order first. For unresolved shared loads use measured causal drivers such as line kWh, delivered heat, metered water volume, or verified machine-time and power estimates. Allocate cleaning and idle loads against the operations that required them. Document the split, check it reconciles to the same-period facility total and test sensitivity to plausible alternatives. | `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `alloc_treatment` | Shared wastewater treatment | Separate hydraulic drivers such as metered volume for pumping from load-sensitive drivers such as matched COD load for aeration only where operating evidence supports the relationship. Use unit-specific records for consumables, verified releases and residuals. Close the split across every contributing stream, account for any untreated bypass separately and disclose unresolved shares. | `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `alloc_custody` | Returned cloth and residuals | Assign service burdens to the accepted service, including rejected work and repeat treatment. Keep returned cloth as a custody transfer. A reject that is returned to the customer is material under custody rather than proven waste treatment. Assume no co-product credit for spent liquor, removed starch, rejects or sludge. Document recipient, acceptance specification, legal status and actual transfer and use before considering a separate recovery route under the study's explicit multifunctionality rules. | `un-cpc3-notes`, `jrc-ilcd-guide`, `jrc-textiles-bref` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 10
+              column: 1
+            end:
+              offset: 338
+              line: 10
+              column: 73
+          text: "# Contract enzymatic desizing of starch-sized woven cotton greige fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28327
+              line: 426
+              column: 1
+            end:
+              offset: 28367
+              line: 426
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40003"
+      family: "validation"
+      span:
+        start:
+          offset: 40003
+          line: 464
+          column: 1
+        end:
+          offset: 42442
+          line: 475
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Dataset scope and ownership | Verify that all represented lots are customer-owned woven cotton greige, carry declared starch-based size and use separately measured aqueous amylase desizing. Require the contract and custody evidence, as well as the explicit handoff gate. | `un-cpc3-notes`, `jrc-textiles-bref` |\n| `val_release` | Reference and cohort | Require one reference output and a strictly positive accepted mass. Confirm representative moisture measurements, a documented conversion and a test-backed release per counted lot. Reconcile the same-period inventory and treatment loads with accepted and failed work, and prevent duplicate counts from repeat passes and delayed dispatch. | `jrc-ilcd-guide`, `jrc-textiles-bref` |\n| `val_water` | Routes and quantities | Require wastewater boundary points, actual treatment and receiver evidence, paired sampled loads and an independently reconciled water balance. Reject duplicate treatment or an unexplained conversion of sewered load to direct releases. Flag missing readings and below-detection treatment in the coverage record. | `eu-textiles-bat` |\n| `val_stationary_gas` | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |\n| `val_transfers` | Residuals and supply links | Verify custody transfers, treatment manifests and links. Require an audited upstream link before a supply is treated as resolved. Require affirmative evidence for inapplicable exchanges and a basis, operator, time coverage and uncertainty for allocated quantities. | `un-cpc3-notes`, `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `val_completeness` | Dataset qualification | Report material omissions, assumptions and evidence status separately from structural checks. Withhold qualification when missing scope, quantities, identities or release evidence prevent reliable use. A method or format check does not validate an actual plant or establish compliance. | `jrc-ilcd-guide` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 10
+              column: 1
+            end:
+              offset: 338
+              line: 10
+              column: 73
+          text: "# Contract enzymatic desizing of starch-sized woven cotton greige fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40003
+              line: 464
+              column: 1
+            end:
+              offset: 40025
+              line: 464
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6294"
+      source_span:
+        start:
+          offset: 7549
+          line: 75
+          column: 1
+        end:
+          offset: 7932
+          line: 75
+          column: 384
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_material"
+      identity_kind: "explicit"
+      unit_id: "normative_6294"
+      source_span:
+        start:
+          offset: 7933
+          line: 76
+          column: 1
+        end:
+          offset: 8314
+          line: 76
+          column: 382
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_wastewater"
+      identity_kind: "explicit"
+      unit_id: "normative_6294"
+      source_span:
+        start:
+          offset: 8315
+          line: 77
+          column: 1
+        end:
+          offset: 8886
+          line: 77
+          column: 572
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_inseparable"
+      identity_kind: "explicit"
+      unit_id: "normative_6294"
+      source_span:
+        start:
+          offset: 8887
+          line: 78
+          column: 1
+        end:
+          offset: 9247
+          line: 78
+          column: 361
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_28327"
+      source_span:
+        start:
+          offset: 28440
+          line: 430
+          column: 1
+        end:
+          offset: 28956
+          line: 430
+          column: 517
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_28327"
+      source_span:
+        start:
+          offset: 28957
+          line: 431
+          column: 1
+        end:
+          offset: 29435
+          line: 431
+          column: 479
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_28327"
+      source_span:
+        start:
+          offset: 29436
+          line: 432
+          column: 1
+        end:
+          offset: 30052
+          line: 432
+          column: 617
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 40098
+          line: 468
+          column: 1
+        end:
+          offset: 40425
+          line: 468
+          column: 328
+    - pointer: "/validation_rules/1"
+      rule_id: "val_release"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 40426
+          line: 469
+          column: 1
+        end:
+          offset: 40846
+          line: 469
+          column: 421
+    - pointer: "/validation_rules/2"
+      rule_id: "val_water"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 40847
+          line: 470
+          column: 1
+        end:
+          offset: 41220
+          line: 470
+          column: 374
+    - pointer: "/validation_rules/3"
+      rule_id: "val_stationary_gas"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 41221
+          line: 471
+          column: 1
+        end:
+          offset: 41715
+          line: 471
+          column: 495
+    - pointer: "/validation_rules/4"
+      rule_id: "val_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 41716
+          line: 472
+          column: 1
+        end:
+          offset: 42086
+          line: 472
+          column: 371
+    - pointer: "/validation_rules/5"
+      rule_id: "val_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 42087
+          line: 473
+          column: 1
+        end:
+          offset: 42440
+          line: 473
+          column: 354
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6294"
+      source_span:
+        start:
+          offset: 6294
+          line: 60
+          column: 1
+        end:
+          offset: 6315
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6294"
+      source_span:
+        start:
+          offset: 6343
+          line: 64
+          column: 1
+        end:
+          offset: 7476
+          line: 71
+          column: 208
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28327"
+      source_span:
+        start:
+          offset: 28327
+          line: 426
+          column: 1
+        end:
+          offset: 28367
+          line: 426
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 40003
+          line: 464
+          column: 1
+        end:
+          offset: 40025
+          line: 464
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:da038814d992ce03539fd1334ea02cfd15e42c60c21fc1c8f266648b283360b3"
+  generated_content_sha256: "sha256:61fcfa430ac894f0debdd121b9c53cc07d9dc6a94cffb2626489b7873f66a697"

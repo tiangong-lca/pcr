@@ -1,37 +1,130 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.structural-metal-product-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.structural-metal-product-manufacturing-services"
 title:
-  en-US: "Structural metal product manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract fabrication of customer-owned steel roof trusses"
+  zh-CN: "客户自有钢制屋架的受托制造"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88711"
     title: "Structural metal product manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  mapping_scope: "Narrower CPC 3.0 88711 scope for separately paid first factory fabrication of a new, fully assembled, shop-welded and shop-primed steel roof truss from customer-owned principal steel to first accepted factory release. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scientific_review: "pending"
+  translation_review: "pending"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    compatibility: "Verified native Mass property and Units of mass group support the kg basis. The dedicated roof-truss fabrication service and its native compatibility require confirmation. The physical truss in customer custody is a distinct output."
+  unresolved_quantity_evidence:
+    - "Public transaction and factory examples establish service availability and manufacturing context. Require matched actual title/settlement and factory release, stock, energy, consumables, rework, reject, emissions, and residual fate records. No transferable route-specific quantitative ranges were established."
+    - "For gas-related rows, each applying study must establish actual equipment and attributable burned fuel or gas loss, the release evidence and any applicable factor with matching units. No site gas composition, heating value, stack or leak measurements, or route-specific factors have been established."
+  unresolved_inventory_flows:
+    - row_id: "connection_plate_input"
+      candidate: "Unfabricated carbon-steel connection plate stock"
+      rejection_reason: "Confirm the actual carbon-steel plate stock form, grade and Mass basis."
+    - row_id: "natural_gas_input"
+      candidate: "Pipeline natural gas"
+      rejection_reason: "Verify the local pipeline supply identity and volume basis at declared reference conditions. Check that its dataset covers upstream supply without on-site combustion or leakage and reconcile supplied, burned and documented unburned quantities."
+    - row_id: "argon_shielding_input"
+      candidate: "Industrial argon shielding gas"
+      rejection_reason: "Confirm industrial argon product flow, supplied state and Mass compatibility separately from elementary argon."
+    - row_id: "shop_steel_primer_input"
+      candidate: "Shop-applied structural steel primer"
+      rejection_reason: "Verify the actual primer formulation, coating product identity and as-supplied Mass basis."
+    - row_id: "roof_truss_fabrication_service"
+      candidate: "Contract fabrication service for a customer-owned steel roof truss"
+      rejection_reason: "Verify a dedicated service flow for a completed shop-primed roof truss. The platform welding/forming service covers a different article and excludes operations this service includes."
+    - row_id: "accepted_truss_custody_output"
+      candidate: "Accepted shop-primed carbon-steel roof truss in customer custody"
+      rejection_reason: "Verify a complete uninstalled carbon-steel roof truss in the declared primer state and compatible Mass property."
+    - row_id: "reusable_section_return"
+      candidate: "Reusable hot-rolled structural section returned to the owner"
+      rejection_reason: "Confirm usable section condition, matching native identity and documented owner return."
+    - row_id: "reusable_plate_return"
+      candidate: "Reusable carbon-steel plate stock returned to the owner"
+      rejection_reason: "Verify continuing usable plate stock, Mass compatibility and documented owner return."
+    - row_id: "rejected_truss_custody_return"
+      candidate: "Rejected carbon-steel roof truss returned to owner for evaluation"
+      rejection_reason: "Verify the rejected article state, Mass and a documented non-waste return for evaluation."
+    - row_id: "discarded_steel_offcut_output"
+      candidate: "Discarded carbon-steel cutting offcut"
+      rejection_reason: "The reviewed industrial scrap candidate describes mechanical-part production rather than this structural offcut. Verify structural cutting scrap and the actual recovery or treatment route."
+    - row_id: "discarded_rejected_truss_output"
+      candidate: "Discarded rejected carbon-steel roof truss"
+      rejection_reason: "Verify the discarded whole-truss condition, Mass and actual receiver route."
+    - row_id: "captured_grinding_dust_output"
+      candidate: "Captured steel grinding dust"
+      rejection_reason: "Verify the material and waste identity of captured grinding dust and applicable measured Mass."
+    - row_id: "primer_residue_output"
+      candidate: "Discarded structural steel primer residue"
+      rejection_reason: "Confirm actual primer residue formulation, physical state, Mass support and outlet."
+    - row_id: "iron_to_air_output"
+      candidate: "Iron emitted to air"
+      rejection_reason: "Verify the reported iron substance and actual air compartment against a native elementary flow before linking."
+    - row_id: "xylene_to_air_output"
+      candidate: "Xylene emitted to air"
+      rejection_reason: "Verify actual xylene species or isomer grouping and air compartment before choosing a native flow."
+    - row_id: "gas_combustion_fossil_co2_output"
+      candidate: "Fossil carbon dioxide emitted to air"
+      rejection_reason: "Confirm fossil carbon dioxide, outlet air compartment and fossil fuel basis before linking a native exchange."
+    - row_id: "gas_combustion_biogenic_co2_output"
+      candidate: "Biogenic carbon dioxide emitted to air"
+      rejection_reason: "Confirm documented biogenic fuel fraction and a native biogenic carbon dioxide flow in the actual air compartment."
+    - row_id: "gas_combustion_methane_output"
+      candidate: "Methane emitted to air in combustion exhaust"
+      rejection_reason: "Confirm native methane identity, any applicable carbon-origin distinction and the combustion outlet compartment. Keep stack evidence separate from on-site gas losses."
+    - row_id: "gas_combustion_nitrous_oxide_output"
+      candidate: "Nitrous oxide emitted to air"
+      rejection_reason: "Confirm nitrous oxide separately from NOx and link to the actual air compartment."
+    - row_id: "gas_combustion_nitrogen_oxides_output"
+      candidate: "Nitrogen oxides emitted to air"
+      rejection_reason: "Verify the reported NOx mass convention and compatible native identity for the actual air compartment. A nitrogen dioxide species flow requires species evidence."
+    - row_id: "gas_combustion_carbon_monoxide_output"
+      candidate: "Carbon monoxide emitted to air"
+      rejection_reason: "Verify carbon monoxide, actual air compartment and evidence covering relevant burner duty."
+    - row_id: "gas_combustion_sulfur_dioxide_output"
+      candidate: "Sulfur dioxide emitted to air"
+      rejection_reason: "Verify sulfur dioxide and actual air compartment, with separate evidence for the sulfur basis of a factor estimate."
+    - row_id: "gas_combustion_pm25_output"
+      candidate: "Fine particulate matter PM2.5 emitted to air"
+      rejection_reason: "Verify PM2.5 size definition, coverage of filterable and condensable fractions and compatible native air compartment."
+    - row_id: "gas_combustion_formaldehyde_output"
+      candidate: "Formaldehyde emitted to air"
+      rejection_reason: "Verify formaldehyde speciation, combustion source attribution and the actual air compartment."
+    - row_id: "site_gas_loss_methane_output"
+      candidate: "Methane emitted to air from on-site gas loss"
+      rejection_reason: "Confirm a compatible native methane identity, any applicable carbon-origin distinction and the actual release compartment. A meter imbalance alone does not identify a leak."
+updated_at_utc: "2026-11-30T12:01:22.323Z"

@@ -1,10 +1,1048 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88232"
-  title: "Luggage manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.luggage-manufacturing-services"
+  classification_refs: "CPC 3.0 88232, narrower"
+  covered_products: "Separately paid fixed-workshop manufacture of one new complete ordinary hobo tote handbag from a documented retired finished-leather jacket owned by the customer"
+  excluded_products: "Provider-stock goods, apparel and bag repairs or alterations, existing-bag personalization, raw hide or tanning, cloth-only bags, multiple-output jobs, specialist bags, fur, wildlife sourcing and undocumented material"
+  representative_product: "An accepted manufacture job delivering one hobo-style handbag with a jacket-leather body and the agreed handle, lining and closure configuration"
+  production_route: "Receipt and condition recording, component separation and selection, cutting and assembly, in-scope rework, workshop inspection and release, with first documented accepted handback"
+  market_state: "Completed, separately paid manufacturing service on customer property, with the finished physical handbag held in continuous customer title"
+functional_unit:
+  what: "Manufacture a new complete hobo-style tote handbag for everyday personal carrying from the customer's already owned retired finished-leather jacket."
+  how_much: "One completed service job represented by one distinct handbag at its first documented receipt and acceptance by the owner or an authorized recipient."
+  how_well: "Verify the agreed bag dimensions or size class, principal jacket-leather body, intact seams, secure carrying handle, lining where specified and closure operation where specified. Retain inspection and customer acceptance against the agreed configuration."
+  how_long_or_cycle: "One job from eligible workshop intake to workshop release, with the count confirmed at first accepted handback. Include rework attributable to achieving that first acceptance within the qualifying workshop chain."
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: charge_title_provenance_gate
+      applies_to: "customer commission"
+      rule: "Join executed commissioning terms, separate manufacture charge and paid settlement, evidence of lawful ordinary finished-leather provenance and uninterrupted customer title to principal leather and new handbag. A composite price requires contemporaneous evidence of its manufacturing charge. Exclude jobs with missing or contradictory eligibility records."
+      source_ids:
+        - unsd-cpc30
+        - remade-order
+        - remade-faq
+    - rule_id: workshop_perimeter
+      applies_to: "foreground manufacture"
+      rule: "Include intake and condition checks, separation of jacket components, fabrication and assembly, attributable pre-acceptance workshop rework, inspection, associated site cleanup and packing performed for the gate transfer. Start at fixed-workshop intake and end at workshop release of the accepted configuration. If it returns for correction before acceptance, include the associated workshop activities through the qualifying release in the same job."
+      source_ids:
+        - remade-order
+        - remade-stories
+        - remade-hobo
+    - rule_id: accepted_handback
+      applies_to: "gate-to-receipt linkage"
+      rule: "Record the workshop release and the actual handback separately. For pickup require signed or digitally authenticated receipt and acceptance. For shipment match the workshop release, tracking and delivered evidence with dated acceptance by the owner or authorized recipient. Keep external movement outside the workshop inventory, even if included in the fee."
+      source_ids:
+        - remade-order
+        - remade-stories
+        - remade-faq
+    - rule_id: residual_interfaces
+      applies_to: "material custody and fate"
+      rule: "Record the amount and status of each segregated material, the workshop custody cutoff, recipient and documented fate or stock. Follow the material to the waste or reuse interface and disclose known downstream treatment separately. Require evidence for any direct environmental release."
+      source_ids:
+        - remade-stories
+        - ghgp-product-standard
+boundary_abstraction:
+  declared_starting_condition: "One traceable retired ordinary jacket made of already finished leather, with established customer title and lawful provenance, measured net intake and observed leather and nonleather composition and condition."
+  starting_condition_role: "Customer-owned principal physical input to a commissioned workshop service. Intake transfers custody to the provider while title remains with the customer."
+  product_classification_scope: "Narrower subset of CPC 3.0 88232 defined by owner-jacket input, separate charge, complete everyday hobo tote construction and first accepted handback."
+  recursive_input_rule: "Record the jacket at intake as one custody transfer. Use component records for the material balance within the process. Track the returned physical bag separately and use the service only for the conversion activity wherever linked downstream."
+  upstream_dataset_requirement: "Use compatible upstream datasets for actual provider-purchased supplies and utilities. If the wider study needs original jacket production, prior use, transport to or from the workshop, or residual treatment, link independently supported datasets once at those interfaces."
+  disclosure: "Declare fee and title evidence, condition and origin of the leather, site and metering perimeter, intake and release dates, actual receipt and acceptance, added components and packing, exclusions and treatment or pending residual stocks."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Paid workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "workshop and period"
+    - "separately evidenced paid manufacture"
+    - "customer title and lawful jacket provenance"
+    - "linked order and jacket and bag keys"
+    - "received leather construction and condition"
+    - "agreed size and handle and lining and closure configuration"
+    - "inspection and first actual receipt and acceptance"
+    - "included rework and verified residual fates or pending stock"
+    - "utility scope and allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_job_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each eligible paid job once at first actual accepted handback of its one completed handbag. Inspection, dispatch, duplicate receipts and attempts awaiting acceptance do not earn a count."
+  - id: component_mass_basis
+    applies_to: "owner transfers, installed components and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record actual net mass with tare, scale resolution and condition at intake, separation, assembly, packing and residual events as applicable. Keep jacket leather separate from lining, closures, other fittings and packaging, and use comparable measured conditions for like-material balances."
+  - id: acceptance_dimensions
+    applies_to: "agreed and observed size"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "mm"
+    rule: "Record the agreed and actual dimensions using the same landmarks and units. Include handle drop when specified and retain the actual tolerances, assessment and acceptance disposition."
+  - id: electrical_energy_basis
+    applies_to: "purchased electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record original meter units and nonoverlapping job or shared-use windows. Convert metered kWh to MJ only when required, using 3.6 MJ/kWh once."
+process_map:
+  - id: handbag_manufacture
+    name: "Fixed-workshop manufacture from a customer-owned leather jacket"
+    inclusion: "required"
+    inclusion_condition: "Verified paid order with retained title, a traceable jacket, one new completed handbag and first accepted handback"
+    role: "foreground manufacturing service"
+    quantitative_reference: "reference_product"
+process_inventory:
+  - id: handbag_manufacture
+    label: "Fixed-workshop manufacture from a customer-owned leather jacket"
+    inputs:
+      product:
+        - row_id: owner_leather_jacket
+          role: "Customer-owned retired finished-leather jacket"
+          name: "Customer-owned retired finished-leather jacket"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The jacket crosses into temporary workshop custody as the principal owner-supplied input."
+          amount:
+            expression: "Measure net jacket mass before separation, excluding inbound packing. Keep its owner key and separately weighed leather, lining and hardware in the intake and component ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - remade-order
+                - remade-stories
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This exchange covers attributable purchased electricity used by the eligible workshop activity."
+          amount:
+            expression: "Use directly metered or physically attributed kWh for the scoped workshop interval, including eligible rework. Reconcile shared lighting and any parent and child meters."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: polyester_twill_lining
+          role: "Polyester twill lining"
+          name: "Polyester twill lining"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Provider-supplied lining is a separate material addition to the jacket-derived bag body."
+          amount:
+            expression: "When this material is verified and issued from provider stock, record measured net draw after unused returns. Keep installed mass and rejects separate. Jacket lining reused within this job stays in the jacket ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - remade-hobo
+            ranges: []
+        - row_id: brass_tooth_zipper
+          role: "Brass-tooth zipper"
+          name: "Brass-tooth zipper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The verified zipper models one purchased closure assembly, including its supporting tape as supplied."
+          amount:
+            expression: "When a verified brass-tooth zipper is issued from provider stock, record net draw by measured mass or observed piece count times verified mass of that specific zipper. Keep reused jacket closures in the jacket ledger and track the installed closure and rejects independently."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - remade-hobo
+            ranges: []
+        - row_id: polyester_sewing_thread
+          role: "Polyester sewing thread"
+          name: "Polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Thread joins the components and may also be consumed in eligible rework."
+          amount:
+            expression: "If polyester thread is verified, measure consumed mass from job-specific issue and return or reconciled spool measurements, including attributable rework."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: corrugated_shipping_box
+          role: "Corrugated paperboard box for workshop release"
+          name: "Corrugated paperboard box for workshop release"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The box protects the bag during release and physical transfer."
+          amount:
+            expression: "If this packaging is used at the workshop gate, record its actual net material mass and keep it out of the finished bag's mass. Record other evidenced packing inputs separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - remade-order
+                - remade-faq
+            ranges: []
+        - row_id: provider_preformed_carrying_handle
+          role: "Separately supplied preformed carrying handle"
+          name: "Separately supplied preformed carrying handle"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use only where the workshop issues a separately supplied completed carrying handle identified by actual model, construction and furnished parts. Use a count on the exact unit basis. Do not assume leather or other composition. Keep a built-in-jacket handle or an internally fabricated handle outside this purchased-component line."
+          amount:
+            expression: "Attributed net units of verified preformed handle consumed divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_handle_provenance
+              source_ids:
+                - remade-hobo
+            ranges: []
+        - row_id: provider_finished_leather_handle_stock
+          role: "Provider finished leather stock for a fabricated handle"
+          name: "Provider finished leather stock for a fabricated handle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only verified actual finished leather from independently supplied or documented provider inventory allocated to the fabricated handle. Match supplier identity, leather grade and origin to its traceable stock. For reclaimed stock use its actual documented supply and coverage. Keep jacket leather and purchased preformed handles as separate records, and record actual other materials individually rather than assuming a leather handle."
+          amount:
+            expression: "Attributed net issued provider finished leather kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_handle_provenance
+              source_ids:
+                - remade-hobo
+                - tandy-leather-stock
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Paid workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+          name: "Paid workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one qualifying job only at the actual first accepted handback of the one complete physical handbag."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30
+                - remade-stories
+            ranges: []
+        - row_id: finished_handbag_transfer
+          role: "Completed customer-owned leather hobo tote handbag"
+          name: "Completed customer-owned leather hobo tote handbag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This transfer records return of the physical bag and remains in the customer's title."
+          amount:
+            expression: "Weigh the complete accepted bag net of shipping materials. Record its customer custody transfer, with jacket-leather content separately reconciled in the component ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-29220
+                - remade-stories
+            ranges: []
+        - row_id: returned_leather_offcut
+          role: "Customer-returned finished-leather offcut for reuse"
+          name: "Customer-returned finished-leather offcut for reuse"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A retained offcut is an identifiable residual returned separately from the completed bag."
+          amount:
+            expression: "Weigh identifiable usable jacket-leather offcuts separately when actually returned to the owner for documented retention or reuse. Track pending stocks in the ledger until transfer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - remade-stories
+                - ghgp-product-standard
+            ranges: []
+      waste:
+        - row_id: waste_jacket_leather_trim
+          role: "Discarded finished-leather jacket trim"
+          name: "Discarded finished-leather jacket trim"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This waste stream is separated from the jacket lining and hardware."
+          amount:
+            expression: "Weigh segregated jacket leather designated as waste and match the waste transfer to its destination. Distinguish usable returns and held residue."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: waste_polyester_lining
+          role: "Discarded polyester lining fabric"
+          name: "Discarded polyester lining fabric"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the independently identified polyester textile waste belongs in this exchange."
+          amount:
+            expression: "If separately discarded lining is confirmed as polyester, weigh it by job and identify its owner-jacket or provider-stock origin in the component ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - remade-hobo
+                - ghgp-product-standard
+            ranges: []
+        - row_id: waste_steel_jacket_snap
+          role: "Discarded steel jacket snap fastener"
+          name: "Discarded steel jacket snap fastener"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This flow represents a single verified metal hardware category."
+          amount:
+            expression: "When a removed original snap is verified as steel and handed off as segregated waste, measure its net mass and record that waste transfer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: waste_rejected_tote_assembly
+          role: "Discarded inseparable leather tote assembly"
+          name: "Discarded inseparable leather tote assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This conditional row covers the failure of a joined bag assembly that leaves the workshop as one waste article."
+          amount:
+            expression: "When a failed assembly leaves the workshop as a single inseparable waste article, weigh the actual article and obtain its custody record. Record any evidenced original-leather share inside the ledger once and track separated components on their own rows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-standard
+            ranges: []
+        - row_id: waste_provider_handle_leather_trim
+          role: "Discarded trim from provider-supplied handle leather"
+          name: "Discarded trim from provider-supplied handle leather"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately measured trim or rejected leather pieces from verified provider handle stock with a documented waste receiver. Retain recoverable, unused or stored stock separately. Keep original jacket trim and inseparable whole rejected assemblies disjoint."
+          amount:
+            expression: "Attributed kg of separately transferred provider handle trim divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_handle_provenance
+              source_ids:
+                - tandy-leather-stock
+                - remade-hobo
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: owner_material_and_residue
+    applies_to: "bag, jacket and residuals"
+    rule: "Treat the jacket and accepted new bag as customer-owned physical transfers. The service carries attributable workshop operations and any evidenced inputs consumed. Returned owner material is accounted for by custody and mass. Count no additional service item or credit for a return, later material recovery, assumed displacement, avoided bag production or a presumed recycled benefit."
+    source_ids:
+      - unsd-cpc30
+      - remade-stories
+      - ghgp-product-standard
+  - rule_id: exclusive_and_shared_energy
+    applies_to: "job resources and common loads"
+    rule: "Prefer direct exclusive submeters and segregated activity records. For a shared measured pool use a verified physical driver, such as load-weighted active machine time, with all uses over the same window. Use unweighted equipment time only when comparable loads are established. For lighting or idle services justify a separate physical driver or disclose the unresolved portion. Reconcile apportioned and direct amounts to the measured boundary and exclude intermeter duplication."
+    source_ids:
+      - ghgp-product-standard
+  - rule_id: job_attempts_and_other_outputs
+    applies_to: "job cohort, rework and nonqualifying orders"
+    rule: "Attribute workshop attempts and corrections that lead to first acceptance to the same eligible job. Keep open, cancelled, finally rejected and otherwise excluded jobs visible in the site ledger and shared-use denominator where they draw from a pool. Keep separately identifiable activity for those jobs out of the qualifying job numerator. Exclude orders producing multiple finished articles and do not use fees, bag mass or number of passes to split undifferentiated power."
+    source_ids:
+      - unsd-cpc30
+      - remade-stories
+      - ghgp-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_eligible_order
+      process_id: "handbag_manufacture"
+      flow_role: "job eligibility, manufacture charge and title"
+      record_type: "executed order, payment and signed or authenticated custody and acceptance records"
+      raw_fields: "order, jacket and bag keys, owner or authorized recipient key, lawful provenance record, title terms, manufacture charge and settlement, dates of intake, release, actual receipt and acceptance, tracking reference when used"
+      collection_method: "Join the executed scope and settlement with jacket intake, verified same-owner title and first actual receipt and acceptance. For mailed output join the workshop release, delivery evidence and dated acceptance. Retain access-controlled links while publishing de-identified keys."
+      unit: "item, date and recorded currency"
+      frequency: "at intake and each custody and acceptance event"
+      temporal_coverage: "one job from executed scope to first accepted handback"
+      site_scope: "one identified workshop and the matching external handback evidence"
+      aggregation_rule: "Count one distinct eligible order and bag key at first acceptance. Flag missing title, receipt or acceptance separately from open, cancelled and finally rejected jobs."
+      quality_evidence: "executed terms, dated paid settlement, traceable intake, delivery and actual acceptance records"
+    - protocol_id: cp_intake_components
+      process_id: "handbag_manufacture"
+      flow_role: "owner jacket, leather and segregated original components"
+      record_type: "intake inspection, scale ticket and component ledger"
+      raw_fields: "jacket labels and asserted type with validation basis, measured gross and tare, scale ID and resolution, received finish and moisture or visible wetness and condition, damage and unusable areas, separated leather, original lining and per-component hardware, preassembly leather and installed retained weights including jacket-origin handle child pieces by ID, opening and closing stock"
+      collection_method: "Weigh the jacket net at intake and identify ordinary finished leather and recorded condition. Weigh separated materials and staged parts on a documented sufficiently comparable condition basis, and match every record to the jacket and job."
+      unit: "kg and observed condition"
+      frequency: "at intake, separation and each relevant stock and fabrication event"
+      temporal_coverage: "job from intake until final qualifying workshop release, aligned with residual cutoff"
+      site_scope: "receiving, cutting and assembly at the identified workshop"
+      aggregation_rule: "Preserve the observed whole-jacket weight and distinct component and leather balances. Count each piece at the relevant balance point only once and document any change of weighing basis."
+      quality_evidence: "provenance support, material label or characterization, scale checks, condition notes, custody and component IDs"
+    - protocol_id: cp_fabrication_acceptance
+      process_id: "handbag_manufacture"
+      flow_role: "inspection, rework and finished handbag transfer"
+      record_type: "specification, workshop inspection and release record"
+      raw_fields: "work date, bag key, specified and observed size and handle drop where applicable, principal jacket-derived leather, actual handle and fitment component IDs and origins by subpart, handle and seams, installed lining and closure assessment, net finished mass, rework trace, person approving release, handback version"
+      collection_method: "Compare the released bag with agreed inspection criteria, weigh it without transport packaging, and link the inspected version and any rework to actual accepted handback."
+      unit: "mm, kg and item"
+      frequency: "at each attempt and final workshop release"
+      temporal_coverage: "all in-scope attempts through the release of the first accepted bag"
+      site_scope: "workshop inspection and verification against the handing-over record"
+      aggregation_rule: "Use actual net final mass for the custody transfer. Use the reference job key once at first documented customer acceptance."
+      quality_evidence: "dated job specification, observed dimensions and scale ticket, checklist, rework and acceptance links"
+    - protocol_id: cp_consumables
+      process_id: "handbag_manufacture"
+      flow_role: "provider supplies and gate packing"
+      record_type: "material issue, return and packaging ledger"
+      raw_fields: "job key, lot and material identity, component model, separately supplied handle or handle materials and fittings by origin and actual item or mass basis, measured issue and unused return, verified piece mass if used, installed and rejected quantities, actual packing issued"
+      collection_method: "Measure net draw by specified material, distinguish supplements from owner components and separate each gate-packaging material. Review presence and destination against the assembly and waste records."
+      unit: "kg and pieces where observed"
+      frequency: "each material issue, return and rework"
+      temporal_coverage: "attributed workshop operations through relevant gate packing"
+      site_scope: "workshop and its consumables store"
+      aggregation_rule: "Record net draw by material and lot and close to actual embodiment, waste and remaining stock where applicable."
+      quality_evidence: "product specification and issue records, scale readings or supported piece mass, returns and residual records"
+    - protocol_id: cp_electricity
+      process_id: "handbag_manufacture"
+      flow_role: "directly measured and shared purchased electricity"
+      record_type: "meter and workshop activity log"
+      raw_fields: "meter and submeter IDs, start and end reads and units, time, equipment, active or idle state, order keys, rework, all pool users, physical driver and load basis, site meter topology and invoice coverage"
+      collection_method: "Link meter windows to shop equipment activity. Subtract overlapping submeters before sharing residual electricity, use actual verified drivers and distinguish active and idle or continuous loads."
+      unit: "kWh and physical driver units"
+      frequency: "each active operation or matched metering window"
+      temporal_coverage: "all attributable work and aligned shared-use windows"
+      site_scope: "identified workshop equipment and defined shared meter boundary"
+      aggregation_rule: "Sum exclusive direct and attributed shares per eligible order and reconcile other users and any unresolved remainder."
+      quality_evidence: "meter and activity records, device or operating evidence, all-user driver denominator and energy reconciliation"
+    - protocol_id: cp_residual_fate
+      process_id: "handbag_manufacture"
+      flow_role: "recovered components, segregated waste and stock"
+      record_type: "residual scale, stock and custody ledger"
+      raw_fields: "job and material keys, mass and condition, leather fraction if supported, separate source and fate, recipient or evidence of onsite stock, waste designation, recovery or treatment record, uncertainty"
+      collection_method: "Segregate and weigh material by actual type and fate. Verify return, waste recipient, onsite stock or any separately verified release. Match transfers and stock at the workshop cutoff, including rejects and salvage."
+      unit: "kg"
+      frequency: "at generation, stock cutoff and actual transfer"
+      temporal_coverage: "matched job and cutoff, with later transfer or treatment evidence recorded by its own date"
+      site_scope: "workshop and first documented residual receiver"
+      aggregation_rule: "Maintain disjoint quantities for reused material inside the job, separately returned or transferred residuals, waste and held stock. Prevent duplicate counting as stock and departure at one cutoff."
+      quality_evidence: "calibrated weighing, component sort records, owner receipt or waste ticket, stock evidence and known treatment if supported"
+    - protocol_id: cp_handle_provenance
+      process_id: "handbag_manufacture"
+      flow_role: "Installed handle origin and supply/fate evidence"
+      record_type: "Ordered specification, component and lot ledger, issued stock, before-assembly weights, fit and release"
+      raw_fields: "Order, jacket and tote IDs, handle and fitment IDs, origin per documented subpart, original jacket child piece or supplier and model, actual material grade and quantity, issue and unused return, mounted version and any failed attempts, cutoffs, scrap, stock and recipient"
+      collection_method: "Trace the retained assembly and corrections to its original and supplied components. Identify each subpart before combining where feasible, and preserve independent count or mass basis and matching custody."
+      unit: "Item(s) for actual preformed assemblies, kg of separately issued leather and verified residuals"
+      frequency: "At intake/separation, stock issue, every fitting or rework event, and verified release and fate"
+      temporal_coverage: "Matched eligible tote and associated work through qualifying workshop release plus actual verified first accepted handback"
+      site_scope: "Identified fixed workshop and separately documented receiver only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Check BOM, lineage, duplicate supply coverage, accepted version, comparable scale basis, receipt and practical measurement gaps."
+  calculation_rules:
+    - id: count_accepted_jobs
+      applies_to: "reference_product"
+      rule: "N equals the number of distinct qualifying order keys with one unique new hobo tote bag, settled manufacturing fee, continuous customer title, and documented first accepted handback. Each job contributes one item. Count the accepted bag once after any associated corrections."
+      inputs:
+        - cp_eligible_order
+        - cp_fabrication_acceptance
+      output: "N in item, with separately recorded exclusions and pending jobs"
+      source_ids:
+        - unsd-cpc30
+        - remade-order
+        - remade-stories
+    - id: reconcile_owner_leather
+      applies_to: "intake, incorporated leather and residuals"
+      rule: "Compare the net received jacket mass with the separately measured leather, lining, each removed hardware portion and any otherwise identified fraction at separation. For the original jacket leather alone, add incoming separated leather and any opening stock and subtract accepted installed jacket leather, including its documented allocation to the installed handle, each transferred reuse or waste stream and closing stock at the same cutoff. Account for jacket leather inside mixed rejects where the fraction is supported. Count parts reused within the same bag only in installed mass. State the signed differences, compare to documented combined weighing and condition uncertainty, and investigate any unaccounted fraction."
+      inputs:
+        - cp_intake_components
+        - cp_fabrication_acceptance
+        - cp_consumables
+        - cp_residual_fate
+      output: "whole-jacket and jacket-leather balance differences in kg, with comparable condition, residual fates and any unresolved estimates"
+      source_ids:
+        - remade-stories
+        - ghgp-product-standard
+    - id: reconcile_added_inputs
+      applies_to: "provider lining, closure, thread and packing where applicable, with handle subparts traced through reconcile_handle_origins"
+      rule: "For each issued stock item subtract verified unused returns from issue. Use measured net quantities or verified same-model piece mass times observed consumed count for discrete pieces. Trace embodied, wasted and remaining stock separately. Compare measured finished bag mass to evidenced installed jacket and provider components, excluding gate packaging."
+      inputs:
+        - cp_intake_components
+        - cp_fabrication_acceptance
+        - cp_consumables
+        - cp_residual_fate
+      output: "net kg per input and finished-bag component reconciliation"
+      source_ids:
+        - remade-hobo
+        - ghgp-product-standard
+    - id: attribute_electricity
+      applies_to: "grid_electricity"
+      rule: "Add exclusive direct kWh to each eligible order's share of the shared metered remainder. For each defensible pool multiply the remaining measured kWh by that order's verified driver value divided by the sum of corresponding driver values over all users in the same window. Reconcile idle, common and unidentified loads to the proper meter without overlap. Retain original kWh and convert once if reporting MJ."
+      inputs:
+        - cp_electricity
+        - cp_eligible_order
+      output: "attributable kWh, and disclosed unresolved or separately assigned pool quantities"
+      source_ids:
+        - ghgp-product-standard
+    - id: reconcile_handle_origins
+      applies_to: "installed and rejected handle parts with actual stock or jacket origin"
+      rule: "Match every actual structural handle subpart to a retained component and same work order. Assign measured jacket-derived handle leather to the original jacket balance once, without any additional stock exchange. Count separately supplied complete handles in Item(s) by actual consumed pieces, admitting only independently issued units and excluding spare or returned unused pieces. Attribute separately issued provider stock by actual measured net draw in the applicable native unit, and match leather trims to separately verified weight and waste receiver. Keep complete-assembly burden and its included subparts disjoint and track verified non-leather stock by its own native material. Reconcile used fragments, returned unused portions, rejected pieces, measured retained stock and terminal handoff once each. Link replaced and retained items to the rework/acceptance lineage and flag unknown composition or source."
+      inputs:
+        - cp_handle_provenance
+        - cp_intake_components
+        - cp_consumables
+        - cp_fabrication_acceptance
+        - cp_residual_fate
+      output: "Raw provider supply count or measured mass, jacket-derived installed fraction and separately documented trim and other terminal fates before dividing by N"
+      source_ids:
+        - remade-hobo
+        - remade-stories
+        - tandy-leather-stock
+    - id: normalize_eligible_inventory
+      applies_to: "all inventory rows"
+      rule: "Use measured and attributed amounts for the one qualifying service job. For a comparable matched cohort with N greater than zero, divide the independently reconciled total for each exchange by N. Match sites, route, dates, job keys, attempts, metering windows and material cutoff to the eligible cohort. Preserve each exchange's numerator unit."
+      inputs:
+        - count_accepted_jobs
+        - reconcile_owner_leather
+        - reconcile_added_inputs
+        - reconcile_handle_origins
+        - attribute_electricity
+        - cp_residual_fate
+      output: "amount in its own exchange unit per reference flow, or a recorded gap"
+      source_ids:
+        - unsd-cpc30
+        - ghgp-product-standard
+  data_quality_requirements:
+    - id: dq_job_and_acceptance
+      applies_to: "all eligible jobs"
+      requirement: "Match payment of the manufacturing charge, mutually acknowledged scope, retained title and lawful jacket provenance to physical intake and actual acceptance. Check the accepted configuration and recipient against the documented workshop release."
+      evidence: "executed terms, settlement, origin evidence, intake and release keys, inspection and authenticated handback"
+    - id: dq_mass_condition
+      applies_to: "old jacket, distinct leather component, bag and fates"
+      requirement: "Preserve scale IDs, resolution, tare and condition by event. Use comparable net weights or an evidenced correction where conditions differ. Document any unmeasurable or unresolved component fraction and any balance difference beyond expected uncertainty."
+      evidence: "calibrated or verified weights, condition records, preassembly and stock ledger, measured or evidenced fractions"
+    - id: dq_cohort_and_utility
+      applies_to: "full eligible inventory and common energy"
+      requirement: "Declare the observed work window, meter hierarchy, included jobs, condition and bag configuration strata, and drivers for the all-user window. Preserve measured and attributed amounts and report unmatched or unmetered energy explicitly."
+      evidence: "signed or authenticated order, job strata, meter readings, equipment logs and shared denominator"
+    - id: dq_residual_outcome
+      applies_to: "residual fates and releases"
+      requirement: "Distinguish quantified return for retention or reuse, discharged waste, retained stock and separately verified environmental releases at the same cutoff. Mark unknown destinations and unsupported absence separately."
+      evidence: "custody receipts, waste disposition records, segregation weights and evidence for any measurable release"
+    - id: dq_flow_identity
+      applies_to: "product, waste and utility bindings"
+      requirement: "Require direct read verification of each native flow and its compatible property and unit group before linking it. The native count property and unit group establish only the measurement support for the service basis. Unverified exchanges remain explicit."
+      evidence: "flow and measurement support records and row-level unresolved status"
+validation_rules:
+  - rule_id: validate_scope_and_custody
+    applies_to: "eligible job and reference"
+    rule: "Verify the independently evidenced paid manufacture, ordinary lawful jacket provenance, continuous customer title, same job and bag identity, agreed body and assembly criteria and actual first receipt and acceptance. A mailing label, inspection pass or quote alone is insufficient. Exclude retail goods, processing without material title evidence and jobs with multiple finished outputs."
+    source_ids:
+      - unsd-cpc30
+      - unsd-isic4-1512
+      - remade-order
+      - remade-stories
+  - rule_id: validate_denominator_and_meter
+    applies_to: "accepted service items and inventory data"
+    rule: "Rebuild the distinct eligible job count, check that each contributes one accepted item and reconcile all interval and job keys. Verify like denominators across all exchange totals, matched rework, complete shared-meter denominator and documented pool reconciliation."
+    source_ids:
+      - remade-stories
+      - ghgp-product-standard
+  - rule_id: validate_leather_and_hardware
+    applies_to: "component ledger, waste and transfers"
+    rule: "Check gross, tare, observed net mass and component records at the same cutoff. Confirm that original leather, original lining, each fitting or closure, separately added inputs and gate packaging have distinct records. Investigate unexplained differences beyond documented uncertainty and preserve unresolved fate or fraction without assigning it to a default waste pathway."
+    source_ids:
+      - remade-hobo
+      - ghgp-product-standard
+  - rule_id: validate_reported_coverage
+    applies_to: "downstream dataset use"
+    rule: "Disclose data coverage by scope, quantities, fate and native identity. Keep the service count and material transfers distinct. Withhold complete dataset or native exchange validation when required evidence or bindings are unresolved. Keep hypothetical avoidance and any comparable full-life-cycle claim outside this workshop dataset."
+    source_ids:
+      - unsd-cpc30
+      - unsd-cpc30-29220
+      - ghgp-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Supply site-specific owner-jacket-to-handbag conversion activity to a wider study with separately linked jacket and finished-bag custody, attributable purchases, any external movement and waste treatment."
+  allowed_use: "Workshop conversion reporting and qualified comparisons of equivalent single-bag jobs with compatible starting conditions, accepted size and features, handback gate, utility coverage and modelling perimeter."
+  excluded_use: "Retail bag, apparel repair, generic leather or luggage production, material sourcing, multiple-output jobs, full handbag lifetime or avoided-production claims."
+  required_metadata: "Workshop and period, paid manufacture, owner and lawful provenance evidence, jacket and bag keys, received condition, accepted configuration and date, component flows and packing, residual custody and treatment status, measured or allocated utilities and completed count."
+  required_quality_disclosure: "Distinguish direct measurement, attributed measurement and missing fields. State meter coverage, component condition and uncertainty, unresolved flow binding and downstream treatment evidence. The public service records provide no transferable numerical yields, electricity intensity, loss rates, reusable share or other workshop factors."
+  update_trigger: "Reassess when the fee or title model, material condition and source, bag type, workshop operation or gate, metering coverage, or residual fate changes."
+data_sources:
+  - id: "unsd-cpc30"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pages 473 and 476](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=476)"
+    used_for: "Division 88 title and manufacturing fee criteria and subclass 88232 service context."
+  - id: "unsd-isic4-1512"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, ISIC Rev. 4 class 1512](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1512)"
+    used_for: "Express inclusion of handbag manufacture in the activity classification."
+  - id: "unsd-cpc30-29220"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 subclass 29220](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/29220)"
+    used_for: "Physical handbag goods context distinct from the paid workshop service."
+  - id: "remade-order"
+    type: "literature"
+    reference: "[Remade USA, Remade to Order](https://remadeusa.com/made-to-order-recycled-leather-bags/)"
+    used_for: "First-party commercial offer showing owner-provided jacket intake, order payment, bag manufacture and tracked dispatch."
+  - id: "remade-stories"
+    type: "literature"
+    reference: "[Remade USA, Remade Stories, BJ W. hobo tote account](https://remadeusa.com/remade-stories/)"
+    used_for: "Customer account published by the manufacturer of an owner's retired suede jacket becoming a complete hobo tote, actual return and owner acceptance. Other examples distinguish piece return and multiple outputs."
+  - id: "remade-hobo"
+    type: "literature"
+    reference: "[Remade USA, Hobo No.1 made-to-order specification](https://remadeusa.com/product/hobo1/)"
+    used_for: "Representative single handle, zip closure, lining, size information and customer-agreed variations. No default component quantities or performance limits."
+  - id: "remade-faq"
+    type: "literature"
+    reference: "[Remade USA, FAQ and Store Policy](https://remadeusa.com/faq/)"
+    used_for: "Posted shipping and ordering terms, including combined shipping charges for some bags and route variants outside this PCR."
+  - id: "ghgp-product-standard"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, Chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "General boundary, collection, data quality and allocation rationale. This PCR supplies the workshop-specific procedure and requires measured foreground inputs."
+  - id: "tandy-leather-stock"
+    type: "literature"
+    reference: "[Tandy Leather, Finished Leather product specifications, Cuts and Materials](https://tandyleather.com/collections/finished-leather)"
+    used_for: "First-party example that finished stock is supplied in distinguishable forms and grades. It does not identify this route's actual handle material or origin."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c9f55bfd9b831e170be91eabf6a6cfc123d000ad03f801594b938babbe2c4ef9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7319"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7319
+          line: 66
+          column: 1
+        end:
+          offset: 10751
+          line: 86
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One traceable retired ordinary jacket made of already finished leather, with established customer title and lawful provenance, measured net intake and observed leather and nonleather composition and condition. |\n| starting_condition_role | Customer-owned principal physical input to a commissioned workshop service. Intake transfers custody to the provider while title remains with the customer. |\n| product_classification_scope | Narrower subset of CPC 3.0 88232 defined by owner-jacket input, separate charge, complete everyday hobo tote construction and first accepted handback. |\n| recursive_input_rule | Record the jacket at intake as one custody transfer. Use component records for the material balance within the process. Track the returned physical bag separately and use the service only for the conversion activity wherever linked downstream. |\n| upstream_dataset_requirement | Use compatible upstream datasets for actual provider-purchased supplies and utilities. If the wider study needs original jacket production, prior use, transport to or from the workshop, or residual treatment, link independently supported datasets once at those interfaces. |\n| disclosure | Declare fee and title evidence, condition and origin of the leather, site and metering perimeter, intake and release dates, actual receipt and acceptance, added components and packing, exclusions and treatment or pending residual stocks. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| charge_title_provenance_gate | customer commission | Join executed commissioning terms, separate manufacture charge and paid settlement, evidence of lawful ordinary finished-leather provenance and uninterrupted customer title to principal leather and new handbag. A composite price requires contemporaneous evidence of its manufacturing charge. Exclude jobs with missing or contradictory eligibility records. | unsd-cpc30, remade-order, remade-faq |\n| workshop_perimeter | foreground manufacture | Include intake and condition checks, separation of jacket components, fabrication and assembly, attributable pre-acceptance workshop rework, inspection, associated site cleanup and packing performed for the gate transfer. Start at fixed-workshop intake and end at workshop release of the accepted configuration. If it returns for correction before acceptance, include the associated workshop activities through the qualifying release in the same job. | remade-order, remade-stories, remade-hobo |\n| accepted_handback | gate-to-receipt linkage | Record the workshop release and the actual handback separately. For pickup require signed or digitally authenticated receipt and acceptance. For shipment match the workshop release, tracking and delivered evidence with dated acceptance by the owner or authorized recipient. Keep external movement outside the workshop inventory, even if included in the fee. | remade-order, remade-stories, remade-faq |\n| residual_interfaces | material custody and fate | Record the amount and status of each segregated material, the workshop custody cutoff, recipient and documented fate or stock. Follow the material to the waste or reuse interface and disclose known downstream treatment separately. Require evidence for any direct environmental release. | remade-stories, ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 201
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 91
+          text: "# Workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7319
+              line: 66
+              column: 1
+            end:
+              offset: 7340
+              line: 66
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24508"
+      family: "allocation"
+      span:
+        start:
+          offset: 24508
+          line: 348
+          column: 1
+        end:
+          offset: 26303
+          line: 356
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| owner_material_and_residue | bag, jacket and residuals | Treat the jacket and accepted new bag as customer-owned physical transfers. The service carries attributable workshop operations and any evidenced inputs consumed. Returned owner material is accounted for by custody and mass. Count no additional service item or credit for a return, later material recovery, assumed displacement, avoided bag production or a presumed recycled benefit. | unsd-cpc30, remade-stories, ghgp-product-standard |\n| exclusive_and_shared_energy | job resources and common loads | Prefer direct exclusive submeters and segregated activity records. For a shared measured pool use a verified physical driver, such as load-weighted active machine time, with all uses over the same window. Use unweighted equipment time only when comparable loads are established. For lighting or idle services justify a separate physical driver or disclose the unresolved portion. Reconcile apportioned and direct amounts to the measured boundary and exclude intermeter duplication. | ghgp-product-standard |\n| job_attempts_and_other_outputs | job cohort, rework and nonqualifying orders | Attribute workshop attempts and corrections that lead to first acceptance to the same eligible job. Keep open, cancelled, finally rejected and otherwise excluded jobs visible in the site ledger and shared-use denominator where they draw from a pool. Keep separately identifiable activity for those jobs out of the qualifying job numerator. Exclude orders producing multiple finished articles and do not use fees, bag mass or number of passes to split undifferentiated power. | unsd-cpc30, remade-stories, ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 201
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 91
+          text: "# Workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24508
+              line: 348
+              column: 1
+            end:
+              offset: 24548
+              line: 348
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41614"
+      family: "validation"
+      span:
+        start:
+          offset: 41614
+          line: 391
+          column: 1
+        end:
+          offset: 43541
+          line: 400
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope_and_custody | eligible job and reference | Verify the independently evidenced paid manufacture, ordinary lawful jacket provenance, continuous customer title, same job and bag identity, agreed body and assembly criteria and actual first receipt and acceptance. A mailing label, inspection pass or quote alone is insufficient. Exclude retail goods, processing without material title evidence and jobs with multiple finished outputs. | unsd-cpc30, unsd-isic4-1512, remade-order, remade-stories |\n| validate_denominator_and_meter | accepted service items and inventory data | Rebuild the distinct eligible job count, check that each contributes one accepted item and reconcile all interval and job keys. Verify like denominators across all exchange totals, matched rework, complete shared-meter denominator and documented pool reconciliation. | remade-stories, ghgp-product-standard |\n| validate_leather_and_hardware | component ledger, waste and transfers | Check gross, tare, observed net mass and component records at the same cutoff. Confirm that original leather, original lining, each fitting or closure, separately added inputs and gate packaging have distinct records. Investigate unexplained differences beyond documented uncertainty and preserve unresolved fate or fraction without assigning it to a default waste pathway. | remade-hobo, ghgp-product-standard |\n| validate_reported_coverage | downstream dataset use | Disclose data coverage by scope, quantities, fate and native identity. Keep the service count and material transfers distinct. Withhold complete dataset or native exchange validation when required evidence or bindings are unresolved. Keep hypothetical avoidance and any comparable full-life-cycle claim outside this workshop dataset. | unsd-cpc30, unsd-cpc30-29220, ghgp-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 201
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 91
+          text: "# Workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41614
+              line: 391
+              column: 1
+            end:
+              offset: 41636
+              line: 391
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "charge_title_provenance_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7319"
+      source_span:
+        start:
+          offset: 8922
+          line: 81
+          column: 1
+        end:
+          offset: 9373
+          line: 81
+          column: 452
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "workshop_perimeter"
+      identity_kind: "explicit"
+      unit_id: "normative_7319"
+      source_span:
+        start:
+          offset: 9374
+          line: 82
+          column: 1
+        end:
+          offset: 9918
+          line: 82
+          column: 545
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "accepted_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_7319"
+      source_span:
+        start:
+          offset: 9919
+          line: 83
+          column: 1
+        end:
+          offset: 10369
+          line: 83
+          column: 451
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_7319"
+      source_span:
+        start:
+          offset: 10370
+          line: 84
+          column: 1
+        end:
+          offset: 10749
+          line: 84
+          column: 380
+    - pointer: "/allocation_rules/0"
+      rule_id: "owner_material_and_residue"
+      identity_kind: "explicit"
+      unit_id: "normative_24508"
+      source_span:
+        start:
+          offset: 24621
+          line: 352
+          column: 1
+        end:
+          offset: 25118
+          line: 352
+          column: 498
+    - pointer: "/allocation_rules/1"
+      rule_id: "exclusive_and_shared_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_24508"
+      source_span:
+        start:
+          offset: 25119
+          line: 353
+          column: 1
+        end:
+          offset: 25691
+          line: 353
+          column: 573
+    - pointer: "/allocation_rules/2"
+      rule_id: "job_attempts_and_other_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_24508"
+      source_span:
+        start:
+          offset: 25692
+          line: 354
+          column: 1
+        end:
+          offset: 26301
+          line: 354
+          column: 610
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_41614"
+      source_span:
+        start:
+          offset: 41709
+          line: 395
+          column: 1
+        end:
+          offset: 42218
+          line: 395
+          column: 510
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator_and_meter"
+      identity_kind: "explicit"
+      unit_id: "normative_41614"
+      source_span:
+        start:
+          offset: 42219
+          line: 396
+          column: 1
+        end:
+          offset: 42606
+          line: 396
+          column: 388
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_leather_and_hardware"
+      identity_kind: "explicit"
+      unit_id: "normative_41614"
+      source_span:
+        start:
+          offset: 42607
+          line: 397
+          column: 1
+        end:
+          offset: 43093
+          line: 397
+          column: 487
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_reported_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_41614"
+      source_span:
+        start:
+          offset: 43094
+          line: 398
+          column: 1
+        end:
+          offset: 43539
+          line: 398
+          column: 446
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7319"
+      source_span:
+        start:
+          offset: 7319
+          line: 66
+          column: 1
+        end:
+          offset: 7340
+          line: 66
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7319"
+      source_span:
+        start:
+          offset: 7368
+          line: 70
+          column: 1
+        end:
+          offset: 8849
+          line: 77
+          column: 255
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24508"
+      source_span:
+        start:
+          offset: 24508
+          line: 348
+          column: 1
+        end:
+          offset: 24548
+          line: 348
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41614"
+      source_span:
+        start:
+          offset: 41614
+          line: 391
+          column: 1
+        end:
+          offset: 41636
+          line: 391
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c9f55bfd9b831e170be91eabf6a6cfc123d000ad03f801594b938babbe2c4ef9"
+  generated_content_sha256: "sha256:30c61ef9f7b19b1bb61f71e380e7621af6a2243748779240df7f1cf7671c31bf"

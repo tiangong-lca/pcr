@@ -1,10 +1,915 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88779"
-  title: "Other special-purpose machinery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-special-purpose-machinery-manufacturing-services"
+  classification_refs: "Other special-purpose machinery manufacturing services, narrower service scope. The manifest records the service classification. The finished roll is a dedicated paper-machine part."
+  covered_products: "Fee service for first completing one new papermaking press-section roll with a permanent synthetic-resin cover from its unused, incomplete, customer-owned metal core."
+  excluded_products: "Calender cylinders, generic rolls, loose covers, outsourced phases that stop short of completion, used-roll restoration, own-account goods, and installation or later use."
+  representative_product: "One completed, machine-specific, resin-covered press-section roll for a paper or paperboard making machine."
+  production_route: "Receive and identify the unfinished customer core. Record the material and resources used in workshop completion, close any pre-release correction and document first accepted handback of the complete roll."
+  market_state: "An individually identifiable new roll accepted back into the customer's custody against a settled, separate conversion charge and continuous customer ownership."
+functional_unit:
+  what: "First completion service for a new dedicated resin-covered papermaking press-section roll from its unused customer-owned metal core."
+  how_much: "One service for one distinct complete roll first accepted and handed back under a qualifying paid order."
+  how_well: "Intake, completion and acceptance documents identify the same core and press-section assignment. The release record confirms the complete agreed physical configuration, permanent functional covering, conformance under the agreed shop acceptance criteria and closure of release exceptions."
+  how_long_or_cycle: "Documented intake at the declared workshop through first accepted handback, including attributable pre-release correction. Confirm settlement when closing the retrospective service cohort."
+  reference_flow_link: "completion_service"
+system_boundary:
+  rules:
+    - rule_id: intake_qualification
+      applies_to: "press_roll_completion"
+      rule: "Match the owner's supplied metal core, new and incomplete condition, and specified press-section-only assignment to the same order. Establish continuing customer title to the principal incomplete core and finished part on the same order, and identify settlement of the conversion fee. Record the classification, owner and physical exchange of cover stock. When it is a second principal input, verify customer acquisition and issue by the start of the qualifying conversion. Document the basis for any ancillary classification separately from fee records. A sale of a provider-owned roll or a bundled sale of principal material makes the order ineligible. Sole cover supply, intermediate coating and work beginning with a functional or used roll fall outside the scope."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2829
+        - cbp-ny-874472
+        - ames-custom-rollers
+        - manville-covered-rollers
+    - rule_id: completion_gate
+      applies_to: "completion_service"
+      rule: "Include on-site receipt, staging, integration and completion of the permanent cover and roll, agreed shop inspection, attributable pre-release correction and handback. Count only a roll shown to be complete for its dedicated role and first accepted by the customer or authorized recipient at the declared gate. A roll requiring further manufacture or awaiting acceptance remains ineligible. Keep routine downstream installation, operation and end of life outside the service."
+      source_ids:
+        - cbp-ny-874472
+        - cbp-ny-859559
+        - zhangqiu-roll-work-2016
+        - triosim-new-rolls
+    - rule_id: workshop_limits
+      applies_to: "press_roll_completion"
+      rule: "Include attributable handling, metered utilities, stock use and on-site residual handling through the declared service gate. Record waste transfer and off-site treatment responsibility separately. Separate inbound and outbound freight beyond the gate, manufacture of the customer core, off-site installation and separate trials or services. An external completion stage required for acceptance falls outside this single-workshop PCR."
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "An unused incomplete metal core identified to one order and one intended papermaking press-section position enters workshop custody. The uncompleted core cannot perform the specified press duty. The customer already holds title. Where the cover stock is also principal, customer acquisition and issue are documented at the start of conversion."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "First conversion of that principal component into a complete dedicated new resin-covered papermaking press-section roll, under a separately paid service with continuous customer title."
+  recursive_input_rule: "Trace reissues and internal corrections by identity in the custody ledger without repeating boundary inputs. When a customer core is an independently made intermediate, record its received condition and disclose upstream provenance without linking a prior completion service for the same finished roll."
+  upstream_dataset_requirement: "Include attributable workshop resources, applicable provider ancillary-input supply, and on-site residual handling. Record each waste transfer at the workshop gate with its destination and treatment responsibility. Link off-site treatment once as a separate downstream process when it falls within the wider model boundary. Record the customer core, issued customer cover stock where applicable, and returned roll as custody exchanges. Link upstream production and transport of customer inputs once in the combined finished-roll model. Link the service to the existing roll inventory without creating a second roll supply."
+  disclosure: "Declare site, work order gate, part and material family, receipt condition, acceptance and fee evidence, actual sources of environmental loads, shared attribution, excluded logistics and downstream activities, and responsibility and fates for returned materials and wastes. Separately report cover-stock classification, ownership and the physical exchange."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First completion service for an accepted new papermaking press roll"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "order and unique core or roll identifier"
+    - "customer ownership through handback"
+    - "actual separately settled conversion fee"
+    - "declared site and period"
+    - "intended paper-machine press section and part family"
+    - "unused and functionally incomplete core at intake"
+    - "core material family and permanent synthetic-resin cover family"
+    - "cover stock classification with ownership and physical exchange"
+    - "complete first acceptance and handback"
+    - "hold and rework status"
+    - "residual and custody fates"
+    - "measurement coverage and allocation basis"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "completion_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count the first complete and accepted handback of each distinct qualified roll. Preserve the original accepted handback date when fee settlement is confirmed later. Corrections, repeat checks and transport events add no count."
+  - id: net_physical_mass
+    applies_to: "Owner articles, supplied materials and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use verified net weights or traceable same-article net records with declared tare and composition scope. Exclude removable packaging, supports and handling devices from article weights. Record the metal and synthetic-resin cover families without requiring supplier formulation details. Weigh returned or wasted material separately. Keep independent item counts for custody."
+  - id: matched_exchange_basis
+    applies_to: "All exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Retain each numerator's original dimension. Sum attributable quantities over the same eligible cohort and divide once by its positive count of first accepted services. Use only quantities commensurate within each material balance."
+  - id: electricity_conversion
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Capture attributable electricity in its original meter unit and interval. If converting, 1 kWh equals 3.6 MJ. Retain the reading and convert once."
+process_map:
+  - id: press_roll_completion
+    name: "Workshop first completion and accepted return of a dedicated press roll"
+    inclusion: "required"
+    inclusion_condition: ""
+    role: "Foreground service with separately recorded intake, conversion and release activities"
+    quantitative_reference: "One first accepted completion service"
+process_inventory:
+  - id: press_roll_completion
+    label: "Workshop first completion and accepted return of a dedicated press roll"
+    inputs:
+      product:
+        - row_id: owner_core_in
+          role: "Unused incomplete metal core for a papermaking press roll"
+          name: "Unused incomplete metal core for a papermaking press roll"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Required. Record the principal structural core's identity and net receipt mass as a custody input. Distinguish opening stock from new receipts."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cbp-ny-874472
+                - cbp-ny-859559
+            ranges: []
+        - row_id: resin_cover_compound_in
+          role: "Polyurethane press-roll cover compound"
+          name: "Polyurethane press-roll cover compound"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an independently identified whole supplied polyurethane press-roll cover compound actually issued to the job. Preserve actual grade, stock form and title. A second principal cover input must have been acquired and physically issued by the customer for the start of conversion. Deduct unused returns and carry opening and closing stock by lot. Do not count an as-supplied compound again by its components. A separately received hardener, uncured component or preformed cover article needs its own verified identity. Document a specific supply flow for any other eligible cover chemistry."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cbp-ny-859559
+                - ghg-protocol-product-2011
+                - valmet-polyurethane-press-cover
+            ranges: []
+        - row_id: bonding_adhesive_in
+          role: "Press-roll cover bonding adhesive"
+          name: "Press-roll cover bonding adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional on an independently issued adhesive. Include the attributable input once and distinguish it from material already included in the supplied compound."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cbp-ny-859559
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include when the workshop receives grid electricity attributable to eligible work. Record the actual supply, measured interval and supported share of common load."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: process_water_in
+          role: "Supplied process water"
+          name: "Supplied process water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Conditional on a measured external supply for the workshop conversion. Reconcile directly assigned and allocated intake. Internal circulation adds no new input."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completion_service
+          role: "First completion service for an accepted new papermaking press roll"
+          name: "First completion service for an accepted new papermaking press roll"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The sole quantitative reference. Count one eligible new roll once after complete first acceptance, handback and verification of separately settled service."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - zhangqiu-roll-work-2016
+            ranges: []
+        - row_id: accepted_roll_out
+          role: "Complete new resin-covered papermaking press roll"
+          name: "Complete new resin-covered papermaking press roll"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the roll's net mass and a separate count at accepted handback. Match the original core identity and treat the exchange as return of customer property."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cbp-ny-874472
+                - cbp-ny-859559
+            ranges: []
+        - row_id: unused_core_return
+          role: "Unused incomplete papermaking press-roll core returned unconverted"
+          name: "Unused incomplete papermaking press-roll core returned unconverted"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional on an unconverted core actually returned to its owner. Match the original receipt and measure net return mass. The return adds no service count."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: rejected_roll_return
+          role: "Unaccepted resin-covered papermaking press roll returned to owner"
+          name: "Unaccepted resin-covered papermaking press roll returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional on a covered rejected article actually returned to the owner. Preserve net mass and handback evidence separately from unconverted cores, accepted rolls and waste."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        - row_id: resin_cover_scrap_out
+          role: "Cured polyurethane press-roll cover scrap"
+          name: "Cured polyurethane press-roll cover scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when separately identified cured polyurethane cover offcuts or other segregated cured cover scrap actually leaves as waste. Record net mass, first recipient and responsibility. Keep uncured residues, grit, intact rejected rolls and other segregated physical streams outside this amount. Use distinct identities for other actual materials and fates."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+                - valmet-polyurethane-press-cover
+            ranges: []
+        - row_id: steel_core_scrap_out
+          role: "Segregated steel press-roll core scrap"
+          name: "Segregated steel press-roll core scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only for verified steel scrap from a core, segregated and transferred as waste. Record net weight, owner, recipient and treatment responsibility. Record other identified metals separately."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: process_wastewater_out
+          role: "Transferred workshop process wastewater"
+          name: "Transferred workshop process wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Only for wastewater transferred to a documented recipient or treatment system. Use verified volume. Record evidenced direct pollutants as separate elementary exchanges."
+          amount:
+            expression: "Divide the attributable quantity in the matched cohort by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_first
+    applies_to: "press_roll_completion"
+    rule: "Assign recorded resources and residuals directly by job before sharing common loads. Where subdivision leaves a measured shared balance, assign it by an evidenced causal driver such as measured equipment electricity or documented active equipment time at comparable load. Reconcile assigned and unassigned quantities to the site total. Hold a result if a material shared load lacks a defensible driver. Fee, revenue and the customer's roll value are excluded as allocation keys."
+    source_ids:
+      - ghg-protocol-product-2011
+      - unsd-cpc3-2025
+  - rule_id: custody_and_treatment
+    applies_to: "Returned roll, returns and wastes"
+    rule: "The returned article is customer property, with no burden split between the service and its physical handback. Separate unused returns, internal reuse, waste sent out, treatment and verified recovered material. Record first destination, status and responsibility. Include attributable site handling in the service. If off-site treatment is in the wider model boundary, link it once as a separate process at the recorded transfer. Use a separately justified recycling method for any claimed benefit, and show unresolved fate or treatment separately."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+  - rule_id: failed_jobs
+    applies_to: "press_roll_completion"
+    rule: "Retain pre-release correction under the same accepted job. Include losses of closed failed attempts demonstrably tied to supplying the eligible cohort without adding a service count. Keep independent failed, abandoned, unrelated and still-open jobs and their resources separately traceable. Use opening and closing work in progress to assign attributable activity to the eventual cohort once. Disclose any material unassigned loads and withhold a definitive result while they remain."
+    source_ids:
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "press_roll_completion"
+      flow_role: "Scope, title and conversion fee"
+      record_type: "Order, ownership and settlement record"
+      raw_fields: "order and core or roll IDs; continuous customer title terms; cover-stock classification, ownership, acquisition and issue evidence; press-section assignment; separate invoice line; payment and adjustments"
+      collection_method: "Match the actual customer-owned core and resulting roll to the signed order, ownership evidence and settled fee. Match purchase and stock issue evidence for customer-issued principal cover stock to the same order. Distinguish other fees, goods, tax and refund adjustments."
+      unit: "item, recorded currency"
+      frequency: "Each order, variation and settlement"
+      temporal_coverage: "Contract and receipt through handback and settlement verification"
+      site_scope: "Declared workshop and contracting parties"
+      aggregation_rule: "Use matched title and payment for eligibility. Segregate unresolved orders."
+      quality_evidence: "Order, custody or title evidence, separate invoice line and settlement"
+    - protocol_id: cp_custody
+      process_id: "press_roll_completion"
+      flow_role: "Core and roll movements"
+      record_type: "Custody and material ledger"
+      raw_fields: "unique core or roll ID; receipt condition; material family; opening and closing stock; returned object and net mass; scale and tare"
+      collection_method: "Verify the owner-issued unused incomplete core, map its identity to material and completed article records, and preserve separately weighed returns."
+      unit: "item, kg"
+      frequency: "Each received, issued, transferred or returned article and period close"
+      temporal_coverage: "Include intake and carryover for the matched cohort"
+      site_scope: "Declared custody points of the workshop"
+      aggregation_rule: "Match one principal core identity to each accepted roll and reconcile net masses and internal reissues."
+      quality_evidence: "Receipts, material identification, scale verification and linked custody records"
+    - protocol_id: cp_release
+      process_id: "press_roll_completion"
+      flow_role: "First completion and handback"
+      record_type: "Job, inspection and acceptance register"
+      raw_fields: "order and roll IDs; assigned press position; configuration; completion record; exceptions; signed first acceptance and handback"
+      collection_method: "Verify dedicated new complete condition against the agreed release criteria. Link corrections, holds, workshop acceptance and handback to the unique order and article identity."
+      unit: "item"
+      frequency: "Each inspection, correction, hold and release"
+      temporal_coverage: "From receipt through first qualified handback and later fee confirmation"
+      site_scope: "Declared workshop and gate"
+      aggregation_rule: "Count each distinct first accepted and handed-back roll once after verification."
+      quality_evidence: "Job record, inspection disposition and authorized acceptance and custody acknowledgment"
+    - protocol_id: cp_materials
+      process_id: "press_roll_completion"
+      flow_role: "Cover stock, other material use and retained mass"
+      record_type: "Stock issue, weighing and composition-class record"
+      raw_fields: "stock lot and categorical material identity; principal or ancillary classification; owner; custody or supply exchange; issues and returns; scale, tare, retained and diverted fractions; opening and closing work"
+      collection_method: "Use site issue and return records and net weighing or traceable same-lot records. Keep each distinct input and retained mass associated with its receiving roll, residue or stock adjustment."
+      unit: "kg or original measured unit"
+      frequency: "Each issue, return, release and period close"
+      temporal_coverage: "Matched jobs including attributable earlier work"
+      site_scope: "Declared workshop stores and conversion activities"
+      aggregation_rule: "Reconcile by material and fate, avoiding double count of the cover and its ingredients or repeat internal issues."
+      quality_evidence: "Stock log, verified scales, lot record and supplier material declaration"
+    - protocol_id: cp_utilities
+      process_id: "press_roll_completion"
+      flow_role: "Attributable utilities and shared loads"
+      record_type: "Meter and activity register"
+      raw_fields: "dated meter intervals; resource identity; job or activity IDs; measured load or causal driver; excluded and unassigned quantities"
+      collection_method: "Prefer directly measured site quantities. Reconcile measured common loads to supported causal attribution. Preserve meter boundaries and actual supply identity."
+      unit: "kWh, m3 or original unit"
+      frequency: "Each metered interval, job activity or utility record"
+      temporal_coverage: "Matched activities and periods serving the cohort"
+      site_scope: "Declared workshop and metered supplies"
+      aggregation_rule: "Reconcile direct assignments, allocated common use, unrelated use and unresolved remainder by supply."
+      quality_evidence: "Meter evidence, time or load logs, allocation and reconciliation"
+    - protocol_id: cp_fates
+      process_id: "press_roll_completion"
+      flow_role: "Residuals, discharges and treatment"
+      record_type: "Disposition, discharge and storage register"
+      raw_fields: "order and lot; owner; material and state; net amount; generation; opening and closing storage; receiver, treatment responsibility and fate; verified direct discharge evidence"
+      collection_method: "Measure by material stream and trace actual returns, reuse, residual storage and exits to records of the recipient or actual direct release. Separate attributable workshop residuals from material awaiting disposition."
+      unit: "kg, m3 or original unit"
+      frequency: "Each generation, transfer, direct release and period close"
+      temporal_coverage: "Match generation and documented disposition to the cohort with carryover"
+      site_scope: "Declared workshop, storage and first destination"
+      aggregation_rule: "Reconcile each fate once. Preserve material with unknown disposition or unmeasured discharge as unresolved."
+      quality_evidence: "Weighing and transfer records, custody acknowledgment, treatment and discharge evidence"
+  calculation_rules:
+    - id: first_service_count
+      applies_to: "completion_service"
+      rule: "N is the number of distinct rolls first accepted and handed back in the cohort with a qualified starting condition, continuous customer title and separately settled conversion fee. Duplicate inspections, corrections and failed releases add zero units. If N is zero or undetermined, report accountable site totals without a normalized service result."
+      inputs:
+        - cp_order
+        - cp_custody
+        - cp_release
+      output: "N in item"
+      source_ids:
+        - unsd-cpc3-2025
+        - zhangqiu-roll-work-2016
+    - id: material_balance
+      applies_to: "Physical articles, supplied materials and residuals"
+      rule: "For each material on a common measured basis reconcile opening stock and work in progress plus receipts against mass retained in handed-back rolls, other actual returns, waste and evidenced releases, and closing stock and work in progress. Record additions and losses by source and fate. Track water and packaging separately and explain differences against documented weighing uncertainty before closing the balance."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_materials
+        - cp_fates
+      output: "Balances in kg by material and fate, with measured residual and uncertainty"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: utility_assignment
+      applies_to: "Attributable utilities"
+      rule: "Add directly assigned quantities and each defensible causal share of the same measured remainder. Reconcile the sum with excluded and unassigned quantities to the total for each supply and meter interval."
+      inputs:
+        - cp_release
+        - cp_utilities
+      output: "Attributable utilities by supply in original measured unit"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: exchange_per_service
+      applies_to: "All non-reference exchanges"
+      rule: "Sum the attributable amount of each atomic exchange within the matched cohort and divide by its positive N once. Include documented eligible pre-release attempts. Pool only compatible, non-overlapping cohorts using summed exchange amounts divided by their summed counts."
+      inputs:
+        - first_service_count
+        - material_balance
+        - utility_assignment
+        - cp_fates
+      output: "Amount in its declared exchange unit per accepted service item"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "All included jobs"
+      requirement: "Establish the exact new dedicated press role, incomplete unused incoming core, continuous title, paid separate service, and complete first accepted handback on the same order. Verify cover-stock classification, owner and exchange, supported by customer acquisition and issue before conversion begins when it is principal."
+      evidence: "Matched title, order, acquisition and issue records, receipt, itemized settlement, press assignment, release and custody evidence"
+    - id: dq_balance
+      applies_to: "Material and environmental quantities"
+      requirement: "Declare actual coverage by site, configuration, units and cohort. Close or disclose balances using traceable net weights, compatible basis, recorded uncertainty and explained residuals. Distinguish demonstrated absence, below-detection results and missing evidence."
+      evidence: "Net and tare evidence, stock and meter records, balance and quality disclosures"
+    - id: dq_supply_and_fate
+      applies_to: "Supplies, allocation and residuals"
+      requirement: "Record actual utility supply, material and fate identities, causally justified split of common loads and any unassigned quantity. Preserve physical release as a custody movement and trace treatment to the recorded responsibility."
+      evidence: "Meter and driver records, matched work orders, manifests and receiver evidence"
+    - id: dq_native
+      applies_to: "Reference and atomic exchange identity"
+      requirement: "Verify a compatible native service product flow and the physical, resource, waste or elementary flow identities and units before definitive exchange-based use. Identify gaps in trial datasets."
+      evidence: "Native direct-read evidence, supplier and site records, and reported open identities"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "All counted services"
+    rule: "Reject counted orders unless the same unique roll has a documented qualifying physical state, enduring customer ownership, separately paid conversion and first accepted complete handback. Reject solely coating an already functional article, intermediate services, other roll families, sales of provider-owned finished rolls, and bundled sales of principal material. Require evidence of customer acquisition and issue at conversion start when cover stock is principal."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2829
+      - cbp-ny-874472
+      - cbp-ny-859559
+      - zhangqiu-roll-work-2016
+  - rule_id: v_count
+    applies_to: "completion_service"
+    rule: "Require positive distinct accepted count for normalized results, exact service item reference, matching site and cohort across exchange numerators, and a separate finished-roll custody output. Reject repeat counts and conversion of roll mass or fee into service units."
+    source_ids:
+      - unsd-cpc3-2025
+      - zhangqiu-roll-work-2016
+  - rule_id: v_balances
+    applies_to: "Materials, releases, resources and fates"
+    rule: "Check matched article identities, material and waste balances, carryover and every included shared load against the relevant original record. Fail on unexplained material differences beyond established measurement uncertainty, unclosed material dispositions, or double counting. Mark unknown coverage as unresolved."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: v_readiness
+    applies_to: "Foreground inventory"
+    rule: "Require scope and measurement evidence and verified compatible native identities before claiming a definitive foreground dataset. List exclusions and unverified or absent data and preserve the distinction between a completeness check and environmental or product qualification."
+    source_ids:
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link the attributable completed workshop service once to the separately identified customer roll study at the matched accepted handback. Maintain separate upstream links for the customer core and any customer-issued principal cover stock, and link off-site treatment once when included in that study."
+  allowed_use: "A service component in a combined product study using equivalent inlet core condition, stock and cover family, gate, geography, material fate and cohort basis. Add upstream customer-stock production and other scopes separately where relevant."
+  excluded_use: "Full-roll footprint, representative data for all special-purpose machinery, cover-only work, used-roll work, dissimilar dedicated parts, or proof of finished-product performance."
+  required_metadata: "Site, period, counted cohort, incoming core and outgoing roll state and identity, cover family and cover-stock classification, ownership and physical exchange, work and release gate, custody and separate payment evidence, site utility supply boundary where applicable, and treatment responsibility."
+  required_quality_disclosure: "List measured and assigned loads, material and fate closure, uncertainties, open identities, missing data and excluded activities. Report only environmental inventory aggregates without supplier formulations or production specifications."
+  update_trigger: "Reassess if the structural input and its ownership, material family, dedicated machine use, accepted gate, provider responsibility or environmental data basis changes."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, pp. 241, 243, 473 and 483, 30 June 2025, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Service and goods scope, ownership and service fee"
+  - id: "unsd-isic4-2829"
+    type: "official_guidance"
+    reference: "UNSD, ISIC Rev. 4 class 2829, https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2829"
+    used_for: "Papermaking machinery activity boundary"
+  - id: "cbp-ny-874472"
+    type: "official_guidance"
+    reference: "U.S. Customs, NY 874472, 3 June 1992, https://www.customsmobile.com/rulings/docview?doc_id=NY+874472&highlight=NY+874472"
+    used_for: "Incomplete as-received function, permanent finishing and press versus calender goods distinction"
+  - id: "cbp-ny-859559"
+    type: "official_guidance"
+    reference: "U.S. Customs, NY 859559, 1 February 1991, https://www.customsmobile.com/rulings/docview?doc_id=NY+859559&highlight=8439.99.1000%2A"
+    used_for: "Dedicated press-section purpose and metal-core synthetic-resin-covered finished article"
+  - id: "zhangqiu-roll-work-2016"
+    type: "official_guidance"
+    reference: "Zhangqiu People's Court, civil judgment (2015) 章商初字第3015号, 2016, https://cn.govopendata.com/caipanwenshu/2016/07/05/d9beaa15-fa0c-4475-a734-ab476f16fe3f/"
+    used_for: "Actual accepted, separately invoiced papermaking-machinery roll-body processing"
+  - id: "ames-custom-rollers"
+    type: "extension_guidance"
+    reference: "Ames Rubber Manufacturing, Custom Rollers, https://www.amesrubberonline.com/services/custom-rollers/"
+    used_for: "Supplied-core new-roll offer versus used-roll work"
+  - id: "manville-covered-rollers"
+    type: "extension_guidance"
+    reference: "Manville Rubber Products, Rubber Covered Rollers, https://manvillerubber.com/covered-rollers/"
+    used_for: "Independent supplied-new-core offer and distinction from used recovery"
+  - id: "triosim-new-rolls"
+    type: "extension_guidance"
+    reference: "Triosim, New Rolls, Components, Reverse Engineering, and Roll Engineering Services, https://triosim.com/products-services/new-rolls-components-reverse-engineering-and-roll-engineering-services/"
+    used_for: "New-roll workshop completion and documented release inspection"
+  - id: "ghg-protocol-product-2011"
+    type: "method_factor"
+    reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–10, https://ghgprotocol.org/product-standard"
+    used_for: "Inventory scope, data quality, subdivision and allocation, and disclosure"
+  - id: "valmet-polyurethane-press-cover"
+    type: "extension_guidance"
+    reference: "[Valmet Press Roll Cover PL, 2022](https://www.valmet.com/news/press-releases/2022/the-new-valmet-press-roll-cover-pl-leads-to-energy-savings-in-tissue-production/)."
+    used_for: "Confirms an industrial polyurethane material for the press-roll cover function. It supplies no proof of a particular order, use of a preformed article versus compound, adhesive selection, or transferable quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:870a4a5c5d9c70b52d2ca0179fc7d63d073e976de62fc84c6b2fc8e54445dad8"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8430"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8430
+          line: 63
+          column: 1
+        end:
+          offset: 12628
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An unused incomplete metal core identified to one order and one intended papermaking press-section position enters workshop custody. The uncompleted core cannot perform the specified press duty. The customer already holds title. Where the cover stock is also principal, customer acquisition and issue are documented at the start of conversion. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | First conversion of that principal component into a complete dedicated new resin-covered papermaking press-section roll, under a separately paid service with continuous customer title. |\n| recursive_input_rule | Trace reissues and internal corrections by identity in the custody ledger without repeating boundary inputs. When a customer core is an independently made intermediate, record its received condition and disclose upstream provenance without linking a prior completion service for the same finished roll. |\n| upstream_dataset_requirement | Include attributable workshop resources, applicable provider ancillary-input supply, and on-site residual handling. Record each waste transfer at the workshop gate with its destination and treatment responsibility. Link off-site treatment once as a separate downstream process when it falls within the wider model boundary. Record the customer core, issued customer cover stock where applicable, and returned roll as custody exchanges. Link upstream production and transport of customer inputs once in the combined finished-roll model. Link the service to the existing roll inventory without creating a second roll supply. |\n| disclosure | Declare site, work order gate, part and material family, receipt condition, acceptance and fee evidence, actual sources of environmental loads, shared attribution, excluded logistics and downstream activities, and responsibility and fates for returned materials and wastes. Separately report cover-stock classification, ownership and the physical exchange. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| intake_qualification | press_roll_completion | Match the owner's supplied metal core, new and incomplete condition, and specified press-section-only assignment to the same order. Establish continuing customer title to the principal incomplete core and finished part on the same order, and identify settlement of the conversion fee. Record the classification, owner and physical exchange of cover stock. When it is a second principal input, verify customer acquisition and issue by the start of the qualifying conversion. Document the basis for any ancillary classification separately from fee records. A sale of a provider-owned roll or a bundled sale of principal material makes the order ineligible. Sole cover supply, intermediate coating and work beginning with a functional or used roll fall outside the scope. | unsd-cpc3-2025, unsd-isic4-2829, cbp-ny-874472, ames-custom-rollers, manville-covered-rollers |\n| completion_gate | completion_service | Include on-site receipt, staging, integration and completion of the permanent cover and roll, agreed shop inspection, attributable pre-release correction and handback. Count only a roll shown to be complete for its dedicated role and first accepted by the customer or authorized recipient at the declared gate. A roll requiring further manufacture or awaiting acceptance remains ineligible. Keep routine downstream installation, operation and end of life outside the service. | cbp-ny-874472, cbp-ny-859559, zhangqiu-roll-work-2016, triosim-new-rolls |\n| workshop_limits | press_roll_completion | Include attributable handling, metered utilities, stock use and on-site residual handling through the declared service gate. Record waste transfer and off-site treatment responsibility separately. Separate inbound and outbound freight beyond the gate, manufacture of the customer core, off-site installation and separate trials or services. An external completion stage required for acceptance falls outside this single-workshop PCR. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 339
+              line: 9
+              column: 76
+          text: "# First completion of new papermaking press rolls from customer-owned cores"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8430
+              line: 63
+              column: 1
+            end:
+              offset: 8451
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23182"
+      family: "allocation"
+      span:
+        start:
+          offset: 23182
+          line: 272
+          column: 1
+        end:
+          offset: 25073
+          line: 280
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_first | press_roll_completion | Assign recorded resources and residuals directly by job before sharing common loads. Where subdivision leaves a measured shared balance, assign it by an evidenced causal driver such as measured equipment electricity or documented active equipment time at comparable load. Reconcile assigned and unassigned quantities to the site total. Hold a result if a material shared load lacks a defensible driver. Fee, revenue and the customer's roll value are excluded as allocation keys. | ghg-protocol-product-2011, unsd-cpc3-2025 |\n| custody_and_treatment | Returned roll, returns and wastes | The returned article is customer property, with no burden split between the service and its physical handback. Separate unused returns, internal reuse, waste sent out, treatment and verified recovered material. Record first destination, status and responsibility. Include attributable site handling in the service. If off-site treatment is in the wider model boundary, link it once as a separate process at the recorded transfer. Use a separately justified recycling method for any claimed benefit, and show unresolved fate or treatment separately. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| failed_jobs | press_roll_completion | Retain pre-release correction under the same accepted job. Include losses of closed failed attempts demonstrably tied to supplying the eligible cohort without adding a service count. Keep independent failed, abandoned, unrelated and still-open jobs and their resources separately traceable. Use opening and closing work in progress to assign attributable activity to the eventual cohort once. Disclose any material unassigned loads and withhold a definitive result while they remain. | ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 339
+              line: 9
+              column: 76
+          text: "# First completion of new papermaking press rolls from customer-owned cores"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23182
+              line: 272
+              column: 1
+            end:
+              offset: 23222
+              line: 272
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34771"
+      family: "validation"
+      span:
+        start:
+          offset: 34771
+          line: 313
+          column: 1
+        end:
+          offset: 36558
+          line: 322
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | All counted services | Reject counted orders unless the same unique roll has a documented qualifying physical state, enduring customer ownership, separately paid conversion and first accepted complete handback. Reject solely coating an already functional article, intermediate services, other roll families, sales of provider-owned finished rolls, and bundled sales of principal material. Require evidence of customer acquisition and issue at conversion start when cover stock is principal. | unsd-cpc3-2025, unsd-isic4-2829, cbp-ny-874472, cbp-ny-859559, zhangqiu-roll-work-2016 |\n| v_count | completion_service | Require positive distinct accepted count for normalized results, exact service item reference, matching site and cohort across exchange numerators, and a separate finished-roll custody output. Reject repeat counts and conversion of roll mass or fee into service units. | unsd-cpc3-2025, zhangqiu-roll-work-2016 |\n| v_balances | Materials, releases, resources and fates | Check matched article identities, material and waste balances, carryover and every included shared load against the relevant original record. Fail on unexplained material differences beyond established measurement uncertainty, unclosed material dispositions, or double counting. Mark unknown coverage as unresolved. | ghg-protocol-product-2011 |\n| v_readiness | Foreground inventory | Require scope and measurement evidence and verified compatible native identities before claiming a definitive foreground dataset. List exclusions and unverified or absent data and preserve the distinction between a completeness check and environmental or product qualification. | ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 339
+              line: 9
+              column: 76
+          text: "# First completion of new papermaking press rolls from customer-owned cores"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34771
+              line: 313
+              column: 1
+            end:
+              offset: 34793
+              line: 313
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_qualification"
+      identity_kind: "explicit"
+      unit_id: "normative_8430"
+      source_span:
+        start:
+          offset: 10593
+          line: 78
+          column: 1
+        end:
+          offset: 11508
+          line: 78
+          column: 916
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "completion_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8430"
+      source_span:
+        start:
+          offset: 11509
+          line: 79
+          column: 1
+        end:
+          offset: 12102
+          line: 79
+          column: 594
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "workshop_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_8430"
+      source_span:
+        start:
+          offset: 12103
+          line: 80
+          column: 1
+        end:
+          offset: 12626
+          line: 80
+          column: 524
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_23182"
+      source_span:
+        start:
+          offset: 23295
+          line: 276
+          column: 1
+        end:
+          offset: 23860
+          line: 276
+          column: 566
+    - pointer: "/allocation_rules/1"
+      rule_id: "custody_and_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_23182"
+      source_span:
+        start:
+          offset: 23861
+          line: 277
+          column: 1
+        end:
+          offset: 24517
+          line: 277
+          column: 657
+    - pointer: "/allocation_rules/2"
+      rule_id: "failed_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_23182"
+      source_span:
+        start:
+          offset: 24518
+          line: 278
+          column: 1
+        end:
+          offset: 25071
+          line: 278
+          column: 554
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_34771"
+      source_span:
+        start:
+          offset: 34866
+          line: 317
+          column: 1
+        end:
+          offset: 35459
+          line: 317
+          column: 594
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_34771"
+      source_span:
+        start:
+          offset: 35460
+          line: 318
+          column: 1
+        end:
+          offset: 35805
+          line: 318
+          column: 346
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_34771"
+      source_span:
+        start:
+          offset: 35806
+          line: 319
+          column: 1
+        end:
+          offset: 36209
+          line: 319
+          column: 404
+    - pointer: "/validation_rules/3"
+      rule_id: "v_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_34771"
+      source_span:
+        start:
+          offset: 36210
+          line: 320
+          column: 1
+        end:
+          offset: 36556
+          line: 320
+          column: 347
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8430"
+      source_span:
+        start:
+          offset: 8430
+          line: 63
+          column: 1
+        end:
+          offset: 8451
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8430"
+      source_span:
+        start:
+          offset: 8479
+          line: 67
+          column: 1
+        end:
+          offset: 10520
+          line: 74
+          column: 374
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23182"
+      source_span:
+        start:
+          offset: 23182
+          line: 272
+          column: 1
+        end:
+          offset: 23222
+          line: 272
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34771"
+      source_span:
+        start:
+          offset: 34771
+          line: 313
+          column: 1
+        end:
+          offset: 34793
+          line: 313
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:870a4a5c5d9c70b52d2ca0179fc7d63d073e976de62fc84c6b2fc8e54445dad8"
+  generated_content_sha256: "sha256:5c565afe53929391b8fb75b075c3befd6cb5321d7c5a55c8f02a25b2c9b903d1"

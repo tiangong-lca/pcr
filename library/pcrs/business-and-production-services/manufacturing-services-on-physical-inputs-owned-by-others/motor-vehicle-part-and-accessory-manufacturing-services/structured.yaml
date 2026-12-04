@@ -1,10 +1,903 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88813"
-  title: "Motor vehicle part and accessory manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.motor-vehicle-part-and-accessory-manufacturing-services"
+  classification_refs: "CPC 3.0 88813, narrower fee-based first assembly of an installation-ready, customer-owned passive motor vehicle interior trim cover"
+  covered_products: "Paid, off-vehicle mechanical assembly of a dedicated new hard trim cover module from prepared customer-owned principal parts"
+  excluded_products: "Goods sold on the provider's own account, generic plastic conversion or standalone finishing, incomplete kits, whole cockpit or console assemblies, powered or safety functions, engineering, alterations, repairs and vehicle installation"
+  representative_product: "A new passive console trim cover module consisting of an identified decorative cover and mounting retainer, with compatible mechanical fasteners as specified"
+  production_route: "Segregated custody receipt and issue, mechanical assembly, same-order correction as applicable, fit and finish inspection, and first factory release with custody handoff"
+  market_state: "Completed paid service at documented first factory release and handoff of the accepted customer-owned article"
+functional_unit:
+  what: "Completed toll assembly of one new passive motor vehicle interior trim cover module"
+  how_much: "1 item of accepted assembly service"
+  how_well: "Released to the identified part and drawing revisions with complete required mechanical components and documented fit, surface condition and assembly verification"
+  how_long_or_cycle: "One completed factory service cycle from custody receipt to first accepted release and handoff within the matched order cohort"
+  reference_flow_link: "trim_cover_assembly_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_ownership_and_fee
+      applies_to: "contractual and physical gate"
+      rule: "Verify continuous title outside the assembly provider for each principal part and the finished assembly, and link the separately identifiable work fee to the same order. Material nomination, buyer-owned tooling or net revenue alone cannot demonstrate retained title. Exclude purchase and resale and substitute batches."
+      source_ids:
+        - unsd-cpc3-motor-vehicle-parts-services-2025
+        - motherson-assembly-revenue-2025
+    - rule_id: boundary_workshop_activity
+      applies_to: "site foreground"
+      rule: "Include attributed receiving, storage within the matched cohort, kitting for assembly, mechanical joining, shop handling, inspection, attributable correction before release, required gate packaging and residual handling. Keep upstream molding, generic processing, separate off-site delivery and OEM line installation outside the assembly gate."
+      source_ids:
+        - cpk-port-hope-process-2019
+        - cpk-interior-assembly
+        - unsd-isic4-motor-vehicle-parts
+    - rule_id: boundary_documented_release
+      applies_to: "first accepted module"
+      rule: "Close the service at accepted in-scope factory release and documented physical handoff. Link a later customer acknowledgement as evidence only if it identifies the same release lot. Do not count OEM final vehicle acceptance or an invoice as a second service or enlarge the process boundary to those events."
+      source_ids:
+        - cpk-port-hope-process-2019
+        - toledo-chrysler-supply-chain-2009
+boundary_abstraction:
+  declared_starting_condition: "Accepted receipt into the assembler's custody of identified ready-to-fit customer-owned cover shells and retainers, with order, title and lot records"
+  starting_condition_role: "Entry of externally owned prepared parts to the site assembly service foreground"
+  product_classification_scope: "First paid assembly of a finished passive dedicated trim cover at a documented factory acceptance and custody gate"
+  recursive_input_rule: "Trace in-shop movements including quarantine, rerouting, rework and reinspection to the source lot and cancel internal transfers in the consolidated inventory. Record actual gate transfers separately."
+  upstream_dataset_requirement: "Link site utilities, assembler-owned ancillary materials and attributable treatment once. The customer's product system links input manufacture and post-handoff activities and may add this service for the matching cohort. Disclose any shared materials already linked on either side."
+  disclosure: "Record actual site and dates, covered configuration, start and release events, utility metering, shared-load allocation, material reconciliation, rework, fate custody and evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll assembly service for a new passive motor vehicle interior trim cover"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "customer and assembler roles"
+    - "contract and separate assembly fee line"
+    - "title at receipt and throughout work and release"
+    - "vehicle fitment and component part number and drawing and bill-of-materials revisions"
+    - "site and line"
+    - "cohort dates and order and lot identifiers"
+    - "first acceptance and handoff evidence and correction and residual responsibilities"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_release
+    applies_to: "service output and custody handoff"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count unique first accepted modules in the closed cohort using a serial or a signed non-overlapping lot count. Count a corrected then accepted module once. Exclude holds, unfinished work, rejects, replacement consignments for previously released work, and duplicate dispatch or billing records."
+  - id: measure_stock_and_residuals
+    applies_to: "principal pieces, fasteners, transfers, waste and closing stock"
+    required_property_ref:
+      name: "Number of items or mass according to exchange"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Reconcile part and revision counts. When weighing, record actual calibrated net mass after tare. Use matched same-revision samples and disclose uncertainty if an individually weighed population is unavailable. Keep counts by specification and mass by actual segregated material for reconciliation."
+  - id: meter_line_electricity
+    applies_to: "electricity for the assembly cell and attributable site support"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Capture metered kWh and convert where needed using 1 kWh = 3.6 MJ. Identify meter hierarchy and intervals and count each physical input once, including allocated electricity for on-site compressed air only when it serves this cohort and is outside the line meter."
+process_map:
+  - id: trim_custody
+    name: "Customer part receipt and custody"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying cohort"
+    role: "Order, part, lot, ownership, counts and transfers"
+    quantitative_reference: "1 item reference flow"
+  - id: trim_assembly
+    name: "Cover joining and pre-release correction"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying cohort"
+    role: "Assembly activity, energy and ancillary parts"
+    quantitative_reference: "1 item reference flow"
+  - id: trim_release
+    name: "Inspection, release and residual disposition"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying cohort"
+    role: "First acceptance, custody handoff and actual site fates"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: trim_custody
+    label: "Customer part receipt and custody"
+    inputs:
+      product:
+        - row_id: cover_shell_in
+          role: "Prepared hard trim cover shell"
+          name: "Prepared hard trim cover shell"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the issued customer-owned decorative shell, part and revision, lot and incoming condition. Reconcile returned, installed, held and rejected pieces to this issue."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cpk-interior-assembly
+            ranges: []
+        - row_id: cover_retainer_in
+          role: "Prepared trim cover mounting retainer"
+          name: "Prepared trim cover mounting retainer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the separately issued customer-owned retainer for the same module configuration. Match recorded custody and part identification with the bill of materials."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cpk-interior-assembly
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_cover_shell_return
+          role: "Unused hard trim cover shell"
+          name: "Unused hard trim cover shell"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record only unused conforming shells that are actually returned under a signed custody transfer. Keep held balance in stock."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motor-vehicle-parts-services-2025
+            ranges: []
+        - row_id: unused_cover_retainer_return
+          role: "Unused trim cover mounting retainer"
+          name: "Unused trim cover mounting retainer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual return of unused conforming retainers by part number, lot and revision. Keep the returns separate from rejects."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motor-vehicle-parts-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: trim_assembly
+    label: "Cover joining and pre-release correction"
+    inputs:
+      product:
+        - row_id: steel_retaining_clip_in
+          role: "Steel trim retaining clip"
+          name: "Steel trim retaining clip"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Where used, record one issued clip specification per exchange and reconcile installed clips, approved correction issues, unused returns and discards. Keep customer-owned clips distinguishable from purchased items."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cpk-interior-assembly
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use attributable cell and shop support consumption for the matched orders. Record voltage, market geography and meter boundary. Reconcile compressor electricity without adding an internal air purchase."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: trim_release
+    label: "Inspection, release and residual disposition"
+    inputs:
+      product:
+        - row_id: corrugated_box_in
+          role: "Corrugated fibreboard shipping box"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual new boxes purchased or issued for factory handoff when used. Account separately for reusable handling equipment and other material specifications."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cpk-port-hope-process-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: trim_cover_assembly_service_out
+          role: "Toll assembly service for a new passive motor vehicle interior trim cover"
+          name: "Toll assembly service for a new passive motor vehicle interior trim cover"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Release one service item per unique complete accepted trim cover. Link the count to the signed factory gate and the identifiable fee line for the same order."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motor-vehicle-parts-services-2025
+            ranges: []
+        - row_id: accepted_cover_custody_out
+          role: "Accepted passive interior trim cover module"
+          name: "Accepted passive interior trim cover module"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual physical handoff of the customer-owned article with its released part identity. Use as a custody record or as the physical transfer in the linked customer model without a second product sale or burden."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cpk-port-hope-process-2019
+            ranges: []
+      waste:
+        - row_id: rejected_cover_shell_waste
+          role: "Discarded hard trim cover shell of polypropylene"
+          name: "Discarded hard trim cover shell of polypropylene"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this row only for an identified, discarded polypropylene shell measured after separation. Record actual recipient, fate and ownership of discarded material. Record other polymers separately."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cpk-port-hope-process-2019
+            ranges: []
+        - row_id: rejected_steel_clip_waste
+          role: "Discarded steel trim retaining clip"
+          name: "Discarded steel trim retaining clip"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured net mass and the actual treatment receipt for separately collected unusable steel clips. Keep a transfer for reuse out of this waste exchange."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: rejected_intact_cover_waste
+          role: "Discarded intact passive trim cover module"
+          name: "Discarded intact passive trim cover module"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only if the rejected complete module actually leaves for treatment without separation. Do not additionally book its component masses as separated waste."
+          amount:
+            expression: "Attributable measured amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_and_shared_loads
+    applies_to: "electricity, shared site support and multiple orders"
+    rule: "Trace dedicated operations directly to orders. Separate unrelated production and shared meter branches. Where a shared pool remains, allocate the measured pool using evidence of load such as calibrated event readings or matched active time and measured power. Use runtime shares only for demonstrated comparable loads, reconcile against all users, and retain the unassigned fraction and its reason. Fee shares and article mass alone are unsuitable for allocating electricity."
+    source_ids:
+      - eu-pef-method-2021
+      - cpk-interior-assembly
+  - rule_id: attribute_rework_and_residuals
+    applies_to: "corrected parts, rejects and material fates"
+    rule: "Keep attributable correction, repeated inspection and unreleased rejects in the cohort numerator. Use one first-release count for corrected accepted units. Distinguish material returned for use, scrap recovery, actual treatment, and unresolved destination. Retain the documented controller of each transfer. Make recovery or recycled-content claims only under the chosen whole-study rule with traceable evidence and no duplicate credit."
+    source_ids:
+      - eu-pef-method-2021
+      - cpk-port-hope-process-2019
+  - rule_id: keep_customer_article_in_custody
+    applies_to: "purchased service and returned customer property"
+    rule: "Treat one accepted assembly service as the reference output. Keep customer material and the physical accepted module in a linked custody account. Use a physical transfer in the customer product model once and do not allocate a co-product burden or duplicate upstream links solely because that transfer appears in the records."
+    source_ids:
+      - unsd-cpc3-motor-vehicle-parts-services-2025
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_title
+      process_id: "trim_custody"
+      flow_role: "Contractual scope and title"
+      record_type: "Contract and custody ledger"
+      raw_fields: "contract reference, order, fee line, customer and assembler, title owner and dates, part revisions, component custody event"
+      collection_method: "Read signed contract and retain join keys to same-order issue, invoice and gate receipts"
+      unit: "record"
+      frequency: "Each order and title change"
+      temporal_coverage: "From before first issue to final handoff"
+      site_scope: "One assembler site and one qualifying contract"
+      aggregation_rule: "Trace title and fee for every order"
+      quality_evidence: "Signed terms, BOM, issue and return records, matching fee line"
+    - protocol_id: cp_customer_material
+      process_id: "trim_custody"
+      flow_role: "Physical materials and stock"
+      record_type: "Part movement and mass ledger"
+      raw_fields: "part number, owner, lot, part revision, opening, receipts, issues, installed parts, returns, rejects, closing stock, scale and tare"
+      collection_method: "Reconcile custody and production by part and lot. Count or use calibrated net weights on the actual design and material"
+      unit: "item, kg"
+      frequency: "Each movement and at opening and closing cutoffs"
+      temporal_coverage: "Same closed cohort as releases with linked stock adjustments"
+      site_scope: "Identified receiving, storage and fabrication site"
+      aggregation_rule: "Balance each specification and equivalent mass where measured"
+      quality_evidence: "Calibrated scale or count controls, custody reconciliation and source records"
+    - protocol_id: cp_line_power
+      process_id: "trim_assembly"
+      flow_role: "Site electricity and support"
+      record_type: "Meter and activity ledger"
+      raw_fields: "timestamps, meter and parent IDs, raw units, line and order IDs, idle and active intervals, measured power, support use"
+      collection_method: "Record direct increments and derive physically justified shared fractions, conserving the measured parent load"
+      unit: "kWh, MJ"
+      frequency: "Per shift or finer interval sufficient to separate orders"
+      temporal_coverage: "Same observation cohort and utility intervals"
+      site_scope: "Matched line and identified shared branches"
+      aggregation_rule: "Sum direct use and assigned shared load per reference flow"
+      quality_evidence: "Supplier and meter record, allocation drivers, uncertainty and unassigned share"
+    - protocol_id: cp_rework_and_fate
+      process_id: "trim_release"
+      flow_role: "Correction and residual transfers"
+      record_type: "Nonconformance and destination ledger"
+      raw_fields: "lot or unit ID, defect event, correction, fixture use, outcome, net mass, waste material, custody, recipient and treatment"
+      collection_method: "Trace original and amended statuses. Match discarded material and unused property to distinct handoff or treatment evidence"
+      unit: "record, kg"
+      frequency: "Each event and outgoing lot"
+      temporal_coverage: "Cohort through verified release, with traced downstream treatment evidence as applicable"
+      site_scope: "One site and attributed receiving carrier or handler"
+      aggregation_rule: "Keep unique event counts and separate actual fates per reference flow"
+      quality_evidence: "Nonconformance log, approved release, receipt or manifest, scale trace"
+    - protocol_id: cp_first_gate_release
+      process_id: "trim_release"
+      flow_role: "Reference count"
+      record_type: "First release and acceptance ledger"
+      raw_fields: "unique unit or signed lot, exact configuration, order, acceptance time, release status, destination, transfer and fee references"
+      collection_method: "Join first accepted factory release to physical handoff, deduplicating repeat inspection, billing and transport events"
+      unit: "item"
+      frequency: "Each released unit or non-overlapping lot"
+      temporal_coverage: "Closed cohort with matching start and end dates"
+      site_scope: "Identified assembly site and factory handoff"
+      aggregation_rule: "Count unique first accepted service items"
+      quality_evidence: "Signed or controlled electronic acceptance and custody receipts"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "trim_cover_assembly_service_out"
+      rule: "N is the number of unique complete modules with first acceptance and physical handoff under the matched order cohort. Require N greater than zero. A corrected unit that first qualifies counts once."
+      inputs:
+        - cp_first_gate_release
+        - cp_order_title
+        - cp_rework_and_fate
+      output: "Accepted service item count N"
+      source_ids:
+        - unsd-cpc3-motor-vehicle-parts-services-2025
+        - cpk-port-hope-process-2019
+    - id: calc_custody_balance
+      applies_to: "physical custody and residual balance"
+      rule: "For each identified part specification reconcile opening plus external receipt with installed plus unused external returns plus discards plus closing and any justified other transfer. Cancel internal issue and return. Resolve corrections and swaps to source lots and report any remaining discrepancy before accepting the cohort."
+      inputs:
+        - cp_customer_material
+        - cp_rework_and_fate
+        - cp_first_gate_release
+      output: "Reconciled material quantities and documented open differences"
+      source_ids:
+        - cpk-interior-assembly
+        - eu-pef-method-2021
+    - id: calc_power_per_service
+      applies_to: "grid_electricity_in"
+      rule: "Divide attributable direct plus allocated shared kWh by the matching accepted service count N. Count shared loads once using the recorded parent-child boundary. Multiply the resulting kWh by 3.6 only when expressing the same flow in MJ."
+      inputs:
+        - cp_line_power
+        - cp_first_gate_release
+      output: "kWh per reference flow, or equivalent MJ per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: calc_exchange_per_service
+      applies_to: "observed ancillary materials and residual transfers"
+      rule: "Divide the attributable quantity of each documented exchange by the same positive N. Preserve each row's unit, composition and fate, and retain failed attempts and rework in the attributable numerator."
+      inputs:
+        - cp_customer_material
+        - cp_rework_and_fate
+        - cp_first_gate_release
+      output: "Recorded atomic exchange amounts per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+        - cpk-port-hope-process-2019
+  data_quality_requirements:
+    - id: dq_scope_and_title
+      applies_to: "all orders in the cohort"
+      requirement: "Reject applicability unless the same order substantiates a dedicated passive installable module, title to principal pieces and final article, separate fee and actual first factory release."
+      evidence: "Contract and fee line, issued BOM and fitment, signed lot and gate evidence"
+    - id: dq_time_and_site_match
+      applies_to: "reference count and inventory"
+      requirement: "Align order, dates, site, line, revision, stock boundaries and metering. Keep variance, calibrated readings, allowed site tolerances and any unresolved interval explicit."
+      evidence: "Matched ledger crosswalk, dated release records, scale and meter records"
+    - id: dq_fates_and_gaps
+      applies_to: "returns, residuals, support activity and missing data"
+      requirement: "Confirm each actual material and fate. Explain no-event rows, unmeasured activities, uncertainty and any background proxy. No attributable default amount is available from the public examples."
+      evidence: "Return and waste receipts, collection log, proxy metadata and quality assessment"
+validation_rules:
+  - rule_id: validate_gate_and_fee
+    applies_to: "applicability"
+    rule: "Check one documented dedicated configuration with externally owned principal pieces and output, a separate fee linked to the order, and first release of complete modules. Missing or conflicting legal or release evidence makes the record inconclusive for this method."
+    source_ids:
+      - unsd-cpc3-motor-vehicle-parts-services-2025
+      - unsd-isic4-motor-vehicle-parts
+      - cpk-port-hope-process-2019
+  - rule_id: validate_service_denominator
+    applies_to: "functional unit and process reference"
+    rule: "Verify one positive numerical reference of 1 item, connected to the unique output service row. Reproduce the accepted count from the gate evidence, check the same cohort for all numerators and ensure that rejected, separately invoiced or subsequently installed parts do not generate additional service items."
+    source_ids:
+      - cpk-interior-assembly
+      - toledo-chrysler-supply-chain-2009
+  - rule_id: validate_custody_and_meter_balance
+    applies_to: "inventory, quality and evidence"
+    rule: "Reconcile part lots, dispositions and any linked whole-product model, check that material and meter partitions close within documented measurement tolerances, and resolve or disclose unmatched events. Reject negative flows or unsupported credits and report material incompleteness explicitly."
+    source_ids:
+      - cpk-port-hope-process-2019
+      - eu-pef-method-2021
+  - rule_id: validate_claims_and_native_links
+    applies_to: "reported dataset and machine linkage"
+    rule: "Report which checks had actual evidence and which remain incomplete. Require independently verified compatible service and exchange identities for native dataset links. Keep actual scope and quantities separate from public process examples and any safety or performance claim."
+    source_ids:
+      - unsd-isic4-motor-vehicle-parts
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "Site-specific assembly service foreground for one first-accepted passive trim cover module at the factory gate"
+  downstream_use: "Link once to a matched customer product-system cohort with its separate material-production and downstream stages"
+  allowed_use: "Retrospective service inventory and internally consistent comparisons for equivalent cover specifications, scope and gate"
+  excluded_use: "Full-product footprint, provider-owned parts sales, retrofit work, whole-vehicle boundary, technical instructions, performance or safety certification, scenarios filled with external proxy counts"
+  required_metadata: "Legal owner and assembly fee evidence, fitment and physical definition, drawing and BOM revisions, site, intervals, release and custody records, meter boundaries, allocation and observed fates"
+  required_quality_disclosure: "Missing native identities, verified absences, inventory and meter gaps, quality and uncertainty, evidence limits, and treatment assumptions"
+  update_trigger: "Change in ownership or fee structure, fitment, module specification, assembly technology, release gate, metering, material or treatment route"
+data_sources:
+  - id: "unsd-cpc3-motor-vehicle-parts-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Ver. 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 484](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=484)"
+    used_for: "Manufacturing service classification, ownership of physical inputs and output, and service fee"
+  - id: "unsd-isic4-motor-vehicle-parts"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 2930 explanatory notes](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2930)"
+    used_for: "Activity boundary for dedicated motor vehicle parts and body accessories, generic plastics and repair exclusions"
+  - id: "cpk-port-hope-process-2019"
+    type: "literature"
+    reference: "[RWDI for CpK, 2018 NPRI/GHG report, 2019, Appendix C1, PDF p. 34, stages 4.1a and 5.1a](https://cpkip.com/wp-content/uploads/2019/07/190528-CpK-Port-Hope-NPRI-GHG-Report_2018-RWDI-1901947.pdf#page=34)"
+    used_for: "Inspection, assembly and dispatch-ready top covers, and segregation of process residues. The fitted-retainer configuration and commercial terms remain unverified."
+  - id: "cpk-interior-assembly"
+    type: "literature"
+    reference: "[CpK Interior Products, Assembly, Assembly Footprint and Outbound Logistics](https://cpkip.com/vehicle-interior-products/sequenced-assembly/)"
+    used_for: "Direct description of assembly checks, consigned inventory capability, and trim-module shipments"
+  - id: "toledo-chrysler-supply-chain-2009"
+    type: "literature"
+    reference: "[Vonderembse and Dobrzykowski, Chrysler's Toledo Supplier Park, 2009, pp. 13–15, archived full text](https://www.jeepgladiatorforum.com/forum/attachments/autosupplychaincase10_30_09-final-pdf.88643/)"
+    used_for: "Named separate instrument-panel program showing actual consignment, parts assembly, accepted delivery and a later payment event"
+  - id: "motherson-assembly-revenue-2025"
+    type: "literature"
+    reference: "[Samvardhana Motherson Automotive Systems Group BV, Annual Report 2024–25, printed pp. 74–75](https://www.motherson.com/storage/annual-report/2024-25/SAMIL-Subsidiaries/Samvardhana_Motherson_Automotive_Systems_Group_BV_Annual_Report.pdf#page=75)"
+    used_for: "Customer-nominated parts procured and assembled by Motherson, net contractual consideration and lack of pre-transfer control in those contracts"
+  - id: "eu-pef-method-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, Product Environmental Footprint method](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Inventory quality, physical subdivision and allocation, and framework for end-of-life accounting"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:80c3ec61c207ab975602aa473f5aee971ffcd973c4953d049ecd73872b940823"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7794"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7794
+          line: 61
+          column: 1
+        end:
+          offset: 10533
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted receipt into the assembler's custody of identified ready-to-fit customer-owned cover shells and retainers, with order, title and lot records |\n| starting_condition_role | Entry of externally owned prepared parts to the site assembly service foreground |\n| product_classification_scope | First paid assembly of a finished passive dedicated trim cover at a documented factory acceptance and custody gate |\n| recursive_input_rule | Trace in-shop movements including quarantine, rerouting, rework and reinspection to the source lot and cancel internal transfers in the consolidated inventory. Record actual gate transfers separately. |\n| upstream_dataset_requirement | Link site utilities, assembler-owned ancillary materials and attributable treatment once. The customer's product system links input manufacture and post-handoff activities and may add this service for the matching cohort. Disclose any shared materials already linked on either side. |\n| disclosure | Record actual site and dates, covered configuration, start and release events, utility metering, shared-load allocation, material reconciliation, rework, fate custody and evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_ownership_and_fee` | contractual and physical gate | Verify continuous title outside the assembly provider for each principal part and the finished assembly, and link the separately identifiable work fee to the same order. Material nomination, buyer-owned tooling or net revenue alone cannot demonstrate retained title. Exclude purchase and resale and substitute batches. | `unsd-cpc3-motor-vehicle-parts-services-2025`; `motherson-assembly-revenue-2025` |\n| `boundary_workshop_activity` | site foreground | Include attributed receiving, storage within the matched cohort, kitting for assembly, mechanical joining, shop handling, inspection, attributable correction before release, required gate packaging and residual handling. Keep upstream molding, generic processing, separate off-site delivery and OEM line installation outside the assembly gate. | `cpk-port-hope-process-2019`; `cpk-interior-assembly`; `unsd-isic4-motor-vehicle-parts` |\n| `boundary_documented_release` | first accepted module | Close the service at accepted in-scope factory release and documented physical handoff. Link a later customer acknowledgement as evidence only if it identifies the same release lot. Do not count OEM final vehicle acceptance or an invoice as a second service or enlarge the process boundary to those events. | `cpk-port-hope-process-2019`; `toledo-chrysler-supply-chain-2009` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 66
+          text: "# Toll assembly of new passive motor vehicle interior trim covers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7794
+              line: 61
+              column: 1
+            end:
+              offset: 7815
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20216"
+      family: "allocation"
+      span:
+        start:
+          offset: 20216
+          line: 288
+          column: 1
+        end:
+          offset: 22013
+          line: 296
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_and_shared_loads` | electricity, shared site support and multiple orders | Trace dedicated operations directly to orders. Separate unrelated production and shared meter branches. Where a shared pool remains, allocate the measured pool using evidence of load such as calibrated event readings or matched active time and measured power. Use runtime shares only for demonstrated comparable loads, reconcile against all users, and retain the unassigned fraction and its reason. Fee shares and article mass alone are unsuitable for allocating electricity. | `eu-pef-method-2021`; `cpk-interior-assembly` |\n| `attribute_rework_and_residuals` | corrected parts, rejects and material fates | Keep attributable correction, repeated inspection and unreleased rejects in the cohort numerator. Use one first-release count for corrected accepted units. Distinguish material returned for use, scrap recovery, actual treatment, and unresolved destination. Retain the documented controller of each transfer. Make recovery or recycled-content claims only under the chosen whole-study rule with traceable evidence and no duplicate credit. | `eu-pef-method-2021`; `cpk-port-hope-process-2019` |\n| `keep_customer_article_in_custody` | purchased service and returned customer property | Treat one accepted assembly service as the reference output. Keep customer material and the physical accepted module in a linked custody account. Use a physical transfer in the customer product model once and do not allocate a co-product burden or duplicate upstream links solely because that transfer appears in the records. | `unsd-cpc3-motor-vehicle-parts-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 66
+          text: "# Toll assembly of new passive motor vehicle interior trim covers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20216
+              line: 288
+              column: 1
+            end:
+              offset: 20256
+              line: 288
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28699"
+      family: "validation"
+      span:
+        start:
+          offset: 28699
+          line: 325
+          column: 1
+        end:
+          offset: 30506
+          line: 334
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_gate_and_fee` | applicability | Check one documented dedicated configuration with externally owned principal pieces and output, a separate fee linked to the order, and first release of complete modules. Missing or conflicting legal or release evidence makes the record inconclusive for this method. | `unsd-cpc3-motor-vehicle-parts-services-2025`; `unsd-isic4-motor-vehicle-parts`; `cpk-port-hope-process-2019` |\n| `validate_service_denominator` | functional unit and process reference | Verify one positive numerical reference of 1 item, connected to the unique output service row. Reproduce the accepted count from the gate evidence, check the same cohort for all numerators and ensure that rejected, separately invoiced or subsequently installed parts do not generate additional service items. | `cpk-interior-assembly`; `toledo-chrysler-supply-chain-2009` |\n| `validate_custody_and_meter_balance` | inventory, quality and evidence | Reconcile part lots, dispositions and any linked whole-product model, check that material and meter partitions close within documented measurement tolerances, and resolve or disclose unmatched events. Reject negative flows or unsupported credits and report material incompleteness explicitly. | `cpk-port-hope-process-2019`; `eu-pef-method-2021` |\n| `validate_claims_and_native_links` | reported dataset and machine linkage | Report which checks had actual evidence and which remain incomplete. Require independently verified compatible service and exchange identities for native dataset links. Keep actual scope and quantities separate from public process examples and any safety or performance claim. | `unsd-isic4-motor-vehicle-parts`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 66
+          text: "# Toll assembly of new passive motor vehicle interior trim covers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28699
+              line: 325
+              column: 1
+            end:
+              offset: 28721
+              line: 325
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_ownership_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_7794"
+      source_span:
+        start:
+          offset: 9141
+          line: 76
+          column: 1
+        end:
+          offset: 9609
+          line: 76
+          column: 469
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_7794"
+      source_span:
+        start:
+          offset: 9610
+          line: 77
+          column: 1
+        end:
+          offset: 10096
+          line: 77
+          column: 487
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_documented_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7794"
+      source_span:
+        start:
+          offset: 10097
+          line: 78
+          column: 1
+        end:
+          offset: 10531
+          line: 78
+          column: 435
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_and_shared_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_20216"
+      source_span:
+        start:
+          offset: 20329
+          line: 292
+          column: 1
+        end:
+          offset: 20948
+          line: 292
+          column: 620
+    - pointer: "/allocation_rules/1"
+      rule_id: "attribute_rework_and_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_20216"
+      source_span:
+        start:
+          offset: 20949
+          line: 293
+          column: 1
+        end:
+          offset: 21523
+          line: 293
+          column: 575
+    - pointer: "/allocation_rules/2"
+      rule_id: "keep_customer_article_in_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_20216"
+      source_span:
+        start:
+          offset: 21524
+          line: 294
+          column: 1
+        end:
+          offset: 22011
+          line: 294
+          column: 488
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_gate_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_28699"
+      source_span:
+        start:
+          offset: 28794
+          line: 329
+          column: 1
+        end:
+          offset: 29218
+          line: 329
+          column: 425
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_service_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_28699"
+      source_span:
+        start:
+          offset: 29219
+          line: 330
+          column: 1
+        end:
+          offset: 29667
+          line: 330
+          column: 449
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_custody_and_meter_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_28699"
+      source_span:
+        start:
+          offset: 29668
+          line: 331
+          column: 1
+        end:
+          offset: 30090
+          line: 331
+          column: 423
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_claims_and_native_links"
+      identity_kind: "explicit"
+      unit_id: "normative_28699"
+      source_span:
+        start:
+          offset: 30091
+          line: 332
+          column: 1
+        end:
+          offset: 30504
+          line: 332
+          column: 414
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7794"
+      source_span:
+        start:
+          offset: 7794
+          line: 61
+          column: 1
+        end:
+          offset: 7815
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7794"
+      source_span:
+        start:
+          offset: 7843
+          line: 65
+          column: 1
+        end:
+          offset: 9068
+          line: 72
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20216"
+      source_span:
+        start:
+          offset: 20216
+          line: 288
+          column: 1
+        end:
+          offset: 20256
+          line: 288
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28699"
+      source_span:
+        start:
+          offset: 28699
+          line: 325
+          column: 1
+        end:
+          offset: 28721
+          line: 325
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:80c3ec61c207ab975602aa473f5aee971ffcd973c4953d049ecd73872b940823"
+  generated_content_sha256: "sha256:12a22fa9fe7463b71b294c8c6346ee4e70d5ffb93850260e79bc86b65f355ca5"

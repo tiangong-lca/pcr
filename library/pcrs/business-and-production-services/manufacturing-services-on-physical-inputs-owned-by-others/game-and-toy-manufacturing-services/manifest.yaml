@@ -1,37 +1,105 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.game-and-toy-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.game-and-toy-manufacturing-services"
 title:
-  en-US: "Game and toy manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Fee-based first assembly of new electric toy cars from customer-owned kits"
+  zh-CN: "使用客户自有套件首次组装全新电动玩具车的收费服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88906"
     title: "Game and toy manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "Separately paid first physical manufacture of a complete conventional hobby-scale nonautonomous electric toy car from a new unassembled kit and principal parts under continuous customer title, through independent inspection and first accepted handback. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and their decision references."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Confirm a dedicated fee-based assembly service identity with native support for the Number of items property and item unit. Broad toy production-mix goods flows and component-set flows represent mass-based physical articles. They do not establish a dedicated count-based service. The separately measured physical car is a custody transfer."
+  unresolved_quantity_evidence:
+    - "Published commercial evidence supports the new-kit route, separate fees, owner supply and workshop checking context. An actual applied dataset needs the same-job settled fee, first new assembly, signed continuous principal-input and finished-good title, independent inspection, first acceptance and handback, and actual measurement and disposition records."
+    - "Public service sources provide no transferable utility, material, yield, test-energy, rework, waste or emission values. Collect workshop-specific quantities and disclose uncertainty and any incomplete coverage."
+    - "For tamiya_53042_ball_diff_grease_in and discarded_tamiya_53042_ball_diff_grease, the manufacturer establishes identity and compatibility. The applicable cohort needs measured net issue, retained and residual grease, supported fate and receiving records and a positive matched acceptance count to establish quantities. Available evidence supports no transferable quantity range."
+  unresolved_inventory_flow_candidates:
+    - row_id: "owner_new_kit_in"
+      candidate: "New unassembled electric toy car kit"
+      rejection_reason: "The broad production-mix flow for toy trains, scale-model kits and constructional toys spans incompatible goods. Confirm the specific unassembled kit identity and native mass support."
+    - row_id: "owner_motor_in"
+      candidate: "Separately received electric toy car drive motor"
+      rejection_reason: "Resolve the discrete motor as actually received and confirm its native mass support."
+    - row_id: "owner_control_module_in"
+      candidate: "Separately received electric toy car drive control module"
+      rejection_reason: "Resolve the actual control module and its native mass support."
+    - row_id: "owner_incorporated_battery_in"
+      candidate: "Separately received owner battery pack for incorporation"
+      rejection_reason: "Verify specific physical battery chemistry and native mass support without inferring its identity from the toy category."
+    - row_id: "owner_test_battery_in"
+      candidate: "Owner's temporary test battery pack"
+      rejection_reason: "Verify the actual battery identity and its native mass support for a temporary custody transfer."
+    - row_id: "owner_inbound_box_in"
+      candidate: "Incoming corrugated fibreboard box"
+      rejection_reason: "Resolve the actual packaging article and mass support from receiving evidence."
+    - row_id: "grid_electricity_in"
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm the source, supply region, delivery level and native energy support from site evidence."
+    - row_id: "new_corrugated_box_in"
+      candidate: "New corrugated fibreboard box"
+      rejection_reason: "Confirm the actual operator packing article from stock and gather native mass support."
+    - row_id: "toy_assembly_service"
+      candidate: "Fee-based assembly service for one first-accepted new electric toy car"
+      rejection_reason: "Confirm a dedicated fee-based first-assembly service flow and its Number of items support. The physical car is a separate custody record."
+    - row_id: "accepted_car_transfer"
+      candidate: "Accepted complete conventional electric toy car"
+      rejection_reason: "The broad mass-based toy production-mix flows do not identify the accepted configuration. Verify the complete car identity and native mass support independently of the incoming kit."
+    - row_id: "owner_test_battery_return"
+      candidate: "Returned owner test battery pack"
+      rejection_reason: "Confirm the selected battery identity and native mass support independently of the energy account."
+    - row_id: "unused_owner_motor_return"
+      candidate: "Unused returned electric toy car drive motor"
+      rejection_reason: "Resolve the actual identified unused motor and its native mass support for a return."
+    - row_id: "rejected_incomplete_car_return"
+      candidate: "Rejected incomplete electric toy car returned to owner"
+      rejection_reason: "Resolve the specific rejected article and its mass support according to documented condition and actual return."
+    - row_id: "discarded_corrugated_box"
+      candidate: "Discarded corrugated fibreboard box"
+      rejection_reason: "Confirm that the actual cardboard waste and its receiving treatment support the selected native exchange."
+    - row_id: "discarded_owner_test_battery"
+      candidate: "Discarded owner test battery pack"
+      rejection_reason: "Verify chemistry, waste condition, available native mass support and the documented receiving route."
+    - row_id: "tamiya_53042_ball_diff_grease_in"
+      candidate: "Tamiya 53042 ball differential grease"
+      rejection_reason: "Confirm the actual manufacturer item and batch, formulation identity and native mass support. A generic lubricant flow alone cannot verify this product."
+    - row_id: "discarded_tamiya_53042_ball_diff_grease"
+      candidate: "Separately discarded Tamiya 53042 grease"
+      rejection_reason: "Confirm that the actual waste is separately identifiable as item 53042 grease and verify the receiving route and native mass support."
+updated_at_utc: "2026-11-30T08:14:44.645Z"

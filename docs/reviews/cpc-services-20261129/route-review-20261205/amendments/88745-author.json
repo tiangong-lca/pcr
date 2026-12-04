@@ -1,0 +1,82 @@
+{
+  "code": "88745",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "30e49fe432e065fcc7719d3133ed37a1943c607b",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services",
+  "sha256": {
+    "manifest.yaml": "a80d1965aa44306be3f0c289b7bfecba16157093d5017ec351533f91afa62522",
+    "pcr.en-US.md": "9a39871e375862d324a1ca35202f9716accf0e6a75e9ec50f92db349620ba321",
+    "pcr.zh-CN.md": "85faa2aa42b172dbd73f0b666a9f174287ebf776525da36a4820cb2ef53b8d24",
+    "structured.yaml": "faf9a33f77a9a09a10e0882419ace78f16767504d37a55d113370ceed09c3468"
+  },
+  "changes": [
+    "Added distinct as-received resin and separate curing-agent product cards for conventional and LVOC M-Bond 610, each conditional on the actual approved transducer job and labeled component receipt and issue.",
+    "Accounted separately for segregated uncured and cured residues only as actual transfers, with stock, retained amount, rework and recipient linked. Internal mixed adhesive and kit masses do not create duplicate inputs.",
+    "Added independently quantified tetrahydrofuran, butanone and acetone air outlets linked to possible ingredients, with documented outlet conditions and site method, analyte measurement and non-detection requirements. The existing positive closed-order release count remains the denominator."
+  ],
+  "sources": [
+    {
+      "id": "mm-610-tds",
+      "url": "https://docs.micro-measurements.com/?id=2372",
+      "locator": "Micro-Measurements, M-Bond 610 technical data sheet, pp. 78–79",
+      "judgment": "High-precision transducer bonding and separately supplied resin and curing agent."
+    },
+    {
+      "id": "mm-610-adhesive-sds",
+      "url": "https://docs.micro-measurements.com/?id=6501",
+      "locator": "Micro-Measurements, M-Bond 610 Adhesive SDS, sections 1 and 3",
+      "judgment": "Conventional resin product identity and identified ingredients. Use the SDS matching the actual supply."
+    },
+    {
+      "id": "mm-600-610-agent-sds",
+      "url": "https://docs.micro-measurements.com/?id=3689",
+      "locator": "Micro-Measurements, M-Bond Curing Agent 600-610 SDS, section 1",
+      "judgment": "Distinct conventional curing-agent identity."
+    },
+    {
+      "id": "mm-610-lvoc-sds",
+      "url": "https://docs.micro-measurements.com/?id=17071",
+      "locator": "Micro-Measurements, M-Bond 610 Adhesive LVOC SDS, sections 1–3",
+      "judgment": "Distinct LVOC resin identity and identified ingredients."
+    },
+    {
+      "id": "mm-600-610-agent-lvoc-sds",
+      "url": "https://docs.micro-measurements.com/?id=17051",
+      "locator": "Micro-Measurements, M-Bond 600-610 Curing Agent LVOC SDS, sections 1–3",
+      "judgment": "Distinct LVOC curing-agent identity and identified ingredients."
+    },
+    {
+      "id": "us-epa-method-18",
+      "url": "https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf",
+      "locator": "US EPA, Method 18, sections 1 and 2",
+      "judgment": "Example of outlet gas chromatography for applicable gaseous organic compounds, with species-specific sensitivity and method limits."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 38,
+      "performed": 82,
+      "skipped": 0
+    },
+    "warningCount": 8,
+    "warnings": [
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_conversion flow \"Grid electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_conversion flow \"Separated steel offcut sent for waste treatment\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_conversion flow \"Segregated uncured M-Bond 610 bonding residue\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_conversion flow \"Segregated cured M-Bond 610 bonding residue\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_release flow \"Corrugated board box for handback\" is an important flow (packaging) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_release flow \"Completed manufacture service\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_release flow \"Accepted physical customer instrument returned\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/measuring-testing-navigating-and-control-equipment-manufacturing-services/pcr.en-US.md: process factory_release flow \"Intact rejected transducer sent for waste treatment\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "Manufacturer documents support exact products and possible chemical identities, with no confirmed formulation or measured use, waste or emissions for an eligible job. Collect matched site records and independent outlet quantities. Ingredient percentages and kit weights do not establish any transferable range.",
+    "Native product, waste and emitted species flow identities and mass properties remain unresolved after authenticated lookup failed."
+  ]
+}

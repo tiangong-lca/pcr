@@ -1,10 +1,887 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88214"
-  title: "Knitted and crocheted fabric manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.knitted-and-crocheted-fabric-manufacturing-services"
+  classification_refs: "CPC 3.0 88214, Knitted and crocheted fabric manufacturing services, narrower service scope"
+  covered_products: "Contract circular weft knitting of customer-owned undyed 100% cotton yarn into plain single-jersey greige fabric"
+  excluded_products: "Own-account fabric sale, weaving, other knit or crochet routes, finishing, made-up textile articles and apparel manufacture"
+  representative_product: "One mass-normalized knitting service for inspected and accepted customer-owned cotton single-jersey greige fabric"
+  production_route: "Dry feeding, needle loop formation on a single-cylinder circular machine, take-down, roll or tube handling, greige inspection and release"
+  market_state: "Accepted toll knitting service at the dry greige gate, before finishing and outbound transport"
+functional_unit:
+  what: "Convert customer-owned undyed 100% cotton yarn to plain single-jersey greige fabric by circular weft knitting"
+  how_much: "1 kg of accepted net greige fabric as the throughput basis of the service"
+  how_well: "Contract-conforming single-jersey construction, greige width and mass per unit area with the agreed conditioning and measurement procedure, and defects within the agreed grade and limits"
+  how_long_or_cycle: "One completed knitting and acceptance cycle per uniquely released quantity in the matched cohort"
+  reference_flow_link: "knitting_service_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_scope
+      applies_to: "Contract and release"
+      rule: "Verify a fee-based knitting order and customer ownership at receipt and release. Start at receipt of identified cones, and stop at documented acceptance and availability for customer handoff before finishing and outbound transport. Exclude yarn spinning and upstream yarn supply burdens from the service factor."
+      source_ids:
+        - unsd-cpc-3-2025
+        - jrc-textiles-bref-2023
+    - rule_id: boundary_knit
+      applies_to: "Knitting and support operations"
+      rule: "Include yarn staging, threading and setup, circular knitting, take-down, in-scope slitting or clips actually generated during roll preparation, inspection, directly related housekeeping and line support, attributable standby and setup, and incremental correction before first acceptance. Include physical use of electricity, lubricant, replaced working needles and applicable auxiliary streams. Separate any wet finishing, transport packaging and non-knitting operations."
+      source_ids:
+        - jrc-textiles-bref-2023
+        - sitotaw-single-jersey-2017
+        - astm-d5430-2026
+    - rule_id: boundary_residual
+      applies_to: "Residual outputs and environmental exchanges"
+      rule: "Retain separate destinations for returned yarn, fabric clips, rejected greige, sweepings or captured lint, used needles and spent oil. Audit actual auxiliary, packaging or release flows already inside the defined gate and create atomic cards for additional material exchanges, including verifiable direct air releases where applicable. Captured material follows the documented waste or return route."
+      source_ids:
+        - jrc-textiles-bref-2023
+        - ilcd-lca-guide-2010
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned undyed 100% cotton yarn lot received at the knitting site with a knitting-only order and greige acceptance specification"
+  starting_condition_role: "Physical yarn enters custody. Its upstream production burden belongs in the customer's wider yarn-to-fabric model as a separate linked input."
+  product_classification_scope: "Dry circular plain single-jersey cotton fabric knitting on the customer's physical inputs under CPC 3.0 88214"
+  recursive_input_rule: "Link customer yarn to its material origin separately. If a lot is returned for correction, link previous completed service records only where actually carried forward, with the current operation modelled incrementally."
+  upstream_dataset_requirement: "Use compatible upstream textile-yarn data in a whole-fabric study and actual suppliers or grid and treatment datasets for included service inputs and waste treatment."
+  disclosure: "Document the entry and release gates, physical quantities and ownership, meter limits, shared auxiliaries, oil chemistry, residual destinations and any excluded upstream and downstream activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract circular weft knitting service for plain cotton single-jersey greige fabric"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Fee-based contract and customer ownership of yarn and fabric"
+    - mill
+    - "machine group and matched production cohort"
+    - "undyed 100% cotton yarn lot and yarn count"
+    - "plain single-jersey stitch construction"
+    - "machine gauge and actual stitch length"
+    - "tube or roll form and greige width convention"
+    - "agreed areal mass"
+    - "moisture or conditioning basis"
+    - "defect method and pass limits"
+    - "dry greige acceptance and handoff point"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "The service reference is 1 kg of net accepted greige fabric at the recorded acceptance condition. Weigh each accepted piece or roll on a calibrated scale; remove core, wrapping and other tare. Deduplicate release records by accepted roll or piece identifier."
+  - id: fabric_acceptance_basis
+    applies_to: "Greige acceptance and cotton reconciliation"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record actual greige moisture or the agreed conditioning method. Record areal mass in g/m² and width with a declared laid-flat, circumference or open-width convention for quality acceptance. Never substitute nominal area, roll count or finished width for acceptance mass. Use a common measured moisture and cotton-content basis for any cotton reconciliation."
+process_map:
+  - id: circular_knitting
+    name: "Contract greige circular knitting and release"
+    inclusion: "required"
+    inclusion_condition: "Matching yarn, order, dry single-jersey equipment, and documented greige release"
+    role: "Receive and return customer material, knit by forming and drawing needle loops, take down the fabric, inspect and release the accepted service"
+    quantitative_reference: "1 kg of service throughput, based on accepted net greige fabric"
+process_inventory:
+  - id: circular_knitting
+    label: "Contract greige circular knitting and release"
+    inputs:
+      product:
+        - row_id: customer_yarn_in
+          role: "Customer-owned undyed cotton yarn at receipt"
+          name: "Customer-owned undyed cotton yarn at receipt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Customer material enters mill custody for processing."
+          amount:
+            expression: "Use the net accepted inbound yarn mass by lot, excluding cones and wrap. Keep receipt and stock transfers separate from the cost and production burden of the yarn."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+            ranges: []
+        - row_id: electricity
+          role: "Grid electricity delivered to the knitting site"
+          name: "Grid electricity delivered to the knitting site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Purchased grid electricity powers knitting, inspection and support within the gate."
+          amount:
+            expression: "Use attributable metered grid kWh for the machine and its supporting work. Record electricity supply geography and voltage, and distinguish separately generated supply where applicable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: ester_needle_oil
+          role: "Ester-based knitting needle oil"
+          name: "Ester-based knitting needle oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "An ester formulation enters as an auxiliary where specified for the knitting machine."
+          amount:
+            expression: "Record only the ester-based formulation actually issued and consumed. Match the safety data sheet and batch; determine consumption from stock and issue records, and keep any carryover in fabric distinct from oil collected as waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: mineral_needle_oil
+          role: "Mineral-oil-based knitting needle oil"
+          name: "Mineral-oil-based knitting needle oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A mineral-oil formulation enters as an auxiliary where used on knitting needles and working parts."
+          amount:
+            expression: "Record only the mineral-oil-based formulation actually issued and consumed. Use actual stock and issue records and separate any formulations actually consumed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: steel_latch_needle
+          role: "Steel circular-knitting latch needle"
+          name: "Steel circular-knitting latch needle"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Steel latch needles are consumable working parts when replaced within the service boundary."
+          amount:
+            expression: "If replaced, count issued working needles by model and deduct unused returns. Keep replacements separate from equipment capital goods and tie the counts to the actual machine and intervention."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sitotaw-single-jersey-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: knitting_service_output
+          role: "Contract circular weft knitting service for plain cotton single-jersey greige fabric"
+          name: "Contract circular weft knitting service for plain cotton single-jersey greige fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This reference exchange represents conversion work contracted by the customer and released at acceptance. Use accepted net fabric mass to quantify the service and record the physical fabric transfer separately."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+            ranges: []
+        - row_id: accepted_greige_transfer
+          role: "Accepted customer-owned cotton single-jersey greige fabric"
+          name: "Accepted customer-owned cotton single-jersey greige fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The accepted fabric remains customer property as it leaves mill custody."
+          amount:
+            expression: "Record the net physical mass handed back or released for handoff. Reconcile it to the same accepted release events used for the service. This is a custody transfer and receives no separate share of service burdens."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - astm-d5430-2026
+            ranges: []
+        - row_id: unused_customer_yarn_return
+          role: "Unused customer-owned undyed cotton yarn"
+          name: "Unused customer-owned undyed cotton yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reusable yarn may leave mill custody without entering the knitted fabric."
+          amount:
+            expression: "If returned unused, weigh the net yarn by original lot and record return authorization and destination. Retained usable yarn belongs in closing stock until returned or issued."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+            ranges: []
+      waste:
+        - row_id: yarn_end_waste
+          role: "Discarded cotton yarn tails from knitting"
+          name: "Discarded cotton yarn tails from knitting"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "The knitter may generate segregated yarn waste during threading and stops."
+          amount:
+            expression: "If discarded, weigh segregated yarn tails from threading or breaks and record the receiver. Recoverable unused cones stay in the yarn custody ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: greige_clip_waste
+          role: "Cotton single-jersey greige fabric clips"
+          name: "Cotton single-jersey greige fabric clips"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Fabric removed during dry roll preparation or quality sorting can leave for treatment."
+          amount:
+            expression: "Record actual separated clips from cutting out defects or from dry in-scope preparation. Weigh clips as generated and identify the origin roll or run."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - astm-d5430-2026
+            ranges: []
+        - row_id: rejected_greige_waste
+          role: "Discarded rejected cotton single-jersey greige fabric"
+          name: "Discarded rejected cotton single-jersey greige fabric"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Fabric rejected against the greige specification can leave the site as documented waste."
+          amount:
+            expression: "Record rejected fabric committed to waste by final disposition, excluding clips already recorded separately. Track temporary holds as work in process and a documented non-waste return as a separate product transfer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - astm-d5430-2026
+            ranges: []
+        - row_id: captured_cotton_lint
+          role: "Captured cotton knitting lint"
+          name: "Captured cotton knitting lint"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Lint retained by extraction or collected during line cleaning is a physical residue."
+          amount:
+            expression: "Where separately captured and consigned, record the weighed lint and receiving route. Exclude packaging tare and keep any measured release to outdoor air separate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: spent_steel_latch_needle
+          role: "Discarded steel circular-knitting latch needle"
+          name: "Discarded steel circular-knitting latch needle"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Used steel latch needles removed during service are tracked as a distinct discard."
+          amount:
+            expression: "Track removed steel needles by model and service event and reconcile sent, retained and missing pieces. Weigh the segregated scrap if the receiver uses a mass-based treatment dataset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sitotaw-single-jersey-2017
+            ranges: []
+        - row_id: spent_needle_oil
+          role: "Spent knitting needle oil collected separately"
+          name: "Spent knitting needle oil collected separately"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Oil actually removed and collected is a distinct residue of machine lubrication."
+          amount:
+            expression: "If collected separately, weigh the removed oil and retain formulation, receiver and treatment evidence. Never calculate it from all oil issued because oil may remain in equipment or on fabric."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "Specific orders, runs and residuals"
+    rule: "Subdivide by line, order or meter where practical and assign direct inputs and residuals to the jobs that caused them. Keep setup, stops, quality rejects and pre-release rework with the responsible order or documented production campaign."
+    source_ids:
+      - ilcd-lca-guide-2010
+  - rule_id: allocate_shared
+    applies_to: "Shared shop electricity and support"
+    rule: "Use a documented causal driver for each shared stream after separating other production. For shared electricity prefer submetering or measured machine-state power times matching state hours. Make driver intervals exclusive and reconcile all assigned and unassigned differences to the parent meter. A simple accepted-mass share requires evidence that the shared stream scales with conforming output under the same route and conditions. Never allocate by fee, fabric market price or installed motor rating alone."
+    source_ids:
+      - ilcd-lca-guide-2010
+      - jrc-textiles-bref-2023
+  - rule_id: allocate_custody
+    applies_to: "Yarn, greige fabric and residual destinations"
+    rule: "Customer-owned transfers and unused yarn returns carry custody quantities. Assign all knitting burdens to the accepted service unless there is an independently demonstrated additional functional output. Segregate waste even when recycled. If a residual has documented product status and a distinct function, disclose the destination and review multifunctionality separately before claiming any allocation or credit."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ilcd-lca-guide-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_and_yarn_ledger
+      process_id: "circular_knitting"
+      flow_role: "Ownership and yarn custody"
+      record_type: "Contract and stock ledger"
+      raw_fields: "contract and order ID; owner; yarn batch and count; receipt, issue and return IDs; scale/tare; opening and closing stock; work-in-process"
+      collection_method: "Confirm ownership and map each weighed receipt, issue, return and stock entry to the work order. Reconcile internal moves without counting them as gate exchanges."
+      unit: "kg"
+      frequency: "Each movement and cohort close"
+      temporal_coverage: "All assigned orders from receipt through final disposition"
+      site_scope: "Knitting mill and its in-scope stockrooms"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Signed terms, warehouse records, scale calibration and traceable tare"
+    - protocol_id: cp_production_and_release_ledger
+      process_id: "circular_knitting"
+      flow_role: "Production cohort, quality and service denominator"
+      record_type: "Run log and greige release record"
+      raw_fields: "order, machine and yarn lot; gauge and stitch length; start, stop and rework; roll or piece ID; gross and tare; width convention, measured width, g/m², conditioning, defect type and grade; decision and authorizer"
+      collection_method: "Join operations to inspection by roll or piece ID. Weigh net conforming fabric, retain first accepted gate release and track later administrative or reinspection entries against it. Verify an actual release and applicable order limits for each reported quantity."
+      unit: "kg"
+      frequency: "Each run and acceptance event"
+      temporal_coverage: "Complete matched cohort"
+      site_scope: "Machines, take-down and greige inspection"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated scales, current inspection agreement, roll tickets and signed acceptance"
+    - protocol_id: cp_energy_meter_ledger
+      process_id: "circular_knitting"
+      flow_role: "Energy and shared support"
+      record_type: "Meter and machine-state log"
+      raw_fields: "meter ID; source; voltage; interval start and stop readings; meter multiplier; machine, order and state hours; auxiliary equipment and shared driver"
+      collection_method: "Meter machine electricity with attributable ancillary loads, including take-down, inspection, lint extraction and applicable compressed air or humidification. Map actual intervals to jobs and reconcile with site totals. Do not add energy measured at both the branch and parent meter."
+      unit: "kWh"
+      frequency: "Each run or meter interval and cohort close"
+      temporal_coverage: "All matched intervals including setup and rework"
+      site_scope: "Machine cell, identified auxiliary systems and parent meter"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter calibration, exports, driver measurements and reconciliation"
+    - protocol_id: cp_oil_and_needle_ledger
+      process_id: "circular_knitting"
+      flow_role: "Lubrication and needle replacements"
+      record_type: "Stock, safety data and maintenance records"
+      raw_fields: "machine, run, oil product, batch, safety data sheet, issue and stock amounts, density and temperature if needed, unused returns; needle model, actual replacements, count and disposal IDs"
+      collection_method: "Reconcile attributable oil use by formulation using stores and machine records. Use measured mass or the actual formulation density at the recorded conditions for volume conversion. Count needles from maintenance records, distinguishing installed, removed and returned unused."
+      unit: "kg; Item(s)"
+      frequency: "Each issue or intervention and cohort close"
+      temporal_coverage: "Machine charges and interventions attributable to the cohort"
+      site_scope: "Stores and included knitting equipment"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Stock and issue sheets, current safety data sheet, instrument and maintenance logs"
+    - protocol_id: cp_residual_ledger
+      process_id: "circular_knitting"
+      flow_role: "Segregated residuals and their destinations"
+      record_type: "Nonconformance, waste or return records"
+      raw_fields: "order, roll or run ID; residual type; net mass or needle count; dates; container; stock changes; waste classification; destination and receipt"
+      collection_method: "Identify actual yarn ends, removed fabric clips, rejected fabric, captured lint, spent needles and collected oil separately. Record custody returns separately from wastes and track material kept on site through final disposition."
+      unit: "kg; Item(s)"
+      frequency: "Each event and shipment; reconcile at cohort close"
+      temporal_coverage: "From initial defect or generation to final release or consignment"
+      site_scope: "Included knitting area, inspection station and segregated stores"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Roll inspection and waste tickets, receiving records and inventory reconciliation"
+  calculation_rules:
+    - id: accepted_net_fabric
+      applies_to: "Matching customer-owned fabric releases"
+      rule: "Sum the net mass of individually accepted unique pieces or rolls in the fully matched cohort. Net mass is gross mass less measured tare. Use the specified acceptance condition and exclude unreleased or rejected quantities. Only a strictly positive total can define service intensity."
+      inputs:
+        - "Calibrated gross and tare weights"
+        - "released roll or piece IDs"
+        - "acceptance and conditioning records"
+      output: "Accepted net fabric mass in kg for the cohort"
+      source_ids:
+        - astm-d5430-2026
+    - id: intensity_per_reference
+      applies_to: "Applicable exchanges"
+      rule: "Divide each eligible cohort-total quantity by the same cohort's accepted net fabric mass in kg. Preserve the physical numerator unit and identify any actual shared-load assignment, unused return, inventory adjustment or applicable conversion separately. An accepted net mass of 1 kg represents 1 kg of service throughput."
+      inputs:
+        - "Cohort-level attributed quantities"
+        - "accepted net fabric mass in kg"
+      output: "Exchange quantity per 1 kg reference flow"
+      source_ids:
+        - ilcd-lca-guide-2010
+    - id: reconcile_cotton
+      applies_to: "Cotton physical transfers and stocks"
+      rule: "Compare opening cotton stock and work in process plus external cotton receipts with closing stock and work in process plus accepted physical fabric, yarn and fabric returns, and separately measured losses. Use comparable measured moisture and cotton-content bases. Correct for measured non-cotton additions such as transferred lubricant where material. Disclose any remaining uncertainty and measured balance difference. Never infer a waste or emission from an unexplained difference."
+      inputs:
+        - "Owner lot stock"
+        - "receipt and return records"
+        - "net greige release"
+        - clips
+        - "rejects and lint records"
+        - "moisture and composition or oil evidence"
+      output: "Cotton mass reconciliation and measurement uncertainty"
+      source_ids:
+        - jrc-textiles-bref-2023
+        - ilcd-lca-guide-2010
+    - id: energy_reporting_basis
+      applies_to: "Electricity reporting"
+      rule: "Sum meter interval differences after applying recorded multipliers and non-overlapping allocations. Keep measured kWh and convert to MJ only when needed by multiplying kWh by 3.6. Keep on-site generation, purchased electricity and their inputs separately traced when applicable."
+      inputs:
+        - "Meter logs"
+        - "supply and allocation evidence"
+        - "native energy unit conversion"
+      output: "Attributed electricity per 1 kg reference flow"
+      source_ids:
+        - ilcd-lca-guide-2010
+  data_quality_requirements:
+    - id: dq_customer_gate
+      applies_to: "Contract and acceptance"
+      requirement: "Link receiving, production, quality and handoff records to actual yarn batches and unique fabric pieces. Declare measurement condition, width convention, agreed grade and release rule. Inline defect detection supplements the release record."
+      evidence: "Contract, yarn lot ledger, run record, measured greige specification and signed acceptance"
+    - id: dq_no_unmatched_totals
+      applies_to: "Cohort totals"
+      requirement: "Disclose the date range, originating orders, included machines, spillover intervals, rework attribution, shared-load calculation, completeness and evidence gaps. Investigate discrepancies against documented instruments, stocks and non-cotton additions."
+      evidence: "Data join, checks against meter and custody registers, incident or correction records"
+    - id: dq_site_values
+      applies_to: "Production and technical quantities"
+      requirement: "Measure actual site quantities. Published examples of knitting settings and lubricant carryover lack the matched contract and gate conditions for this service and do not set its defaults or ranges. Record missing applicable observations as unavailable and justify documented absences."
+      evidence: "Measurements with uncertainty, site maintenance and inventory records, declared exceptions"
+validation_rules:
+  - rule_id: validate_scope_and_gate
+    applies_to: "Reference and scope"
+    rule: "Require evidence of the customer-owned yarn and fabric and a fee-based contract, plain circular cotton single-jersey construction and written dry greige release criteria. Reject own-account fabric, wet finishing and any lot lacking a documented in-scope accepted release."
+    source_ids:
+      - unsd-cpc-3-2025
+      - sitotaw-single-jersey-2017
+      - astm-d5430-2026
+  - rule_id: validate_service_and_transfer
+    applies_to: "Reference quantity and custody"
+    rule: "Confirm exactly one service reference at 1 kg with the native Mass property and compatible kg unit group once the service flow is verified. Confirm fabric appears separately as a physical transfer and that neither gross shipment mass nor service value determines the denominator. Reject substitution of a greige fabric goods flow for the service."
+    source_ids:
+      - unsd-cpc-3-2025
+  - rule_id: validate_cohort_and_rework
+    applies_to: "Normalized inventory"
+    rule: "Verify positive accepted mass, scale and tare, roll-level unique release and the matched order and run ids for every numerator. Retain rejected mass, opening and closing balances, and rework energy without counting a roll or rerun twice. Investigate a balance discrepancy beyond the disclosed measurement uncertainty."
+    source_ids:
+      - jrc-textiles-bref-2023
+      - ilcd-lca-guide-2010
+  - rule_id: validate_source_and_residual
+    applies_to: "Dataset exchange coverage"
+    rule: "Require a specific flow type, compatible verified identity and appropriate actual evidence for each applicable exchange before dataset finalization. Flag unresolved or unmeasured applicable flows as incomplete. Check the reported fate of known waste and returns and verify that captured materials and parent/submeter overlaps do not inflate emissions or energy."
+    source_ids:
+      - jrc-textiles-bref-2023
+      - ilcd-lca-guide-2010
+published_dataset_profile:
+  dataset_role: "Foreground unit process dataset for the cotton single-jersey knitting service at the dry greige gate"
+  downstream_use: "Add the knitting service once and link customer yarn production and any finishing separately when modelling a complete fabric product"
+  allowed_use: "An identified customer-owned undyed cotton lot, plain circular single-jersey specification, comparable machine and utility context, and matching greige handoff"
+  excluded_use: "Fabric goods sale; other compositions and knit constructions; weaving; wet processing; finished fabric and garment modelling without separately modelled stages"
+  required_metadata: "PCR ID; service flow binding; fee and custody context; site and period; yarn and roll lots; machine gauge and stitch length; greige mass, width, conditioning and defect grade; acceptance point; related model links"
+  required_quality_disclosure: "Meter and scale limits, matched cohort and accepted net output, applicable flow coverage, waste and return destinations, shared loads, moisture and balance uncertainty, identity and data gaps"
+  update_trigger: "Changed contract ownership, yarn or construction, machine group, lubricant, utility geography, gate or inspection limits, residual treatment, flow identity or inventory reconciliation"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 475–476. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division 88 ownership and service-fee rule, subclass 88214 and neighbouring services"
+  - id: "jrc-textiles-bref-2023"
+    type: "official_guidance"
+    reference: "European Commission JRC, Best Available Techniques Reference Document for the Textiles Industry, JRC131874, 2023, §§ 2.5.2.2 and 4.3.1.1.2. https://doi.org/10.2760/355887"
+    used_for: "Mechanical knitting, needle lubrication, oil chemistry and carryover, and separation from textile pretreatment"
+  - id: "sitotaw-single-jersey-2017"
+    type: "literature"
+    reference: "D. B. Sitotaw and B. F. Adamu, Tensile Properties of Single Jersey and 1×1 Rib Knitted Fabrics Made from 100% Cotton and Cotton/Lycra Yarns, 2017, § 2 and Tables 2–3. https://doi.org/10.1155/2017/4310782"
+    used_for: "Primary trial of cotton yarn and the circular single-jersey configuration, with actual machine gauge, needles and loop length"
+  - id: "astm-d5430-2026"
+    type: "standard"
+    reference: "ASTM D5430-26, Standard Test Methods for Visually Inspecting and Grading Fabrics, scope and significance. https://doi.org/10.1520/D5430-26"
+    used_for: "Agreed visual grading procedure for acceptance of individual rolls or shipments and consistency of the grading option"
+  - id: "ilcd-lca-guide-2010"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook, General Guide for LCA, Detailed Guidance, 2010, §§ 7.9.2–7.9.3. https://publications.jrc.ec.europa.eu/repository/handle/JRC48157"
+    used_for: "Subdivision, assignment by physical causality, allocation and traceable inventory"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d86ea499f7c5b0a1f29dad54c7fc0f591e34741ad2a05c6c2adc9737fa4afb4d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4980"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4980
+          line: 54
+          column: 1
+        end:
+          offset: 7825
+          line: 73
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned undyed 100% cotton yarn lot received at the knitting site with a knitting-only order and greige acceptance specification |\n| starting_condition_role | Physical yarn enters custody. Its upstream production burden belongs in the customer's wider yarn-to-fabric model as a separate linked input. |\n| product_classification_scope | Dry circular plain single-jersey cotton fabric knitting on the customer's physical inputs under CPC 3.0 88214 |\n| recursive_input_rule | Link customer yarn to its material origin separately. If a lot is returned for correction, link previous completed service records only where actually carried forward, with the current operation modelled incrementally. |\n| upstream_dataset_requirement | Use compatible upstream textile-yarn data in a whole-fabric study and actual suppliers or grid and treatment datasets for included service inputs and waste treatment. |\n| disclosure | Document the entry and release gates, physical quantities and ownership, meter limits, shared auxiliaries, oil chemistry, residual destinations and any excluded upstream and downstream activities. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_scope` | Contract and release | Verify a fee-based knitting order and customer ownership at receipt and release. Start at receipt of identified cones, and stop at documented acceptance and availability for customer handoff before finishing and outbound transport. Exclude yarn spinning and upstream yarn supply burdens from the service factor. | `unsd-cpc-3-2025`; `jrc-textiles-bref-2023` |\n| `boundary_knit` | Knitting and support operations | Include yarn staging, threading and setup, circular knitting, take-down, in-scope slitting or clips actually generated during roll preparation, inspection, directly related housekeeping and line support, attributable standby and setup, and incremental correction before first acceptance. Include physical use of electricity, lubricant, replaced working needles and applicable auxiliary streams. Separate any wet finishing, transport packaging and non-knitting operations. | `jrc-textiles-bref-2023`; `sitotaw-single-jersey-2017`; `astm-d5430-2026` |\n| `boundary_residual` | Residual outputs and environmental exchanges | Retain separate destinations for returned yarn, fabric clips, rejected greige, sweepings or captured lint, used needles and spent oil. Audit actual auxiliary, packaging or release flows already inside the defined gate and create atomic cards for additional material exchanges, including verifiable direct air releases where applicable. Captured material follows the documented waste or return route. | `jrc-textiles-bref-2023`; `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 67
+          text: "# Contract circular knitting of cotton single-jersey greige fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4980
+              line: 54
+              column: 1
+            end:
+              offset: 5001
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18810"
+      family: "allocation"
+      span:
+        start:
+          offset: 18810
+          line: 289
+          column: 1
+        end:
+          offset: 20404
+          line: 297
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | Specific orders, runs and residuals | Subdivide by line, order or meter where practical and assign direct inputs and residuals to the jobs that caused them. Keep setup, stops, quality rejects and pre-release rework with the responsible order or documented production campaign. | `ilcd-lca-guide-2010` |\n| `allocate_shared` | Shared shop electricity and support | Use a documented causal driver for each shared stream after separating other production. For shared electricity prefer submetering or measured machine-state power times matching state hours. Make driver intervals exclusive and reconcile all assigned and unassigned differences to the parent meter. A simple accepted-mass share requires evidence that the shared stream scales with conforming output under the same route and conditions. Never allocate by fee, fabric market price or installed motor rating alone. | `ilcd-lca-guide-2010`; `jrc-textiles-bref-2023` |\n| `allocate_custody` | Yarn, greige fabric and residual destinations | Customer-owned transfers and unused yarn returns carry custody quantities. Assign all knitting burdens to the accepted service unless there is an independently demonstrated additional functional output. Segregate waste even when recycled. If a residual has documented product status and a distinct function, disclose the destination and review multifunctionality separately before claiming any allocation or credit. | `unsd-cpc-3-2025`; `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 67
+          text: "# Contract circular knitting of cotton single-jersey greige fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18810
+              line: 289
+              column: 1
+            end:
+              offset: 18850
+              line: 289
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29509"
+      family: "validation"
+      span:
+        start:
+          offset: 29509
+          line: 330
+          column: 1
+        end:
+          offset: 31341
+          line: 339
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_gate` | Reference and scope | Require evidence of the customer-owned yarn and fabric and a fee-based contract, plain circular cotton single-jersey construction and written dry greige release criteria. Reject own-account fabric, wet finishing and any lot lacking a documented in-scope accepted release. | `unsd-cpc-3-2025`; `sitotaw-single-jersey-2017`; `astm-d5430-2026` |\n| `validate_service_and_transfer` | Reference quantity and custody | Confirm exactly one service reference at 1 kg with the native Mass property and compatible kg unit group once the service flow is verified. Confirm fabric appears separately as a physical transfer and that neither gross shipment mass nor service value determines the denominator. Reject substitution of a greige fabric goods flow for the service. | `unsd-cpc-3-2025` |\n| `validate_cohort_and_rework` | Normalized inventory | Verify positive accepted mass, scale and tare, roll-level unique release and the matched order and run ids for every numerator. Retain rejected mass, opening and closing balances, and rework energy without counting a roll or rerun twice. Investigate a balance discrepancy beyond the disclosed measurement uncertainty. | `jrc-textiles-bref-2023`; `ilcd-lca-guide-2010` |\n| `validate_source_and_residual` | Dataset exchange coverage | Require a specific flow type, compatible verified identity and appropriate actual evidence for each applicable exchange before dataset finalization. Flag unresolved or unmeasured applicable flows as incomplete. Check the reported fate of known waste and returns and verify that captured materials and parent/submeter overlaps do not inflate emissions or energy. | `jrc-textiles-bref-2023`; `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 67
+          text: "# Contract circular knitting of cotton single-jersey greige fabric"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29509
+              line: 330
+              column: 1
+            end:
+              offset: 29531
+              line: 330
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_4980"
+      source_span:
+        start:
+          offset: 6293
+          line: 69
+          column: 1
+        end:
+          offset: 6696
+          line: 69
+          column: 404
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_knit"
+      identity_kind: "explicit"
+      unit_id: "normative_4980"
+      source_span:
+        start:
+          offset: 6697
+          line: 70
+          column: 1
+        end:
+          offset: 7300
+          line: 70
+          column: 604
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_4980"
+      source_span:
+        start:
+          offset: 7301
+          line: 71
+          column: 1
+        end:
+          offset: 7823
+          line: 71
+          column: 523
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_18810"
+      source_span:
+        start:
+          offset: 18923
+          line: 293
+          column: 1
+        end:
+          offset: 19247
+          line: 293
+          column: 325
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_18810"
+      source_span:
+        start:
+          offset: 19248
+          line: 294
+          column: 1
+        end:
+          offset: 19870
+          line: 294
+          column: 623
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_18810"
+      source_span:
+        start:
+          offset: 19871
+          line: 295
+          column: 1
+        end:
+          offset: 20402
+          line: 295
+          column: 532
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_29509"
+      source_span:
+        start:
+          offset: 29604
+          line: 334
+          column: 1
+        end:
+          offset: 29998
+          line: 334
+          column: 395
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_service_and_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_29509"
+      source_span:
+        start:
+          offset: 29999
+          line: 335
+          column: 1
+        end:
+          offset: 30436
+          line: 335
+          column: 438
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_cohort_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_29509"
+      source_span:
+        start:
+          offset: 30437
+          line: 336
+          column: 1
+        end:
+          offset: 30862
+          line: 336
+          column: 426
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_source_and_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_29509"
+      source_span:
+        start:
+          offset: 30863
+          line: 337
+          column: 1
+        end:
+          offset: 31339
+          line: 337
+          column: 477
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4980"
+      source_span:
+        start:
+          offset: 4980
+          line: 54
+          column: 1
+        end:
+          offset: 5001
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4980"
+      source_span:
+        start:
+          offset: 5029
+          line: 58
+          column: 1
+        end:
+          offset: 6220
+          line: 65
+          column: 214
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18810"
+      source_span:
+        start:
+          offset: 18810
+          line: 289
+          column: 1
+        end:
+          offset: 18850
+          line: 289
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29509"
+      source_span:
+        start:
+          offset: 29509
+          line: 330
+          column: 1
+        end:
+          offset: 29531
+          line: 330
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d86ea499f7c5b0a1f29dad54c7fc0f591e34741ad2a05c6c2adc9737fa4afb4d"
+  generated_content_sha256: "sha256:60d1d99ac7a50796fc0f6639c33cfa6af60db7cb7cffa4d642a97265c5ffc47f"

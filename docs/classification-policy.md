@@ -116,6 +116,8 @@ point at an unknown coverage leaf. Rebuild with `npm run aliases:build` and veri
 hand-edit the registry. `library/catalog.yaml` pins its canonical path, exact-byte SHA-256, and entry count; runtime
 reads reject a missing declaration, missing file, extra registry, digest mismatch, or count mismatch.
 
+An authored material PCR retained at its original leaf-derived identity is not retired merely because its classification mapping is withdrawn. Alias generation safely reads the retained manifest and excludes that material identity; the code remains unmapped until a separate classification decision accepts an edge. Empty scaffolds and removed legacy identities retain their coverage locators. Invalid or mismatched retained manifests fail generation.
+
 Alias lookup occurs before catalog lookup, including while a legacy directory still exists. `resolve --pcr` returns
 `legacy_id_redirect`, the locator, its decision reference, and a copyable next command. It does not follow the target
 or infer a usable PCR. Content commands fail with `PCR_LEGACY_ID_REDIRECT` so retirement is not confused with

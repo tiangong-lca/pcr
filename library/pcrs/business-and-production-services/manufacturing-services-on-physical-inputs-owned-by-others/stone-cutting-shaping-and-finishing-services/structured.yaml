@@ -1,10 +1,1211 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88537"
-  title: "Stone cutting, shaping and finishing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.stone-cutting-shaping-and-finishing-services"
+  classification_refs: "CPC 3.0 88537, narrower as defined in section 1 under Division 88 (unsd-cpc3-stone-services-2025)"
+  covered_products: "Fee-based wet cutting to size and wet profiling and finishing of the edges of a customer-owned pre-sawn natural granite slab into one accepted single-piece countertop top"
+  excluded_products: "Quarrying and primary slab manufacture or supply, artificial and engineered stone, own-account countertop goods, separately contracted templating and transport, and construction-site fitting and installation"
+  representative_product: "Single-piece natural granite countertop top cut to the approved drawing and edge-finished in a workshop from the customer’s prepared slab"
+  production_route: "Verify slab and drawing at receipt, wet cut the top and any specified openings, wet profile and finish the edges, inspect and release, and reconcile water and residuals"
+  market_state: "Completed toll service at first authorized factory acceptance and custody release of the customer-owned top before dispatch"
+functional_unit:
+  what: "Completed toll wet cutting and edge finishing of one customer-owned single-piece natural granite countertop top"
+  how_much: "1 uniquely accepted top at factory release"
+  how_well: "Meets the approved drawing revision, recorded length and width or outline, thickness, locations and dimensions of required openings, edge profile and finished length, surface and visible damage criteria, and actual contract tolerances. Retain measured dimensions and the signed or equivalently authorized inspection record."
+  how_long_or_cycle: "One completed order-linked fabrication cycle from slab receipt through first accepted factory release, including attributable rework"
+  reference_flow_link: "completed_granite_fabrication"
+system_boundary:
+  rules:
+    - rule_id: boundary_custody_and_fee
+      applies_to: "customer order and factory gate"
+      rule: "Verify the fee for processing, customer title at receipt and release, granite ID and acceptable starting condition. Document first authorized factory acceptance and release to customer custody. Exclude dispatch and construction-site work."
+      source_ids:
+        - unsd-cpc3-stone-services-2025
+        - unsd-isic4-stone-2396
+        - apex-stone-terms
+    - rule_id: boundary_fabrication_tasks
+      applies_to: "cutting, finishing and support at site"
+      rule: "Include attributable receipt and handling, layout, wet cut-to-size and any specified wet cutouts, wet edge finishing, inspection, attributable corrections, equipment cleanup, process-water controls and waste handling. Subdivide shared support before attributing it to the route."
+      source_ids:
+        - osha-niosh-countertop-2026
+        - nsi-natural-stone-manufacturing
+    - rule_id: boundary_water_and_releases
+      applies_to: "process water and releases"
+      rule: "Retain separate readings at external supply, internal return and wastewater transfer points. Include associated pump, filtration and dewatering burdens. Verify the destination and receiver for wet and solid residuals. Environmental release data must represent the actual receiver and mass crossing the site boundary."
+      source_ids:
+        - osha-niosh-countertop-2026
+        - nsi-natural-stone-manufacturing
+boundary_abstraction:
+  declared_starting_condition: "A customer-owned, labeled natural granite slab accepted at the factory, already sawn to slab form, with custody documentation and one current approved drawing"
+  starting_condition_role: "Customer material entering fabrication custody after primary slab production. The finished top returns to customer custody."
+  product_classification_scope: "Fee-based factory wet cutting to size and wet edge finishing of one natural granite top through first accepted factory release, before dispatch and site installation"
+  recursive_input_rule: "Track staged stone, same-order rework and reclaimed process water inside the applicable shop boundary. Close internal transfers on consolidation. Require actual issue or transfer evidence for stone or water crossing the boundary."
+  upstream_dataset_requirement: "Include the background supply of attributable electricity, external water, operator consumables and actual management routes for in-scope residuals. Link customer-side slab production, external inbound transport and subsequent construction separately in the customer product system."
+  disclosure: "Identify factory, line, dates, ownership, accepted drawing and release, utility meter boundaries and source, loops and outfalls, material storage, shared-load attribution, residual fates, uncertainty and remaining gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll wet cutting and edge finishing service for one natural granite countertop top"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "site and fabrication line"
+    - "order ID with slab lot and unique top ID"
+    - "origin and declared natural granite type with supplier or custody documentation"
+    - "customer title and quoted fabrication fee"
+    - "approved drawing revision"
+    - "accepted outline and dimensions with thickness and openings plus finished edge profile and length"
+    - "inspection criteria and recorded result"
+    - "acceptance date and factory release evidence"
+    - "water source with cycle configuration and receiving route"
+    - "observation interval and cohort definition"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_top
+    applies_to: "completed service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count distinct top IDs with matching first acceptance and release on the approved drawing revision. A corrected top counts once when released. Held and discarded pieces contribute zero accepted items. Use an item count for the service."
+  - id: granite_mass_basis
+    applies_to: "slab, accepted top, offcuts, rejects and mineral residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use calibrated, tared weights excluding supports and free surface water. Declare the weighing state and compare on a consistent mineral-solids basis. Record the measured solids and moisture split for wet residuals and separate granite mineral solids from other solids using representative evidence when they mix."
+  - id: electricity_basis
+    applies_to: "attributable electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Retain meter readings in kWh. Apply 1 kWh = 3.6 MJ if reporting in MJ. Reconcile stage readings against any parent meter so each interval is recorded once."
+  - id: water_basis
+    applies_to: "makeup, internal recirculation, wastewater and inventory change"
+    required_property_ref:
+      name: "Volume and mass"
+      uuid: ""
+    required_unit: "m3, kg"
+    rule: "Measure distinct volume streams and retain their measurement points and intervals. Use measured wastewater density or substantiated composition- and temperature-specific conversion where a mass balance needs a volume-to-mass conversion. Maintain kg separately for water carried in wet residue and for mineral solids."
+process_map:
+  - id: slab_intake
+    name: "Slab receiving and traceability"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Verify identity, receipt and customer custody"
+    quantitative_reference: "1 Item(s) reference flow"
+  - id: wet_cutting
+    name: "Wet sizing and drawing openings"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Saw to the required outline and cut any drawing-specified openings"
+    quantitative_reference: "1 Item(s) reference flow"
+  - id: edge_finishing
+    name: "Wet edge profiling and finishing"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Form and finish the specified edges and account for corrections"
+    quantitative_reference: "1 Item(s) reference flow"
+  - id: water_and_residuals
+    name: "Water, cleanup, and site releases"
+    inclusion: "required"
+    inclusion_condition: "Every covered order, with each transfer conditional on the actual system"
+    role: "Track boundary supply, internal circulation, water and solids and attributable controls"
+    quantitative_reference: "1 Item(s) reference flow"
+  - id: factory_release
+    name: "Factory acceptance and stone custody"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Count the service once and route physical transfers separately"
+    quantitative_reference: "1 Item(s) reference flow"
+process_inventory:
+  - id: slab_intake
+    label: "Slab receiving and traceability"
+    inputs:
+      product:
+        - row_id: incoming_granite_slab
+          role: "Customer-owned pre-sawn natural granite slab"
+          name: "Customer-owned pre-sawn natural granite slab"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the incoming slab net of its rack and free water. Link the source and slab lot to the job and all additional same-order replacement slab receipts."
+          amount:
+            expression: "Measured net slab mass attributable to the accepted cohort per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-stone-services-2025
+                - apex-stone-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: wet_cutting
+    label: "Wet sizing and drawing openings"
+    inputs:
+      product:
+        - row_id: cutting_grid_electricity
+          role: "Purchased grid electricity to wet cutting"
+          name: "Purchased grid electricity to wet cutting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the cutting meter for saw operation, wet opening work and stage rework. Identify the supplying grid and exclude separately metered stages and pumps from this quantity."
+          amount:
+            expression: "Attributable cutting meter kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - osha-niosh-countertop-2026
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: diamond_saw_blade
+          role: "Diamond-segment stone saw blade"
+          name: "Diamond-segment stone saw blade"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If used, record the actual blade specification and measured service-driver share of issued or retired blades for the cohort. Track change records and worn material fate separately from the granite alone."
+          amount:
+            expression: "Measured issue and usage share of this specific blade per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - osha-niosh-countertop-2026
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: edge_finishing
+    label: "Wet edge profiling and finishing"
+    inputs:
+      product:
+        - row_id: finishing_grid_electricity
+          role: "Purchased grid electricity to wet edging"
+          name: "Purchased grid electricity to wet edging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Read the edge-tool branch for pass, cleanup and rework loads attributable to profiling and finishing. Keep the actual grid and branch record."
+          amount:
+            expression: "Attributable edging meter kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - osha-niosh-countertop-2026
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: diamond_edge_wheel
+          role: "Diamond grinding cup wheel for stone edges"
+          name: "Diamond grinding cup wheel for stone edges"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "If used, record this wheel separately from polishing pads. Use wheel issue and retirement records and measured attributable use. Record separately each different tool and any material cross-boundary spent-tool flow supported by site records."
+          amount:
+            expression: "Measured issue and usage share of this wheel per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - osha-niosh-countertop-2026
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: diamond_polishing_pad
+          role: "Diamond polishing pad for stone edges"
+          name: "Diamond polishing pad for stone edges"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Where polishing uses this pad, retain pad specification, issue and replacement records and a measured use attribution for the cohort."
+          amount:
+            expression: "Measured issue and usage share of this pad per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - osha-niosh-countertop-2026
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: water_and_residuals
+    label: "Water, cleanup, and site releases"
+    inputs:
+      product:
+        - row_id: water_system_grid_electricity
+          role: "Purchased grid electricity to process-water controls"
+          name: "Purchased grid electricity to process-water controls"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "If electrically operated, record the water-loop pumps, on-site filtration and dewatering on separate identifiable circuits or as one reconciled, dedicated boundary meter."
+          amount:
+            expression: "Attributable, nonoverlapping water-system meter kWh per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nsi-natural-stone-manufacturing
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: mains_makeup_water
+          role: "Municipal mains makeup water"
+          name: "Municipal mains makeup water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure at the mains makeup connection when municipal mains supply the shop. Record the supplier, meter and interval. Measure internal return volume separately for the operating ledger."
+          amount:
+            expression: "Attributable external mains water volume per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nsi-natural-stone-manufacturing
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: granite_process_wastewater_sewer
+          role: "Granite fabrication wastewater to sewer treatment"
+          name: "Granite fabrication wastewater to sewer treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Measure wastewater transferred to sewer treatment, if present, at the transfer point. Keep receiver, any on-site pretreatment, sampled discharged solids and separate off-site haul records when applicable."
+          amount:
+            expression: "Attributable metered wastewater volume to the identified sewer receiver per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nsi-natural-stone-manufacturing
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: granite_filter_cake
+          role: "Dewatered granite fabrication filter cake"
+          name: "Dewatered granite fabrication filter cake"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh wet cake at the actual outgoing transfer where produced. Obtain representative paired solids and moisture data and distinguish granite from other solids. Track transporter, receiver and treatment evidence."
+          amount:
+            expression: "Attributable measured wet cake net mass per reference flow, with separately reported kg of dry solids and water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nsi-natural-stone-manufacturing
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: granite_slurry_to_external_treatment
+          role: "Undewatered granite fabrication slurry"
+          name: "Undewatered granite fabrication slurry"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If slurry leaves without dewatering, identify the load at the boundary and retain tared wet mass and a representative measured water and dry-solids split. Exclude loads already recorded as cake or sewer wastewater."
+          amount:
+            expression: "Attributable measured mass of externally transferred undewatered slurry per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nsi-natural-stone-manufacturing
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        - row_id: quartz_particulate_to_air
+          role: "Airborne quartz particulate released outdoors"
+          name: "Airborne quartz particulate released outdoors"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report a site boundary release only with actual quartz-specific environmental measurements or a documented site-specific emission method. Track environmental sampling method, detection limit, discharge path and attributable period. Worker breathing-zone concentrations are occupational evidence."
+          amount:
+            expression: "Attributable quantified quartz release to outdoor air per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - osha-niosh-countertop-2026
+                - nsi-natural-stone-manufacturing
+            ranges: []
+  - id: factory_release
+    label: "Factory acceptance and stone custody"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_granite_fabrication
+          role: "Toll wet cutting and edge finishing service for one natural granite countertop top"
+          name: "Toll wet cutting and edge finishing service for one natural granite countertop top"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the unique service completion only at first matched acceptance and factory custody release."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-stone-services-2025
+                - apex-stone-terms
+            ranges: []
+        - row_id: accepted_granite_top_custody
+          role: "Accepted customer-owned natural granite countertop top"
+          name: "Accepted customer-owned natural granite countertop top"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net weighed top under the actual drawing, slab lot and unique accepted ID. The material stays in the customer's product system."
+          amount:
+            expression: "Net physical top mass transferred per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-stone-services-2025
+                - apex-stone-terms
+            ranges: []
+        - row_id: returned_granite_offcut
+          role: "Natural granite offcut returned to customer"
+          name: "Natural granite offcut returned to customer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh separately where the contract and handoff record show an actual return of this identifiable solid remnant. Track it by slab and recipient."
+          amount:
+            expression: "Weighed returned granite offcut mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - apex-stone-terms
+                - nsi-natural-stone-manufacturing
+            ranges: []
+      waste:
+        - row_id: granite_offcut_to_recovery
+          role: "Discarded solid natural granite offcut sent to material recovery"
+          name: "Discarded solid natural granite offcut sent to material recovery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed offcuts only when the transfer is a waste transfer and the identified receiver confirms a material recovery route."
+          amount:
+            expression: "Weighed discarded offcut mass transferred to verified material recovery per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - apex-stone-terms
+                - nsi-natural-stone-manufacturing
+            ranges: []
+        - row_id: granite_offcut_to_disposal
+          role: "Solid natural granite offcut sent to disposal"
+          name: "Solid natural granite offcut sent to disposal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed offcuts sent to a documented disposal receiver. Keep rejects and aqueous fines separate from the offcut ledger."
+          amount:
+            expression: "Weighed disposal offcut mass transferred per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - apex-stone-terms
+                - nsi-natural-stone-manufacturing
+            ranges: []
+        - row_id: rejected_granite_top_discarded
+          role: "Rejected natural granite countertop top sent to disposal"
+          name: "Rejected natural granite countertop top sent to disposal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record a scrapped top routed to documented disposal at its tared net weight and original order or replacement lineage. Route any actual return or recovery on a separate exchange and retain the receiver's evidence."
+          amount:
+            expression: "Weighed rejected top mass sent to disposal per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - apex-stone-terms
+                - nsi-natural-stone-manufacturing
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_before_shared
+    applies_to: "direct and shared loads"
+    rule: "Subdivide operation branches and trace directly where possible. For remaining shared utilities or tool wear, apply a measured, causally relevant driver for each load and keep its numerator, denominator, coverage and sensitivity. Metered equipment run demand, measured active machine time under comparable loads or measured attributable wear can support the relevant split. Reconcile partitions to each parent meter or tool service life and disclose unresolved portions."
+    source_ids:
+      - eu-pef-method-2021
+      - nsi-natural-stone-manufacturing
+  - rule_id: allocate_closed_cohort
+    applies_to: "metric, failures and rework"
+    rule: "Fix one closed order or matched cohort of comparable orders by shop, route, geometry and finishing. Assign to it original attempts, corrections, replacements, required cleanup and losses, each once. Include failed jobs within its measured campaign numerator and record their outcomes even if they yield no item. Use only unique accepted tops in the denominator. A cohort with no accepted release cannot yield a per-item result. Keep unresolved or open work in inventory until disposition or account for its stock across the cut."
+    source_ids:
+      - apex-stone-terms
+      - eu-pef-method-2021
+  - rule_id: allocate_custody_and_fates
+    applies_to: "granite, returns and waste"
+    rule: "Retain customer title and record the material handoff without assigning the incoming slab’s production burden to this service. Document each offcut or rejected top by owner, fate and destination. Returned material and observed waste recovery do not by themselves establish co-production or an avoided product. If sale or intentional joint output is evidenced, keep the verified quantities, terms and applicable study rule and resolve the multifunctionality before using the dataset for that order. Do not infer credit from fee value or recovered mass."
+    source_ids:
+      - unsd-cpc3-stone-services-2025
+      - apex-stone-terms
+      - nsi-natural-stone-manufacturing
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_granite_intake
+      process_id: "slab_intake"
+      flow_role: "incoming slab and work-in-process inventory"
+      record_type: "signed receipt and weigh log"
+      raw_fields: "site; order; granite type and origin; slab lot; gross and tare; moisture condition; issue and opening or closing stock"
+      collection_method: "Check contract title and lot certificate or supplier identity record. Weigh each slab and record stock at the campaign cut."
+      unit: "kg"
+      frequency: "each receipt and stock cut"
+      temporal_coverage: "same cohort from opening to close"
+      site_scope: "receiving area and in-scope stock"
+      aggregation_rule: "sum net receipts and track change in lot stock separately"
+      quality_evidence: "purchase or custody evidence, scale calibration and linked stock records"
+    - protocol_id: cp_cutting_power
+      process_id: "wet_cutting"
+      flow_role: "cutting electricity"
+      record_type: "interval meter log"
+      raw_fields: "line and meter ID; timestamps; kWh; grid supplier; jobs; active intervals; parent meter"
+      collection_method: "Read calibrated cutting branch meter and match intervals to wet cuts, setup and rework. Use a metered operating profile and recorded time to partition demonstrably shared intervals."
+      unit: "kWh"
+      frequency: "per job or matching meter interval"
+      temporal_coverage: "full cohort including attributable setup, rework and cleanup"
+      site_scope: "saw and related wet cutting equipment"
+      aggregation_rule: "sum attributable nonoverlapping kWh per reference flow"
+      quality_evidence: "meter calibration, timestamps and parent-child reconciliation"
+    - protocol_id: cp_edge_power
+      process_id: "edge_finishing"
+      flow_role: "edging electricity"
+      record_type: "interval meter log"
+      raw_fields: "line and meter ID; timestamps; kWh; grid supplier; jobs; active intervals; parent meter"
+      collection_method: "Read calibrated edge equipment branch meter and match intervals to profiling, polishing, cleanup and rework. Retain evidence for any partition."
+      unit: "kWh"
+      frequency: "per job or matching meter interval"
+      temporal_coverage: "full matched cohort"
+      site_scope: "edge-finishing branch"
+      aggregation_rule: "sum attributable nonoverlapping kWh per reference flow"
+      quality_evidence: "meter calibration, job logs and parent-child reconciliation"
+    - protocol_id: cp_tool_use
+      process_id: "wet_cutting"
+      flow_role: "cutting tool wear and changes"
+      record_type: "tooling log"
+      raw_fields: "tool type and specification; issue; shared-use driver; replacement; worn mass where needed; destination"
+      collection_method: "Reconcile each saw-blade life with stock issue, measured use and retirement. Where needed, weigh wear material or sample mixtures without treating total blended solids as granite."
+      unit: "Item(s), kg"
+      frequency: "each issue, use interval and change"
+      temporal_coverage: "issue-to-retirement evidence linked to the cohort"
+      site_scope: "cutting machines"
+      aggregation_rule: "partition each tool over recorded service and sum the cohort shares per reference flow"
+      quality_evidence: "part and job identifiers, measured loading evidence and retirement records"
+    - protocol_id: cp_edge_tool_use
+      process_id: "edge_finishing"
+      flow_role: "edge-tool wear and changes"
+      record_type: "tooling log"
+      raw_fields: "wheel or pad type and specification; issue; shared-use driver; replacement; worn mass where needed; destination"
+      collection_method: "Reconcile each wheel and polishing pad separately with measured use, stock issue and retirement. Preserve separate accounting for different tool specifications."
+      unit: "Item(s), kg"
+      frequency: "each issue, use interval and change"
+      temporal_coverage: "issue-to-retirement evidence linked to the cohort"
+      site_scope: "wet grinding and polishing equipment"
+      aggregation_rule: "sum attributable service shares separately by tool per reference flow"
+      quality_evidence: "tool IDs, measured driver and replacement records"
+    - protocol_id: cp_water_power
+      process_id: "water_and_residuals"
+      flow_role: "water system electricity"
+      record_type: "interval meter log"
+      raw_fields: "pump and treatment equipment IDs; interval; kWh; operation records; parent meter"
+      collection_method: "Meter process-water pumping, filtration and dewatering on identifiable branches or one dedicated boundary meter. Reconcile any overlapping saw or edge meter time."
+      unit: "kWh"
+      frequency: "each matching metered interval"
+      temporal_coverage: "full matched cohort including startup and indicated cleanup"
+      site_scope: "water system and onsite residual equipment"
+      aggregation_rule: "sum attributable nonoverlapping kWh per reference flow"
+      quality_evidence: "meter map and calibration, run records and parent reconciliation"
+    - protocol_id: cp_water_streams
+      process_id: "water_and_residuals"
+      flow_role: "external makeup, recirculation and wastewater"
+      record_type: "meter and sampling ledger"
+      raw_fields: "source and receiver IDs; connection; dates; makeup, return and wastewater readings; start and end loop storage; effluent density and solids; other documented losses"
+      collection_method: "Record independent calibrated readings at makeup, loop return when fitted, and each wastewater transfer point. Sample discharged solids and preserve source, receiver and stored water information."
+      unit: "m3, kg"
+      frequency: "synchronized interval readings and representative sampling by water regime"
+      temporal_coverage: "full matched cohort including fill, cleanup and storage change"
+      site_scope: "actual water circuits and transfer points"
+      aggregation_rule: "disclose internal return volume separately. Sum each attributable external stream per reference flow."
+      quality_evidence: "meter map and calibration, invoices, custody and sample records"
+    - protocol_id: cp_slurry_fate
+      process_id: "water_and_residuals"
+      flow_role: "wet slurry or filter cake transfer"
+      record_type: "tared weigh ledger and characterization"
+      raw_fields: "load ID; material form; net wet kg; dry-solids and granite fraction evidence; date; carrier; receiver and fate"
+      collection_method: "Weigh each transferred load and pair representative samples with a method for drying and identifying granite solids in mixed residues. Reconcile slurry processing and cake movements by load IDs."
+      unit: "kg"
+      frequency: "each outgoing load and representative paired samples"
+      temporal_coverage: "matched cohort including any opening or closing inventory"
+      site_scope: "wet residual storage and factory transfer points"
+      aggregation_rule: "sum distinct attributable wet load masses per reference flow and report mineral and water portions separately"
+      quality_evidence: "calibrated scale, sampling records, stock cuts and waste transfer documents"
+    - protocol_id: cp_factory_acceptance
+      process_id: "factory_release"
+      flow_role: "accepted service count and product custody mass"
+      record_type: "approved manufacturing and final inspection record"
+      raw_fields: "top ID; customer and slab lot; order and drawing revision; measured outline, thickness and openings; edge profile and length; measured mass; disposition and release date"
+      collection_method: "Match dimensions and condition to contract, verify approval and first gate handoff, and weigh the identified top with a calibrated tared scale."
+      unit: "Item(s), kg"
+      frequency: "each inspection, rework and final release"
+      temporal_coverage: "full cohort from original attempts through close"
+      site_scope: "factory inspection and handoff"
+      aggregation_rule: "count distinct final accepted IDs and sum their matching mass separately"
+      quality_evidence: "approved drawing, inspection result and authorized custody release"
+    - protocol_id: cp_solid_fates
+      process_id: "factory_release"
+      flow_role: "offcuts and rejected tops"
+      record_type: "segregated weigh and custody log"
+      raw_fields: "original slab and top lineage; class; weighed net mass; retained stock; owner; receiving party; route and date"
+      collection_method: "Record one mass and one evidenced destination per movement. Distinguish returned offcuts, held stock, recovery, disposal and rejected tops. Reconcile internal reissue against the next job or inventory."
+      unit: "kg"
+      frequency: "each segregation, stock cut and transfer"
+      temporal_coverage: "same cohort and later confirmation of existing transferred residuals"
+      site_scope: "stone residual storage and factory handoff"
+      aggregation_rule: "sum unique transfers per fate per reference flow and record stock separately"
+      quality_evidence: "scale check, labels, contract or consignment, manifests and destination confirmation"
+    - protocol_id: cp_environmental_release
+      process_id: "water_and_residuals"
+      flow_role: "conditional actual release to environment"
+      record_type: "environmental monitoring record"
+      raw_fields: "discharge point or diffuse path; receiving compartment; substance; method; activity and interval; results and detection limit"
+      collection_method: "Use environmental measurements or a site-specific quantified method demonstrated applicable to the actual release point, operation and interval. Keep occupational evidence in its own ledger."
+      unit: "kg"
+      frequency: "each representative test or measured event"
+      temporal_coverage: "applicable cohort and operating state"
+      site_scope: "facility boundary or outfall"
+      aggregation_rule: "sum evidenced attributable released mass per substance and receiver per reference flow"
+      quality_evidence: "environmental test report, measurement uncertainty and scope"
+  calculation_rules:
+    - id: count_closed_releases
+      applies_to: "completed_granite_fabrication"
+      rule: "Count each distinct matched accepted and factory-released top ID once. Include only qualifying accepted releases and reconcile the order, the original work record and any replacement or correction record."
+      inputs:
+        - "accepted IDs"
+        - "drawing and inspection"
+        - "custody release"
+        - "attempted-order status"
+      output: "positive accepted service count for the closed cohort"
+      source_ids:
+        - unsd-cpc3-stone-services-2025
+        - apex-stone-terms
+    - id: per_item_attribution
+      applies_to: "site inventory"
+      rule: "Divide the attributable cohort total of each boundary exchange by the positive count of distinct accepted releases for that same cohort. Retain the numerator unit and preserve totals and partition drivers."
+      inputs:
+        - "cohort inventory totals"
+        - "accepted count"
+        - "meter and stock cuts"
+        - "shared-load splits and activity evidence"
+      output: "amount of each exchange per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: electricity_units
+      applies_to: "purchased electricity"
+      rule: "Sum attributable kWh by nonoverlapping stage and support circuit. Where reporting in MJ, multiply recorded kWh by 3.6."
+      inputs:
+        - "meter intervals"
+        - "documented split of shared readings"
+        - "power supply region"
+      output: "per-cohort kWh and corresponding MJ if required"
+      source_ids:
+        - eu-pef-method-2021
+    - id: wet_residual_split
+      applies_to: "transported slurry and cake"
+      rule: "Dry solids mass equals wet net mass multiplied by the measured dry mass fraction. Water mass equals wet net mass less dry solids mass. Granite solids mass equals dry solids mass multiplied by the measured granite fraction when other solids are present."
+      inputs:
+        - "same load wet net mass and sample fractions"
+        - "weighing and sampling basis"
+      output: "mutually reconciling kg water, granite solids and other solids for each load"
+      source_ids:
+        - nsi-natural-stone-manufacturing
+    - id: granite_balance
+      applies_to: "custody and mineral residues"
+      rule: "Incoming granite plus opening granite stock equals accepted top mass, offcuts and rejected tops transferred by distinct fates, granite solids in separate aqueous and solid transfers, evidenced environmental losses and closing granite stock, within stated measurement uncertainty. Compare on a consistent basis, cancel internal reuse and report the signed gap."
+      inputs:
+        - "slab and top weights plus residual weights"
+        - "lot stock cuts"
+        - "granite-specific solids fractions"
+        - "sampled aqueous load"
+        - "documented releases"
+      output: "stock-corrected granite balance and discrepancy"
+      source_ids:
+        - apex-stone-terms
+        - nsi-natural-stone-manufacturing
+    - id: water_balance
+      applies_to: "water system"
+      rule: "Water entering from external sources plus opening stored water equals closing stored water plus water in wastewater and transferred wet solids plus other evidenced losses or carry-out. Reconcile all terms in water mass with measured or justified conversions. Record internal recovery volumes separately. Report unexplained difference and uncertainty without assigning it to evaporation."
+      inputs:
+        - "makeup and wastewater volumes"
+        - "liquid density and solids"
+        - "measured water in solids"
+        - "water stock cuts"
+        - "evidence for other losses"
+      output: "water balance, internal return volume and discrepancy"
+      source_ids:
+        - nsi-natural-stone-manufacturing
+    - id: environmental_release_mass
+      applies_to: "conditional environmental releases"
+      rule: "Convert source-specific measurement or documented method results to emitted mass for the observed applicable interval. Where concentration and discharge volume determine the result, use corresponding measurements and consistent units. Keep separate results by substance and receiving compartment."
+      inputs:
+        - "actual discharges and operating record with declared conditions"
+        - "environmental measurement or documented method"
+        - "detection limit"
+      output: "quantified boundary emission and its uncertainty or disclosed evidence gap"
+      source_ids:
+        - osha-niosh-countertop-2026
+        - nsi-natural-stone-manufacturing
+  data_quality_requirements:
+    - id: quality_release_trace
+      applies_to: "eligibility and service count"
+      requirement: "Every counted top must have a unique audited link among qualifying granite, order, original job and any rework or replacement, drawing verification and first factory release."
+      evidence: "supplier or custody record, drawing, inspection and release"
+    - id: quality_representative_cohort
+      applies_to: "measured and shared foreground inputs"
+      requirement: "Match plant, route, dates, drawing group and operating conditions across numerator and denominator. If grouping orders, test that differences in area, thickness, cutouts or extent of edging will not obscure material variation and retain stratified results as needed."
+      evidence: "closed work-order register, equipment calendar, utility records and documented segmentation"
+    - id: quality_prevent_double_count
+      applies_to: "water, energy, stone and residuals"
+      requirement: "Reconcile shared meters and inventory cuts. Keep both the water and granite/mineral balances and the evidence of each residue fate. Investigate material discrepancies against instrument and sampling uncertainty before relying on results."
+      evidence: "reconciled meter map, dry and wet reference data, receiver documents, balance worksheets and uncertainty"
+    - id: quality_release_limits
+      applies_to: "emission and quantity evidence"
+      requirement: "Mark absence, below detection and unknown amounts distinctly. Separate occupational silica work from environmental releases. Published examples establish process context only. Keep actual measurement or disclose a gap for water, energy, yield, tool use, waste and emissions."
+      evidence: "measurement methods, logs, analytical limits, source applicability and gap record"
+validation_rules:
+  - rule_id: validate_applicability
+    applies_to: "ownership, material, route and gate"
+    rule: "Reject a scope claim when the contract, input identity or release establishes a different owner, material, manufacturing route or gate. Hold incomplete evidence of qualifying scope for review."
+    source_ids:
+      - unsd-cpc3-stone-services-2025
+      - apex-stone-terms
+      - osha-niosh-countertop-2026
+  - rule_id: validate_one_reference
+    applies_to: "foreground reference and release cohort"
+    rule: "Require one explicit count-based service reference, dimensions, thickness and edge acceptance and distinct released IDs. Reconcile attempted, corrected, scrapped and accepted items and confirm a positive same-cohort denominator and matched inventory."
+    source_ids:
+      - apex-stone-terms
+      - eu-pef-method-2021
+  - rule_id: validate_inventory_reconciliation
+    applies_to: "exchanges, balances and destinations"
+    rule: "Require separate source, return and discharge readings where applicable, reconciled electricity, measured solid and wet balances on the declared bases, disjoint loads and verified transfer evidence. Evaluate differences against site uncertainty and flag any material unexplained gap."
+    source_ids:
+      - nsi-natural-stone-manufacturing
+      - eu-pef-method-2021
+  - rule_id: validate_release_and_credits
+    applies_to: "air and water release, residuals and co-products"
+    rule: "Reject any environmental emission quantified from a workplace exposure or a dust-control performance figure alone. Require evidence of actual release or mark data unavailable. Require verified treatment or fate and the applicable study rule before any credit or multi-output allocation."
+    source_ids:
+      - osha-niosh-countertop-2026
+      - nsi-natural-stone-manufacturing
+      - eu-pef-method-2021
+  - rule_id: validate_native_and_comparison
+    applies_to: "machine linked dataset and comparability"
+    rule: "Confirm actual compatible identity, unit and receiving compartment for each native exchange before publishing a linked dataset. Require matching scope, geometry, finish, water and waste routes, site period, input ownership and acceptance when aggregating or comparing service results."
+    source_ids:
+      - unsd-cpc3-stone-services-2025
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "Factory foreground unit process for completed toll wet fabrication per accepted single-piece natural granite countertop top, linked to separate granite custody quantities"
+  downstream_use: "Link the verified fabrication service and separate slab, logistics and installation processes in the customer countertop product system using matching geography, dates, geometry and finish"
+  allowed_use: "Measure this defined fee-based factory stage and compare or aggregate only equally qualified like-for-like service cohorts with transparent residual accounting"
+  excluded_use: "Market-average granite countertops, manufacture of primary slabs or engineered stone, installation inventory, and occupational exposure assessment"
+  required_metadata: "Site, line and period, service fee and customer title, qualifying slab source and lot, approved drawing and actual geometry, inspection and handoff, sample coverage, denominator and shared attribution, water and power sources and residual destinations"
+  required_quality_disclosure: "Document instrument and sampling scope, evidence of absent exchanges, unmeasured quantities and uncertainties, stock corrections, any unresolved native identity or release, and the comparability limits. Generic settings, yields and waste quantities have no default."
+  update_trigger: "Changes in slab source or starting state, geometry or acceptance regime, processing or custody scope, water and waste routing, site or electricity sourcing, metering or significant observed inventory changes"
+data_sources:
+  - id: "unsd-cpc3-stone-services-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, pp. 473 and 479](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 input and output ownership, service fee and subclass scope"
+  - id: "unsd-isic4-stone-2396"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Revision 4, class 2396](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2396)"
+    used_for: "Independent activity description and quarry boundary. Its CPC crosswalks cover older versions."
+  - id: "apex-stone-terms"
+    type: "handbook"
+    reference: "[Apex Stone Group of Companies Terms and Conditions, 15 November 2024 file version, pp. 5–6, client-supplied material and offcuts clauses](https://apexstone.com.au/wp-content/uploads/2026/09/APEX-STONE-TERMS-CONDITIONS-SMI-2024.11.15-CURRENT.pdf)"
+    used_for: "Example of quoted work on client-owned stone and distinct possible offcut dispositions. Establish actual terms and fate for each job."
+  - id: "osha-niosh-countertop-2026"
+    type: "official_guidance"
+    reference: "[OSHA and NIOSH, Worker Exposure to Silica during Countertop Manufacturing, Finishing, and Installation, pp. 1–2 and 5–6, DHHS (NIOSH) 2026-101](https://www.cdc.gov/niosh/docs/2026-101/pdfs/2026-101.pdf)"
+    used_for: "Shop versus construction activities, wet saw and wet edging, and scope of occupational exposure evidence"
+  - id: "nsi-natural-stone-manufacturing"
+    type: "extension_guidance"
+    reference: "[Natural Stone Institute, Responsible Manufacturing, Water, Custody and Transportation, Excess Process Materials, Solid Waste](https://www.naturalstoneinstitute.org/programs/sustainability/responsible-manufacturing-best-practices-for-quarriers-and-fabricators/)"
+    used_for: "Water recycling, custody stages and segregation of stone and other residuals. No quantitative parameter is adopted."
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 3.2.1, 4.4.2 and 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Reference basis, electrical representativeness, subdivision and physically supported allocation, and data quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c94641f598265d818f7716cacf14ea9050683796bcce9da8813115e2341d11af"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6744"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6744
+          line: 58
+          column: 1
+        end:
+          offset: 9512
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A customer-owned, labeled natural granite slab accepted at the factory, already sawn to slab form, with custody documentation and one current approved drawing |\n| starting_condition_role | Customer material entering fabrication custody after primary slab production. The finished top returns to customer custody. |\n| product_classification_scope | Fee-based factory wet cutting to size and wet edge finishing of one natural granite top through first accepted factory release, before dispatch and site installation |\n| recursive_input_rule | Track staged stone, same-order rework and reclaimed process water inside the applicable shop boundary. Close internal transfers on consolidation. Require actual issue or transfer evidence for stone or water crossing the boundary. |\n| upstream_dataset_requirement | Include the background supply of attributable electricity, external water, operator consumables and actual management routes for in-scope residuals. Link customer-side slab production, external inbound transport and subsequent construction separately in the customer product system. |\n| disclosure | Identify factory, line, dates, ownership, accepted drawing and release, utility meter boundaries and source, loops and outfalls, material storage, shared-load attribution, residual fates, uncertainty and remaining gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_custody_and_fee` | customer order and factory gate | Verify the fee for processing, customer title at receipt and release, granite ID and acceptable starting condition. Document first authorized factory acceptance and release to customer custody. Exclude dispatch and construction-site work. | `unsd-cpc3-stone-services-2025`; `unsd-isic4-stone-2396`; `apex-stone-terms` |\n| `boundary_fabrication_tasks` | cutting, finishing and support at site | Include attributable receipt and handling, layout, wet cut-to-size and any specified wet cutouts, wet edge finishing, inspection, attributable corrections, equipment cleanup, process-water controls and waste handling. Subdivide shared support before attributing it to the route. | `osha-niosh-countertop-2026`; `nsi-natural-stone-manufacturing` |\n| `boundary_water_and_releases` | process water and releases | Retain separate readings at external supply, internal return and wastewater transfer points. Include associated pump, filtration and dewatering burdens. Verify the destination and receiver for wet and solid residuals. Environmental release data must represent the actual receiver and mass crossing the site boundary. | `osha-niosh-countertop-2026`; `nsi-natural-stone-manufacturing` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 69
+          text: "# Toll wet cutting and edge finishing of natural granite countertops"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6744
+              line: 58
+              column: 1
+            end:
+              offset: 6765
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25426"
+      family: "allocation"
+      span:
+        start:
+          offset: 25426
+          line: 381
+          column: 1
+        end:
+          offset: 27492
+          line: 389
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_before_shared` | direct and shared loads | Subdivide operation branches and trace directly where possible. For remaining shared utilities or tool wear, apply a measured, causally relevant driver for each load and keep its numerator, denominator, coverage and sensitivity. Metered equipment run demand, measured active machine time under comparable loads or measured attributable wear can support the relevant split. Reconcile partitions to each parent meter or tool service life and disclose unresolved portions. | `eu-pef-method-2021`; `nsi-natural-stone-manufacturing` |\n| `allocate_closed_cohort` | metric, failures and rework | Fix one closed order or matched cohort of comparable orders by shop, route, geometry and finishing. Assign to it original attempts, corrections, replacements, required cleanup and losses, each once. Include failed jobs within its measured campaign numerator and record their outcomes even if they yield no item. Use only unique accepted tops in the denominator. A cohort with no accepted release cannot yield a per-item result. Keep unresolved or open work in inventory until disposition or account for its stock across the cut. | `apex-stone-terms`; `eu-pef-method-2021` |\n| `allocate_custody_and_fates` | granite, returns and waste | Retain customer title and record the material handoff without assigning the incoming slab’s production burden to this service. Document each offcut or rejected top by owner, fate and destination. Returned material and observed waste recovery do not by themselves establish co-production or an avoided product. If sale or intentional joint output is evidenced, keep the verified quantities, terms and applicable study rule and resolve the multifunctionality before using the dataset for that order. Do not infer credit from fee value or recovered mass. | `unsd-cpc3-stone-services-2025`; `apex-stone-terms`; `nsi-natural-stone-manufacturing`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 69
+          text: "# Toll wet cutting and edge finishing of natural granite countertops"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25426
+              line: 381
+              column: 1
+            end:
+              offset: 25466
+              line: 381
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40898"
+      family: "validation"
+      span:
+        start:
+          offset: 40898
+          line: 430
+          column: 1
+        end:
+          offset: 43016
+          line: 440
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_applicability` | ownership, material, route and gate | Reject a scope claim when the contract, input identity or release establishes a different owner, material, manufacturing route or gate. Hold incomplete evidence of qualifying scope for review. | `unsd-cpc3-stone-services-2025`; `apex-stone-terms`; `osha-niosh-countertop-2026` |\n| `validate_one_reference` | foreground reference and release cohort | Require one explicit count-based service reference, dimensions, thickness and edge acceptance and distinct released IDs. Reconcile attempted, corrected, scrapped and accepted items and confirm a positive same-cohort denominator and matched inventory. | `apex-stone-terms`; `eu-pef-method-2021` |\n| `validate_inventory_reconciliation` | exchanges, balances and destinations | Require separate source, return and discharge readings where applicable, reconciled electricity, measured solid and wet balances on the declared bases, disjoint loads and verified transfer evidence. Evaluate differences against site uncertainty and flag any material unexplained gap. | `nsi-natural-stone-manufacturing`; `eu-pef-method-2021` |\n| `validate_release_and_credits` | air and water release, residuals and co-products | Reject any environmental emission quantified from a workplace exposure or a dust-control performance figure alone. Require evidence of actual release or mark data unavailable. Require verified treatment or fate and the applicable study rule before any credit or multi-output allocation. | `osha-niosh-countertop-2026`; `nsi-natural-stone-manufacturing`; `eu-pef-method-2021` |\n| `validate_native_and_comparison` | machine linked dataset and comparability | Confirm actual compatible identity, unit and receiving compartment for each native exchange before publishing a linked dataset. Require matching scope, geometry, finish, water and waste routes, site period, input ownership and acceptance when aggregating or comparing service results. | `unsd-cpc3-stone-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 215
+              line: 8
+              column: 1
+            end:
+              offset: 283
+              line: 8
+              column: 69
+          text: "# Toll wet cutting and edge finishing of natural granite countertops"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40898
+              line: 430
+              column: 1
+            end:
+              offset: 40920
+              line: 430
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_custody_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6744"
+      source_span:
+        start:
+          offset: 8257
+          line: 73
+          column: 1
+        end:
+          offset: 8641
+          line: 73
+          column: 385
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_fabrication_tasks"
+      identity_kind: "explicit"
+      unit_id: "normative_6744"
+      source_span:
+        start:
+          offset: 8642
+          line: 74
+          column: 1
+        end:
+          offset: 9062
+          line: 74
+          column: 421
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_water_and_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_6744"
+      source_span:
+        start:
+          offset: 9063
+          line: 75
+          column: 1
+        end:
+          offset: 9510
+          line: 75
+          column: 448
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_25426"
+      source_span:
+        start:
+          offset: 25539
+          line: 385
+          column: 1
+        end:
+          offset: 26130
+          line: 385
+          column: 592
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_closed_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_25426"
+      source_span:
+        start:
+          offset: 26131
+          line: 386
+          column: 1
+        end:
+          offset: 26763
+          line: 386
+          column: 633
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_custody_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_25426"
+      source_span:
+        start:
+          offset: 26764
+          line: 387
+          column: 1
+        end:
+          offset: 27490
+          line: 387
+          column: 727
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_40898"
+      source_span:
+        start:
+          offset: 40993
+          line: 434
+          column: 1
+        end:
+          offset: 41338
+          line: 434
+          column: 346
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_one_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_40898"
+      source_span:
+        start:
+          offset: 41339
+          line: 435
+          column: 1
+        end:
+          offset: 41705
+          line: 435
+          column: 367
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_40898"
+      source_span:
+        start:
+          offset: 41706
+          line: 436
+          column: 1
+        end:
+          offset: 42128
+          line: 436
+          column: 423
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_release_and_credits"
+      identity_kind: "explicit"
+      unit_id: "normative_40898"
+      source_span:
+        start:
+          offset: 42129
+          line: 437
+          column: 1
+        end:
+          offset: 42591
+          line: 437
+          column: 463
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_native_and_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_40898"
+      source_span:
+        start:
+          offset: 42592
+          line: 438
+          column: 1
+        end:
+          offset: 43014
+          line: 438
+          column: 423
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6744"
+      source_span:
+        start:
+          offset: 6744
+          line: 58
+          column: 1
+        end:
+          offset: 6765
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6744"
+      source_span:
+        start:
+          offset: 6793
+          line: 62
+          column: 1
+        end:
+          offset: 8184
+          line: 69
+          column: 237
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25426"
+      source_span:
+        start:
+          offset: 25426
+          line: 381
+          column: 1
+        end:
+          offset: 25466
+          line: 381
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40898"
+      source_span:
+        start:
+          offset: 40898
+          line: 430
+          column: 1
+        end:
+          offset: 40920
+          line: 430
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c94641f598265d818f7716cacf14ea9050683796bcce9da8813115e2341d11af"
+  generated_content_sha256: "sha256:3d6d535dd5f54d55bd6eef38839f1cc22253f9e89b94f43b3ff91cf3c1e75211"
